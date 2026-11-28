@@ -38,6 +38,7 @@ class LLMResponse:
     media_refs: List[Dict[str, Any]] = field(default_factory=list)
     playbook_steps: List[str] = field(default_factory=list)
     manual_citations: List[Dict[str, Any]] = field(default_factory=list)
+    walkthrough_refs: List[Dict[str, Any]] = field(default_factory=list)
 
     def __post_init__(self) -> None:
         if self.unilateral_execution is not False:

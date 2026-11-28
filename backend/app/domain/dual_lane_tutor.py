@@ -543,12 +543,16 @@ class DualLaneTutor:
             media_refs = list(local_hit.media_refs) if local_hit and local_hit.matched else []
             playbook_steps = list(local_hit.playbook_steps) if local_hit and local_hit.matched else []
             manual_citations = list(local_hit.manual_citations) if local_hit and local_hit.matched else []
+            walkthrough_refs = list(local_hit.walkthrough_refs) if local_hit and local_hit.matched else []
             if canon is not None:
                 lex_cites = list(canon["lexicon_citations"])
                 if local_hit and local_hit.lexicon_ids:
                     for lid in local_hit.lexicon_ids:
                         if lid in LEXICON_BY_ID and lid not in lex_cites:
                             lex_cites.append(lid)
+                uni_ptr = canon["university_pointer"]
+                if walkthrough_refs and "/companion?walkthrough=" not in uni_ptr:
+                    uni_ptr = f"{uni_ptr} · Interactive Walkthrough: {walkthrough_refs[0]['title']} ({walkthrough_refs[0]['url']})"
                 return {
                     "member_id": member_id,
                     "query": cleaned_query,
@@ -559,7 +563,7 @@ class DualLaneTutor:
                     "lane_badge": LOCAL_CANON_BADGE,
                     "disclaimer_badge": None,
                     "dollar_example": canon["dollar_example"],
-                    "university_pointer": canon["university_pointer"],
+                    "university_pointer": uni_ptr,
                     "lexicon_citations": lex_cites,
                     "citations": [],
                     "unilateral_execution": False,
@@ -574,9 +578,15 @@ class DualLaneTutor:
                     "media_refs": media_refs,
                     "playbook_steps": playbook_steps,
                     "manual_citations": manual_citations,
+                    "walkthrough_refs": walkthrough_refs,
                 }
 
             assert local_hit is not None
+            uni_ptr = (
+                f"Launch Interactive Walkthrough: {walkthrough_refs[0]['title']} ({walkthrough_refs[0]['url']})"
+                if walkthrough_refs
+                else "Try this in PDEUE University: Role Playbooks & Illustrated Manuals (/companion)"
+            )
             return {
                 "member_id": member_id,
                 "query": cleaned_query,
@@ -590,7 +600,7 @@ class DualLaneTutor:
                     "Example: Every monetary rule referenced in our local manuals uses exact integer cents "
                     "(ADR-008)—for instance, $1,000.00 is tracked as 100,000¢ with a $400.00 (40%) Dry-Powder Floor."
                 ),
-                "university_pointer": "Try this in PDEUE University: Role Playbooks & Illustrated Manuals (/companion)",
+                "university_pointer": uni_ptr,
                 "lexicon_citations": [lid for lid in local_hit.lexicon_ids if lid in LEXICON_BY_ID],
                 "citations": [],
                 "unilateral_execution": False,
@@ -605,6 +615,7 @@ class DualLaneTutor:
                 "media_refs": media_refs,
                 "playbook_steps": playbook_steps,
                 "manual_citations": manual_citations,
+                "walkthrough_refs": walkthrough_refs,
             }
 
         # 3. Lane 2 — Grounded Public Market Research via BaseLLMClient (strictly external/unmatched queries)

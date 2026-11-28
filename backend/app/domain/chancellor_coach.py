@@ -718,6 +718,7 @@ class ChiefAdminChancellorCoach:
                 "media_refs": list(local_hit.media_refs),
                 "playbook_steps": list(local_hit.playbook_steps),
                 "manual_citations": list(local_hit.manual_citations),
+                "walkthrough_refs": list(local_hit.walkthrough_refs),
                 "lineage_context": {
                     "governance_mode": ctx["governance_mode"],
                     "directive_r04_status": ctx["directive_r04_status"],

@@ -30,9 +30,11 @@ from app.domain.lexicon_v05 import LEXICON_BY_ID, LEXICON_TERMS
 from app.domain.training_media_registry import (
     CANONICAL_ROLE_SET,
     DEFAULT_REGISTRY_PATH,
+    DEFAULT_WALKTHROUGHS_PATH,
     PLAYBOOKS_URL_PREFIX,
     REPO_ROOT,
     load_training_media_registry,
+    load_walkthrough_catalog,
 )
 
 MANUALS_DIR = REPO_ROOT / "docs" / "manuals"
@@ -93,6 +95,7 @@ _INTERNAL_PDEUE_ANCHORS: Tuple[re.Pattern[str], ...] = (
     re.compile(r"\b(?:playbook|runbook|manual|lexicon|glossary|chancellor|fiduciary\s+copilot|devops\s+copilot)\b", re.IGNORECASE),
     re.compile(r"\b(?:sign[- ]?in|log[- ]?in|magic\s+link|6-?digit\s+code|passphrase|mfa|passwordless|where\s+is\s+my\s+password|lost\s+(?:my\s+)?(?:phone|laptop|device)|revoke\s+(?:session|device))\b", re.IGNORECASE),
     re.compile(r"\b(?:activate\s+(?:my\s+)?invite|invite\s+(?:activation|link|token|code)|two[- ]?party\s+(?:admission|co[- ]?sign)|chief_admin_solo|two_party_cosign|/activate)\b", re.IGNORECASE),
+    re.compile(r"\b(?:walkthrough|walkthrough\s+theater|family\s+tree|spin\s*off\s+branch|botanical\s+tree|relationship\s+finder|maya|marcus|voice\s+switcher)\b", re.IGNORECASE),
 )
 
 # Pure external public-market research patterns (Lane 2)
@@ -386,6 +389,23 @@ class IndexedLexiconEntry:
     title_tokens: FrozenSet[str]
 
 
+@dataclass(frozen=True)
+class IndexedWalkthrough:
+    walkthrough_id: str
+    title: str
+    summary: str
+    portal_route: str
+    portal_name: str
+    sub_tabs: Tuple[str, ...]
+    role_family: str
+    role_classes: FrozenSet[str]
+    duration_label: str
+    deep_link: str
+    stage_image: str
+    tokens: FrozenSet[str]
+    title_tokens: FrozenSet[str]
+
+
 @dataclass
 class LocalKnowledgeMatch:
     playbook_id: Optional[str]
@@ -428,6 +448,7 @@ class LocalKnowledgeResult:
     playbook_steps: List[str] = field(default_factory=list)
     manual_citations: List[Dict[str, str]] = field(default_factory=list)
     lexicon_ids: List[str] = field(default_factory=list)
+    walkthrough_refs: List[Dict[str, Any]] = field(default_factory=list)
     top_playbook_id: Optional[str] = None
     scenario_type: Optional[str] = None
 
@@ -443,6 +464,7 @@ class LocalKnowledgeResult:
             "playbook_steps": list(self.playbook_steps),
             "manual_citations": list(self.manual_citations),
             "lexicon_ids": list(self.lexicon_ids),
+            "walkthrough_refs": list(self.walkthrough_refs),
             "top_playbook_id": self.top_playbook_id,
             "scenario_type": self.scenario_type,
         }
@@ -458,6 +480,7 @@ class LocalKnowledgeIndex:
         *,
         repo_root: Optional[Path] = None,
         registry_path: Optional[Path] = None,
+        walkthroughs_path: Optional[Path] = None,
     ) -> None:
         self._repo_root = Path(repo_root) if repo_root is not None else REPO_ROOT
         self._manuals_dir = self._repo_root / "docs" / "manuals"
@@ -466,10 +489,16 @@ class LocalKnowledgeIndex:
             if repo_root is not None
             else DEFAULT_REGISTRY_PATH
         )
+        self._walkthroughs_path = Path(walkthroughs_path) if walkthroughs_path is not None else (
+            self._repo_root / "backend" / "app" / "static" / "media" / "playbooks" / "walkthroughs.json"
+            if repo_root is not None
+            else DEFAULT_WALKTHROUGHS_PATH
+        )
 
         self.manual_sections: List[IndexedManualSection] = []
         self.playbooks: List[IndexedPlaybook] = []
         self.lexicon_entries: List[IndexedLexiconEntry] = []
+        self.walkthroughs: List[IndexedWalkthrough] = []
         self._idf: Dict[str, float] = {}
         self._manual_sections_by_file: Dict[str, List[IndexedManualSection]] = {}
         self._indexed_manuals: List[str] = []
@@ -480,6 +509,7 @@ class LocalKnowledgeIndex:
         self._index_manuals()
         self._index_playbooks()
         self._index_lexicon()
+        self._index_walkthroughs()
         self._compute_idf()
 
     def _section_allowed_roles(self, manual_file: str, section_title: str) -> FrozenSet[str]:
@@ -617,11 +647,58 @@ class LocalKnowledgeIndex:
                 )
             )
 
+    def _index_walkthroughs(self) -> None:
+        if not self._walkthroughs_path.is_file():
+            return
+        catalog = load_walkthrough_catalog(self._walkthroughs_path)
+        for wt in catalog.get("walkthroughs") or []:
+            if not isinstance(wt, dict):
+                continue
+            wt_id = str(wt.get("walkthrough_id") or "").strip()
+            if not wt_id:
+                continue
+            title = str(wt.get("title") or "").strip()
+            summary = str(wt.get("summary") or "").strip()
+            portal_route = str(wt.get("portal_route") or "").strip()
+            portal_name = str(wt.get("portal_name") or "").strip()
+            sub_tabs = tuple(str(s).strip() for s in (wt.get("sub_tabs") or []) if str(s).strip())
+            role_family = str(wt.get("role_family") or "CLASS_M").strip().upper()
+            role_classes = frozenset(
+                normalize_knowledge_role(r) for r in (wt.get("role_classes") or []) if str(r).strip()
+            )
+            duration_label = str(wt.get("duration_label") or "").strip()
+            stage_image = str(wt.get("stage_image") or "").strip()
+            step_blob = " ".join(
+                f"{st.get('title', '')} {st.get('sub_tab', '')} {st.get('narration', '')} {st.get('action_label', '')}"
+                for st in (wt.get("steps") or [])
+                if isinstance(st, dict)
+            )
+            title_blob = " ".join([wt_id, title, portal_name, portal_route, " ".join(sub_tabs)])
+            full_blob = " ".join([title_blob, summary, step_blob])
+            self.walkthroughs.append(
+                IndexedWalkthrough(
+                    walkthrough_id=wt_id,
+                    title=title,
+                    summary=summary,
+                    portal_route=portal_route,
+                    portal_name=portal_name,
+                    sub_tabs=sub_tabs,
+                    role_family=role_family,
+                    role_classes=role_classes,
+                    duration_label=duration_label,
+                    deep_link=f"/companion?walkthrough={wt_id}",
+                    stage_image=stage_image,
+                    tokens=frozenset(_tokenize(full_blob)),
+                    title_tokens=frozenset(_tokenize(title_blob)),
+                )
+            )
+
     def _compute_idf(self) -> None:
         all_docs: List[FrozenSet[str]] = (
             [s.tokens for s in self.manual_sections]
             + [p.tokens for p in self.playbooks]
             + [l.tokens for l in self.lexicon_entries]
+            + [w.tokens for w in self.walkthroughs]
         )
         total_docs = max(1, len(all_docs))
         df: Dict[str, int] = {}
@@ -639,6 +716,7 @@ class LocalKnowledgeIndex:
             "manual_count": len(self._indexed_manuals),
             "manual_section_count": len(self.manual_sections),
             "playbook_count": len(self.playbooks),
+            "walkthrough_count": len(self.walkthroughs),
             "lexicon_term_count": len(self.lexicon_entries),
             "media_asset_count": len(
                 {m["path"] for pb in self.playbooks for m in pb.media_refs}
@@ -650,6 +728,11 @@ class LocalKnowledgeIndex:
         if norm_role in CHIEF_ROLES:
             return True
         return norm_role in pb.role_classes
+
+    def _is_walkthrough_authorized(self, wt: IndexedWalkthrough, norm_role: str) -> bool:
+        if norm_role in CHIEF_ROLES:
+            return True
+        return norm_role in wt.role_classes
 
     def _is_manual_section_authorized(self, sec: IndexedManualSection, norm_role: str) -> bool:
         if norm_role in CHIEF_ROLES:
@@ -864,11 +947,27 @@ class LocalKnowledgeIndex:
                 scored_lexicon.append((score, lex))
         scored_lexicon.sort(key=lambda pair: (-pair[0], pair[1].term_id))
 
+        # 4. Score role-authorized Interactive Walkthroughs
+        scored_walkthroughs: List[Tuple[float, IndexedWalkthrough]] = []
+        for wt in self.walkthroughs:
+            if not self._is_walkthrough_authorized(wt, norm_role):
+                continue
+            wt_score = self._score_tokens(
+                q_tokens, exp_tokens, wt.tokens, wt.title_tokens, raw_lower, wt.title.lower()
+            )
+            if wt_score <= 0.0:
+                continue
+            if norm_role in wt.role_classes:
+                wt_score = min(1.0, wt_score + 0.06)
+            scored_walkthroughs.append((wt_score, wt))
+        scored_walkthroughs.sort(key=lambda pair: (-pair[0], pair[1].walkthrough_id))
+
         # Determine top confidence
         top_pb_score = scored_playbooks[0][0] if scored_playbooks else 0.0
         top_sec_score = scored_sections[0][0] if scored_sections else 0.0
         top_lex_score = scored_lexicon[0][0] if scored_lexicon else 0.0
-        best_confidence = max(top_pb_score, top_sec_score, top_lex_score)
+        top_wt_score = scored_walkthroughs[0][0] if scored_walkthroughs else 0.0
+        best_confidence = max(top_pb_score, top_sec_score, top_lex_score, top_wt_score)
         if has_internal_anchor and best_confidence > 0.16:
             best_confidence = min(1.0, best_confidence + 0.14)
 
@@ -970,13 +1069,15 @@ class LocalKnowledgeIndex:
         ranked_matches.sort(key=lambda m: -m.score)
         ranked_matches = ranked_matches[: max(1, top_k)]
 
-        # Aggregate deduplicated media_refs, playbook_steps, manual_citations, and lexicon_ids
+        # Aggregate deduplicated media_refs, playbook_steps, manual_citations, lexicon_ids, and walkthrough_refs
         media_refs: List[Dict[str, Any]] = []
         seen_media_paths: set[str] = set()
         playbook_steps: List[str] = []
         manual_citations: List[Dict[str, str]] = []
         seen_cite_keys: set[Tuple[str, str]] = set()
         lexicon_ids: List[str] = []
+        walkthrough_refs: List[Dict[str, Any]] = []
+        seen_wt_ids: set[str] = set()
 
         # Prioritize top matched playbook for steps & media
         primary_pb: Optional[IndexedPlaybook] = (
@@ -1014,6 +1115,35 @@ class LocalKnowledgeIndex:
             if lex_score >= 0.35 and lex.term_id in LEXICON_BY_ID and lex.term_id not in lexicon_ids:
                 lexicon_ids.append(lex.term_id)
 
+        # Build deduplicated role-authorized walkthrough links (/companion?walkthrough=<id>)
+        def _append_wt(wt: IndexedWalkthrough) -> None:
+            if wt.walkthrough_id in seen_wt_ids or len(walkthrough_refs) >= 2:
+                return
+            seen_wt_ids.add(wt.walkthrough_id)
+            walkthrough_refs.append(
+                {
+                    "walkthrough_id": wt.walkthrough_id,
+                    "title": wt.title,
+                    "portal_route": wt.portal_route,
+                    "portal_name": wt.portal_name,
+                    "sub_tabs": list(wt.sub_tabs),
+                    "duration_label": wt.duration_label,
+                    "url": wt.deep_link,
+                }
+            )
+
+        for wt_score, wt in scored_walkthroughs[:2]:
+            if wt_score >= 0.16:
+                _append_wt(wt)
+        if not walkthrough_refs and primary_pb is not None:
+            pb_route = primary_pb.portal_route.split("?", 1)[0]
+            if re.fullmatch(r"/lineage/house/\d+", pb_route):
+                pb_route = "/lineage/house/{id}"
+            for wt in self.walkthroughs:
+                if self._is_walkthrough_authorized(wt, norm_role) and wt.portal_route == pb_route:
+                    _append_wt(wt)
+                    break
+
         # Synthesize crisp, plain-English local answer
         answer_parts: List[str] = []
         if primary_pb is not None and top_pb_score >= max(top_sec_score, top_lex_score) - 0.08:
@@ -1035,6 +1165,15 @@ class LocalKnowledgeIndex:
             )
             if primary_pb is not None:
                 answer_parts.append(f"Related Playbook ({primary_pb.playbook_id}): {primary_pb.summary}")
+        elif scored_walkthroughs:
+            top_wt = scored_walkthroughs[0][1]
+            answer_parts.append(f"{top_wt.title} ({top_wt.portal_route}): {top_wt.summary}")
+
+        if walkthrough_refs:
+            lead_wt = walkthrough_refs[0]
+            answer_parts.append(
+                f"Interactive Walkthrough: {lead_wt['title']} ({lead_wt['url']})."
+            )
 
         synthesized_answer = " ".join(part.strip() for part in answer_parts if part.strip())
 
@@ -1049,6 +1188,7 @@ class LocalKnowledgeIndex:
             playbook_steps=playbook_steps,
             manual_citations=manual_citations,
             lexicon_ids=lexicon_ids,
+            walkthrough_refs=walkthrough_refs,
             top_playbook_id=primary_pb.playbook_id if primary_pb else None,
             scenario_type=primary_pb.scenario_type if primary_pb else (ranked_matches[0].scenario_type if ranked_matches else None),
         )

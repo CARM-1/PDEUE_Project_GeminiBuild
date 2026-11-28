@@ -892,6 +892,7 @@ class ClassFFinancialCopilot:
                 "media_refs": list(local_hit.media_refs),
                 "playbook_steps": list(local_hit.playbook_steps),
                 "manual_citations": list(local_hit.manual_citations),
+                "walkthrough_refs": list(local_hit.walkthrough_refs),
                 "cards": [
                     {
                         "title": f"Fiduciary analysis ({ctx['tier']})",
@@ -1332,6 +1333,7 @@ class ClassTDevOpsCopilot:
                 "media_refs": list(local_hit.media_refs),
                 "playbook_steps": list(local_hit.playbook_steps),
                 "manual_citations": list(local_hit.manual_citations),
+                "walkthrough_refs": list(local_hit.walkthrough_refs),
                 "telemetry": {
                     "cycle_count": ctx["cycle_count"],
                     "settled_count": ctx["settled_count"],

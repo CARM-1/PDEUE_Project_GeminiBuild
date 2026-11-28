@@ -60,6 +60,7 @@ async def query_copilot(query: CopilotQuery) -> CopilotResponse:
             media_refs=list(result.get("media_refs") or []),
             playbook_steps=list(result.get("playbook_steps") or []),
             manual_citations=list(result.get("manual_citations") or []),
+            walkthrough_refs=list(result.get("walkthrough_refs") or []),
         )
     return await copilot_engine.generate_response(query)
 

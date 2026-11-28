@@ -194,9 +194,80 @@ abbr.pdeue-term:hover::after,abbr.pdeue-term:focus::after,abbr.pdeue-term:focus-
 .playbook-steps strong{color:#7DD3FC}
 .playbook-footer{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding-top:8px;border-top:1px solid var(--line);font-size:.76rem;color:var(--muted)}
 
-@media(max-width:1080px){.simulator-layout{grid-template-columns:minmax(0,1fr)}.orientation-card{position:static}.orientation-grid{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}.ch1-visual-split{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:650px){.toolbar{position:static}.seals{grid-template-columns:repeat(4,1fr)}.ch1-outputs-grid{grid-template-columns:minmax(0,1fr)}.playbook-cards-grid{grid-template-columns:minmax(0,1fr)}.brand-lockup{gap:8px}.brand-title{font-size:.72rem}.brand-motto{font-size:.66rem}}
-@media print{body{background:#fff;color:#111}.portal-header-shell,.tabs,.toolbar,#simulator,.manual-tools,.manual-cards-grid,.manual-reader-bar,.pdeue-colophon{display:none!important}.page-shell{max-width:none;padding:0}.hidden{display:block!important}#colleges,#manual-reader-panel{display:block!important}.manual-reader-panel{border:0;box-shadow:none}.manual-reader{border:0;background:#fff;color:#111;padding:0}.manual-reader details{break-inside:avoid;border-color:#bbb}.manual-reader details>*{display:block!important}.manual-reader summary{color:#111}.manual-reader pre{color:#111;font-size:10pt}}
+.portal-header-row3{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.portal-title-block{flex:1 1 460px;min-width:0}
+.campus-voice-switcher{display:inline-flex;align-items:center;gap:4px;padding:4px 6px;border-radius:999px;background:#091729;border:1.5px solid rgba(56,189,248,.65);box-shadow:0 4px 16px rgba(2,132,199,.18);flex-shrink:0}
+.voice-switcher-label{font-size:.74rem;font-weight:800;color:#BAE6FD;padding:0 6px;letter-spacing:.02em;white-space:nowrap}
+.voice-pill{padding:.26rem .72rem;border-radius:999px;border:1px solid transparent;background:transparent;color:#CBD5E1;font-size:.76rem;font-weight:800;line-height:1.2;transition:background .15s,color .15s,border-color .15s}
+.voice-pill:hover{color:#F8FAFC;border-color:rgba(56,189,248,.5)}
+.voice-pill.active{background:#38BDF8;color:#0B132B;border-color:#7DD3FC;box-shadow:0 0 12px rgba(56,189,248,.35)}
+.walkthrough-cta-btn{margin-left:auto;background:linear-gradient(135deg,#0284C7,#0369A1);border-color:#38BDF8;color:#F8FAFC;font-weight:800}
+.walkthrough-cta-btn:hover{background:#0369A1}
+.toolbar-row-a,.toolbar-row-b{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.24rem .34rem}
+.toolbar-row-a{padding-bottom:.22rem;border-bottom:1px solid rgba(41,71,102,.65)}
+.toolbar-row-a .chapter-pill-btn{font-size:.69rem;padding:.17rem .42rem}
+.toolbar-row-group{display:flex;align-items:center;flex-wrap:wrap;gap:.24rem}
+.compact-nav-btn{padding:.17rem .38rem!important;font-size:.7rem!important}
+.walkthrough-hero{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding:14px 18px;border:1.5px solid var(--cyan);border-left:5px solid var(--gold);border-radius:14px;background:linear-gradient(145deg,#102642,#081526);margin:.75rem 0 1rem}
+.walkthrough-hero h2{margin:.12rem 0 .25rem;color:#F8FAFC;font-size:1.12rem}
+.walkthrough-hero p{margin:0;color:#CBD5E1;font-size:.86rem;max-width:740px}
+.walkthrough-role-pills{display:flex;gap:.38rem;flex-wrap:wrap;align-items:center}
+.wt-role-pill{padding:.28rem .68rem;border-radius:999px;font-size:.76rem;font-weight:800;background:#0D213A;border:1px solid var(--line);color:#DBEAFE}
+.wt-role-pill.active{background:#38BDF8;color:#0B132B;border-color:#7DD3FC}
+.walkthrough-cards-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:14px;margin:.85rem 0 1.4rem}
+.walkthrough-card{background:linear-gradient(150deg,#10243F,#081426);border:1.5px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;transition:border-color .18s,box-shadow .18s}
+.walkthrough-card:hover{border-color:var(--cyan);box-shadow:0 8px 24px rgba(56,189,248,.16)}
+.walkthrough-thumb-wrap{position:relative;border-radius:9px;overflow:hidden;border:1px solid var(--line);background:#050D1A;aspect-ratio:16/9}
+.walkthrough-thumb{width:100%;height:100%;object-fit:cover;display:block}
+.walkthrough-thumb-badge{position:absolute;left:8px;bottom:8px;padding:2px 8px;border-radius:999px;background:rgba(6,16,30,.92);border:1px solid var(--cyan);color:#BAE6FD;font-size:.69rem;font-weight:800;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace}
+.wt-subtab-list{display:flex;gap:5px;flex-wrap:wrap}
+.wt-subtab-chip{font-size:.7rem;padding:2px 7px;border-radius:6px;background:#0F233D;border:1px solid rgba(56,189,248,.32);color:#CBD5E1;font-weight:600}
+.theater-modal{position:fixed;inset:0;width:100vw;height:100vh;z-index:9000;background:#06101E;display:flex;flex-direction:column;overflow:hidden;color:var(--ink)}
+.theater-topbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 18px;background:#0B192E;border-bottom:1px solid var(--line);flex-shrink:0}
+.theater-title-wrap{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1 1 320px}
+.theater-badges{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.theater-title{margin:0;font-size:1.05rem;font-weight:800;color:#F8FAFC;line-height:1.25}
+.theater-topbar-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.theater-close-btn{background:#7F1D2D;border-color:#F87171;color:#FFF1F2;font-weight:800;padding:.38rem .78rem}
+.theater-close-btn:hover{background:#991B1B;border-color:#FCA5A5}
+.theater-body{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(320px,.75fr);gap:14px;padding:14px 18px;overflow:auto}
+.theater-stage{display:flex;flex-direction:column;gap:10px;min-width:0;background:#081526;border:1.5px solid var(--line);border-radius:14px;padding:12px}
+.theater-viewport{position:relative;width:100%;aspect-ratio:16/9;max-height:58vh;background:#030B17;border:1px solid var(--line);border-radius:10px;overflow:hidden;display:grid;place-items:center}
+.theater-stage-img{width:100%;height:100%;object-fit:contain;display:block;user-select:none}
+.theater-spotlight-ring{position:absolute;border:3px solid var(--gold);border-radius:10px;background:rgba(251,191,36,.12);box-shadow:0 0 0 9999px rgba(4,10,22,.46),0 0 26px rgba(251,191,36,.55);transition:left .4s ease,top .4s ease,width .4s ease,height .4s ease;pointer-events:none;animation:theaterPulse 2s ease-in-out infinite}
+.theater-spotlight-ring.completed{border-color:var(--green);background:rgba(52,211,153,.16);box-shadow:0 0 0 9999px rgba(4,10,22,.35),0 0 26px rgba(52,211,153,.6)}
+.theater-spotlight-label{position:absolute;left:0;top:calc(100% + 4px);padding:2px 8px;border-radius:6px;background:#0B132B;border:1px solid var(--gold);color:#FDE68A;font-size:.7rem;font-weight:800;white-space:nowrap;max-width:240px;overflow:hidden;text-overflow:ellipsis}
+.theater-pointer-cue{position:absolute;width:28px;height:28px;pointer-events:none;transition:left .42s ease,top .42s ease;filter:drop-shadow(0 3px 6px rgba(0,0,0,.75));z-index:4}
+.theater-hotspot-btn{position:absolute;z-index:5;background:rgba(2,132,199,.92);border:2px solid var(--gold);color:#FFFFFF;font-size:.76rem;font-weight:900;padding:.32rem .68rem;border-radius:999px;box-shadow:0 6px 20px rgba(2,132,199,.55);cursor:pointer;transform:translate(-50%,-50%);max-width:calc(100% - 20px);white-space:normal;text-align:center;line-height:1.2;transition:left .4s ease,top .4s ease,background .2s}
+.theater-hotspot-btn:hover,.theater-hotspot-btn:focus-visible{background:#0369A1;border-color:#FEF08A}
+.theater-hotspot-btn.completed{background:#059669;border-color:#A7F3D0}
+.theater-live-state{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 14px;border-radius:10px;background:#0D1F36;border:1px solid var(--line);transition:border-color .25s,background .25s}
+.theater-live-state.verified{border-color:var(--green);background:rgba(5,150,105,.18)}
+.theater-state-badge{font-size:.76rem;font-weight:800;padding:3px 10px;border-radius:999px;background:#172D49;border:1px solid var(--cyan);color:#BAE6FD;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace}
+.theater-live-state.verified .theater-state-badge{background:#065F46;border-color:#34D399;color:#D1FAE5}
+.theater-state-detail{font-size:.82rem;color:#E2E8F0;flex:1 1 260px}
+.theater-side-panel{display:flex;flex-direction:column;gap:12px;min-width:0;background:#091729;border:1.5px solid var(--line);border-radius:14px;padding:14px}
+.theater-step-meta{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:.76rem}
+.theater-step-counter{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-weight:800;color:#7DD3FC}
+.theater-control-chip{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-size:.72rem;padding:2px 8px;border-radius:6px;background:#10243F;border:1px solid var(--line);color:#FDE68A}
+.theater-checkpoint{padding:12px 14px;border-radius:11px;background:rgba(217,119,6,.16);border:1.5px solid var(--amber);display:grid;gap:8px}
+.theater-checkpoint.completed{background:rgba(5,150,105,.16);border-color:var(--green)}
+.theater-checkpoint-title{font-size:.76rem;font-weight:900;letter-spacing:.05em;text-transform:uppercase;color:#FCD34D}
+.theater-checkpoint.completed .theater-checkpoint-title{color:#6EE7B7}
+.theater-checkpoint-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.theater-transcript-box{padding:12px 14px;border-radius:10px;background:#050E1C;border:1px solid rgba(56,189,248,.35);border-left:4px solid var(--cyan);display:grid;gap:6px}
+.theater-transcript{margin:0;color:#F8FAFC;font-size:.88rem;line-height:1.52}
+.theater-controls-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 18px;background:#0B192E;border-top:1px solid var(--line);flex-shrink:0}
+.theater-step-dots{display:flex;gap:6px;align-items:center;flex-wrap:wrap;flex:1 1 200px;justify-content:center}
+.theater-step-dot{padding:.22rem .58rem;border-radius:999px;font-size:.74rem;font-weight:800;background:#132642;border:1px solid var(--line);color:#CBD5E1}
+.theater-step-dot.active{background:#38BDF8;color:#0B132B;border-color:#7DD3FC}
+.theater-step-dot.done{border-color:var(--green);color:#A7F3D0}
+.theater-speed-btn.active{background:#38BDF8;color:#0B132B;border-color:#7DD3FC;font-weight:800}
+@keyframes theaterPulse{0%,100%{box-shadow:0 0 0 9999px rgba(4,10,22,.46),0 0 18px rgba(251,191,36,.45)}50%{box-shadow:0 0 0 9999px rgba(4,10,22,.46),0 0 32px rgba(251,191,36,.85)}}
+
+@media(max-width:1080px){.simulator-layout{grid-template-columns:minmax(0,1fr)}.orientation-card{position:static}.orientation-grid{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}.ch1-visual-split{grid-template-columns:minmax(0,1fr)}.theater-body{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:650px){.toolbar{position:static}.seals{grid-template-columns:repeat(4,1fr)}.ch1-outputs-grid{grid-template-columns:minmax(0,1fr)}.playbook-cards-grid,.walkthrough-cards-grid{grid-template-columns:minmax(0,1fr)}.brand-lockup{gap:8px}.brand-title{font-size:.72rem}.brand-motto{font-size:.66rem}.walkthrough-cta-btn{margin-left:0}.theater-topbar,.theater-controls-bar{padding:8px 12px}.theater-body{padding:10px 12px}.theater-hotspot-btn{left:50%!important;top:76%!important;font-size:.72rem;padding:.28rem .58rem}}
+@media print{body{background:#fff;color:#111}.portal-header-shell,.tabs,.toolbar,#simulator,.manual-tools,.manual-cards-grid,.manual-reader-bar,.pdeue-colophon,.theater-modal{display:none!important}.page-shell{max-width:none;padding:0}.hidden{display:block!important}#colleges,#manual-reader-panel{display:block!important}.manual-reader-panel{border:0;box-shadow:none}.manual-reader{border:0;background:#fff;color:#111;padding:0}.manual-reader details{break-inside:avoid;border-color:#bbb}.manual-reader details>*{display:block!important}.manual-reader summary{color:#111}.manual-reader pre{color:#111;font-size:10pt}}
 </style>
 </head>
 <body>
@@ -240,6 +311,11 @@ abbr.pdeue-term:hover::after,abbr.pdeue-term:focus::after,abbr.pdeue-term:focus-
         <h1>PDEUE University: Sovereign Academy of Lineage Capital &amp; Systems Engineering</h1>
         <p>Plain-English lessons and interactive simulators teach exact-cent stewardship, isolated accounts, human approval, and safe banking walls.</p>
       </div>
+      <div id="campusVoiceSwitcher" class="campus-voice-switcher" role="group" aria-label="Guide Voice selector">
+        <span class="voice-switcher-label">Guide Voice:</span>
+        <button id="voicePillMaya" type="button" class="voice-pill active" data-voice="studio:mentor_f_aa" aria-pressed="true">Maya</button>
+        <button id="voicePillMarcus" type="button" class="voice-pill" data-voice="studio:mentor_m_aa" aria-pressed="false">Marcus</button>
+      </div>
     </header>
   </div>
 
@@ -248,6 +324,7 @@ abbr.pdeue-term:hover::after,abbr.pdeue-term:focus::after,abbr.pdeue-term:focus-
   <button id="tabSimulatorBtn" class="tab" type="button" role="tab" aria-selected="true" data-panel="simulator">Campus Simulator (6 Chapters)</button>
   <button id="tabCollegesBtn" class="tab" type="button" role="tab" aria-selected="false" data-panel="colleges">Degree Colleges (Syllabi &amp; Manuals)</button>
   <button id="tabLibraryBtn" class="tab" type="button" role="tab" aria-selected="false" data-panel="library">Deep-Dive Lesson Library (Audio &amp; Video)</button>
+  <button id="openWalkthroughsTabBtn" class="tab walkthrough-cta-btn" type="button">🎬 Interactive Portal Walkthroughs (12 Portals)</button>
 </div>
 
 <section id="simulator" role="tabpanel">
@@ -273,45 +350,46 @@ abbr.pdeue-term:hover::after,abbr.pdeue-term:focus::after,abbr.pdeue-term:focus-
 
   <div class="simulator-main">
   <div class="toolbar">
-    <div class="toolbar-top-row">
-      <div class="mode" role="group" aria-label="Learning tour mode">
-        <button id="guidedMode" type="button" class="active">Guided Step-by-Step</button>
-        <button id="exploreMode" type="button">Explore Freely</button>
-        <button id="prevChapterBtn" type="button" aria-label="Previous chapter">← Prev Ch</button>
-        <button id="nextChapterBtn" type="button" aria-label="Next chapter">Next Ch →</button>
-        <button id="jumpChapter6Btn" type="button">🎓 Ch 6 Certification Gate</button>
+    <div class="toolbar-row-a">
+      <div class="chapter-pills" role="group" aria-label="Jump to chapter 1 through 6">
+        <button id="prevChapterBtn" type="button" class="compact-nav-btn" aria-label="Previous chapter">←</button>
+        <button type="button" class="chapter-pill-btn active" data-chapter-idx="0">Ch 1: 87/10/3</button>
+        <button type="button" class="chapter-pill-btn" data-chapter-idx="1">Ch 2: Risk Dial</button>
+        <button type="button" class="chapter-pill-btn" data-chapter-idx="2">Ch 3: Firewall</button>
+        <button type="button" class="chapter-pill-btn" data-chapter-idx="3">Ch 4: $25k</button>
+        <button type="button" class="chapter-pill-btn" data-chapter-idx="4">Ch 5: Payouts</button>
+        <button type="button" class="chapter-pill-btn" data-chapter-idx="5">Ch 6: Gov</button>
+        <button id="nextChapterBtn" type="button" class="compact-nav-btn" aria-label="Next chapter">→</button>
+        <button id="jumpChapter6Btn" type="button" class="compact-nav-btn">🎓 Ch 6</button>
       </div>
-      <div class="toolbar-badges">
-        <span id="audioBadge" class="audio-badge">Paced Narration: Ready</span>
+      <div class="toolbar-row-group">
+        <div class="mode" role="group" aria-label="Learning tour mode">
+          <button id="guidedMode" type="button" class="active">Guided Step-by-Step</button>
+          <button id="exploreMode" type="button">Explore Freely</button>
+        </div>
         <span id="activeChapterBadge" class="chapter-badge-pill">Chapter 1 of 6 · Guided Tour</span>
       </div>
     </div>
 
-    <div class="chapter-pills" role="group" aria-label="Jump to chapter 1 through 6">
-      <button type="button" class="chapter-pill-btn active" data-chapter-idx="0">Ch 1: 87/10/3</button>
-      <button type="button" class="chapter-pill-btn" data-chapter-idx="1">Ch 2: Safety Dial</button>
-      <button type="button" class="chapter-pill-btn" data-chapter-idx="2">Ch 3: Loss Firewall</button>
-      <button type="button" class="chapter-pill-btn" data-chapter-idx="3">Ch 4: $25k Sweep</button>
-      <button type="button" class="chapter-pill-btn" data-chapter-idx="4">Ch 5: Withdrawals</button>
-      <button type="button" class="chapter-pill-btn" data-chapter-idx="5">Ch 6: Governance</button>
-    </div>
-
-    <div class="transport">
-      <button id="playPause" type="button">▶ Play</button>
-      <button id="autoAdvanceToggle" type="button" class="auto-advance-btn active" aria-pressed="true" title="Automatically continue through all 18 beats and 6 chapters">Auto-Advance: On</button>
-      <button id="prevBeatBtn" type="button" aria-label="Previous narration beat">⏮ Prev Beat</button>
-      <button id="nextBeatBtn" type="button" aria-label="Next narration beat">Next Beat ⏭</button>
-      <button id="rewind" type="button">↶ 10s</button>
-      <button id="forward" type="button">10s ↷</button>
-      <button type="button" class="speed active" data-speed="1">1.0x</button>
-      <button type="button" class="speed" data-speed="1.25">1.25x</button>
-      <button type="button" class="speed" data-speed="1.5">1.5x</button>
-      <select id="voiceSelect" class="voice-select" aria-label="Narration voice selection">
-        <option value="studio:mentor_f_aa">Studio Mentor: Maya (African American Female)</option>
+    <div class="toolbar-row-b">
+      <div class="transport">
+        <button id="playPause" type="button">▶ Play</button>
+        <button id="prevBeatBtn" type="button" aria-label="Previous narration beat">⏮ Prev Beat</button>
+        <button id="nextBeatBtn" type="button" aria-label="Next narration beat">Next Beat ⏭</button>
+        <button id="rewind" type="button" aria-label="Rewind 10 seconds">↶ 10s</button>
+        <button id="forward" type="button" aria-label="Forward 10 seconds">10s ↷</button>
+        <button type="button" class="speed active" data-speed="1">1.0x</button>
+        <button type="button" class="speed" data-speed="1.25">1.25x</button>
+        <button type="button" class="speed" data-speed="1.5">1.5x</button>
+        <button id="autoAdvanceToggle" type="button" class="auto-advance-btn active" aria-pressed="true" title="Automatically continue through all 18 beats and 6 chapters">Auto-Advance: On</button>
+        <button id="mute" type="button" aria-pressed="false">🔊 Mute</button>
+        <select id="voiceSelect" class="voice-select" aria-label="Narration voice selection">
+          <option value="studio:mentor_f_aa">Studio Mentor: Maya (African American Female)</option>
           <option value="studio:mentor_m_aa">Studio Mentor: Marcus (African American Male)</option>
           <option value="default">Voice: Browser / Silent Visual Timer</option>
-      </select>
-      <button id="mute" type="button" aria-pressed="false">🔊 Mute</button>
+        </select>
+      </div>
+      <span id="audioBadge" class="audio-badge">Paced Narration: Ready</span>
     </div>
 
     <div class="timeline-shell">
@@ -546,6 +624,53 @@ abbr.pdeue-term:hover::after,abbr.pdeue-term:focus::after,abbr.pdeue-term:focus-
   </div>
 </section>
 <section id="library" role="tabpanel" class="hidden" aria-label="Deep-Dive Lesson Library">
+  <div id="walkthroughLibrarySection" aria-label="Interactive Portal Walkthrough Theater Catalog">
+    <div class="walkthrough-hero">
+      <div>
+        <span class="tag">FULL-SCREEN INTERACTIVE WALKTHROUGH THEATER · ALL 12 PORTALS &amp; SUB-TABS</span>
+        <h2>Launch Interactive Portal Walkthroughs</h2>
+        <p>Step inside any of our 12 family portals and their major sub-tabs with animated spotlights, moving pointer cues, hands-on <strong>"Your Turn"</strong> practice controls, and synchronized Maya / Marcus narration—100% offline with zero external CDNs.</p>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+        <button id="launchFeaturedWalkthroughBtn" type="button" class="manual-card-btn">▶ Launch Member Vault Walkthrough</button>
+      </div>
+    </div>
+
+    <div class="playbook-filter-bar" role="region" aria-label="Walkthrough catalog filters">
+      <div id="walkthroughRolePills" class="walkthrough-role-pills" role="group" aria-label="Filter walkthroughs by role class">
+        <button id="wtRoleAllBtn" type="button" class="wt-role-pill active" data-wt-role="" aria-pressed="true">All 12 Portals</button>
+        <button id="wtRoleMBtn" type="button" class="wt-role-pill" data-wt-role="CLASS_M" aria-pressed="false">Class M</button>
+        <button id="wtRoleFBtn" type="button" class="wt-role-pill" data-wt-role="CLASS_F" aria-pressed="false">Class F</button>
+        <button id="wtRoleTBtn" type="button" class="wt-role-pill" data-wt-role="CLASS_T" aria-pressed="false">Class T</button>
+        <button id="wtRoleHBtn" type="button" class="wt-role-pill" data-wt-role="CLASS_H" aria-pressed="false">Class H &amp; House Genealogist</button>
+        <button id="wtRoleCABtn" type="button" class="wt-role-pill" data-wt-role="CHIEF_ADMIN" aria-pressed="false">Chief Admin</button>
+      </div>
+      <label for="walkthroughPortalFilter">Portal:
+        <select id="walkthroughPortalFilter" aria-label="Filter walkthroughs by portal route">
+          <option value="">All 12 Portals</option>
+          <option value="/home">/home — Family Home Hub</option>
+          <option value="/login">/login — Private Family Sign-In</option>
+          <option value="/activate">/activate — Invite Activation</option>
+          <option value="/member">/member — Personal Account Vault</option>
+          <option value="/community">/community — Family Hearth</option>
+          <option value="/community/heritage">/community/heritage — Hall of Arms</option>
+          <option value="/community/heritage/tree">/community/heritage/tree — Family Tree Studio</option>
+          <option value="/companion">/companion — PDEUE University</option>
+          <option value="/advisor">/advisor — Class F Advisory Desk</option>
+          <option value="/admin/tech">/admin/tech — Class T Technical Console</option>
+          <option value="/lineage/house/{id}">/lineage/house/{id} — 12-House Governance</option>
+          <option value="/dashboard">/dashboard — Chief Admin Cockpit</option>
+        </select>
+      </label>
+      <button id="resetWalkthroughFiltersBtn" type="button">Reset Walkthrough Filters</button>
+      <span id="walkthroughCountStatus" class="playbook-count-pill" role="status" aria-live="polite">Loading 12-portal walkthroughs…</span>
+    </div>
+
+    <div id="walkthroughCardsGrid" class="walkthrough-cards-grid" aria-live="polite">
+      <div class="card">Loading Interactive Portal Walkthroughs…</div>
+    </div>
+  </div>
+
   <div class="plain-english-box" style="margin-top:.8rem;">
     <strong>Deep-Dive Audio &amp; Video Lesson Library — Study Any Topic at Your Own Pace</strong>
     <p>Choose an individual lesson card below to read or listen to a focused 3-beat deep dive with your selected Studio Mentor voice—no need to scrub through the full simulator.</p>
@@ -616,6 +741,88 @@ abbr.pdeue-term:hover::after,abbr.pdeue-term:focus::after,abbr.pdeue-term:focus-
   <span class="colophon-mode-badge">FAIL-CLOSED · PAPER / OBSERVATION MODE · GATE G1</span>
 </footer>
 </main>
+</div>
+
+<div id="walkthroughTheaterModal" class="theater-modal hidden" role="dialog" aria-modal="true" aria-labelledby="theaterTitle" aria-hidden="true">
+  <div class="theater-topbar">
+    <div class="theater-title-wrap">
+      <div class="theater-badges">
+        <span id="theaterPortalBadge" class="pb-pill pb-pill-route">/member</span>
+        <span id="theaterRoleBadge" class="pb-pill">CLASS_M</span>
+        <span id="theaterSubTabBadge" class="pb-pill pb-pill-routine">Orientation</span>
+      </div>
+      <h2 id="theaterTitle" class="theater-title">Interactive Portal Walkthrough</h2>
+    </div>
+    <div class="theater-topbar-actions">
+      <div id="theaterVoiceSwitcher" class="campus-voice-switcher" role="group" aria-label="Theater Guide Voice selector">
+        <span class="voice-switcher-label">Guide Voice:</span>
+        <button id="theaterVoicePillMaya" type="button" class="voice-pill active" data-voice="studio:mentor_f_aa" aria-pressed="true">Maya</button>
+        <button id="theaterVoicePillMarcus" type="button" class="voice-pill" data-voice="studio:mentor_m_aa" aria-pressed="false">Marcus</button>
+      </div>
+      <button id="closeTheaterBtn" type="button" class="theater-close-btn" aria-label="Close Walkthrough Theater">Close Theater (✕)</button>
+    </div>
+  </div>
+
+  <div id="theaterBody" class="theater-body">
+    <div id="theaterStage" class="theater-stage" aria-label="Animated Portal Walkthrough Stage">
+      <div id="theaterViewport" class="theater-viewport">
+        <img id="theaterStageImg" class="theater-stage-img" src="/static/media/playbooks/screenshots/member_orientation_engine.png" alt="Portal walkthrough stage preview">
+        <div id="theaterSpotlightRing" class="theater-spotlight-ring" aria-hidden="true">
+          <span id="theaterSpotlightLabel" class="theater-spotlight-label">Highlighted Control</span>
+        </div>
+        <svg id="theaterPointerCue" class="theater-pointer-cue" viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M5 3 L26 15 L16 18 L12 28 Z" fill="#FCD978" stroke="#06101E" stroke-width="2.2" stroke-linejoin="round"/>
+        </svg>
+        <button id="theaterHotspotBtn" type="button" class="theater-hotspot-btn hidden" aria-label="Interact with highlighted control">Click Highlighted Control</button>
+      </div>
+      <div id="theaterLiveStateBanner" class="theater-live-state" role="status" aria-live="polite">
+        <span id="theaterStateBadge" class="theater-state-badge">Stage Ready</span>
+        <span id="theaterStateDetail" class="theater-state-detail">Follow the glowing spotlight ring and pointer cue across each control.</span>
+      </div>
+    </div>
+
+    <aside id="theaterSidePanel" class="theater-side-panel" aria-label="Walkthrough step guidance and transcript">
+      <div class="theater-step-meta">
+        <span id="theaterStepCounter" class="theater-step-counter">Step 1 of 4</span>
+        <span id="theaterControlChip" class="theater-control-chip">#control</span>
+      </div>
+      <h3 id="theaterStepTitle" style="margin:0;color:#F8FAFC;font-size:1.02rem;">Step Title</h3>
+
+      <div id="theaterCheckpointCard" class="theater-checkpoint hidden" role="region" aria-label="Interactive Your Turn checkpoint">
+        <div id="theaterCheckpointHeading" class="theater-checkpoint-title">✋ Your Turn — Click the Highlighted Control</div>
+        <p id="theaterCheckpointPrompt" style="margin:0;font-size:.86rem;color:#FEF3C7;line-height:1.45;"></p>
+        <div class="theater-checkpoint-actions">
+          <button id="theaterCheckpointActionBtn" type="button" class="manual-card-btn" style="padding:.36rem .78rem;font-size:.8rem;">Perform Action</button>
+          <button id="theaterSkipStepBtn" type="button" style="padding:.34rem .72rem;font-size:.78rem;">Skip / Next Step →</button>
+        </div>
+        <div id="theaterCheckpointStatus" style="font-size:.78rem;font-weight:700;color:#FDE68A;" role="status" aria-live="polite">Waiting for your click on the highlighted control…</div>
+      </div>
+
+      <div id="theaterTranscriptBox" class="theater-transcript-box">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:.74rem;">
+          <strong id="theaterActiveVoiceBadge" style="color:#7DD3FC;">Guide Voice: Maya</strong>
+          <span id="theaterAudioStatus" style="color:#94A3B8;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;">Self-Paced · Ready</span>
+        </div>
+        <p id="theaterTranscript" class="theater-transcript" role="status" aria-live="polite"></p>
+      </div>
+      <audio id="theaterAudioPlayer" preload="none"></audio>
+    </aside>
+  </div>
+
+  <div id="theaterControlsBar" class="theater-controls-bar" role="toolbar" aria-label="Walkthrough Theater playback controls">
+    <div class="toolbar-row-group">
+      <button id="theaterPlayPauseBtn" type="button" style="background:#0284C7;border-color:#38BDF8;color:#FFFFFF;font-weight:800;">▶ Play</button>
+      <button id="theaterPrevStepBtn" type="button">← Prev Step</button>
+      <button id="theaterNextStepBtn" type="button">Next Step →</button>
+    </div>
+    <div id="theaterStepDots" class="theater-step-dots" role="group" aria-label="Jump to walkthrough step"></div>
+    <div class="toolbar-row-group">
+      <button id="theaterSpeed1Btn" type="button" class="theater-speed-btn active" data-theater-speed="1">1.0x</button>
+      <button id="theaterSpeed125Btn" type="button" class="theater-speed-btn" data-theater-speed="1.25">1.25x</button>
+      <button id="theaterSpeed15Btn" type="button" class="theater-speed-btn" data-theater-speed="1.5">1.5x</button>
+      <button id="theaterMuteBtn" type="button" aria-pressed="false">🔊 Mute</button>
+    </div>
+  </div>
 </div>
 
 <script>
@@ -1103,7 +1310,19 @@ $('beatDemoBtn').onclick=()=>{
   }
 };
 
-/* Chapter 0 Orientation Card controls */
+/* Chapter 0 Orientation Card controls & collapsible helper */
+let orientationUserPinned=false;
+function setOrientationCollapsed(shouldCollapse){
+  const card=$('chapter-orientation');
+  const layout=$('simulatorLayout');
+  if(!card)return;
+  card.dataset.collapsed=shouldCollapse?'1':'0';
+  card.querySelectorAll('.orientation-grid, p').forEach(el=>el.classList.toggle('hidden',shouldCollapse));
+  if(layout)layout.classList.toggle('orientation-collapsed',shouldCollapse);
+  if($('toggleOrientationBtn')){
+    $('toggleOrientationBtn').textContent=shouldCollapse?'Show Orientation Card':'Hide Orientation Card';
+  }
+}
 $('playOrientationBtn').onclick=()=>{
   if(playing)pause();
   $('captions').textContent=ORIENTATION_BEAT.text;
@@ -1113,13 +1332,60 @@ $('playOrientationBtn').onclick=()=>{
 };
 $('toggleOrientationBtn').onclick=()=>{
   const card=$('chapter-orientation');
-  const layout=$('simulatorLayout');
-  const collapsed=card.dataset.collapsed==='1';
-  card.dataset.collapsed=collapsed?'0':'1';
-  card.querySelectorAll('.orientation-grid, p').forEach(el=>el.classList.toggle('hidden',!collapsed));
-  if(layout)layout.classList.toggle('orientation-collapsed',!collapsed);
-  $('toggleOrientationBtn').textContent=collapsed?'Hide Orientation Card':'Show Orientation Card';
+  const currentlyCollapsed=card.dataset.collapsed==='1';
+  orientationUserPinned=currentlyCollapsed;
+  setOrientationCollapsed(!currentlyCollapsed);
 };
+
+/* Top-level Guide Voice (Maya | Marcus) switcher synced with #voiceSelect & Theater */
+function getVoiceDisplayName(val){
+  if(val==='studio:mentor_f_aa')return 'Maya';
+  if(val==='studio:mentor_m_aa')return 'Marcus';
+  return 'Browser / Timer';
+}
+function syncVoiceUI(val){
+  const activeVal=val||voiceSelect.value||'studio:mentor_f_aa';
+  const isMaya=activeVal==='studio:mentor_f_aa';
+  const isMarcus=activeVal==='studio:mentor_m_aa';
+  [
+    [$('voicePillMaya'),isMaya],
+    [$('voicePillMarcus'),isMarcus],
+    [$('theaterVoicePillMaya'),isMaya],
+    [$('theaterVoicePillMarcus'),isMarcus]
+  ].forEach(([btn,active])=>{
+    if(!btn)return;
+    btn.classList.toggle('active',active);
+    btn.setAttribute('aria-pressed',String(active));
+  });
+  if($('theaterActiveVoiceBadge')){
+    $('theaterActiveVoiceBadge').textContent='Guide Voice: '+getVoiceDisplayName(activeVal);
+  }
+}
+function setGuideVoice(val){
+  const nextVal=val||'studio:mentor_f_aa';
+  if([...voiceSelect.options].some(o=>o.value===nextVal)){
+    voiceSelect.value=nextVal;
+  }
+  try{localStorage.setItem('pdeue_guide_voice',nextVal);}catch(_e){}
+  syncVoiceUI(nextVal);
+  if(playing){
+    speakBeat(beats[Math.max(0,activeBeatIndex)]);
+  }
+  if(theaterOpen&&theaterPlaying){
+    playTheaterStepAudio();
+  }
+}
+voiceSelect.addEventListener('change',()=>{
+  syncVoiceUI(voiceSelect.value);
+  try{localStorage.setItem('pdeue_guide_voice',voiceSelect.value);}catch(_e){}
+  if(playing)speakBeat(beats[Math.max(0,activeBeatIndex)]);
+  if(theaterOpen&&theaterPlaying)playTheaterStepAudio();
+});
+['voicePillMaya','voicePillMarcus','theaterVoicePillMaya','theaterVoicePillMarcus'].forEach(id=>{
+  const el=$(id);
+  if(el)el.onclick=()=>setGuideVoice(el.dataset.voice);
+});
+syncVoiceUI(voiceSelect.value);
 
 /* Deep-Dive Lesson Library rendering & controls */
 let activeDeepDive=null;
@@ -1171,6 +1437,9 @@ function seek(value,autoScroll=false){
 
 function goChapter(chIdx,autoScroll=true){
   const targetCh=Math.max(0,Math.min(5,Number(chIdx)||0));
+  if(targetCh>0&&!orientationUserPinned){
+    setOrientationCollapsed(true);
+  }
   seek(targetCh*45,autoScroll);
 }
 
@@ -1233,6 +1502,9 @@ function frame(ts){
 function play(){
   if(timelineSec>=269.5&&activeBeatIndex>=beats.length-1){
     seek(0,false);
+  }
+  if(!orientationUserPinned){
+    setOrientationCollapsed(true);
   }
   playing=true;
   lastTs=0;
@@ -1357,15 +1629,345 @@ $('printManual').onclick=()=>{
   window.print();
   setTimeout(()=>$('printManual').textContent='Print / Save PDF',1500);
 };
+
+/* Interactive Portal Walkthrough Catalog & Full-Screen Walkthrough Theater (All 12 Portals & Sub-Tabs) */
+let walkthroughsLoadedOnce=false;
+let activeWalkthroughRoleFilter='';
+const walkthroughCatalogById=new Map();
+let theaterOpen=false;
+let theaterWalkthrough=null;
+let theaterStepIdx=0;
+let theaterPlaying=false;
+let theaterSpeed=1;
+let theaterMuted=false;
+let theaterTimer=0;
+let theaterCompletedSteps=new Set();
+const theaterAudio=$('theaterAudioPlayer');
+
+async function loadWalkthroughs(forceReload=false){
+  const grid=$('walkthroughCardsGrid');
+  const status=$('walkthroughCountStatus');
+  if(!grid||!status)return [];
+  const portalVal=$('walkthroughPortalFilter')?$('walkthroughPortalFilter').value:'';
+  const params=new URLSearchParams();
+  if(activeWalkthroughRoleFilter)params.set('role_class',activeWalkthroughRoleFilter);
+  if(portalVal)params.set('portal_route',portalVal);
+  const qs=params.toString()?('?'+params.toString()):'';
+  status.textContent='Loading interactive walkthroughs…';
+  try{
+    const resp=await fetch('/api/v1/portal/companion/walkthroughs'+qs);
+    if(!resp.ok)throw new Error('Walkthrough catalog unavailable (HTTP '+resp.status+')');
+    const data=await resp.json();
+    const list=Array.isArray(data.walkthroughs)?data.walkthroughs:[];
+    list.forEach(wt=>{if(wt&&wt.walkthrough_id)walkthroughCatalogById.set(wt.walkthrough_id,wt);});
+    status.textContent=`Showing ${list.length} of ${data.total_walkthroughs||list.length} Walkthroughs · ${data.portal_count||12} Portals Covered`;
+    if(!list.length){
+      grid.innerHTML='<div class="card">No portal walkthroughs matched those filters. Click <strong>Reset Walkthrough Filters</strong> to view all 12 portals.</div>';
+      walkthroughsLoadedOnce=true;
+      return list;
+    }
+    grid.innerHTML=list.map(wt=>{
+      const subTabsHtml=(wt.sub_tabs||[]).map(st=>`<span class="wt-subtab-chip">${escapeHtml(st)}</span>`).join('');
+      const interactiveCount=(wt.steps||[]).filter(s=>s&&s.interactive).length;
+      return `<article class="walkthrough-card" data-walkthrough-id="${escapeHtml(wt.walkthrough_id)}" data-role-family="${escapeHtml(wt.role_family||'')}" data-portal-route="${escapeHtml(wt.portal_route||'')}">`
+        +`<div style="display:grid;gap:8px;">`
+        +`<div class="walkthrough-thumb-wrap"><img class="walkthrough-thumb" src="${escapeHtml(wt.stage_image||'')}" alt="${escapeHtml(wt.stage_alt||wt.title)}" loading="lazy"><span class="walkthrough-thumb-badge">${escapeHtml(wt.portal_route)}</span></div>`
+        +`<div class="playbook-badges"><span class="pb-pill pb-pill-route">${escapeHtml(wt.role_family||'CLASS_M')}</span><span class="pb-pill pb-pill-routine">${escapeHtml(wt.duration_label||'Interactive')}</span><span class="pb-pill">${interactiveCount} Your Turn</span></div>`
+        +`<h3 style="margin:0;color:#F8FAFC;font-size:.98rem;line-height:1.28;">${escapeHtml(wt.title)}</h3>`
+        +`<p style="margin:0;color:#CBD5E1;font-size:.82rem;line-height:1.42;">${escapeHtml(wt.summary||'')}</p>`
+        +`<div class="wt-subtab-list" aria-label="Covered sub-tabs">${subTabsHtml}</div>`
+        +`</div>`
+        +`<button type="button" class="manual-card-btn" data-launch-walkthrough="${escapeHtml(wt.walkthrough_id)}">▶ Launch Walkthrough Theater</button>`
+        +`</article>`;
+    }).join('');
+    grid.querySelectorAll('[data-launch-walkthrough]').forEach(btn=>{
+      btn.onclick=()=>openWalkthroughTheater(btn.getAttribute('data-launch-walkthrough'));
+    });
+    walkthroughsLoadedOnce=true;
+    return list;
+  }catch(err){
+    status.textContent='Walkthrough catalog unavailable';
+    grid.innerHTML=`<div class="card" role="alert">${escapeHtml(err.message)}</div>`;
+    return [];
+  }
+}
+
+document.querySelectorAll('#walkthroughRolePills .wt-role-pill').forEach(btn=>{
+  btn.onclick=()=>{
+    activeWalkthroughRoleFilter=btn.dataset.wtRole||'';
+    document.querySelectorAll('#walkthroughRolePills .wt-role-pill').forEach(b=>{
+      const active=b===btn;
+      b.classList.toggle('active',active);
+      b.setAttribute('aria-pressed',String(active));
+    });
+    loadWalkthroughs(true);
+  };
+});
+if($('walkthroughPortalFilter'))$('walkthroughPortalFilter').onchange=()=>loadWalkthroughs(true);
+if($('resetWalkthroughFiltersBtn'))$('resetWalkthroughFiltersBtn').onclick=()=>{
+  activeWalkthroughRoleFilter='';
+  document.querySelectorAll('#walkthroughRolePills .wt-role-pill').forEach(b=>{
+    const active=(b.dataset.wtRole||'')==='';
+    b.classList.toggle('active',active);
+    b.setAttribute('aria-pressed',String(active));
+  });
+  if($('walkthroughPortalFilter'))$('walkthroughPortalFilter').value='';
+  loadWalkthroughs(true);
+};
+if($('launchFeaturedWalkthroughBtn'))$('launchFeaturedWalkthroughBtn').onclick=()=>openWalkthroughTheater('wt-member-vault');
+
+function stopTheaterPlayback(statusLabel='Self-Paced · Paused'){
+  theaterPlaying=false;
+  clearTimeout(theaterTimer);
+  theaterTimer=0;
+  try{if(theaterAudio){theaterAudio.pause();theaterAudio.currentTime=0;}}catch(_e){}
+  if($('theaterPlayPauseBtn'))$('theaterPlayPauseBtn').textContent='▶ Play';
+  if($('theaterAudioStatus'))$('theaterAudioStatus').textContent=statusLabel;
+}
+
+function playTheaterStepAudio(){
+  if(!theaterOpen||!theaterWalkthrough)return;
+  clearTimeout(theaterTimer);
+  const step=(theaterWalkthrough.steps||[])[theaterStepIdx];
+  if(!step)return;
+  if(step.interactive&&!theaterCompletedSteps.has(theaterStepIdx)){
+    stopTheaterPlayback('Paused · Your Turn Checkpoint');
+    return;
+  }
+  const trackId=step.audio_track_id||'';
+  const mappedTrack=(!theaterMuted&&trackId)?getStudioTrack(trackId):null;
+  if(mappedTrack&&mappedTrack.mp3&&theaterAudio){
+    try{
+      theaterAudio.pause();
+      theaterAudio.innerHTML='';
+      const srcEl=document.createElement('source');
+      srcEl.src=mappedTrack.mp3;
+      srcEl.type='audio/mpeg';
+      theaterAudio.appendChild(srcEl);
+      theaterAudio.load();
+      theaterAudio.playbackRate=theaterSpeed;
+      theaterAudio.muted=theaterMuted;
+      const p=theaterAudio.play();
+      if(p&&typeof p.catch==='function')p.catch(()=>{});
+      $('theaterAudioStatus').textContent=`Playing (${getVoiceDisplayName(voiceSelect.value)} · ${theaterSpeed}x)`;
+    }catch(_e){}
+  }else{
+    $('theaterAudioStatus').textContent=theaterMuted?`Visual Timer (${theaterSpeed}x · Muted)`:`Synced Captions (${getVoiceDisplayName(voiceSelect.value)} · ${theaterSpeed}x)`;
+  }
+  const delayMs=Math.max(1800,Math.round(4800/theaterSpeed));
+  theaterTimer=setTimeout(()=>{
+    if(!theaterPlaying||!theaterOpen||!theaterWalkthrough)return;
+    const total=(theaterWalkthrough.steps||[]).length;
+    if(theaterStepIdx<total-1){
+      renderTheaterStep(theaterStepIdx+1);
+      if(theaterPlaying)playTheaterStepAudio();
+    }else{
+      stopTheaterPlayback('Walkthrough Complete ✓');
+    }
+  },delayMs);
+}
+
+function renderTheaterDots(){
+  const dots=$('theaterStepDots');
+  if(!dots||!theaterWalkthrough)return;
+  const steps=theaterWalkthrough.steps||[];
+  dots.innerHTML=steps.map((st,i)=>{
+    const isAct=i===theaterStepIdx;
+    const isDone=theaterCompletedSteps.has(i);
+    return `<button type="button" class="theater-step-dot${isAct?' active':''}${isDone?' done':''}" data-theater-step="${i}" aria-pressed="${isAct}">${i+1}${st.interactive?' ★':''}</button>`;
+  }).join('');
+  dots.querySelectorAll('[data-theater-step]').forEach(b=>{
+    b.onclick=()=>{
+      const nextIdx=Number(b.dataset.theaterStep)||0;
+      renderTheaterStep(nextIdx);
+      if(theaterPlaying)playTheaterStepAudio();
+    };
+  });
+}
+
+function renderTheaterStep(idx){
+  if(!theaterWalkthrough)return;
+  const steps=theaterWalkthrough.steps||[];
+  if(!steps.length)return;
+  theaterStepIdx=Math.max(0,Math.min(steps.length-1,idx));
+  const step=steps[theaterStepIdx];
+  const isInteractive=step.interactive===true;
+  const isDone=theaterCompletedSteps.has(theaterStepIdx);
+  const spot=step.spotlight||{x_pct:10,y_pct:15,w_pct:40,h_pct:25,label:step.title};
+
+  $('theaterSubTabBadge').textContent=step.sub_tab||theaterWalkthrough.portal_name;
+  $('theaterStepCounter').textContent=`Step ${theaterStepIdx+1} of ${steps.length}`;
+  $('theaterStepTitle').textContent=step.title||'';
+  $('theaterControlChip').textContent=step.target_control||'';
+  $('theaterTranscript').textContent=step.narration||'';
+  syncVoiceUI(voiceSelect.value);
+
+  const ring=$('theaterSpotlightRing');
+  ring.style.left=spot.x_pct+'%';
+  ring.style.top=spot.y_pct+'%';
+  ring.style.width=spot.w_pct+'%';
+  ring.style.height=spot.h_pct+'%';
+  ring.classList.toggle('completed',isInteractive&&isDone);
+  $('theaterSpotlightLabel').textContent=spot.label||step.title;
+
+  const cue=$('theaterPointerCue');
+  cue.style.left=Math.min(92,spot.x_pct+spot.w_pct*0.72)+'%';
+  cue.style.top=Math.min(88,spot.y_pct+spot.h_pct*0.65)+'%';
+
+  const hotspot=$('theaterHotspotBtn');
+  const cpCard=$('theaterCheckpointCard');
+  const liveBanner=$('theaterLiveStateBanner');
+
+  if(isInteractive){
+    hotspot.style.left=Math.min(86,Math.max(14,spot.x_pct+spot.w_pct/2))+'%';
+    hotspot.style.top=Math.min(86,Math.max(14,spot.y_pct+spot.h_pct/2))+'%';
+    hotspot.textContent=isDone?`✓ ${step.action_label} Done`:`👆 ${step.action_label}`;
+    hotspot.classList.remove('hidden');
+    hotspot.classList.toggle('completed',isDone);
+    cpCard.classList.remove('hidden');
+    cpCard.classList.toggle('completed',isDone);
+    $('theaterCheckpointHeading').textContent=isDone?'✓ Interactive Checkpoint Completed':'✋ Your Turn — Click the Highlighted Control';
+    $('theaterCheckpointPrompt').textContent=step.prompt||'Click the highlighted control on the stage to see the live state change.';
+    $('theaterCheckpointActionBtn').textContent=isDone?`✓ ${step.action_label} Verified`:step.action_label;
+    $('theaterCheckpointStatus').textContent=isDone?'Live stage state updated! Click Next Step to continue.':'Waiting for your click on the highlighted control (or click Skip / Next Step).';
+    const stateObj=isDone?(step.after_state||{}):(step.before_state||{});
+    $('theaterStateBadge').textContent=stateObj.badge||(isDone?'Action Completed ✓':'Ready for Interaction');
+    $('theaterStateDetail').textContent=stateObj.detail||'';
+    liveBanner.classList.toggle('verified',isDone);
+    if(theaterPlaying&&!isDone){
+      stopTheaterPlayback('Paused · Your Turn Checkpoint');
+    }
+  }else{
+    hotspot.classList.add('hidden');
+    hotspot.classList.remove('completed');
+    cpCard.classList.add('hidden');
+    cpCard.classList.remove('completed');
+    liveBanner.classList.remove('verified');
+    $('theaterStateBadge').textContent=`Focus: ${spot.label||step.sub_tab}`;
+    $('theaterStateDetail').textContent=`${theaterWalkthrough.portal_name} (${theaterWalkthrough.portal_route}) · ${step.sub_tab}`;
+  }
+
+  $('theaterPrevStepBtn').disabled=theaterStepIdx<=0;
+  $('theaterNextStepBtn').textContent=theaterStepIdx>=steps.length-1?'Finish Walkthrough ✓':'Next Step →';
+  renderTheaterDots();
+}
+
+function completeInteractiveCheckpoint(){
+  if(!theaterOpen||!theaterWalkthrough)return;
+  const step=(theaterWalkthrough.steps||[])[theaterStepIdx];
+  if(!step||!step.interactive)return;
+  theaterCompletedSteps.add(theaterStepIdx);
+  renderTheaterStep(theaterStepIdx);
+}
+
+async function openWalkthroughTheater(walkthroughId){
+  if(playing)pause();
+  if(!walkthroughCatalogById.has(walkthroughId)){
+    try{
+      const resp=await fetch('/api/v1/portal/companion/walkthroughs');
+      if(resp.ok){
+        const data=await resp.json();
+        (data.walkthroughs||[]).forEach(wt=>{if(wt&&wt.walkthrough_id)walkthroughCatalogById.set(wt.walkthrough_id,wt);});
+      }
+    }catch(_e){}
+  }
+  const wt=walkthroughCatalogById.get(walkthroughId)||walkthroughCatalogById.values().next().value;
+  if(!wt)return;
+  theaterWalkthrough=wt;
+  theaterStepIdx=0;
+  theaterCompletedSteps=new Set();
+  theaterOpen=true;
+  stopTheaterPlayback('Self-Paced · Ready');
+
+  $('theaterPortalBadge').textContent=wt.portal_route||'/home';
+  $('theaterRoleBadge').textContent=wt.role_family||'CLASS_M';
+  $('theaterTitle').textContent=wt.title||'Interactive Portal Walkthrough';
+  $('theaterStageImg').src=wt.stage_image||'';
+  $('theaterStageImg').alt=wt.stage_alt||wt.title||'Portal Walkthrough Stage';
+
+  const modal=$('walkthroughTheaterModal');
+  modal.classList.remove('hidden');
+  modal.setAttribute('aria-hidden','false');
+  document.body.style.overflow='hidden';
+  renderTheaterStep(0);
+  if($('closeTheaterBtn'))$('closeTheaterBtn').focus();
+}
+
+function closeWalkthroughTheater(){
+  if(!theaterOpen)return;
+  stopTheaterPlayback('Self-Paced · Ready');
+  theaterOpen=false;
+  const modal=$('walkthroughTheaterModal');
+  if(modal){
+    modal.classList.add('hidden');
+    modal.setAttribute('aria-hidden','true');
+  }
+  document.body.style.overflow='';
+}
+
+if($('theaterHotspotBtn'))$('theaterHotspotBtn').onclick=completeInteractiveCheckpoint;
+if($('theaterCheckpointActionBtn'))$('theaterCheckpointActionBtn').onclick=completeInteractiveCheckpoint;
+if($('theaterSkipStepBtn'))$('theaterSkipStepBtn').onclick=()=>{
+  if(!theaterWalkthrough)return;
+  const total=(theaterWalkthrough.steps||[]).length;
+  if(theaterStepIdx<total-1){
+    renderTheaterStep(theaterStepIdx+1);
+  }else{
+    closeWalkthroughTheater();
+  }
+};
+if($('closeTheaterBtn'))$('closeTheaterBtn').onclick=closeWalkthroughTheater;
+if($('theaterPrevStepBtn'))$('theaterPrevStepBtn').onclick=()=>{
+  if(theaterStepIdx>0){
+    renderTheaterStep(theaterStepIdx-1);
+    if(theaterPlaying)playTheaterStepAudio();
+  }
+};
+if($('theaterNextStepBtn'))$('theaterNextStepBtn').onclick=()=>{
+  if(!theaterWalkthrough)return;
+  const total=(theaterWalkthrough.steps||[]).length;
+  if(theaterStepIdx<total-1){
+    renderTheaterStep(theaterStepIdx+1);
+    if(theaterPlaying)playTheaterStepAudio();
+  }else{
+    closeWalkthroughTheater();
+  }
+};
+if($('theaterPlayPauseBtn'))$('theaterPlayPauseBtn').onclick=()=>{
+  if(theaterPlaying){
+    stopTheaterPlayback('Self-Paced · Paused');
+  }else{
+    theaterPlaying=true;
+    $('theaterPlayPauseBtn').textContent='❚❚ Pause';
+    playTheaterStepAudio();
+  }
+};
+document.querySelectorAll('.theater-speed-btn').forEach(btn=>{
+  btn.onclick=()=>{
+    theaterSpeed=Number(btn.dataset.theaterSpeed)||1;
+    document.querySelectorAll('.theater-speed-btn').forEach(x=>x.classList.toggle('active',x===btn));
+    if(theaterAudio)theaterAudio.playbackRate=theaterSpeed;
+    if(theaterPlaying)playTheaterStepAudio();
+  };
+});
+if($('theaterMuteBtn'))$('theaterMuteBtn').onclick=()=>{
+  theaterMuted=!theaterMuted;
+  $('theaterMuteBtn').setAttribute('aria-pressed',String(theaterMuted));
+  $('theaterMuteBtn').textContent=theaterMuted?'🔇 Unmute':'🔊 Mute';
+  if(theaterAudio)theaterAudio.muted=theaterMuted;
+};
+document.addEventListener('keydown',ev=>{
+  if(ev.key==='Escape'&&theaterOpen){
+    ev.preventDefault();
+    closeWalkthroughTheater();
+  }
+});
+
 /* Role How-To & Visual Playbook Library (GET /api/v1/portal/companion/playbooks) */
 let playbooksLoadedOnce=false;
 function openManualFromPlaybook(manualAnchor){
   const rawFile=(String(manualAnchor||'').split('#')[0]||'').split('/').pop()||'USER_QUICKSTART.md';
-  const collegesTab=$('tabCollegesBtn');
-  if(collegesTab){
-    document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',String(x===collegesTab)));
-    ['simulator','colleges','library'].forEach(id=>$(id).classList.toggle('hidden',id!=='colleges'));
-  }
+  switchCampusTab('colleges');
   loadManualByName(rawFile,true);
 }
 async function loadPlaybooks(){
@@ -1436,18 +2038,48 @@ if($('resetPlaybookFiltersBtn'))$('resetPlaybookFiltersBtn').onclick=()=>{
   loadPlaybooks();
 };
 
-document.querySelectorAll('.tab').forEach(tab=>tab.onclick=()=>{
-  document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',String(x===tab)));
-  ['simulator','colleges','library'].forEach(id=>$(id).classList.toggle('hidden',id!==tab.dataset.panel));
-  if(tab.dataset.panel==='colleges')loadManualByName($('manualSelect').value,false);
-  if(tab.dataset.panel==='library'&&!playbooksLoadedOnce)loadPlaybooks();
-});
+function switchCampusTab(panelId){
+  document.querySelectorAll('.tab[role="tab"]').forEach(x=>x.setAttribute('aria-selected',String(x.dataset.panel===panelId)));
+  ['simulator','colleges','library'].forEach(id=>$(id).classList.toggle('hidden',id!==panelId));
+  if(panelId==='colleges')loadManualByName($('manualSelect').value,false);
+  if(panelId==='library'){
+    if(!walkthroughsLoadedOnce)loadWalkthroughs();
+    if(!playbooksLoadedOnce)loadPlaybooks();
+  }
+}
 
-window.PDEUECompanion={goChapter,loadManualByName,loadPlaybooks,seek,play,pause,setAutoAdvance,getState:()=>({guided,playing,autoAdvance,activeIndex,activeBeatIndex})};
+document.querySelectorAll('.tab[role="tab"]').forEach(tab=>tab.onclick=()=>switchCampusTab(tab.dataset.panel));
+if($('openWalkthroughsTabBtn'))$('openWalkthroughsTabBtn').onclick=()=>{
+  switchCampusTab('library');
+  const sec=$('walkthroughLibrarySection');
+  if(sec)sec.scrollIntoView({behavior:'smooth',block:'start'});
+};
 
-/* Always start cleanly at Chapter 1 unless explicitly deep-linked to Chapter 6 certification gate */
+window.PDEUECompanion={
+  goChapter,
+  loadManualByName,
+  loadPlaybooks,
+  loadWalkthroughs,
+  openWalkthroughTheater,
+  closeWalkthroughTheater,
+  setGuideVoice,
+  setOrientationCollapsed,
+  seek,
+  play,
+  pause,
+  setAutoAdvance,
+  getState:()=>({guided,playing,autoAdvance,activeIndex,activeBeatIndex,voice:voiceSelect.value,theaterOpen,theaterStepIdx})
+};
+
+/* Always start cleanly at Chapter 1 unless explicitly deep-linked to Chapter 6 certification gate or a Walkthrough */
 const startAtCertGate=urlParams.get('chapter')==='6'||urlParams.get('certify')==='1';
 seek(startAtCertGate?225:0,false);
+
+const deepLinkWalkthrough=(urlParams.get('walkthrough')||'').trim();
+if(deepLinkWalkthrough){
+  switchCampusTab('library');
+  openWalkthroughTheater(deepLinkWalkthrough);
+}
 })();
 </script>
 <script src="/static/js/senior_a11y.js"></script>
