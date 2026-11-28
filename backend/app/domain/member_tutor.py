@@ -1107,6 +1107,7 @@ class MemberLiteracyTutor:
                 "media_refs": list(local_hit.media_refs) if local_hit and local_hit.matched else [],
                 "playbook_steps": list(local_hit.playbook_steps) if local_hit and local_hit.matched else [],
                 "manual_citations": list(local_hit.manual_citations) if local_hit and local_hit.matched else [],
+                "walkthrough_refs": list(local_hit.walkthrough_refs) if local_hit and local_hit.matched else [],
                 "member_scope": {
                     "scma_id": member_ctx["scma_id"],
                     "isolated": True,

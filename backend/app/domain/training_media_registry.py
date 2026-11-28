@@ -7,12 +7,31 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
+import re
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
 DEFAULT_PLAYBOOKS_DIR = REPO_ROOT / "backend" / "app" / "static" / "media" / "playbooks"
 DEFAULT_REGISTRY_PATH = DEFAULT_PLAYBOOKS_DIR / "registry.json"
+DEFAULT_WALKTHROUGHS_PATH = DEFAULT_PLAYBOOKS_DIR / "walkthroughs.json"
 PLAYBOOKS_URL_PREFIX = "/static/media/playbooks/"
+
+REQUIRED_WALKTHROUGH_PORTALS: Tuple[str, ...] = (
+    "/home",
+    "/login",
+    "/activate",
+    "/member",
+    "/community",
+    "/community/heritage",
+    "/community/heritage/tree",
+    "/companion",
+    "/advisor",
+    "/admin/tech",
+    "/lineage/house/{id}",
+    "/dashboard",
+)
+
+_DISALLOWED_TONE_RE = re.compile(r"\bcalm(?:ly)?\b", re.IGNORECASE)
 
 SUPPORTED_MEDIA_TYPES: Tuple[str, ...] = (
     "annotated_screenshot",
@@ -337,4 +356,214 @@ def summarize_playbook_coverage(
         "by_portal": serialized_by_portal,
         "by_role_family": by_family,
         "media_asset_count": len(media_paths),
+    }
+
+
+def _normalize_walkthrough_route(raw_route: Optional[str]) -> Optional[str]:
+    if not raw_route or not raw_route.strip():
+        return None
+    cleaned = raw_route.strip().split("?", 1)[0].rstrip("/") or "/"
+    if re.fullmatch(r"/lineage/house/\d+", cleaned):
+        return "/lineage/house/{id}"
+    return cleaned
+
+
+def load_walkthrough_catalog(catalog_path: Optional[Path] = None) -> Dict[str, Any]:
+    """Load the local schema-validated Interactive Walkthrough Theater catalog JSON."""
+    target = Path(catalog_path) if catalog_path is not None else DEFAULT_WALKTHROUGHS_PATH
+    if not target.is_file():
+        raise FileNotFoundError(f"Walkthrough catalog not found: {target}")
+    data = json.loads(target.read_text(encoding="utf-8"))
+    if not isinstance(data, dict):
+        raise ValueError("Walkthrough catalog root must be a JSON object")
+    return data
+
+
+def validate_walkthrough_catalog(
+    catalog: Dict[str, Any],
+    *,
+    repo_root: Optional[Path] = None,
+    check_files: bool = True,
+) -> List[str]:
+    """Validate walkthrough schema, 12-portal coverage, local stage assets, spotlights, and Your Turn checkpoints."""
+    root = Path(repo_root) if repo_root is not None else REPO_ROOT
+    errors: List[str] = []
+
+    if catalog.get("zero_cdn") is not True:
+        errors.append("catalog.zero_cdn must be true")
+
+    walkthroughs = catalog.get("walkthroughs")
+    if not isinstance(walkthroughs, list) or not walkthroughs:
+        errors.append("catalog.walkthroughs must be a non-empty list")
+        return errors
+
+    seen_ids: set[str] = set()
+    covered_portals: set[str] = set()
+    covered_families: set[str] = set()
+
+    for idx, wt in enumerate(walkthroughs):
+        if not isinstance(wt, dict):
+            errors.append(f"walkthroughs[{idx}] must be an object")
+            continue
+
+        wt_id = str(wt.get("walkthrough_id") or "").strip()
+        if not wt_id:
+            errors.append(f"walkthroughs[{idx}] missing walkthrough_id")
+            wt_id = f"index-{idx}"
+        elif wt_id in seen_ids:
+            errors.append(f"Duplicate walkthrough_id: {wt_id}")
+        seen_ids.add(wt_id)
+
+        title = str(wt.get("title") or "").strip()
+        summary = str(wt.get("summary") or "").strip()
+        if not title:
+            errors.append(f"{wt_id}: missing title")
+        if not summary:
+            errors.append(f"{wt_id}: missing summary")
+
+        route = _normalize_walkthrough_route(str(wt.get("portal_route") or ""))
+        if not route or not route.startswith("/"):
+            errors.append(f"{wt_id}: invalid portal_route {wt.get('portal_route')!r}")
+        else:
+            covered_portals.add(route)
+
+        role_family = str(wt.get("role_family") or "").strip().upper()
+        if role_family not in ROLE_FAMILIES:
+            errors.append(f"{wt_id}: invalid role_family {role_family!r}")
+        else:
+            covered_families.add(role_family)
+
+        role_classes = wt.get("role_classes")
+        if not isinstance(role_classes, list) or not role_classes:
+            errors.append(f"{wt_id}: role_classes must be a non-empty list")
+        else:
+            for rc in role_classes:
+                if rc not in CANONICAL_ROLE_SET:
+                    errors.append(f"{wt_id}: unknown role_class {rc!r}")
+
+        sub_tabs = wt.get("sub_tabs")
+        if not isinstance(sub_tabs, list) or not sub_tabs or not all(isinstance(s, str) and s.strip() for s in sub_tabs):
+            errors.append(f"{wt_id}: sub_tabs must be a non-empty list of strings")
+
+        stage_image = str(wt.get("stage_image") or "").strip()
+        resolved_img = _resolve_static_asset_path(stage_image, root)
+        if resolved_img is None:
+            errors.append(f"{wt_id}: stage_image must be local under {PLAYBOOKS_URL_PREFIX} (got {stage_image!r})")
+        elif check_files and (not resolved_img.is_file() or resolved_img.stat().st_size == 0):
+            errors.append(f"{wt_id}: stage_image missing or empty on disk: {resolved_img}")
+
+        steps = wt.get("steps")
+        if not isinstance(steps, list) or len(steps) < 2:
+            errors.append(f"{wt_id}: steps must contain at least 2 ordered steps")
+            continue
+
+        interactive_count = 0
+        for s_idx, step in enumerate(steps):
+            if not isinstance(step, dict):
+                errors.append(f"{wt_id}: steps[{s_idx}] must be an object")
+                continue
+            for req_key in ("title", "sub_tab", "target_control", "narration"):
+                val = str(step.get(req_key) or "").strip()
+                if not val:
+                    errors.append(f"{wt_id}: steps[{s_idx}] missing {req_key}")
+                elif _DISALLOWED_TONE_RE.search(val):
+                    errors.append(f"{wt_id}: steps[{s_idx}].{req_key} violates copy hygiene lock")
+
+            spot = step.get("spotlight")
+            if not isinstance(spot, dict):
+                errors.append(f"{wt_id}: steps[{s_idx}] missing spotlight coordinates")
+            else:
+                for coord in ("x_pct", "y_pct", "w_pct", "h_pct"):
+                    raw_c = spot.get(coord)
+                    if not isinstance(raw_c, (int, float)) or isinstance(raw_c, bool):
+                        errors.append(f"{wt_id}: steps[{s_idx}].spotlight.{coord} must be numeric")
+                    elif coord in ("x_pct", "y_pct") and not (0 <= raw_c <= 100):
+                        errors.append(f"{wt_id}: steps[{s_idx}].spotlight.{coord} out of 0..100 range")
+                    elif coord in ("w_pct", "h_pct") and not (0 < raw_c <= 100):
+                        errors.append(f"{wt_id}: steps[{s_idx}].spotlight.{coord} must be > 0 and <= 100")
+                if not str(spot.get("label") or "").strip():
+                    errors.append(f"{wt_id}: steps[{s_idx}].spotlight missing label")
+
+            if step.get("interactive") is True:
+                interactive_count += 1
+                if not str(step.get("prompt") or "").strip():
+                    errors.append(f"{wt_id}: steps[{s_idx}] interactive step missing prompt")
+                if not str(step.get("action_label") or "").strip():
+                    errors.append(f"{wt_id}: steps[{s_idx}] interactive step missing action_label")
+                for state_key in ("before_state", "after_state"):
+                    st_obj = step.get(state_key)
+                    if not isinstance(st_obj, dict) or not str(st_obj.get("badge") or "").strip() or not str(st_obj.get("detail") or "").strip():
+                        errors.append(f"{wt_id}: steps[{s_idx}] interactive step missing valid {state_key}")
+
+        if interactive_count < 1:
+            errors.append(f"{wt_id}: must include at least one interactive 'Your Turn' checkpoint")
+
+    missing_portals = [p for p in REQUIRED_WALKTHROUGH_PORTALS if p not in covered_portals]
+    if missing_portals:
+        errors.append(f"Walkthrough catalog missing required portal(s): {missing_portals}")
+
+    missing_families = sorted(set(ROLE_FAMILIES.keys()) - covered_families)
+    if missing_families:
+        errors.append(f"Walkthrough catalog missing role_family coverage: {missing_families}")
+
+    raw_blob = json.dumps(catalog, ensure_ascii=False)
+    if _DISALLOWED_TONE_RE.search(raw_blob):
+        errors.append("Walkthrough catalog violates PR #102 copy hygiene lock")
+
+    return errors
+
+
+def list_walkthroughs(
+    *,
+    role_class: Optional[str] = None,
+    portal_route: Optional[str] = None,
+    catalog_path: Optional[Path] = None,
+) -> Dict[str, Any]:
+    """Return filterable Interactive Walkthrough Theater catalog for GET /api/v1/portal/companion/walkthroughs."""
+    catalog = load_walkthrough_catalog(catalog_path)
+    all_walkthroughs: List[Dict[str, Any]] = list(catalog.get("walkthroughs") or [])
+
+    role_tokens = _normalize_role_filter(role_class)
+    raw_role_upper = role_class.strip().upper().replace("-", "_") if role_class and role_class.strip() else None
+    route_norm = _normalize_walkthrough_route(portal_route)
+
+    filtered: List[Dict[str, Any]] = []
+    for wt in all_walkthroughs:
+        if role_tokens is not None:
+            wt_roles = set(wt.get("role_classes") or [])
+            wt_family = str(wt.get("role_family") or "").upper()
+            # When filtering by a Role Family tab (e.g. CLASS_F, CLASS_T, CLASS_H, CHIEF_ADMIN, CLASS_M),
+            # prioritize primary family match or explicit sub-role match
+            if raw_role_upper in ROLE_FAMILIES:
+                if wt_family != raw_role_upper:
+                    continue
+            elif not any(tok in wt_roles for tok in role_tokens):
+                continue
+        if route_norm is not None:
+            wt_route = _normalize_walkthrough_route(str(wt.get("portal_route") or ""))
+            if wt_route != route_norm:
+                continue
+        filtered.append(wt)
+
+    covered_portals = sorted(
+        {
+            _normalize_walkthrough_route(str(wt.get("portal_route") or "")) or ""
+            for wt in all_walkthroughs
+            if wt.get("portal_route")
+        }
+    )
+
+    return {
+        "schema_version": catalog.get("schema_version", "1.0"),
+        "zero_cdn": bool(catalog.get("zero_cdn", True)),
+        "portal_count": len(covered_portals),
+        "covered_portals": covered_portals,
+        "role_families": {k: list(v) for k, v in ROLE_FAMILIES.items()},
+        "filters": {
+            "role_class": role_class.strip() if role_class and role_class.strip() else None,
+            "portal_route": route_norm,
+        },
+        "total_walkthroughs": len(all_walkthroughs),
+        "matched_count": len(filtered),
+        "walkthroughs": filtered,
     }

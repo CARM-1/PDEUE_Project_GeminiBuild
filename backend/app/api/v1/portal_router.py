@@ -1115,6 +1115,26 @@ def get_companion_playbooks(
         portal_route=portal_route,
     )
 
+
+@router.get("/api/v1/portal/companion/walkthroughs")
+def get_companion_walkthroughs(
+    role_class: Optional[str] = Query(
+        None,
+        description="Filter by role family or canonical role token (e.g. CLASS_M, CLASS_F, CLASS_T, CLASS_H, CHIEF_ADMIN, F2-H, H2)",
+    ),
+    portal_route: Optional[str] = Query(
+        None,
+        description="Filter by portal route (e.g. /home, /member, /dashboard, /lineage/house/{id})",
+    ),
+) -> Dict[str, Any]:
+    """Return schema-validated Interactive Walkthrough Theater catalog covering all 12 portals and major sub-tabs."""
+    from app.domain.training_media_registry import list_walkthroughs
+
+    return list_walkthroughs(
+        role_class=role_class,
+        portal_route=portal_route,
+    )
+
 def _is_chief_admin_portal_viewer(
     *,
     authorization: Optional[str] = None,

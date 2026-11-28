@@ -293,6 +293,7 @@ class ClassHLineageTutor:
             "media_refs": list(local_hit.media_refs),
             "playbook_steps": safe_steps,
             "manual_citations": safe_citations,
+            "walkthrough_refs": list(local_hit.walkthrough_refs),
             "action_cards": safe_cards,
         }
 

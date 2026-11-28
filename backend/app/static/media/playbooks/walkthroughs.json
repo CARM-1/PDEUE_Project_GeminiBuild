@@ -1,0 +1,1652 @@
+{
+  "schema_version": "1.0",
+  "zero_cdn": true,
+  "portal_count": 12,
+  "walkthroughs": [
+    {
+      "walkthrough_id": "wt-home-hub",
+      "title": "Central Family Home Hub & Senior Accessibility",
+      "portal_route": "/home",
+      "portal_name": "Family Home Hub",
+      "sub_tabs": [
+        "4 Doorway Cards",
+        "Senior Accessibility (A | A+ | A++)"
+      ],
+      "role_family": "CLASS_M",
+      "role_classes": [
+        "CLASS_M",
+        "H1",
+        "H2",
+        "HOUSE_GENEALOGIST",
+        "F1",
+        "F2-H",
+        "F2-A",
+        "F3",
+        "T1",
+        "T2",
+        "T2-HOUSEHOLD",
+        "T3",
+        "CHIEF_ADMIN",
+        "CHIEF_ADMIN_DEPUTY"
+      ],
+      "duration_label": "2 min · 4 steps",
+      "summary": "Tour the welcoming four-doorway Family Home Hub, adjust senior text scaling (A | A+ | A++), and choose your exact destination without clutter.",
+      "stage_image": "/static/media/playbooks/screenshots/home_hub.png",
+      "stage_alt": "Family Home Hub showing senior text scaling and four primary family doorway cards",
+      "audio_track_id": "ch0_orientation",
+      "related_playbook_ids": [
+        "pb-m-routine-home-orientation"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "title": "Founding Heraldic Lockup & Orientation",
+          "sub_tab": "4 Doorway Cards",
+          "target_control": ".brand-lockup",
+          "narration": "Every family portal opens with the Carmichael and McCormick founding crests at the top left. Clicking the crests takes you straight to the Hall of Arms, while Back to Home always brings you right back here.",
+          "audio_track_id": "ch0_orientation",
+          "spotlight": {
+            "x_pct": 4,
+            "y_pct": 3,
+            "w_pct": 36,
+            "h_pct": 12,
+            "label": "Founding Brand Lockup"
+          },
+          "interactive": false
+        },
+        {
+          "step_number": 2,
+          "title": "Scale Text Readability Across All 12 Portals",
+          "sub_tab": "Senior Accessibility (A | A+ | A++)",
+          "target_control": "#textScaleGroup",
+          "narration": "Use the A, A+, and A++ controls in the top-right corner whenever you want larger, easier-to-read text. Your choice saves locally and stays active across every doorway.",
+          "spotlight": {
+            "x_pct": 74,
+            "y_pct": 3,
+            "w_pct": 22,
+            "h_pct": 11,
+            "label": "Senior Text Scale (A | A+ | A++)"
+          },
+          "interactive": true,
+          "prompt": "Your Turn — Click the Highlighted Control: Switch to A++ Extra Large text scale.",
+          "action_label": "Select A++ Extra Large Scale",
+          "before_state": {
+            "badge": "Text Scale: Standard (A)",
+            "detail": "15px baseline institutional typography across portals."
+          },
+          "after_state": {
+            "badge": "Text Scale: Extra Large (A++) Enabled",
+            "detail": "High-contrast enlarged typography persisted across all 12 portals."
+          }
+        },
+        {
+          "step_number": 3,
+          "title": "Personal Vault & PDEUE University Doorways",
+          "sub_tab": "4 Doorway Cards",
+          "target_control": "#doorwayMyAccount",
+          "narration": "My Account opens your ring-fenced personal SCMA vault on /member, while PDEUE University opens interactive lessons, audio mentors, and step-by-step walkthroughs on /companion.",
+          "spotlight": {
+            "x_pct": 6,
+            "y_pct": 36,
+            "w_pct": 43,
+            "h_pct": 28,
+            "label": "My Account & University Doorways"
+          },
+          "interactive": false
+        },
+        {
+          "step_number": 4,
+          "title": "Zero-Financial Family Hearth & Hall of Arms",
+          "sub_tab": "4 Doorway Cards",
+          "target_control": "#doorwayFamilyHearth",
+          "narration": "Family Hearth (/community) and Hall of Arms (/community/heritage) sit on a strictly zero-financial social plane—ideal for family news, heritage chronicles, and the 919-person family tree.",
+          "spotlight": {
+            "x_pct": 51,
+            "y_pct": 36,
+            "w_pct": 43,
+            "h_pct": 28,
+            "label": "Family Hearth & Hall of Arms"
+          },
+          "interactive": false
+        }
+      ]
+    },
+    {
+      "walkthrough_id": "wt-login-signin",
+      "title": "Private Family Sign-In (6-Digit Code, Magic Link & Apex MFA)",
+      "portal_route": "/login",
+      "portal_name": "Private Family Sign-In",
+      "sub_tabs": [
+        "6-Digit Email Code & Magic Link",
+        "Apex Officer Passphrase & MFA"
+      ],
+      "role_family": "CLASS_M",
+      "role_classes": [
+        "CLASS_M",
+        "H1",
+        "H2",
+        "HOUSE_GENEALOGIST",
+        "F1",
+        "F2-H",
+        "F2-A",
+        "F3",
+        "T1",
+        "T2",
+        "T2-HOUSEHOLD",
+        "T3",
+        "CHIEF_ADMIN",
+        "CHIEF_ADMIN_DEPUTY"
+      ],
+      "duration_label": "2 min · 4 steps",
+      "summary": "See why routine family members never need to memorize a password, how 10-minute single-use 6-digit codes work, and how Tier-3 Apex officers sign in with passphrase plus MFA.",
+      "stage_image": "/static/media/playbooks/signin_security_flow.svg",
+      "stage_alt": "Diagram of passwordless 6-digit code sign-in for members and Apex passphrase plus MFA for Tier-3 officers",
+      "related_playbook_ids": [
+        "pb-m-routine-passwordless-signin"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "title": "Enter Your Allowlisted Family Email",
+          "sub_tab": "6-Digit Email Code & Magic Link",
+          "target_control": "#memberEmailInput",
+          "narration": "PDEUE uses a private family allowlist with zero public self-registration. Enter your invited email address and request a single-use 6-digit sign-in code or one-click Magic Link.",
+          "spotlight": {
+            "x_pct": 6,
+            "y_pct": 22,
+            "w_pct": 42,
+            "h_pct": 32,
+            "label": "Private Family Email & Code Request"
+          },
+          "interactive": false
+        },
+        {
+          "step_number": 2,
+          "title": "Verify Single-Use 6-Digit Code",
+          "sub_tab": "6-Digit Email Code & Magic Link",
+          "target_control": "#verifyCodeBtn",
+          "narration": "Codes expire after 10 minutes and lock after 5 tries to prevent guessing. Once verified, your browser receives an HttpOnly signed session cookie scoped strictly to your own SCMA.",
+          "spotlight": {
+            "x_pct": 6,
+            "y_pct": 56,
+            "w_pct": 42,
+            "h_pct": 28,
+            "label": "6-Digit Verification & Tenant Jailing"
+          },
+          "interactive": true,
+          "prompt": "Your Turn — Click the Highlighted Control: Verify the single-use 6-digit sign-in code.",
+          "action_label": "Verify 6-Digit Sign-In Code",
+          "before_state": {
+            "badge": "Challenge Pending · 10-Min TTL",
+            "detail": "Awaiting single-use 6-digit code confirmation."
+          },
+          "after_state": {
+            "badge": "Authenticated · HttpOnly Cookie Issued",
+            "detail": "Server-side SCMA Tenant Jailing active; foreign ?scma_id= queries blocked with HTTP 403."
+          }
+        },
+        {
+          "step_number": 3,
+          "title": "Apex Officer Lane (CHIEF_ADMIN, T3, F3)",
+          "sub_tab": "Apex Officer Passphrase & MFA",
+          "target_control": "#apexLoginBtn",
+          "narration": "Tier-3 apex officers cannot use email-only sign-in—passwordless requests are rejected with HTTP 403. Instead, they authenticate with a salted PBKDF2 passphrase plus MFA code.",
+          "spotlight": {
+            "x_pct": 52,
+            "y_pct": 22,
+            "w_pct": 42,
+            "h_pct": 46,
+            "label": "Apex Passphrase + MFA Lane"
+          },
+          "interactive": false
+        },
+        {
+          "step_number": 4,
+          "title": "Directive R-06 Active-Hat Lock",
+          "sub_tab": "Apex Officer Passphrase & MFA",
+          "target_control": "#activeHatNotice",
+          "narration": "Every authenticated session binds to one explicit Active Hat at a time so personal, advisory, technical, and administrative privileges never blend.",
+          "spotlight": {
+            "x_pct": 52,
+            "y_pct": 70,
+            "w_pct": 42,
+            "h_pct": 18,
+            "label": "Active-Hat Session Lock (R-06)"
+          },
+          "interactive": false
+        }
+      ]
+    },
+    {
+      "walkthrough_id": "wt-activate-invite",
+      "title": "3-Step Invite Activation & ADR-011 Zero-Bank Pledge",
+      "portal_route": "/activate",
+      "portal_name": "Invite Activation Portal",
+      "sub_tabs": [
+        "Step 1: Verify 48-Hour Invite",
+        "Step 2: ADR-011 Zero-Bank Pledge",
+        "Step 3: Allowlist & First Sign-In"
+      ],
+      "role_family": "CLASS_M",
+      "role_classes": [
+        "CLASS_M",
+        "H2",
+        "HOUSE_GENEALOGIST",
+        "F2-H",
+        "CHIEF_ADMIN"
+      ],
+      "duration_label": "2 min · 4 steps",
+      "summary": "Walk through how a newly admitted relative redeems a 48-hour invite link, confirms the ADR-011 Zero-Bank Pledge, and joins the private sign-in allowlist.",
+      "stage_image": "/static/media/playbooks/onboarding_admission_flow.svg",
+      "stage_alt": "Diagram showing 3-step invite activation, ADR-011 Zero-Bank Pledge, and allowlist provisioning",
+      "related_playbook_ids": [
+        "pb-m-routine-invite-activation"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "title": "Inspect 48-Hour Single-Use Invite Token",
+          "sub_tab": "Step 1: Verify 48-Hour Invite",
+          "target_control": "#inviteTokenInput",
+          "narration": "Your invite link opens /activate with a single-use token valid for 48 hours. Expired or already-used links fail closed with HTTP 410 so nobody can replay an old invitation.",
+          "spotlight": {
+            "x_pct": 5,
+            "y_pct": 22,
+            "w_pct": 28,
+            "h_pct": 52,
+            "label": "Step 1 · 48-Hour Invite Verification"
+          },
+          "interactive": false
+        },
+        {
+          "step_number": 2,
+          "title": "Confirm the ADR-011 Zero-Bank Pledge",
+          "sub_tab": "Step 2: ADR-011 Zero-Bank Pledge",
+          "target_control": "#adr011PledgeCheckbox",
+          "narration": "Before activating, you confirm that PDEUE never asks for bank passwords, routing numbers, or account numbers. Real banking custody stays isolated inside separate IFAS accounting using opaque EXT-REF tokens.",
+          "spotlight": {
+            "x_pct": 36,
+            "y_pct": 22,
+            "w_pct": 28,
+            "h_pct": 52,
+            "label": "Step 2 · ADR-011 Zero-Bank Pledge"
+          },
+          "interactive": true,
+          "prompt": "Your Turn — Click the Highlighted Control: Confirm the ADR-011 Zero-Bank Pledge & activate allowlist.",
+          "action_label": "Confirm ADR-011 Zero-Bank Pledge",
+          "before_state": {
+            "badge": "Invite Ready · Pledge Unchecked",
+            "detail": "Activation button remains locked until ADR-011 Zero-Bank Pledge is acknowledged."
+          },
+          "after_state": {
+            "badge": "Activated · CLASS_M Allowlist Provisioned",
+            "detail": "ONBOARDING_AUTH_ALLOWLIST_PROVISIONED logged; zero bank credentials collected."
+          }
+        },
+        {
+          "step_number": 3,
+          "title": "Automatic Private Allowlist Enrollment",
+          "sub_tab": "Step 3: Allowlist & First Sign-In",
+          "target_control": "#activateSubmitBtn",
+          "narration": "Submitting activation enrolls your email into the private CLASS_M sign-in allowlist immediately and links your ring-fenced SCMA profile.",
+          "spotlight": {
+            "x_pct": 67,
+            "y_pct": 22,
+            "w_pct": 28,
+            "h_pct": 52,
+            "label": "Step 3 · Allowlist Provisioning & Sign-In"
+          },
+          "interactive": false
+        },
+        {
+          "step_number": 4,
+          "title": "Proceed to Private Sign-In & University Certification",
+          "sub_tab": "Step 3: Allowlist & First Sign-In",
+          "target_control": "#proceedToLoginLink",
+          "narration": "Once activated, sign in on /login with a 6-digit email code and complete Chapter 6 Stewardship L1 certification in PDEUE University to unlock active member status.",
+          "spotlight": {
+            "x_pct": 67,
+            "y_pct": 74,
+            "w_pct": 28,
+            "h_pct": 16,
+            "label": "Next Stop · /login & /companion"
+          },
+          "interactive": false
+        }
+      ]
+    },
+    {
+      "walkthrough_id": "wt-member-vault",
+      "title": "Personal Account Vault: Orientation, Wealth Engine, Risk Dial & Distributions",
+      "portal_route": "/member",
+      "portal_name": "Personal Account Vault",
+      "sub_tabs": [
+        "Orientation",
+        "Wealth Engine & Downward Risk Dial",
+        "Distribution Gateway"
+      ],
+      "role_family": "CLASS_M",
+      "role_classes": [
+        "CLASS_M",
+        "F1",
+        "F2-H",
+        "CHIEF_ADMIN"
+      ],
+      "duration_label": "4 min · 5 steps",
+      "summary": "Explore your ring-fenced SCMA balances, Concentric Asset Rings, downward-only safety dial, and three-tier Directive R-15 withdrawal lanes.",
+      "stage_image": "/static/media/playbooks/screenshots/member_orientation_engine.png",
+      "stage_alt": "Personal Account Vault showing Orientation, Concentric Asset Rings, Downward Risk Dial, and Distribution Gateway",
+      "audio_track_id": "ch2_b1",
+      "related_playbook_ids": [
+        "pb-m-routine-member-engine-tutor",
+        "pb-m-outlier-r04-halt-and-red-tier"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "title": "Orientation Tab & Exact-Cent Asset Summary",
+          "sub_tab": "Orientation",
+          "target_control": "#tabBtnOrientation",
+          "narration": "Your Orientation tab summarizes your ring-fenced SCMA equity, High-Water Mark peak, and the 40% Dry-Powder cash cushion in exact integer cents under ADR-008.",
+          "audio_track_id": "ch1_b1",
+          "spotlight": {
+            "x_pct": 5,
+            "y_pct": 16,
+            "w_pct": 44,
+            "h_pct": 22,
+            "label": "Orientation & Exact-Cent Summary"
+          },
+          "interactive": false
+        },
+        {
+          "step_number": 2,
+          "title": "Wealth Engine & Concentric Asset Rings",
+          "sub_tab": "Wealth Engine & Downward Risk Dial",
+          "target_control": "#tabBtnEngine",
+          "narration": "Switch to Wealth Engine to inspect the Concentric Asset Rings—visually separating your 40% untouched cash cushion from active Quarter-Kelly working capital capped at $25,000.",
+          "audio_track_id": "ch2_b3",
+          "spotlight": {
+            "x_pct": 51,
+            "y_pct": 16,
+            "w_pct": 44,
+            "h_pct": 30,
+            "label": "Concentric Asset Engine Rings"
+          },
+          "interactive": false
+        },
+        {
+          "step_number": 3,
+          "title": "Downward-Only Safety Dial (Instant Brake Pedal)",
+          "sub_tab": "Wealth Engine & Downward Risk Dial",
+          "target_control": "#riskSlider",
+          "narration": "You hold complete downward authority over your safety dial. Lowering your risk cap takes effect immediately, while raising it back upward requires F2-H Head of Household review to prevent rushed decisions.",
+          "audio_track_id": "ch2_b1",
+          "spotlight": {
+            "x_pct": 3,
+            "y_pct": 12,
+            "w_pct": 31,
+            "h_pct": 21,
+            "label": "Downward-Only Risk Dial"
+          },
+          "interactive": true,
+          "prompt": "Your Turn — Click the Highlighted Control: Lower the Downward Risk Dial to a conservative 1.25% cap.",
+          "action_label": "Lower Risk Dial to 1.25%",
+          "before_state": {
+            "badge": "Risk Ceiling: 2.00% Active",
+            "detail": "Quarter-Kelly envelope active with 40% Dry-Powder Floor enforced."
+          },
+          "after_state": {
+            "badge": "Risk Ceiling Lowered to 1.25% ✓",
+            "detail": "Downward adjustment applied immediately; upward restoration locked pending F2-H co-sign."
+          }
+        },
+        {
+          "step_number": 4,
+          "title": "Directive R-15 Three-Tier Distribution Gateway",
+          "sub_tab": "Distribution Gateway",
+          "target_control": "#distributionBtn",
+          "narration": "Request withdrawals cleanly through three lanes: Green clears immediately, Yellow shows a compounding reflection card, and Red activates a 24-hour scam shield plus dual F2-H co-signers.",
+          "audio_track_id": "ch5_b1",
+          "spotlight": {
+            "x_pct": 35,
+            "y_pct": 12,
+            "w_pct": 30,
+            "h_pct": 21,
+            "label": "Three-Tier Distribution Gateway"
+          },
+          "interactive": true,
+          "prompt": "Your Turn — Click the Highlighted Control: Preview a Yellow-Tier ($250.00) Distribution Impact Card.",
+          "action_label": "Preview Yellow-Tier Impact Card",
+          "before_state": {
+            "badge": "Distribution Lane: Ready",
+            "detail": "Select Green, Yellow, or Red amount to preview exact-cent tier routing."
+          },
+          "after_state": {
+            "badge": "Yellow-Tier Impact Card Displayed ✓",
+            "detail": "Shows exact-cent 3-year compounding tradeoff before human confirmation; zero unilateral transfer."
+          }
+        },
+        {
+          "step_number": 5,
+          "title": "Non-Executing Member AI Literacy Tutor",
+          "sub_tab": "Orientation",
+          "target_control": "#tutorInput",
+          "narration": "Ask any plain-English policy question at the bottom of your vault. The Local-First AI Tutor answers from local manuals with zero outbound calls and never executes trades or transfers (unilateral_execution = False).",
+          "spotlight": {
+            "x_pct": 3,
+            "y_pct": 36,
+            "w_pct": 62,
+            "h_pct": 26,
+            "label": "Local-First Member AI Tutor"
+          },
+          "interactive": false
+        }
+      ]
+    },
+    {
+      "walkthrough_id": "wt-member-shadow-hunch",
+      "title": "Personal Account Vault: Shadow Paper Hunch Studio",
+      "portal_route": "/member",
+      "portal_name": "Personal Account Vault",
+      "sub_tabs": [
+        "Shadow Paper Hunch Studio"
+      ],
+      "role_family": "CLASS_M",
+      "role_classes": [
+        "CLASS_M",
+        "F1",
+        "F2-H",
+        "F3",
+        "CHIEF_ADMIN"
+      ],
+      "duration_label": "3 min · 3 steps",
+      "summary": "Practice testing public-data hypotheses in zero-risk Shadow Paper mode with 3-Point Validation Audits, Hit-Rate tracking, and prohibited-category guardrails.",
+      "stage_image": "/static/media/playbooks/screenshots/member_shadow_hunch.png",
+      "stage_alt": "Shadow Paper Hunch Studio on /member showing 3-point validation audit and shadow practice bid log",
+      "audio_track_id": "dd_shadow_hunch",
+      "related_playbook_ids": [
+        "pb-m-routine-shadow-hunch-studio"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "title": "Write a Verifiable Public-Data Hunch",
+          "sub_tab": "Shadow Paper Hunch Studio",
+          "target_control": "#hunchInput",
+          "narration": "Enter a grounded hypothesis tied to one of six regulated verticals—Weather (NOAA), Macro CPI (BLS), Energy (EIA), U.S. Treasuries, Equity Indices, or G10 FX. Sports, casino, and prohibited categories are rejected fail-closed.",
+          "audio_track_id": "dd_shadow_hunch",
+          "spotlight": {
+            "x_pct": 6,
+            "y_pct": 18,
+            "w_pct": 88,
+            "h_pct": 26,
+            "label": "Grounded Hunch Composer"
+          },
+          "interactive": false
+        },
+        {
+          "step_number": 2,
+          "title": "Run the 3-Point Validation Audit",
+          "sub_tab": "Shadow Paper Hunch Studio",
+          "target_control": "#validateHunchBtn",
+          "narration": "Click Run 3-Point Validation Audit to check (1) objective public data corroboration, (2) regulated contract oracle mapping, and (3) exact-cent edge after fees.",
+          "spotlight": {
+            "x_pct": 6,
+            "y_pct": 46,
+            "w_pct": 44,
+            "h_pct": 22,
+            "label": "3-Point Validation Audit"
+          },
+          "interactive": true,
+          "prompt": "Your Turn — Click the Highlighted Control: Run the 3-Point Validation Audit on the NOAA temperature hunch.",
+          "action_label": "Run 3-Point Validation Audit",
+          "before_state": {
+            "badge": "Draft Hunch: Unvalidated",
+            "detail": "NOAA heat-wave forecast vs. 42¢ regulated contract awaiting fee-adjusted check."
+          },
+          "after_state": {
+            "badge": "VALIDATED_SHADOW_READY ✓",
+            "detail": "All 3 points passed; ready for zero-risk SHADOW_PAPER practice logging (0 real dollars touched)."
+          }
+        },
+        {
+          "step_number": 3,
+          "title": "Log Zero-Risk Shadow Paper Bids & Hit-Rate",
+          "sub_tab": "Shadow Paper Hunch Studio",
+          "target_control": "#logShadowBidBtn",
+          "narration": "Stage virtual practice bids to build an auditable Shadow Hit-Rate track record. Live SCMA clearance always remains gated behind Stewardship L1 certification, F2-H review, and F3/Chief Admin sign-off.",
+          "spotlight": {
+            "x_pct": 52,
+            "y_pct": 46,
+            "w_pct": 42,
+            "h_pct": 38,
+            "label": "Shadow Hit-Rate & Practice Log"
+          },
+          "interactive": false
+        }
+      ]
+    },
+    {
+      "walkthrough_id": "wt-community-hearth",
+      "title": "Family Hearth: News, Pay-it-Forward Charter, Video Rooms & Academy",
+      "portal_route": "/community",
+      "portal_name": "Family Hearth",
+      "sub_tabs": [
+        "Welcome & Family News",
+        "Pay-it-Forward LCCF Charter",
+        "Sandboxed Video Rooms",
+        "Financial Literacy Academy"
+      ],
+      "role_family": "CLASS_M",
+      "role_classes": [
+        "CLASS_M",
+        "H1",
+        "H2",
+        "HOUSE_GENEALOGIST",
+        "F1",
+        "F2-H",
+        "CHIEF_ADMIN"
+      ],
+      "duration_label": "3 min · 4 steps",
+      "summary": "Explore the zero-financial Family Hearth—including Family News, the Phase II Pay-it-Forward LCCF Charter, sandboxed Jitsi meeting rooms, and the Financial Literacy Academy.",
+      "stage_image": "/static/media/playbooks/screenshots/community_hearth.png",
+      "stage_alt": "Family Hearth portal showing Welcome & Family News, Pay-it-Forward Charter, Video Rooms, and Financial Literacy Academy tabs",
+      "audio_track_id": "dd_ai_tutor",
+      "related_playbook_ids": [
+        "pb-m-routine-community-hearth"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "title": "Welcome & Family News Board",
+          "sub_tab": "Welcome & Family News",
+          "target_control": "#tabWelcomeNews",
+          "narration": "Family Hearth is structurally isolated from financial ledgers. Use Welcome & Family News to read reunion notices, milestones, and lineage announcements.",
+          "spotlight": {
+            "x_pct": 5,
+            "y_pct": 18,
+            "w_pct": 44,
+            "h_pct": 30,
+            "label": "Welcome & Family News"
+          },
+          "interactive": false
+        },
+        {
+          "step_number": 2,
+          "title": "Pay-it-Forward (LCCF / FSAP) Phase II Charter",
+          "sub_tab": "Pay-it-Forward LCCF Charter",
+          "target_control": "#tabPayItForward",
+          "narration": "Study how the Phase II Pay-it-Forward pool will operate inside separate IFAS accounting to help relatives replace high-interest debt with low-interest family advances—without touching anyone's personal trading balance.",
+          "audio_track_id": "dd_phase_fsap",
+          "spotlight": {
+            "x_pct": 51,
+            "y_pct": 18,
+            "w_pct": 44,
+            "h_pct": 30,
+            "label": "Pay-it-Forward LCCF Charter"
+          },
+          "interactive": false
+        },
+        {
+          "step_number": 3,
+          "title": "Sandboxed Family Video Rooms",
+          "sub_tab": "Sandboxed Video Rooms",
+          "target_control": "#tabVideoRooms",
+          "narration": "Gather for Sunday Kitchen Table calls or House councils inside sandboxed room presets that keep family conversations separate from vault operations.",
+          "spotlight": {
+            "x_pct": 5,
+            "y_pct": 52,
+            "w_pct": 44,
+            "h_pct": 34,
+            "label": "Sandboxed Video Rooms"
+          },
+          "interactive": false
+        },
+        {
+          "step_number": 4,
+          "title": "Financial Literacy Academy & Dual-Lane Ask-Tutor",
+          "sub_tab": "Financial Literacy Academy",
+          "target_control": "#askCommunityTutorBtn",
+          "narration": "Ask policy questions in Lane 1 (verified local manuals, zero internet calls) or explore public economic concepts in Lane 2. Clicking Clear resets the log client-side with zero network traffic.",
+          "audio_track_id": "dd_ai_tutor",
+          "spotlight": {
+            "x_pct": 51,
+            "y_pct": 52,
+            "w_pct": 44,
+            "h_pct": 34,
+            "label": "Financial Literacy Academy & Clear Control"
+          },
+          "interactive": true,
+          "prompt": "Your Turn — Click the Highlighted Control: Test the Local-First Ask-Tutor on High-Water Mark.",
+          "action_label": "Ask Local-First Tutor",
+          "before_state": {
+            "badge": "Academy Tutor Ready",
+            "detail": "Lane 1 Local Canon + Lane 2 Public Education with unilateral_execution = False."
+          },
+          "after_state": {
+            "badge": "Answered Locally (0 Outbound Calls) ✓",
+            "detail": "Returned ADR-012 High-Water Mark explanation, visual playbook card, and walkthrough link."
+          }
+        }
+      ]
+    },
+    {
+      "walkthrough_id": "wt-heritage-hall",
+      "title": "Hall of Arms: 12 Founding Houses, Allied Surnames & Genealogist Desk",
+      "portal_route": "/community/heritage",
+      "portal_name": "Hall of Arms",
+      "sub_tabs": [
+        "12 Founding Houses",
+        "28+ Allied Surnames",
+        "House Genealogist Desk"
+      ],
+      "role_family": "CLASS_H",
+      "role_classes": [
+        "CLASS_M",
+        "H1",
+        "H2",
+        "HOUSE_GENEALOGIST",
+        "CHIEF_ADMIN"
+      ],
+      "duration_label": "3 min · 4 steps",
+      "summary": "Explore the two-scale Carmichael and McCormick coats of arms, 11 Scottish bordure-differenced McCormick Houses, 28+ allied surnames, and the scoped Genealogist Desk.",
+      "stage_image": "/static/media/playbooks/screenshots/heritage_hall_of_arms.png",
+      "stage_alt": "Hall of Arms showing Carmichael and McCormick full coats of arms, 12 House gallery cards, and Genealogist Desk",
+      "related_playbook_ids": [
+        "pb-h-routine-heritage-genealogist-curation"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "title": "Full Heraldic Achievements & Official Mottos",
+          "sub_tab": "12 Founding Houses",
+          "target_control": "#foundingAchievementsShowcase",
+          "narration": "Inspect the full Carmichael (IEHOVA SEMPER VIGILANS) and McCormick heraldic achievements rendered cleanly without external CDNs, honoring family heritage and service.",
+          "spotlight": {
+            "x_pct": 6,
+            "y_pct": 16,
+            "w_pct": 88,
+            "h_pct": 28,
+            "label": "Founding Achievements Showcase"
+          },
+          "interactive": false
+        },
+        {
+          "step_number": 2,
+          "title": "12 Founding Houses & Bordure Differencing",
+          "sub_tab": "12 Founding Houses",
+          "target_control": "#housesGalleryGrid",
+          "narration": "Browse House 01 (Carmichael, eldest McCormick daughter) alongside 11 Scottish bordure-differenced McCormick Houses. Selecting any House card opens its dedicated history and chronicle.",
+          "spotlight": {
+            "x_pct": 6,
+            "y_pct": 46,
+            "w_pct": 88,
+            "h_pct": 26,
+            "label": "12 Founding Houses Gallery"
+          },
+          "interactive": false
+        },
+        {
+          "step_number": 3,
+          "title": "28+ Allied Surnames Registry",
+          "sub_tab": "28+ Allied Surnames",
+          "target_control": "#alliedSurnamesGrid",
+          "narration": "Search all 28+ allied family surnames connected across the twelve Houses to trace marriages, branch ties, and historical biographies.",
+          "spotlight": {
+            "x_pct": 6,
+            "y_pct": 74,
+            "w_pct": 43,
+            "h_pct": 20,
+            "label": "28+ Allied Surnames Directory"
+          },
+          "interactive": false
+        },
+        {
+          "step_number": 4,
+          "title": "Scoped House Genealogist Curation Desk",
+          "sub_tab": "House Genealogist Desk",
+          "target_control": "#genealogistDeskSection",
+          "narration": "Authorized House Genealogists curate chronicles strictly for their assigned House—server-side checks reject cross-house edits with HTTP 403 while preserving zero financial exposure.",
+          "spotlight": {
+            "x_pct": 51,
+            "y_pct": 74,
+            "w_pct": 43,
+            "h_pct": 20,
+            "label": "House Genealogist Desk"
+          },
+          "interactive": true,
+          "prompt": "Your Turn — Click the Highlighted Control: Preview a scoped House 01 chronicle entry.",
+          "action_label": "Preview House 01 Chronicle Edit",
+          "before_state": {
+            "badge": "Genealogist Scope: House 01 Verified",
+            "detail": "Ready to stage historical biography with zero financial imports."
+          },
+          "after_state": {
+            "badge": "House 01 Chronicle Staged ✓",
+            "detail": "Scoped to House 01 only; cross-house edits remain server-blocked (HTTP 403)."
+          }
+        }
+      ]
+    },
+    {
+      "walkthrough_id": "wt-heritage-tree-studio",
+      "title": "Interactive Family Tree Studio: Spin-Offs, Botanical/Table Views & Relationships",
+      "portal_route": "/community/heritage/tree",
+      "portal_name": "Interactive Family Tree Studio",
+      "sub_tabs": [
+        "Full-Screen Studio",
+        "Branch Spin-Offs",
+        "Botanical & Structured Table Views",
+        "Generation Labels & Relationship Finder"
+      ],
+      "role_family": "CLASS_H",
+      "role_classes": [
+        "CLASS_M",
+        "H1",
+        "H2",
+        "HOUSE_GENEALOGIST",
+        "CHIEF_ADMIN"
+      ],
+      "duration_label": "4 min · 5 steps",
+      "summary": "Master the 919-person zero-CDN Family Tree Studio: open Full-Screen mode, spin off isolated family branches, switch between Botanical and Table views, and compute exact kinship.",
+      "stage_image": "/static/media/playbooks/diagrams/family_tree_relationship_calculator.svg",
+      "stage_alt": "Diagram of the Interactive Family Tree Studio, Branch Spin-Offs, Botanical and Table views, and Relationship Finder",
+      "related_playbook_ids": [
+        "pb-h-routine-family-tree-relationship-finder"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "title": "Launch Full-Screen Retractable Tree Studio",
+          "sub_tab": "Full-Screen Studio",
+          "target_control": "#openTreeStudioBtn",
+          "narration": "Open Full-Screen Studio to view all 919 reconciled family members across an unobstructed canvas with 50%–200% zoom, Fit to Screen, drag-pan, and clean Escape closure.",
+          "spotlight": {
+            "x_pct": 6,
+            "y_pct": 10,
+            "w_pct": 42,
+            "h_pct": 22,
+            "label": "Full-Screen Studio Launcher"
+          },
+          "interactive": false
+        },
+        {
+          "step_number": 2,
+          "title": "1-Click Branch Spin-Offs & Lineage Breadcrumbs",
+          "sub_tab": "Branch Spin-Offs",
+          "target_control": "#drawerSpinOffBranchBtn",
+          "narration": "Select any House or ancestor and click Spin Off Branch to isolate just that descendant line with a clickable Lineage Breadcrumb Trail and server-enforced Living-Member Privacy Guard.",
+          "spotlight": {
+            "x_pct": 52,
+            "y_pct": 10,
+            "w_pct": 42,
+            "h_pct": 28,
+            "label": "Spin Off Branch Control"
+          },
+          "interactive": true,
+          "prompt": "Your Turn — Click the Highlighted Control: Click Spin Off Branch to isolate a House sub-tree.",
+          "action_label": "Spin Off Branch",
+          "before_state": {
+            "badge": "Root View: Full 919-Person Lineage",
+            "detail": "All 12 Carmichael–McCormick Founding Houses displayed."
+          },
+          "after_state": {
+            "badge": "Branch Isolated: House 01 Sub-Tree ✓",
+            "detail": "Clickable Lineage Breadcrumb Trail active; Living-Member Privacy Guard enforced."
+          }
+        },
+        {
+          "step_number": 3,
+          "title": "Botanical Lineage Tree & Structured Family Table",
+          "sub_tab": "Botanical & Structured Table Views",
+          "target_control": "#viewModeBotanicalBtn",
+          "narration": "Switch instantly between the organic cubic-Bezier Botanical Tree, the Classic Diagram, Easy-Read Directory, and the sortable 7-column Structured Family Table that scales cleanly with A | A+ | A++.",
+          "spotlight": {
+            "x_pct": 6,
+            "y_pct": 42,
+            "w_pct": 44,
+            "h_pct": 28,
+            "label": "Botanical & Structured Table Modes"
+          },
+          "interactive": false
+        },
+        {
+          "step_number": 4,
+          "title": "Plain-English Generation Labels & Relationship Finder",
+          "sub_tab": "Generation Labels & Relationship Finder",
+          "target_control": "#calcRelationshipBtn",
+          "narration": "Pick any two relatives to compute their exact kinship (such as 2nd Cousin Once Removed) through their Lowest Common Ancestor, complete with plain-English Generation-from-Founders labels.",
+          "spotlight": {
+            "x_pct": 52,
+            "y_pct": 42,
+            "w_pct": 42,
+            "h_pct": 28,
+            "label": "Relationship Finder & Generation Labels"
+          },
+          "interactive": true,
+          "prompt": "Your Turn — Click the Highlighted Control: Compute exact kinship between two cousins.",
+          "action_label": "Find Relationship",
+          "before_state": {
+            "badge": "Relationship Finder Ready",
+            "detail": "Select Relative A and Relative B to trace their shared founder."
+          },
+          "after_state": {
+            "badge": "Result: 2nd Cousins · Gen 4 from Founders ✓",
+            "detail": "Traced via Lowest Common Ancestor with zero financial data exposed."
+          }
+        },
+        {
+          "step_number": 5,
+          "title": "High-Contrast Print-to-PDF Export",
+          "sub_tab": "Full-Screen Studio",
+          "target_control": "#printTreeBtn",
+          "narration": "Use Print / Save PDF to generate a crisp, high-contrast family reunion sheet complete with branch title and privacy notice.",
+          "spotlight": {
+            "x_pct": 6,
+            "y_pct": 74,
+            "w_pct": 88,
+            "h_pct": 18,
+            "label": "Print / Save PDF Reunion Sheet"
+          },
+          "interactive": false
+        }
+      ]
+    },
+    {
+      "walkthrough_id": "wt-companion-university",
+      "title": "PDEUE University: Campus Simulator, Voice Switcher, Colleges & Walkthrough Theater",
+      "portal_route": "/companion",
+      "portal_name": "PDEUE University",
+      "sub_tabs": [
+        "Campus Simulator (6 Chapters)",
+        "Degree Colleges (Syllabi & Manuals)",
+        "Deep-Dive Lesson Library & Walkthrough Theater"
+      ],
+      "role_family": "CLASS_M",
+      "role_classes": [
+        "CLASS_M",
+        "H1",
+        "H2",
+        "HOUSE_GENEALOGIST",
+        "F1",
+        "F2-H",
+        "F2-A",
+        "F3",
+        "T1",
+        "T2",
+        "T2-HOUSEHOLD",
+        "T3",
+        "CHIEF_ADMIN",
+        "CHIEF_ADMIN_DEPUTY"
+      ],
+      "duration_label": "3 min · 4 steps",
+      "summary": "Learn how to switch between Maya and Marcus studio voices in one click, collapse Chapter 0 for full width, study the 5 canonical manuals, and launch portal walkthroughs.",
+      "stage_image": "/static/media/playbooks/screenshots/companion_university.png",
+      "stage_alt": "PDEUE University campus interface showing Maya and Marcus voice selector, streamlined chapter controls, and interactive simulator",
+      "audio_track_id": "ch1_b1",
+      "related_playbook_ids": [
+        "pb-m-routine-university-certification"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "title": "One-Click Guide Voice Switcher (Maya | Marcus)",
+          "sub_tab": "Campus Simulator (6 Chapters)",
+          "target_control": "#campusVoiceSwitcher",
+          "narration": "Right inside the top Campus header, toggle between Maya and Marcus in a single click. Both studio voices use 100% local offline audio and WebVTT captions with zero runtime TTS calls.",
+          "audio_track_id": "ch0_orientation",
+          "spotlight": {
+            "x_pct": 58,
+            "y_pct": 6,
+            "w_pct": 38,
+            "h_pct": 12,
+            "label": "Guide Voice: Maya | Marcus"
+          },
+          "interactive": true,
+          "prompt": "Your Turn — Click the Highlighted Control: Switch the active studio guide voice between Maya and Marcus.",
+          "action_label": "Toggle Guide Voice (Maya / Marcus)",
+          "before_state": {
+            "badge": "Active Guide Voice: Maya",
+            "detail": "Local offline studio narration & synced WebVTT ready."
+          },
+          "after_state": {
+            "badge": "Voice Synced Across Simulator & Theater ✓",
+            "detail": "Studio voice preference updated immediately with zero external API calls."
+          }
+        },
+        {
+          "step_number": 2,
+          "title": "Streamlined 2-Row Controls & Collapsible Chapter 0",
+          "sub_tab": "Campus Simulator (6 Chapters)",
+          "target_control": "#toggleOrientationBtn",
+          "narration": "Collapse Chapter 0 whenever you want full uncrowded width for the interactive simulators. Row A navigates Chapters 1–6 and Guided/Explore modes, while Row B controls playback speed and pacing.",
+          "spotlight": {
+            "x_pct": 5,
+            "y_pct": 22,
+            "w_pct": 88,
+            "h_pct": 24,
+            "label": "2-Row Toolbar & Collapsible Chapter 0"
+          },
+          "interactive": false
+        },
+        {
+          "step_number": 3,
+          "title": "Degree Colleges & 5 Canonical Manuals",
+          "sub_tab": "Degree Colleges (Syllabi & Manuals)",
+          "target_control": "#tabCollegesBtn",
+          "narration": "Open Degree Colleges to load and print any of the five canonical manuals—Member Quickstart, Class F, Class T, Class H & Genealogist, and the Chief Administrator Runbook.",
+          "spotlight": {
+            "x_pct": 24,
+            "y_pct": 48,
+            "w_pct": 48,
+            "h_pct": 22,
+            "label": "Degree Colleges & Manual Reader"
+          },
+          "interactive": false
+        },
+        {
+          "step_number": 4,
+          "title": "Chapter 6 Stewardship L1 Certification & Walkthrough Theater",
+          "sub_tab": "Deep-Dive Lesson Library & Walkthrough Theater",
+          "target_control": "#tabLibraryBtn",
+          "narration": "Finish the 3-question self-check in Chapter 6 to earn your Stewardship L1 badge, and revisit this Full-Screen Walkthrough Theater anytime to rehearse any portal.",
+          "audio_track_id": "ch6_b3",
+          "spotlight": {
+            "x_pct": 5,
+            "y_pct": 72,
+            "w_pct": 88,
+            "h_pct": 22,
+            "label": "Certification Gate & Walkthrough Theater"
+          },
+          "interactive": false
+        }
+      ]
+    },
+    {
+      "walkthrough_id": "wt-advisor-class-f",
+      "title": "Class F Advisory Desk: F1 Mentor, F2-H Co-Signs, F2-A Auditor & F3 CRO Halt",
+      "portal_route": "/advisor",
+      "portal_name": "Class F Advisory Desk",
+      "sub_tabs": [
+        "F1 Mentor Desk",
+        "F2-H Household & Admission Co-Signs",
+        "F2-A Lineage Auditor",
+        "F3 CRO Emergency Halt"
+      ],
+      "role_family": "CLASS_F",
+      "role_classes": [
+        "F1",
+        "F2-H",
+        "F2-A",
+        "F3",
+        "CHIEF_ADMIN"
+      ],
+      "duration_label": "4 min · 5 steps",
+      "summary": "Walk through all four Class F fiduciary sub-tiers: F1 mentoring, F2-H household approvals & two-party admission co-signs, F2-A multi-branch audits, and F3 CRO halt authority.",
+      "stage_image": "/static/media/playbooks/screenshots/advisor_f2h_f3_desk.png",
+      "stage_alt": "Class F Advisory Desk showing F1, F2-H, F2-A, and F3 fiduciary controls and scoped custodial lookup",
+      "related_playbook_ids": [
+        "pb-f-routine-f2h-household-cosign",
+        "pb-f-outlier-f3-cro-halt-and-override"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "title": "F1 Peer Mentor Desk (Read-Only Guidance)",
+          "sub_tab": "F1 Mentor Desk",
+          "target_control": "#scopedLookupInput",
+          "narration": "F1 Peer Mentors see only their assigned mentees through server-scoped lookup—strictly educational coaching with zero ability to alter risk caps or execute distributions.",
+          "spotlight": {
+            "x_pct": 5,
+            "y_pct": 16,
+            "w_pct": 44,
+            "h_pct": 24,
+            "label": "F1 Scoped Mentee Lookup"
+          },
+          "interactive": false
+        },
+        {
+          "step_number": 2,
+          "title": "F2-H Household Risk & Admission Co-Signs",
+          "sub_tab": "F2-H Household & Admission Co-Signs",
+          "target_control": "#f2hCosignQueue",
+          "narration": "Heads of Household (F2-H) review upward risk-cap requests, Red-Tier withdrawals, custodial minor locks, and same-House member admission co-signs when TWO_PARTY_COSIGN mode is enabled.",
+          "spotlight": {
+            "x_pct": 51,
+            "y_pct": 16,
+            "w_pct": 44,
+            "h_pct": 30,
+            "label": "F2-H Co-Sign & Admission Queue"
+          },
+          "interactive": true,
+          "prompt": "Your Turn — Click the Highlighted Control: Co-sign a same-House F2-H onboarding admission dossier.",
+          "action_label": "Record F2-H Admission Co-Sign",
+          "before_state": {
+            "badge": "Admission Queue: Pending F2-H Co-Sign",
+            "detail": "TWO_PARTY_COSIGN active — awaiting same-House Head of Household attestation."
+          },
+          "after_state": {
+            "badge": "F2-H Co-Sign Recorded ✓",
+            "detail": "Dossier cleared for Chief Admin final ratification; zero unilateral cash movement."
+          }
+        },
+        {
+          "step_number": 3,
+          "title": "F2-A Lineage Auditor Desk",
+          "sub_tab": "F2-A Lineage Auditor",
+          "target_control": "#f2aAuditPanel",
+          "narration": "F2-A Lineage Auditors inspect multi-branch risk metrics, High-Water Mark reconciliation, and exact-cent waterfall statements in strict read-only mode.",
+          "spotlight": {
+            "x_pct": 5,
+            "y_pct": 48,
+            "w_pct": 44,
+            "h_pct": 24,
+            "label": "F2-A Multi-Branch Audit View"
+          },
+          "interactive": false
+        },
+        {
+          "step_number": 4,
+          "title": "F3 Chief Risk Officer Emergency Halt",
+          "sub_tab": "F3 CRO Emergency Halt",
+          "target_control": "#croHaltBtn",
+          "narration": "During severe market stress, the F3 CRO can engage an immediate Directive R-04 trading halt to protect family capital. Resuming live execution always requires Chief Administrator authorization.",
+          "spotlight": {
+            "x_pct": 51,
+            "y_pct": 48,
+            "w_pct": 44,
+            "h_pct": 24,
+            "label": "F3 CRO Directive R-04 Halt"
+          },
+          "interactive": true,
+          "prompt": "Your Turn — Click the Highlighted Control: Simulate staging an F3 CRO emergency halt check.",
+          "action_label": "Stage F3 CRO Halt Readiness Check",
+          "before_state": {
+            "badge": "F3 CRO Posture: Paper Observation",
+            "detail": "Gate G1 fail-closed defaults active; halt trigger armed."
+          },
+          "after_state": {
+            "badge": "R-04 Halt Protocol Verified ✓",
+            "detail": "Halt halts new orders immediately; resumption remains locked to Chief Admin."
+          }
+        },
+        {
+          "step_number": 5,
+          "title": "Role-Scoped Class F Fiduciary Copilot",
+          "sub_tab": "F2-A Lineage Auditor",
+          "target_control": "#advisorCopilotInput",
+          "narration": "Query the Class F Copilot for exact-cent What-If modeling and policy citations. Cross-household data is scrubbed automatically and unilateral_execution remains permanently False.",
+          "spotlight": {
+            "x_pct": 5,
+            "y_pct": 74,
+            "w_pct": 90,
+            "h_pct": 20,
+            "label": "Class F Local-First Copilot"
+          },
+          "interactive": false
+        }
+      ]
+    },
+    {
+      "walkthrough_id": "wt-tech-class-t",
+      "title": "Class T Technical Console: T1–T3 Telemetry & Directive R-12 ($****.**) Masking",
+      "portal_route": "/admin/tech",
+      "portal_name": "Class T Technical Console",
+      "sub_tabs": [
+        "T1 Monitor Telemetry",
+        "T2 / T2-Household Diagnostics",
+        "T3 CTO & Directive R-12 ($****.**) Masking"
+      ],
+      "role_family": "CLASS_T",
+      "role_classes": [
+        "T1",
+        "T2",
+        "T2-HOUSEHOLD",
+        "T3",
+        "CHIEF_ADMIN"
+      ],
+      "duration_label": "3 min · 4 steps",
+      "summary": "Inspect daemon heartbeats, WebSocket latency, token buckets, and verify how Directive R-12 keeps family balances masked as $****.** unless an audited Chief Admin override is active.",
+      "stage_image": "/static/media/playbooks/screenshots/admin_tech_t3_desk.png",
+      "stage_alt": "Class T Technical Console showing T1-T3 telemetry panels and Directive R-12 star-masked balances",
+      "related_playbook_ids": [
+        "pb-t-routine-telemetry-r12-masking",
+        "pb-t-outlier-t3-ca-override-recovery"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "title": "T1 Telemetry & Daemon Health Monitors",
+          "sub_tab": "T1 Monitor Telemetry",
+          "target_control": "#techTelemetryGrid",
+          "narration": "T1 Monitors track AutonomousScanWorker heartbeats, SettlementReconciler cycles, WebSocket latency, and API token buckets—without seeing any personal family dollar amounts.",
+          "spotlight": {
+            "x_pct": 5,
+            "y_pct": 16,
+            "w_pct": 90,
+            "h_pct": 26,
+            "label": "Daemon Heartbeats & Latency Telemetry"
+          },
+          "interactive": false
+        },
+        {
+          "step_number": 2,
+          "title": "Directive R-12 Financial Privacy Masking ($****.**)",
+          "sub_tab": "T3 CTO & Directive R-12 ($****.**) Masking",
+          "target_control": "#r12MaskBadge",
+          "narration": "Under Directive R-12, all Class T consoles render dollar figures as $****.** and account identifiers as SCMA-MEM-**** so technical diagnostics never expose private family wealth.",
+          "spotlight": {
+            "x_pct": 5,
+            "y_pct": 44,
+            "w_pct": 44,
+            "h_pct": 26,
+            "label": "Directive R-12 Masking Shield"
+          },
+          "interactive": true,
+          "prompt": "Your Turn — Click the Highlighted Control: Verify Directive R-12 payload redaction on a member lookup.",
+          "action_label": "Run R-12 Redaction Verification",
+          "before_state": {
+            "badge": "Lookup Ready · Directive R-12 Enforced",
+            "detail": "Technical console defaults to strict balance and SCMA ID masking."
+          },
+          "after_state": {
+            "badge": "Verified: Balance $****.** · SCMA-MEM-**** ✓",
+            "detail": "Zero raw dollar amounts or unredacted member identifiers leaked."
+          }
+        },
+        {
+          "step_number": 3,
+          "title": "T2 / T2-Household Scoped Diagnostics",
+          "sub_tab": "T2 / T2-Household Diagnostics",
+          "target_control": "#techLookupInput",
+          "narration": "T2-Household engineers are server-jailed to their assigned X-Household-ID boundary, ensuring technical troubleshooting remains tightly scoped.",
+          "spotlight": {
+            "x_pct": 51,
+            "y_pct": 44,
+            "w_pct": 44,
+            "h_pct": 26,
+            "label": "T2-Household Scoped Lookup"
+          },
+          "interactive": false
+        },
+        {
+          "step_number": 4,
+          "title": "T3 CTO Time-Bounded Chief Admin Override & DevOps Copilot",
+          "sub_tab": "T3 CTO & Directive R-12 ($****.**) Masking",
+          "target_control": "#techCopilotInput",
+          "narration": "Only T3 can request a time-bounded, audited Chief Admin unredaction override during critical reconciliation incidents. The DevOps Copilot refuses unredacted balance queries automatically.",
+          "spotlight": {
+            "x_pct": 5,
+            "y_pct": 72,
+            "w_pct": 90,
+            "h_pct": 22,
+            "label": "T3 Audited Override & DevOps Copilot"
+          },
+          "interactive": false
+        }
+      ]
+    },
+    {
+      "walkthrough_id": "wt-lineage-house",
+      "title": "12-House Lineage Governance: H1/H2 Rollup, Bicameral Voting & Delegated Onboarding",
+      "portal_route": "/lineage/house/{id}",
+      "portal_name": "12-House Lineage Governance",
+      "sub_tabs": [
+        "H1 / H2 House Rollup",
+        "Bicameral CFCP Voting",
+        "House Delegated Onboarding Intake"
+      ],
+      "role_family": "CLASS_H",
+      "role_classes": [
+        "H1",
+        "H2",
+        "HOUSE_GENEALOGIST",
+        "CHIEF_ADMIN"
+      ],
+      "duration_label": "4 min · 5 steps",
+      "summary": "Navigate House-level leadership desks: H1 R-12 masked attendance vs. H2 House rollup, 3-Stage Bicameral CFCP voting, surgical House freezes, and Delegated Onboarding intake.",
+      "stage_image": "/static/media/playbooks/screenshots/lineage_house1_h2_desk.png",
+      "stage_alt": "12-House Lineage Governance desk showing H1/H2 rollup, Bicameral voting panel, and Delegated Onboarding intake",
+      "related_playbook_ids": [
+        "pb-h-routine-h2-house-rollup-and-voting",
+        "pb-h-outlier-h2-surgical-freeze-and-shtf"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "title": "H1 Masked Secretary Roll vs. H2 House Head Rollup",
+          "sub_tab": "H1 / H2 House Rollup",
+          "target_control": "#houseRollupCard",
+          "narration": "H1 House Secretaries view attendance and roster status with Directive R-12 $****.** balance masking, while H2 House Heads review their assigned House's exact-cent sub-ledger rollup.",
+          "spotlight": {
+            "x_pct": 5,
+            "y_pct": 16,
+            "w_pct": 90,
+            "h_pct": 24,
+            "label": "H1 Masked / H2 Sovereign House Rollup"
+          },
+          "interactive": false
+        },
+        {
+          "step_number": 2,
+          "title": "3-Stage Governance & Bicameral CFCP Voting",
+          "sub_tab": "Bicameral CFCP Voting",
+          "target_control": "#bicameralVotingPanel",
+          "narration": "In Stage 1 (EXECUTIVE_COMMAND), voting buttons stay dormant fail-closed. In Stages 2 and 3, H2 votes on eligible CFCP grant petitions while Immutable Core invariants remain permanently protected.",
+          "audio_track_id": "ch6_b2",
+          "spotlight": {
+            "x_pct": 5,
+            "y_pct": 42,
+            "w_pct": 44,
+            "h_pct": 28,
+            "label": "Bicameral CFCP Voting Chamber"
+          },
+          "interactive": true,
+          "prompt": "Your Turn — Click the Highlighted Control: Inspect Stage 1 fail-closed guard vs. Stage 2 advisory petition.",
+          "action_label": "Inspect Governance Posture Guard",
+          "before_state": {
+            "badge": "Stage 1 · EXECUTIVE_COMMAND (Voting Dormant)",
+            "detail": "Voting mutations rejected fail-closed with HTTP 403 until Chief Admin advances stage."
+          },
+          "after_state": {
+            "badge": "Constitutional Guardrail Verified ✓",
+            "detail": "87/10/3, ADR-012 HWM, Rule A14, and ADR-011 remain immutable in every governance stage."
+          }
+        },
+        {
+          "step_number": 3,
+          "title": "House Delegated Onboarding Intake (H2 & Genealogist)",
+          "sub_tab": "House Delegated Onboarding Intake",
+          "target_control": "#houseDelegatedIntakeDrawer",
+          "narration": "When Delegated Onboarding is enabled, H2 House Heads and House Genealogists stage candidate welcome dossiers right here—passing them cleanly to F2-H co-sign and Chief Admin ratification.",
+          "spotlight": {
+            "x_pct": 51,
+            "y_pct": 42,
+            "w_pct": 44,
+            "h_pct": 28,
+            "label": "House Delegated Onboarding Intake"
+          },
+          "interactive": true,
+          "prompt": "Your Turn — Click the Highlighted Control: Stage a House Delegated Onboarding intake dossier.",
+          "action_label": "Stage Candidate Welcome Dossier",
+          "before_state": {
+            "badge": "Delegated Intake Drawer Ready",
+            "detail": "Collects candidate name, email, and lineage branch (zero bank credentials)."
+          },
+          "after_state": {
+            "badge": "Dossier Queued (PENDING_RATIFICATION) ✓",
+            "detail": "Routed to Genealogical Admissions Board for ratification and signed IFAS outbox event."
+          }
+        },
+        {
+          "step_number": 4,
+          "title": "H2 Surgical Single-House Freeze",
+          "sub_tab": "H1 / H2 House Rollup",
+          "target_control": "#houseSurgicalFreezeBtn",
+          "narration": "If an urgent issue arises inside your House, H2 can pause that House cleanly without disrupting the other eleven Houses or touching Founder quarantine immunity.",
+          "spotlight": {
+            "x_pct": 5,
+            "y_pct": 72,
+            "w_pct": 44,
+            "h_pct": 20,
+            "label": "Surgical Single-House Freeze"
+          },
+          "interactive": false
+        },
+        {
+          "step_number": 5,
+          "title": "Class H / House Genealogist Local-First Tutor",
+          "sub_tab": "H1 / H2 House Rollup",
+          "target_control": "#lineageTutorInput",
+          "narration": "Consult the Class H Instructional Aid for step-by-step lineage procedures, R-12 masking rules, and heritage curation playbooks with zero external LLM calls.",
+          "spotlight": {
+            "x_pct": 51,
+            "y_pct": 72,
+            "w_pct": 44,
+            "h_pct": 20,
+            "label": "Class H Instructional Aid"
+          },
+          "interactive": false
+        }
+      ]
+    },
+    {
+      "walkthrough_id": "wt-dashboard-tab1-telemetry",
+      "title": "Chief Admin Cockpit — Tab 1: Aggregate Telemetry & Supervisory Audit Lens",
+      "portal_route": "/dashboard",
+      "portal_name": "Chief Administrator Cockpit",
+      "sub_tabs": [
+        "Tab 1: Aggregate Telemetry"
+      ],
+      "role_family": "CHIEF_ADMIN",
+      "role_classes": [
+        "CHIEF_ADMIN",
+        "CHIEF_ADMIN_DEPUTY"
+      ],
+      "duration_label": "3 min · 3 steps",
+      "summary": "Review platform-wide exact-cent equity telemetry, Fail-Closed Gate G1 posture, Supervisory Audit Lens inspection, and Shadow Deputy read-only mode on Tab 1.",
+      "stage_image": "/static/media/playbooks/screenshots/dashboard_tab1_executive.png",
+      "stage_alt": "Chief Administrator Cockpit Tab 1 showing Aggregate Telemetry, equity chart, and executive posture cards",
+      "related_playbook_ids": [
+        "pb-ca-routine-tab1-executive-telemetry"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "title": "Aggregate Exact-Cent Equity & Gate G1 Status",
+          "sub_tab": "Tab 1: Aggregate Telemetry",
+          "target_control": "#chart-equity",
+          "narration": "Tab 1 presents total family equity across all twelve Houses, CFCP safety reserves, FAEP upkeep, and Gate G1 paper/observation mode posture—always reconciled to the exact cent.",
+          "spotlight": {
+            "x_pct": 5,
+            "y_pct": 18,
+            "w_pct": 90,
+            "h_pct": 34,
+            "label": "Aggregate Equity & Gate G1 Posture"
+          },
+          "interactive": false
+        },
+        {
+          "step_number": 2,
+          "title": "Supervisory Audit Lens & Deputy Shadow Check",
+          "sub_tab": "Tab 1: Aggregate Telemetry",
+          "target_control": "#supervisoryAuditJumpBar",
+          "narration": "Inspect any subordinate desk (/advisor, /admin/tech, /lineage/house/1) under the amber Supervisory Audit Lens banner without blending Active Hats. Designated deputies shadow Tab 1–4 with HTTP 403 write locks.",
+          "spotlight": {
+            "x_pct": 5,
+            "y_pct": 54,
+            "w_pct": 46,
+            "h_pct": 24,
+            "label": "Supervisory Audit Lens Controls"
+          },
+          "interactive": true,
+          "prompt": "Your Turn — Click the Highlighted Control: Preview Supervisory Audit Lens read-only inspection state.",
+          "action_label": "Preview Supervisory Audit Lens",
+          "before_state": {
+            "badge": "Active Hat: CHIEF_ADMIN",
+            "detail": "Executive cockpit active; subordinate inspection ready."
+          },
+          "after_state": {
+            "badge": "SUPERVISORY AUDIT LENS — READ-ONLY ✓",
+            "detail": "Amber inspection banner active across subordinate views; Active Hats remain strictly isolated."
+          }
+        },
+        {
+          "step_number": 3,
+          "title": "AI Chancellor Coach (5-Pillar Invariant Matrix)",
+          "sub_tab": "Tab 1: Aggregate Telemetry",
+          "target_control": "#copilotInput",
+          "narration": "Use the Local-First AI Chancellor Coach to evaluate policy proposals against all five constitutional invariants before staging any deterministic Action Card.",
+          "spotlight": {
+            "x_pct": 53,
+            "y_pct": 54,
+            "w_pct": 42,
+            "h_pct": 34,
+            "label": "AI Chancellor Coach & Clear Control"
+          },
+          "interactive": false
+        }
+      ]
+    },
+    {
+      "walkthrough_id": "wt-dashboard-tab2-subledgers",
+      "title": "Chief Admin Cockpit — Tab 2: 12-House Sub-Ledgers & Member Onboarding",
+      "portal_route": "/dashboard",
+      "portal_name": "Chief Administrator Cockpit",
+      "sub_tabs": [
+        "Tab 2: 12-House Sub-Ledgers"
+      ],
+      "role_family": "CHIEF_ADMIN",
+      "role_classes": [
+        "CHIEF_ADMIN",
+        "CHIEF_ADMIN_DEPUTY"
+      ],
+      "duration_label": "3 min · 3 steps",
+      "summary": "Inspect all 12 House sub-ledgers, trigger surgical single-SCMA or single-House freezes without stopping the rest of the family, and onboard new relatives.",
+      "stage_image": "/static/media/playbooks/screenshots/dashboard_tab2_pools_onboarding.png",
+      "stage_alt": "Chief Administrator Cockpit Tab 2 showing 12-House sub-ledgers, surgical freeze controls, and member onboarding pipeline",
+      "related_playbook_ids": [
+        "pb-ca-routine-tab2-onboarding-and-subledgers"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "title": "12-House Sub-Ledgers & High-Water Mark Balances",
+          "sub_tab": "Tab 2: 12-House Sub-Ledgers",
+          "target_control": "#houseSubLedgersTable",
+          "narration": "Review each House's ring-fenced SCMAs, active risk caps, and ADR-012 High-Water Marks in isolated scrollable tables.",
+          "spotlight": {
+            "x_pct": 5,
+            "y_pct": 18,
+            "w_pct": 90,
+            "h_pct": 34,
+            "label": "12-House Sub-Ledger Table"
+          },
+          "interactive": false
+        },
+        {
+          "step_number": 2,
+          "title": "Surgical Single-SCMA / Single-House Freeze",
+          "sub_tab": "Tab 2: 12-House Sub-Ledgers",
+          "target_control": "#surgicalFreezeBtn",
+          "narration": "Contain an isolated household anomaly by freezing only the affected SCMA or House—leaving the other eleven Houses operating smoothly while preserving Founder quarantine immunity.",
+          "spotlight": {
+            "x_pct": 5,
+            "y_pct": 54,
+            "w_pct": 44,
+            "h_pct": 30,
+            "label": "Surgical Single-House Freeze"
+          },
+          "interactive": true,
+          "prompt": "Your Turn — Click the Highlighted Control: Apply a surgical single-SCMA freeze test (leaving 11 Houses running).",
+          "action_label": "Test Surgical Single-SCMA Freeze",
+          "before_state": {
+            "badge": "12 of 12 Houses Active",
+            "detail": "Surgical freeze targets one node without engaging global R-04 halt."
+          },
+          "after_state": {
+            "badge": "1 SCMA Frozen · 11 Houses Unaffected ✓",
+            "detail": "Founder root SCMA remains immune (HTTP 403 quarantine shield)."
+          }
+        },
+        {
+          "step_number": 3,
+          "title": "5-Stage Member Onboarding & Invite Token Generator",
+          "sub_tab": "Tab 2: 12-House Sub-Ledgers",
+          "target_control": "#openOnboardModalBtn",
+          "narration": "Launch [+ Onboard Member] to generate a 48-hour /activate invite link, bind an opaque EXT-REF funding reference, and emit a signed ADR-011 IFAS outbox event.",
+          "spotlight": {
+            "x_pct": 51,
+            "y_pct": 54,
+            "w_pct": 44,
+            "h_pct": 30,
+            "label": "Member Onboarding Pipeline"
+          },
+          "interactive": false
+        }
+      ]
+    },
+    {
+      "walkthrough_id": "wt-dashboard-tab3-risk-killswitch",
+      "title": "Chief Admin Cockpit — Tab 3: Risk Velocity Radar & Directive R-04 Kill Switch",
+      "portal_route": "/dashboard",
+      "portal_name": "Chief Administrator Cockpit",
+      "sub_tabs": [
+        "Tab 3: Risk & Kill Switch"
+      ],
+      "role_family": "CHIEF_ADMIN",
+      "role_classes": [
+        "CHIEF_ADMIN",
+        "CHIEF_ADMIN_DEPUTY"
+      ],
+      "duration_label": "3 min · 3 steps",
+      "summary": "Monitor the Velocity Radar, inspect Shadow Hunch clearance queues, and master the platform-wide Directive R-04 Emergency Kill Switch & staged resumption.",
+      "stage_image": "/static/media/playbooks/screenshots/dashboard_tab3_velocity_hunch.png",
+      "stage_alt": "Chief Administrator Cockpit Tab 3 showing Risk Velocity Radar, Shadow Hunch queue, and Directive R-04 Kill Switch",
+      "related_playbook_ids": [
+        "pb-ca-outlier-r04-kill-switch-and-shtf"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "title": "Velocity Radar & Risk Exposure Envelopes",
+          "sub_tab": "Tab 3: Risk & Kill Switch",
+          "target_control": "#velocityRadarPanel",
+          "narration": "Track platform-wide velocity, spread bands, and 40% Dry-Powder reserve ratios across active paper/observation venues.",
+          "spotlight": {
+            "x_pct": 5,
+            "y_pct": 18,
+            "w_pct": 54,
+            "h_pct": 38,
+            "label": "Velocity Radar & Spread Guardrails"
+          },
+          "interactive": false
+        },
+        {
+          "step_number": 2,
+          "title": "Directive R-04 Platform Emergency Kill Switch",
+          "sub_tab": "Tab 3: Risk & Kill Switch",
+          "target_control": "#killSwitchBtn",
+          "narration": "Reserve the Global Directive R-04 Kill Switch strictly for systemic threats. Engaging it immediately broadcasts the TRADING HALTED banner across all portals and blocks new orders fail-closed.",
+          "spotlight": {
+            "x_pct": 61,
+            "y_pct": 18,
+            "w_pct": 34,
+            "h_pct": 38,
+            "label": "Directive R-04 Emergency Kill Switch"
+          },
+          "interactive": true,
+          "prompt": "Your Turn — Click the Highlighted Control: Rehearse engaging the Directive R-04 Kill Switch drill.",
+          "action_label": "Run Directive R-04 Kill Switch Drill",
+          "before_state": {
+            "badge": "Gate G1: HOLD_OBSERVATIONS_ONLY",
+            "detail": "Systemic kill switch armed and ready for emergency halt."
+          },
+          "after_state": {
+            "badge": "TRADING HALTED: DIRECTIVE R-04 ENGAGED ✓",
+            "detail": "Fail-closed halt drill verified; staged resumption restricted strictly to Chief Admin."
+          }
+        },
+        {
+          "step_number": 3,
+          "title": "Shadow Paper Hunch Clearance Drawer",
+          "sub_tab": "Tab 3: Risk & Kill Switch",
+          "target_control": "#adminShadowHunchCard",
+          "narration": "Expand the collapsible Shadow Hunch drawer to review F2-H-cleared member dossiers and record explicit ALLOWED, DENIED, or RESCINDED determinations.",
+          "spotlight": {
+            "x_pct": 5,
+            "y_pct": 60,
+            "w_pct": 90,
+            "h_pct": 28,
+            "label": "Shadow Hunch Clearance Drawer"
+          },
+          "interactive": false
+        }
+      ]
+    },
+    {
+      "walkthrough_id": "wt-dashboard-tab4-governance-sessions",
+      "title": "Chief Admin Cockpit — Tab 4: Governance, Lost-Device Session Revocation & Onboarding Controls",
+      "portal_route": "/dashboard",
+      "portal_name": "Chief Administrator Cockpit",
+      "sub_tabs": [
+        "Tab 4: Governance, Sessions & Onboarding Controls"
+      ],
+      "role_family": "CHIEF_ADMIN",
+      "role_classes": [
+        "CHIEF_ADMIN",
+        "CHIEF_ADMIN_DEPUTY"
+      ],
+      "duration_label": "4 min · 4 steps",
+      "summary": "Manage 3-Stage Governance & SHTF snap-back, toggle Chief Admin Solo vs. Two-Party Co-Sign onboarding, configure Anti-Tribalism Custody, and revoke lost-device sessions in 1 click.",
+      "stage_image": "/static/media/playbooks/screenshots/dashboard_tab4_governance.png",
+      "stage_alt": "Chief Administrator Cockpit Tab 4 showing Governance Mode controls, Active Sessions revocation table, and Onboarding mode switches",
+      "related_playbook_ids": [
+        "pb-ca-outlier-lost-device-session-revocation",
+        "pb-ca-routine-tab4-onboarding-cosign-and-roles"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "title": "3-Stage Governance Mode & 1-Click SHTF Snap-Back",
+          "sub_tab": "Tab 4: Governance, Sessions & Onboarding Controls",
+          "target_control": "#governanceModeControls",
+          "narration": "Control constitutional progression between Stage 1 (EXECUTIVE_COMMAND), Stage 2 (Advisory Petition), and Stage 3 (Bicameral Veto), with an instant 1-click SHTF snap-back during emergencies.",
+          "spotlight": {
+            "x_pct": 5,
+            "y_pct": 16,
+            "w_pct": 44,
+            "h_pct": 30,
+            "label": "3-Stage Governance & SHTF Snap-Back"
+          },
+          "interactive": false
+        },
+        {
+          "step_number": 2,
+          "title": "1-Click Lost-Device Session Revocation",
+          "sub_tab": "Tab 4: Governance, Sessions & Onboarding Controls",
+          "target_control": "#revokeSessionBtn",
+          "narration": "If any family member misplaces a phone or laptop, click Revoke Session right here to invalidate their signed session cookie immediately and log an auditable security event.",
+          "spotlight": {
+            "x_pct": 51,
+            "y_pct": 16,
+            "w_pct": 44,
+            "h_pct": 32,
+            "label": "Active Sessions & Revoke Session"
+          },
+          "interactive": true,
+          "prompt": "Your Turn — Click the Highlighted Control: Click Revoke Session to lock out a misplaced family device.",
+          "action_label": "Revoke Session",
+          "before_state": {
+            "badge": "Active Session: Mobile Device (MEM-04)",
+            "detail": "Signed HttpOnly cookie currently active on reported lost phone."
+          },
+          "after_state": {
+            "badge": "Session Revoked · Lost Device Locked Out ✓",
+            "detail": "Cookie invalidated immediately; member can sign back in on a trusted device via 6-digit code."
+          }
+        },
+        {
+          "step_number": 3,
+          "title": "Admission Mode Toggle (CHIEF_ADMIN_SOLO vs. TWO_PARTY_COSIGN)",
+          "sub_tab": "Tab 4: Governance, Sessions & Onboarding Controls",
+          "target_control": "#admissionModeToggle",
+          "narration": "Choose between CHIEF_ADMIN_SOLO (default rapid onboarding) and TWO_PARTY_COSIGN (requiring same-House F2-H co-sign before Chief Admin final ratification).",
+          "spotlight": {
+            "x_pct": 5,
+            "y_pct": 52,
+            "w_pct": 44,
+            "h_pct": 30,
+            "label": "Onboarding Admission Mode Control"
+          },
+          "interactive": true,
+          "prompt": "Your Turn — Click the Highlighted Control: Toggle Admission Policy to TWO_PARTY_COSIGN preview.",
+          "action_label": "Toggle TWO_PARTY_COSIGN Policy",
+          "before_state": {
+            "badge": "Admission Policy: CHIEF_ADMIN_SOLO",
+            "detail": "Chief Admin can ratify candidate dossiers directly."
+          },
+          "after_state": {
+            "badge": "Admission Policy: TWO_PARTY_COSIGN ✓",
+            "detail": "Same-House F2-H co-sign on /advisor is now required prior to final ratification."
+          }
+        },
+        {
+          "step_number": 4,
+          "title": "Role Provisioning & Anti-Tribalism Custody Registry",
+          "sub_tab": "Tab 4: Governance, Sessions & Onboarding Controls",
+          "target_control": "#roleProvisioningPanel",
+          "narration": "Assign or revoke officer hats atomically with zero orphaned charges, and toggle INTRA_HOUSE vs. CROSS_HOUSE_ANTI_TRIBAL mentorship pairings across all twelve Houses.",
+          "spotlight": {
+            "x_pct": 51,
+            "y_pct": 52,
+            "w_pct": 44,
+            "h_pct": 30,
+            "label": "Role Provisioning & Anti-Tribalism Custody"
+          },
+          "interactive": false
+        }
+      ]
+    }
+  ]
+}
