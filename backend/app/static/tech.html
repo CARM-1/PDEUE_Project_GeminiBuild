@@ -16,7 +16,7 @@ a,.muted{color:var(--text-muted)}
 h1{font-size:clamp(1.38rem,2.4vw,1.76rem);margin:.15rem 0}
 h2{font-size:1.08rem;margin:.15rem 0 .45rem}
 .eyebrow,.label{color:var(--accent-sky);text-transform:uppercase;letter-spacing:.07em;font-weight:700;font-size:.72rem}
-.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:11px;margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(242px,1fr));gap:11px;margin:12px 0}
 .grid .card{margin-top:0;display:flex;flex-direction:column;justify-content:space-between}
 .card{background:var(--bg-card);border:1px solid var(--border-subtle);border-radius:11px;padding:14px 15px;margin-top:12px;box-shadow:0 8px 20px rgba(0,0,0,.26)}
 .value{font-size:1.05rem;font-weight:800;margin:8px 0;font-variant-numeric:tabular-nums}
@@ -32,6 +32,9 @@ button:disabled{opacity:.5;cursor:not-allowed}
 button.active{background:var(--status-green);border-color:#6EE7B7;color:#F8FAFC}
 button.busy{animation:flash .35s 2}
 .header-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.portal-header-row3.has-status-stack{align-items:flex-start;gap:14px 24px;flex-wrap:nowrap}
+.header-controls.portal-status-stack{flex-direction:column;align-items:stretch;justify-content:flex-start;flex:0 0 auto;min-width:240px;max-width:280px;gap:8px}
+.header-controls.portal-status-stack>*{width:100%;text-align:center;justify-content:center;border-radius:10px;line-height:1.25}
 .override-alert{background:#ef4444;color:white;border-color:#fca5a5;border-radius:999px;font-weight:800;box-shadow:0 0 18px #ef444455}
 .override-alert:hover{background:#dc2626}
 .tier-banner{border:1px solid var(--border-subtle);border-left:4px solid var(--accent-sky);background:var(--bg-surface);border-radius:8px;padding:8px 13px;margin:10px 0;color:var(--text-secondary);font-size:.84rem;font-weight:600}
@@ -86,7 +89,7 @@ abbr.pdeue-term:hover::after,abbr.pdeue-term:focus::after,abbr.pdeue-term:focus-
 .custodial-lookup-form input{flex:1;min-width:180px;background:var(--bg-canvas);color:var(--text-primary);border:1px solid var(--border-subtle);border-radius:7px;padding:7px 11px}
 .custodial-lookup-drawer{margin-top:8px;background:var(--bg-canvas);border:1px solid var(--border-subtle);border-radius:8px;padding:10px;display:grid;gap:8px}
 .custodial-lookup-item{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:var(--bg-surface);border:1px solid var(--border-subtle);border-radius:7px;padding:9px 11px;font-size:.82rem}
-@media(max-width:1080px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:900px){.portal-header-row3.has-status-stack{flex-direction:column;align-items:stretch}.header-controls.portal-status-stack{width:100%;min-width:0;max-width:100%}}
 @media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.grid{grid-template-columns:minmax(0,1fr)}.shell{padding:14px}.brand-lockup{gap:8px}.brand-title{font-size:.72rem}.brand-motto{font-size:.66rem}}
 </style></head><body>
@@ -128,13 +131,13 @@ abbr.pdeue-term:hover::after,abbr.pdeue-term:focus::after,abbr.pdeue-term:focus-
       </div>
     </div>
   </nav>
-  <header class="portal-header-row3 hero">
+  <header class="portal-header-row3 hero has-status-stack">
     <div class="portal-title-block">
       <p class="eyebrow" style="margin:0;"><abbr class="pdeue-term" tabindex="0" data-term="directive-r12-masking" data-tooltip="Privacy blinds for technical helpers. Engineers and house secretaries can keep systems healthy without seeing anyone's real dollar balances or account names—those numbers appear hidden as stars.">Directive R-12<span class="pdeue-term-info" aria-hidden="true">ⓘ</span></abbr> protected plane</p>
       <h1>Technical Infrastructure Console</h1>
       <p class="muted" style="margin:0;">Live diagnostics. Financial fields remain masked (<code>$****.**</code> / <code>SCMA-MEM-****</code>) under <abbr class="pdeue-term" tabindex="0" data-term="active-hat-r06" data-tooltip="One role at a time. Even if a family leader holds two jobs—like personal member and platform steward—they must intentionally switch hats so personal money and leadership tools never mix by accident.">Active-Hat / R-06<span class="pdeue-term-info" aria-hidden="true">ⓘ</span></abbr> until an explicit, time-bounded, audited CA grant is active.</p>
     </div>
-    <div class="header-controls portal-action-strip">
+    <div class="header-controls portal-action-strip portal-status-stack">
       <span class="badge" id="active-hat">Active Hat: TECHNICAL_OPERATOR (T3_CTO)</span>
       <span class="badge-zero-fin" id="zero-fin-badge">ZERO FINANCIAL / HOUSE AUTHORITY</span>
       <button class="override-alert" type="button" id="grant">Authenticate CA Override</button>

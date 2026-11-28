@@ -96,26 +96,85 @@
     .plane-badge {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 7px;
-      padding: 5px 12px;
-      border-radius: 999px;
+      padding: 6px 12px;
+      border-radius: 10px;
       background: rgba(5, 150, 105, 0.18);
       border: 1px solid #34D399;
       color: #A7F3D0;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 800;
+      line-height: 1.25;
+      text-align: center;
     }
     .hat-badge {
       display: inline-flex;
       align-items: center;
-      padding: 5px 12px;
-      border-radius: 999px;
+      justify-content: center;
+      padding: 6px 12px;
+      border-radius: 10px;
       background: var(--bg-surface);
       border: 1px solid var(--accent-sky);
       color: #BAE6FD;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 700;
+      line-height: 1.25;
+      text-align: center;
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    .home-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px 28px;
+      flex-wrap: nowrap;
+    }
+    .home-title-block {
+      flex: 1 1 auto;
+      min-width: 0;
+      padding-right: 6px;
+    }
+    .home-title-block h1 {
+      margin: 2px 0 8px;
+      font-size: clamp(1.45rem, 2.5vw, 2.05rem);
+      line-height: 1.18;
+      color: var(--text-primary);
+    }
+    .home-title-block p {
+      margin: 0;
+      color: var(--text-secondary);
+      font-size: 0.96rem;
+      line-height: 1.55;
+      max-width: 780px;
+    }
+    .home-status-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      min-width: 240px;
+      max-width: 280px;
+      gap: 8px;
+      flex: 0 0 auto;
+    }
+    .home-status-stack > * {
+      width: 100%;
+      justify-content: center;
+    }
+    @media (max-width: 900px) {
+      .home-header-row {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+      }
+      .home-title-block {
+        padding-right: 0;
+      }
+      .home-status-stack {
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+      }
     }
     .hero-welcome h1 {
       margin: 4px 0 8px;
@@ -410,12 +469,12 @@
         </div>
       </div>
     </nav>
-    <header class="portal-header-row3">
-      <div class="portal-title-block">
-        <h1 style="margin:2px 0 4px;font-size:clamp(1.45rem,2.8vw,2.15rem);line-height:1.2;">Welcome to the Carmichael / McCormick Family Hub</h1>
-        <p style="margin:0;color:var(--text-secondary);font-size:0.96rem;">Choose one of the four clear doorways below. Adjust text size anytime with <strong>A | A+ | A++</strong>, and every room has a <strong>← Back to Home</strong> button.</p>
+    <header class="portal-header-row3 has-status-stack home-header-row">
+      <div class="portal-title-block home-title-block">
+        <h1>Welcome to the Carmichael / McCormick Family Hub</h1>
+        <p>Choose one of the four clear doorways below. Adjust text size anytime with <strong>A | A+ | A++</strong>, and every room has a <strong>← Back to Home</strong> button.</p>
       </div>
-      <div class="portal-action-strip">
+      <div id="homeStatusStack" class="portal-action-strip portal-status-stack home-status-stack" aria-label="Portal status and family alerts">
         <span id="planeIndicatorBadge" class="plane-badge">🏡 Family Social Space — No Financial Data</span>
         <span id="homeActiveHatBadge" class="hat-badge">__ACTIVE_HAT_LABEL__</span>
         <button id="familyAlertsBtn" type="button" class="alerts-bell-btn" aria-expanded="false" aria-controls="familyAlertsDrawer" onclick="window.PDEUESeniorA11y && window.PDEUESeniorA11y.toggleAlerts()">

@@ -86,7 +86,7 @@ VOICE_PROFILES: Tuple[VoiceProfile, ...] = (
         id="mentor_m_aa",
         label="Studio Mentor: Marcus (African American Male)",
         description="Steady, grounded family mentor cadence",
-        deepgram_default_model="aura-2-orion-en",
+        deepgram_default_model="aura-2-jupiter-en",
         deepseek_default_voice="marcus",
     ),
 )
