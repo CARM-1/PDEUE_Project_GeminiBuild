@@ -456,9 +456,20 @@ a.campus-link.active {
   padding-top: 10px;
 }
 
+.portal-header-row3.has-status-stack {
+  align-items: flex-start;
+  gap: 14px 24px;
+  flex-wrap: nowrap;
+}
+
 .portal-title-block {
   min-width: 0;
   flex: 1 1 320px;
+}
+
+.portal-header-row3.has-status-stack .portal-title-block {
+  flex: 1 1 auto;
+  min-width: 0;
 }
 
 .portal-action-strip {
@@ -467,6 +478,25 @@ a.campus-link.active {
   gap: 8px;
   flex-wrap: wrap;
   justify-content: flex-end;
+}
+
+.portal-action-strip.portal-status-stack {
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  flex: 0 0 auto;
+  min-width: 240px;
+  max-width: 280px;
+  gap: 8px;
+}
+
+.portal-action-strip.portal-status-stack > * {
+  width: 100%;
+  justify-content: center;
+  text-align: center;
+  white-space: normal;
+  line-height: 1.25;
+  margin: 0;
 }
 
 /* Compact overrides for /companion so H1 & Ch 1 remain well above fold on 1440x900 */
@@ -493,10 +523,21 @@ a.campus-link.active {
     margin-left: 0;
   }
   .portal-header-row3 {
-    align-items: flex-start;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .portal-title-block {
+    flex: 0 1 auto;
+    width: 100%;
   }
   .portal-action-strip {
     justify-content: flex-start;
+  }
+  .portal-action-strip.portal-status-stack {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    align-items: stretch;
   }
 }
 
@@ -509,4 +550,5 @@ a.campus-link.active {
     justify-content: flex-start;
   }
 }
+
 

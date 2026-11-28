@@ -863,7 +863,7 @@
     }
     .spinoff-mini-btn:hover { background: rgba(5,150,105,.34); color: #FFFFFF; border-color: #34D399; }
 
-    /* PR #103: Botanical Lineage Tree View */
+    /* PR #105: Illustrated 5-Generation Botanical Family Tree View */
     .botanical-panel { display: none; width: 100%; }
     .botanical-panel.active { display: flex; flex-direction: column; }
     .botanical-legend {
@@ -876,22 +876,77 @@
       background: var(--bg-canvas); border: 1px solid var(--border-subtle);
       font-weight: 700;
     }
+    .botanical-window-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 12px; border-radius: 999px;
+      background: rgba(228, 187, 99, 0.14); border: 1px solid rgba(228, 187, 99, 0.58);
+      color: #F6DE8D; font-weight: 800; font-size: 0.78rem;
+    }
     .tier-dot { width: 10px; height: 10px; border-radius: 999px; display: inline-block; flex-shrink: 0; }
     .botanical-viewport-wrap { position: relative; width: 100%; }
     .botanical-viewport {
       position: relative;
       width: 100%;
       min-height: 680px;
-      height: 72vh;
+      height: 74vh;
       border-radius: 12px;
-      border: 1px solid rgba(52,211,153,.35);
-      background: radial-gradient(circle at 50% 6%, #132C42 0%, #091326 74%);
+      border: 1px solid rgba(228, 187, 99, 0.35);
+      background: radial-gradient(circle at 50% 24%, #14283F 0%, #0B162C 60%, #071020 100%);
       overflow: auto;
       cursor: grab;
       -webkit-overflow-scrolling: touch;
     }
     .botanical-viewport.dragging { cursor: grabbing; user-select: none; }
     .botanical-viewport svg { display: block; margin: 0 auto; }
+    #botanicalIllustrationLayer .botanical-foliage-cloud {
+      fill: rgba(134, 184, 138, 0.09);
+      stroke: rgba(228, 187, 99, 0.28);
+      stroke-width: 1.6;
+    }
+    #botanicalIllustrationLayer .botanical-foliage-inner {
+      fill: rgba(228, 187, 99, 0.055);
+      stroke: rgba(163, 211, 165, 0.16);
+      stroke-width: 1.2;
+    }
+    #botanicalIllustrationLayer .botanical-leaf-sage {
+      fill: rgba(134, 197, 152, 0.28);
+      stroke: rgba(167, 243, 208, 0.42);
+      stroke-width: 1;
+    }
+    #botanicalIllustrationLayer .botanical-leaf-gold {
+      fill: rgba(228, 187, 99, 0.24);
+      stroke: rgba(246, 222, 141, 0.42);
+      stroke-width: 1;
+    }
+    #botanicalIllustrationLayer .botanical-trunk-art,
+    #botanicalIllustrationLayer .botanical-roots-art,
+    #botanicalIllustrationLayer .botanical-bough-art {
+      fill: rgba(176, 138, 82, 0.24);
+      stroke: rgba(228, 187, 99, 0.46);
+      stroke-width: 1.8;
+      stroke-linejoin: round;
+      stroke-linecap: round;
+    }
+    #botanicalIllustrationLayer .botanical-bark-grain {
+      fill: none;
+      stroke: rgba(246, 222, 141, 0.24);
+      stroke-width: 1.2;
+      stroke-linecap: round;
+    }
+    #botanicalIllustrationLayer .botanical-ground-hill {
+      fill: rgba(134, 184, 138, 0.11);
+      stroke: rgba(228, 187, 99, 0.30);
+      stroke-width: 1.3;
+    }
+    #botanicalIllustrationLayer .botanical-banner-title {
+      fill: #F6DE8D;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+    }
+    #botanicalIllustrationLayer .botanical-banner-sub {
+      fill: #CBD5E1;
+      font-weight: 600;
+    }
 
     /* PR #103: Structured Family Table View (DESIGN_TOKENS.md .table-card isolation) */
     .family-table-panel { display: none; width: 100%; }
@@ -979,7 +1034,7 @@
     }
 
     @media print {
-      @page { margin: 0.5in; }
+      @page { size: letter landscape; margin: 0.45in; }
       html, body {
         background: #FFFFFF !important;
         color: #0F172A !important;
@@ -997,6 +1052,8 @@
       .portal-header-shell,
       .filter-card,
       .view-switcher-bar,
+      .view-switcher-hint,
+      .studio-launch-hint,
       .canvas-controls,
       .house-branch-bar,
       .studio-toolbar,
@@ -1012,32 +1069,34 @@
       .no-print,
       #resetSubtreeRootBtn,
       [data-spinoff-person-id],
+      [data-continue-branch-id],
+      [data-botanical-expand-house],
       [data-house-spinoff] {
         display: none !important;
       }
       .print-header-sheet {
         display: block !important;
-        border-bottom: 2px solid #0B132B;
-        padding-bottom: 10px;
-        margin-bottom: 14px;
+        border-bottom: 2px solid #1B4332;
+        padding-bottom: 8px;
+        margin-bottom: 10px;
         background: #FFFFFF !important;
         color: #0F172A !important;
       }
       .print-header-title {
-        font-size: 16pt;
+        font-size: 15pt;
         font-weight: 800;
-        color: #0B132B !important;
-        margin: 0 0 4px 0;
+        color: #1B4332 !important;
+        margin: 0 0 3px 0;
       }
       .print-header-meta {
-        font-size: 9.5pt;
+        font-size: 9pt;
         color: #334155 !important;
-        margin: 0 0 3px 0;
+        margin: 0 0 2px 0;
       }
       .print-header-privacy {
         font-size: 8.5pt;
         font-weight: 700;
-        color: #1E293B !important;
+        color: #1B4332 !important;
       }
       .tree-studio-modal.open {
         position: static !important;
@@ -1073,32 +1132,78 @@
         background: #F8FAFC !important;
         border: 1px solid #94A3B8 !important;
         color: #0F172A !important;
-        padding: 6px 10px !important;
+        padding: 5px 10px !important;
+        margin-bottom: 8px !important;
       }
       .breadcrumb-crumb-btn, .breadcrumb-crumb-current, .subtree-summary-pill {
         background: #FFFFFF !important;
         color: #0F172A !important;
         border: 1px solid #CBD5E1 !important;
       }
-      .botanical-legend { color: #1E293B !important; }
-      .botanical-tier-pill { background: #F8FAFC !important; border-color: #94A3B8 !important; color: #0F172A !important; }
+      .botanical-legend { color: #1B4332 !important; margin-bottom: 6px !important; }
+      .botanical-tier-pill, .botanical-window-pill {
+        background: #F4FAF6 !important;
+        border-color: #2D6A4F !important;
+        color: #1B4332 !important;
+      }
       #familyTreeSvg, #botanicalTreeSvg {
         width: 100% !important;
         height: auto !important;
         max-width: 100% !important;
+        max-height: 6.75in !important;
         background: #FFFFFF !important;
+        page-break-inside: avoid;
       }
-      #familyTreeSvg rect, #botanicalTreeSvg rect {
+      #botanicalIllustrationLayer .botanical-foliage-cloud {
+        fill: #ECF7F0 !important;
+        stroke: #2D6A4F !important;
+        stroke-opacity: 0.52 !important;
+      }
+      #botanicalIllustrationLayer .botanical-foliage-inner {
+        fill: #F5FBF7 !important;
+        stroke: #52B788 !important;
+        stroke-opacity: 0.35 !important;
+      }
+      #botanicalIllustrationLayer .botanical-leaf-sage,
+      #botanicalIllustrationLayer .botanical-leaf-gold {
+        fill: #40916C !important;
+        fill-opacity: 0.42 !important;
+        stroke: #1B4332 !important;
+        stroke-opacity: 0.78 !important;
+      }
+      #botanicalIllustrationLayer .botanical-trunk-art,
+      #botanicalIllustrationLayer .botanical-roots-art,
+      #botanicalIllustrationLayer .botanical-bough-art {
+        fill: #D8EAE0 !important;
+        stroke: #1B4332 !important;
+        stroke-opacity: 0.88 !important;
+      }
+      #botanicalIllustrationLayer .botanical-bark-grain {
+        stroke: #2D6A4F !important;
+        stroke-opacity: 0.55 !important;
+      }
+      #botanicalIllustrationLayer .botanical-ground-hill {
+        fill: #E6F4EC !important;
+        stroke: #2D6A4F !important;
+        stroke-opacity: 0.65 !important;
+      }
+      #botanicalIllustrationLayer .botanical-banner-title {
+        fill: #1B4332 !important;
+      }
+      #botanicalIllustrationLayer .botanical-banner-sub {
+        fill: #2D6A4F !important;
+      }
+      #familyTreeSvg rect, #botanicalNodesLayer rect {
         fill: #FFFFFF !important;
-        stroke: #1E293B !important;
+        stroke: #1B4332 !important;
       }
-      #familyTreeSvg text, #botanicalTreeSvg text,
-      #familyTreeSvg tspan, #botanicalTreeSvg tspan {
+      #familyTreeSvg text, #botanicalNodesLayer text,
+      #familyTreeSvg tspan, #botanicalNodesLayer tspan {
         fill: #0F172A !important;
       }
-      #familyTreeSvg path, #botanicalTreeSvg path,
-      #familyTreeSvg line, #botanicalTreeSvg line {
-        stroke: #334155 !important;
+      #familyTreeSvg path, #botanicalBoughsLayer path,
+      #familyTreeSvg line, #botanicalBoughsLayer line {
+        stroke: #1B4332 !important;
         stroke-opacity: 0.9 !important;
       }
       .family-data-table {
@@ -1180,15 +1285,15 @@
         </div>
       </div>
     </nav>
-    <header class="portal-header-row3">
+    <header class="portal-header-row3 has-status-stack">
       <div class="portal-title-block">
         <div class="eyebrow">CARMICHAEL &amp; McCORMICK LINEAGE SPINE · 12 FOUNDING HOUSES · ZERO-CDN INTERACTIVE ARCHIVE</div>
         <h1 style="margin:4px 0 4px;font-size:clamp(1.42rem,2.6vw,1.98rem);">Interactive Family Tree &amp; Relationship Finder</h1>
         <p style="margin:0;color:var(--text-secondary);font-size:0.94rem;">Explore the 12-House lineage connected to our <abbr class="pdeue-term" tabindex="0" data-term="hall-of-arms" data-tooltip="Our family heritage gallery displaying the founding Carmichael and McCormick crests, all 12 Houses, and 28+ allied surnames—curated by trusted House Genealogists.">Hall of Arms<span class="pdeue-term-info" aria-hidden="true">ⓘ</span></abbr>, trace how any two relatives are connected in plain English, and browse safely with automatic Living-Member Privacy Protection curated by assigned <abbr class="pdeue-term" tabindex="0" data-term="house-genealogist" data-tooltip="A trusted family historian assigned to help verify how new relatives connect to the family tree and prepare welcome paperwork—without ever moving money or activating accounts on their own.">House Genealogist<span class="pdeue-term-info" aria-hidden="true">ⓘ</span></abbr> officers.</p>
       </div>
-      <div class="portal-action-strip">
-        <span class="plane-badge">🛡️ Family Social Space — No Financial Data</span>
-        <span class="privacy-badge">🔒 Living-Member Privacy Guard Active</span>
+      <div class="portal-action-strip portal-status-stack">
+        <span class="plane-badge" style="border-radius:10px;">🛡️ Family Social Space — No Financial Data</span>
+        <span class="privacy-badge" style="border-radius:10px;">🔒 Living-Member Privacy Guard Active</span>
       </div>
     </header>
   </div>
@@ -1300,12 +1405,12 @@
             </div>
           </div>
 
-          <!-- Mode B: Botanical Lineage Tree (Zero-CDN Organic Cubic-Bezier SVG) -->
-          <div id="botanicalTreeSection" class="botanical-panel stage-svg-mode" aria-label="Botanical Lineage Tree">
+          <!-- Mode B: Illustrated 5-Generation Botanical Family Tree (Zero-CDN Inline SVG) -->
+          <div id="botanicalTreeSection" class="botanical-panel stage-svg-mode" aria-label="Illustrated 5-Generation Botanical Family Tree">
             <div class="canvas-header host-only-header">
               <div>
                 <h2>Botanical Lineage Tree</h2>
-                <span style="font-size:0.84rem;color:var(--text-secondary);">Organic curving generation boughs flowing outward from Founders or your spun-off branch root · Click any relative to inspect or spin off</span>
+                <span style="font-size:0.84rem;color:var(--text-secondary);">Illustrated 5-generation heirloom tree · Root anchored at the trunk base with symmetrical left &amp; right canopy branches · Click any plaque to inspect, or <strong>Continue Branch →</strong> on 5th-gen outer leaves</span>
               </div>
               <div class="canvas-controls" role="group" aria-label="Botanical tree zoom and view controls">
                 <button id="botanicalZoomInBtn" type="button" class="btn-secondary" onclick="zoomActiveSvg(1.2)">+ Zoom In</button>
@@ -1318,12 +1423,12 @@
             </div>
 
             <div class="botanical-legend" aria-label="Generation tier color legend">
-              <span class="botanical-tier-pill"><span class="tier-dot" style="background:#E4BB63;"></span>Founders / Root</span>
-              <span class="botanical-tier-pill"><span class="tier-dot" style="background:#34D399;"></span>1st Gen · Children</span>
-              <span class="botanical-tier-pill"><span class="tier-dot" style="background:#38BDF8;"></span>2nd Gen · Grandchildren</span>
-              <span class="botanical-tier-pill"><span class="tier-dot" style="background:#818CF8;"></span>3rd Gen · Great-Grandchildren</span>
-              <span class="botanical-tier-pill"><span class="tier-dot" style="background:#F59E0B;"></span>4th Gen</span>
-              <span class="botanical-tier-pill"><span class="tier-dot" style="background:#F472B6;"></span>5th–6th Gen+</span>
+              <span id="botanicalFocusWindowPill" class="botanical-window-pill">🌳 5-Generation Focus Window (Root + 4 Canopy Tiers)</span>
+              <span class="botanical-tier-pill"><span class="tier-dot" style="background:#E4BB63;"></span>Trunk Root (Gen 1)</span>
+              <span class="botanical-tier-pill"><span class="tier-dot" style="background:#34D399;"></span>Gen 2 · Inner Boughs</span>
+              <span class="botanical-tier-pill"><span class="tier-dot" style="background:#38BDF8;"></span>Gen 3 · Mid Canopy</span>
+              <span class="botanical-tier-pill"><span class="tier-dot" style="background:#818CF8;"></span>Gen 4 · Upper Canopy</span>
+              <span class="botanical-tier-pill"><span class="tier-dot" style="background:#F59E0B;"></span>Gen 5 · Outer Crown (Continue →)</span>
             </div>
 
             <div id="botanicalHouseBranchBar" class="house-branch-bar" role="group" aria-label="Collapse or expand House branches in Botanical Tree"></div>
@@ -1896,13 +2001,17 @@ function fitBotanicalToViewport(forceFullFit) {
   const availH = vp ? Math.max(400, vp.clientHeight - 28) : 660;
   const scaleX = availW / contentW;
   const scaleY = availH / contentH;
-  const minScale = forceFullFit ? 0.35 : 0.68;
+  const minScale = forceFullFit ? 0.52 : 0.90;
   const fitScale = Math.max(minScale, Math.min(1.0, Math.min(scaleX, scaleY)));
   TREE_STATE.botanicalZoom = fitScale;
   applyBotanicalZoomDimensions(false);
   if (vp) {
     vp.scrollLeft = Math.max(0, Math.round((vp.scrollWidth - vp.clientWidth) / 2));
-    vp.scrollTop = 0;
+    if (vp.scrollHeight > vp.clientHeight) {
+      vp.scrollTop = Math.max(0, Math.round((vp.scrollHeight - vp.clientHeight) * 0.42));
+    } else {
+      vp.scrollTop = 0;
+    }
   }
 }
 
@@ -2835,17 +2944,250 @@ function renderTreeSvg() {
   applySvgZoomDimensions(false);
 }
 
-/* PR #103: Botanical Lineage Tree (Zero-CDN Organic Cubic-Bezier Tree Layout) */
-function botanicalTierPalette(person, isRoot) {
-  const gen = Number(person && person.generation_from_founders != null ? person.generation_from_founders : (person ? person.generation : 0));
-  if (isRoot || (person && (person.house_id === 'FOUNDERS' || gen <= 0))) {
-    return { accent: '#E4BB63', fill: '#22325A', stroke: '#E4BB63', badge: '#FDE68A', branch: '#E4BB63' };
+/* PR #105: Illustrated 5-Generation Botanical Family Tree (Zero-CDN Heirloom Inline SVG) */
+const MAX_BOTANICAL_DEPTH = 4; /* 5-generation focus window: depth 0 (Root) + depths 1..4 */
+
+function botanicalTierPalette(person, isRoot, relDepth) {
+  const d = (relDepth != null) ? Number(relDepth) : Number(person && person.generation_from_founders != null ? person.generation_from_founders : (person ? person.generation : 0));
+  if (isRoot || d <= 0) {
+    return { accent: '#E4BB63', fill: '#1C2B4D', stroke: '#E4BB63', badge: '#FDE68A', branch: '#E4BB63' };
   }
-  if (gen === 1) return { accent: '#34D399', fill: '#142A3B', stroke: '#34D399', badge: '#A7F3D0', branch: '#34D399' };
-  if (gen === 2) return { accent: '#38BDF8', fill: '#162847', stroke: '#38BDF8', badge: '#BAE6FD', branch: '#38BDF8' };
-  if (gen === 3) return { accent: '#818CF8', fill: '#1D254A', stroke: '#818CF8', badge: '#C7D2FE', branch: '#818CF8' };
-  if (gen === 4) return { accent: '#F59E0B', fill: '#26253E', stroke: '#F59E0B', badge: '#FDE68A', branch: '#F59E0B' };
-  return { accent: '#F472B6', fill: '#29223F', stroke: '#F472B6', badge: '#FBCFE8', branch: '#F472B6' };
+  if (d === 1) return { accent: '#34D399', fill: '#13283A', stroke: '#34D399', badge: '#A7F3D0', branch: '#34D399' };
+  if (d === 2) return { accent: '#38BDF8', fill: '#142644', stroke: '#38BDF8', badge: '#BAE6FD', branch: '#38BDF8' };
+  if (d === 3) return { accent: '#818CF8', fill: '#1B2448', stroke: '#818CF8', badge: '#C7D2FE', branch: '#818CF8' };
+  return { accent: '#F59E0B', fill: '#24233C', stroke: '#F59E0B', badge: '#FDE68A', branch: '#F59E0B' };
+}
+
+function appendBotanicalLeafSprig(parent, cx, cy, angleDeg, scale, cls) {
+  const s = scale || 1;
+  const g = svgEl('g', {
+    transform: 'translate(' + cx.toFixed(1) + ',' + cy.toFixed(1) + ') rotate(' + angleDeg.toFixed(1) + ') scale(' + s.toFixed(2) + ')',
+    'data-botanical-part': 'leaf'
+  });
+  g.appendChild(svgEl('path', {
+    d: 'M 0 0 C -8 -10, -7 -24, 0 -32 C 7 -24, 8 -10, 0 0 Z',
+    class: cls || 'botanical-leaf-sage'
+  }));
+  g.appendChild(svgEl('path', {
+    d: 'M 0 -2 L 0 -27',
+    fill: 'none',
+    stroke: 'currentColor',
+    'stroke-opacity': '0.32',
+    'stroke-width': '0.9',
+    class: 'botanical-bark-grain'
+  }));
+  parent.appendChild(g);
+}
+
+function drawBotanicalHeirloomBackdrop(illustLayer, geom) {
+  const cx = geom.centerX;
+  const cLeft = geom.canopyLeft;
+  const cRight = geom.canopyRight;
+  const cTop = geom.canopyTop;
+  const cBot = geom.canopyBottom;
+  const cSpan = Math.max(460, cRight - cLeft);
+  const halfSpan = cSpan / 2;
+  const midY = (cTop + cBot) / 2;
+  const rootTop = geom.rootTopY;
+  const rootBot = geom.rootBottomY;
+
+  /* 1. Layered Scalloped Canopy Foliage Crown (Outer & Inner Clouds + Side Lobes) */
+  const foliageGroup = svgEl('g', { id: 'botanicalFoliageBackdrop', 'data-botanical-part': 'foliage' });
+  const canopyH = Math.max(220, cBot - cTop);
+  const outerPath = [
+    'M', (cx - 64).toFixed(1), (cBot + 24).toFixed(1),
+    'C', (cx - halfSpan * 0.48).toFixed(1), (cBot + 46).toFixed(1),
+         (cLeft - 44).toFixed(1), (cBot + 34).toFixed(1),
+         (cLeft - 52).toFixed(1), (cBot - canopyH * 0.24).toFixed(1),
+    'C', (cLeft - 88).toFixed(1), (midY + canopyH * 0.14).toFixed(1),
+         (cLeft - 88).toFixed(1), (midY - canopyH * 0.14).toFixed(1),
+         (cLeft - 48).toFixed(1), (cTop + canopyH * 0.22).toFixed(1),
+    'C', (cLeft - 32).toFixed(1), (cTop - 32).toFixed(1),
+         (cx - halfSpan * 0.45).toFixed(1), (cTop - 78).toFixed(1),
+         (cx - halfSpan * 0.18).toFixed(1), (cTop - 56).toFixed(1),
+    'C', (cx - halfSpan * 0.08).toFixed(1), (cTop - 94).toFixed(1),
+         (cx + halfSpan * 0.08).toFixed(1), (cTop - 94).toFixed(1),
+         (cx + halfSpan * 0.18).toFixed(1), (cTop - 56).toFixed(1),
+    'C', (cx + halfSpan * 0.45).toFixed(1), (cTop - 78).toFixed(1),
+         (cRight + 32).toFixed(1), (cTop - 32).toFixed(1),
+         (cRight + 48).toFixed(1), (cTop + canopyH * 0.22).toFixed(1),
+    'C', (cRight + 88).toFixed(1), (midY - canopyH * 0.14).toFixed(1),
+         (cRight + 88).toFixed(1), (midY + canopyH * 0.14).toFixed(1),
+         (cRight + 52).toFixed(1), (cBot - canopyH * 0.24).toFixed(1),
+    'C', (cRight + 44).toFixed(1), (cBot + 34).toFixed(1),
+         (cx + halfSpan * 0.48).toFixed(1), (cBot + 46).toFixed(1),
+         (cx + 64).toFixed(1), (cBot + 24).toFixed(1),
+    'Z'
+  ].join(' ');
+  foliageGroup.appendChild(svgEl('path', { d: outerPath, class: 'botanical-foliage-cloud' }));
+
+  const innerPath = [
+    'M', (cx - 46).toFixed(1), (cBot + 8).toFixed(1),
+    'C', (cLeft - 14).toFixed(1), (cBot + 14).toFixed(1),
+         (cLeft - 36).toFixed(1), (midY).toFixed(1),
+         (cLeft - 16).toFixed(1), (cTop + 20).toFixed(1),
+    'C', (cx - halfSpan * 0.36).toFixed(1), (cTop - 48).toFixed(1),
+         (cx + halfSpan * 0.36).toFixed(1), (cTop - 48).toFixed(1),
+         (cRight + 16).toFixed(1), (cTop + 20).toFixed(1),
+    'C', (cRight + 36).toFixed(1), (midY).toFixed(1),
+         (cRight + 14).toFixed(1), (cBot + 14).toFixed(1),
+         (cx + 46).toFixed(1), (cBot + 8).toFixed(1),
+    'Z'
+  ].join(' ');
+  foliageGroup.appendChild(svgEl('path', { d: innerPath, class: 'botanical-foliage-inner' }));
+
+  /* 2. Refined Botanical Leaf Sprigs framing the Crown & Outer Canopy Rim */
+  const topLeafCount = Math.max(9, Math.min(17, Math.round(cSpan / 115)));
+  for (let i = 0; i < topLeafCount; i++) {
+    const t = topLeafCount === 1 ? 0.5 : i / (topLeafCount - 1);
+    const lx = (cLeft - 12) + t * (cSpan + 24);
+    const arch = Math.sin(t * Math.PI);
+    const ly = cTop - 22 - arch * 44;
+    const ang = (t - 0.5) * 90;
+    appendBotanicalLeafSprig(foliageGroup, lx, ly, ang, 0.85 + arch * 0.28, (i % 2 === 0) ? 'botanical-leaf-sage' : 'botanical-leaf-gold');
+  }
+  const sideLeafCount = Math.max(4, Math.min(10, Math.round((cBot - cTop) / 145)));
+  for (let j = 0; j < sideLeafCount; j++) {
+    const u = (j + 0.5) / sideLeafCount;
+    const sy = cTop + u * (cBot - cTop);
+    const cls = (j % 2 === 0) ? 'botanical-leaf-gold' : 'botanical-leaf-sage';
+    appendBotanicalLeafSprig(foliageGroup, cLeft - 36, sy, -76 + (u - 0.5) * 34, 0.92, cls);
+    appendBotanicalLeafSprig(foliageGroup, cRight + 36, sy, 76 - (u - 0.5) * 34, 0.92, cls);
+  }
+  /* Crown crest leaves beside the central trunk top */
+  appendBotanicalLeafSprig(foliageGroup, cx - 26, cTop - 16, -32, 1.05, 'botanical-leaf-gold');
+  appendBotanicalLeafSprig(foliageGroup, cx + 26, cTop - 16, 32, 1.05, 'botanical-leaf-gold');
+  appendBotanicalLeafSprig(foliageGroup, cx, cTop - 24, 0, 1.15, 'botanical-leaf-sage');
+  illustLayer.appendChild(foliageGroup);
+
+  /* 3. Layered Organic Branching Boughs Sweeping Symmetrically Left & Right */
+  const boughsArtG = svgEl('g', { id: 'botanicalArtBoughs', 'data-botanical-part': 'boughs' });
+  const boughTiers = [0.22, 0.50, 0.78];
+  boughTiers.forEach((ratio, idx) => {
+    const startY = cTop + 26 + ratio * Math.max(120, cBot - cTop - 36);
+    const reachX = halfSpan * (idx === 1 ? 0.86 : 0.72);
+    const endY = startY - (idx === 0 ? 28 : 16);
+    const thick = 14 - idx * 2.5;
+    [-1, 1].forEach(dir => {
+      const sx = cx + dir * 18;
+      const ex = cx + dir * reachX;
+      const ctrl1x = cx + dir * (reachX * 0.36);
+      const ctrl2x = cx + dir * (reachX * 0.70);
+      const limbD = [
+        'M', sx.toFixed(1), (startY - thick * 0.55).toFixed(1),
+        'C', ctrl1x.toFixed(1), (startY - thick * 0.85 - 12).toFixed(1),
+             ctrl2x.toFixed(1), (endY - thick * 0.4).toFixed(1),
+             ex.toFixed(1), endY.toFixed(1),
+        'C', ctrl2x.toFixed(1), (endY + thick * 0.35 + 4).toFixed(1),
+             ctrl1x.toFixed(1), (startY + thick * 0.55).toFixed(1),
+             sx.toFixed(1), (startY + thick * 0.65).toFixed(1),
+        'Z'
+      ].join(' ');
+      boughsArtG.appendChild(svgEl('path', { d: limbD, class: 'botanical-bough-art' }));
+      /* Secondary twig sprout + decorative leaves */
+      const twigX = cx + dir * (reachX * 0.58);
+      const twigY = (startY + endY) / 2 - 6;
+      appendBotanicalLeafSprig(boughsArtG, twigX, twigY, dir * 42, 0.78, 'botanical-leaf-sage');
+      appendBotanicalLeafSprig(boughsArtG, ex, endY, dir * 68, 0.86, 'botanical-leaf-gold');
+    });
+  });
+  illustLayer.appendChild(boughsArtG);
+
+  /* 4. Stately Tapered Central Trunk Rising Through the Center Corridor */
+  const trunkG = svgEl('g', { id: 'botanicalArtTrunk', 'data-botanical-part': 'trunk' });
+  const trunkTopY = cTop + 14;
+  const trunkFlareY = rootBot + 8;
+  const trunkD = [
+    'M', (cx - 12).toFixed(1), trunkTopY.toFixed(1),
+    'C', (cx - 24).toFixed(1), (cTop + (cBot - cTop) * 0.32).toFixed(1),
+         (cx - 28).toFixed(1), (cBot - 10).toFixed(1),
+         (cx - 44).toFixed(1), (rootTop + 14).toFixed(1),
+    'C', (cx - 58).toFixed(1), (rootBot - 6).toFixed(1),
+         (cx - 86).toFixed(1), (trunkFlareY).toFixed(1),
+         (cx - 116).toFixed(1), (trunkFlareY + 14).toFixed(1),
+    'L', (cx + 116).toFixed(1), (trunkFlareY + 14).toFixed(1),
+    'C', (cx + 86).toFixed(1), (trunkFlareY).toFixed(1),
+         (cx + 58).toFixed(1), (rootBot - 6).toFixed(1),
+         (cx + 44).toFixed(1), (rootTop + 14).toFixed(1),
+    'C', (cx + 28).toFixed(1), (cBot - 10).toFixed(1),
+         (cx + 24).toFixed(1), (cTop + (cBot - cTop) * 0.32).toFixed(1),
+         (cx + 12).toFixed(1), trunkTopY.toFixed(1),
+    'Q', cx.toFixed(1), (trunkTopY - 18).toFixed(1),
+         (cx - 12).toFixed(1), trunkTopY.toFixed(1),
+    'Z'
+  ].join(' ');
+  trunkG.appendChild(svgEl('path', { d: trunkD, class: 'botanical-trunk-art' }));
+
+  /* Engraved wood-grain bark highlight lines along the stately trunk */
+  [-12, -4, 4, 12].forEach((offset, idx) => {
+    const gx1 = cx + offset * 0.65;
+    const gx2 = cx + offset * 1.45;
+    const gy1 = trunkTopY + 34 + (idx % 2) * 28;
+    const gy2 = rootTop - 8;
+    trunkG.appendChild(svgEl('path', {
+      d: 'M ' + gx1.toFixed(1) + ' ' + gy1.toFixed(1) + ' Q ' + (cx + offset * 0.95).toFixed(1) + ' ' + ((gy1 + gy2) / 2).toFixed(1) + ', ' + gx2.toFixed(1) + ' ' + gy2.toFixed(1),
+      class: 'botanical-bark-grain'
+    }));
+  });
+  illustLayer.appendChild(trunkG);
+
+  /* 5. Spreading Heirloom Roots & Ground Mound Beneath the Trunk Base */
+  const rootsG = svgEl('g', { id: 'botanicalArtRoots', 'data-botanical-part': 'roots' });
+  const moundY = rootBot + 20;
+  const moundW = Math.min(halfSpan * 0.82, 420);
+  rootsG.appendChild(svgEl('path', {
+    d: 'M ' + (cx - moundW).toFixed(1) + ' ' + (moundY + 48).toFixed(1) +
+       ' Q ' + cx.toFixed(1) + ' ' + (moundY - 16).toFixed(1) + ', ' + (cx + moundW).toFixed(1) + ' ' + (moundY + 48).toFixed(1) +
+       ' Q ' + cx.toFixed(1) + ' ' + (moundY + 62).toFixed(1) + ', ' + (cx - moundW).toFixed(1) + ' ' + (moundY + 48).toFixed(1) + ' Z',
+    class: 'botanical-ground-hill'
+  }));
+
+  const rootArms = [
+    { dir: -1, spread: 245, dip: 44, thick: 12 },
+    { dir: -1, spread: 162, dip: 64, thick: 9.5 },
+    { dir: -1, spread: 86,  dip: 72, thick: 7.5 },
+    { dir:  1, spread: 245, dip: 44, thick: 12 },
+    { dir:  1, spread: 162, dip: 64, thick: 9.5 },
+    { dir:  1, spread: 86,  dip: 72, thick: 7.5 }
+  ];
+  rootArms.forEach(arm => {
+    const sx = cx + arm.dir * 26;
+    const sy = rootBot + 4;
+    const ex = cx + arm.dir * arm.spread;
+    const ey = rootBot + arm.dip;
+    const c1x = cx + arm.dir * (arm.spread * 0.42);
+    const c1y = rootBot + arm.dip * 0.32;
+    const c2x = cx + arm.dir * (arm.spread * 0.74);
+    const c2y = rootBot + arm.dip * 0.96;
+    const rd = [
+      'M', sx.toFixed(1), sy.toFixed(1),
+      'C', c1x.toFixed(1), c1y.toFixed(1), c2x.toFixed(1), (c2y - arm.thick * 0.4).toFixed(1), ex.toFixed(1), ey.toFixed(1),
+      'C', c2x.toFixed(1), (c2y + arm.thick * 0.45).toFixed(1), c1x.toFixed(1), (c1y + arm.thick).toFixed(1), (sx - arm.dir * 8).toFixed(1), (sy + arm.thick + 2).toFixed(1),
+      'Z'
+    ].join(' ');
+    rootsG.appendChild(svgEl('path', { d: rd, class: 'botanical-roots-art' }));
+  });
+  /* Central anchoring taproot */
+  rootsG.appendChild(svgEl('path', {
+    d: 'M ' + (cx - 10).toFixed(1) + ' ' + (rootBot + 6).toFixed(1) +
+       ' Q ' + (cx - 3).toFixed(1) + ' ' + (rootBot + 48).toFixed(1) + ', ' + cx.toFixed(1) + ' ' + (rootBot + 78).toFixed(1) +
+       ' Q ' + (cx + 3).toFixed(1) + ' ' + (rootBot + 48).toFixed(1) + ', ' + (cx + 10).toFixed(1) + ' ' + (rootBot + 6).toFixed(1) + ' Z',
+    class: 'botanical-roots-art'
+  }));
+  illustLayer.appendChild(rootsG);
+
+  /* 6. Heirloom Chart Crown Title Banner */
+  const titleEl = svgEl('text', {
+    x: cx, y: 34, 'text-anchor': 'middle', 'font-size': 14.5, class: 'botanical-banner-title'
+  });
+  titleEl.textContent = 'CARMICHAEL · McCORMICK ILLUSTRATED 5-GENERATION BOTANICAL FAMILY TREE';
+  illustLayer.appendChild(titleEl);
+
+  const subEl = svgEl('text', {
+    x: cx, y: 55, 'text-anchor': 'middle', 'font-size': 11.8, class: 'botanical-banner-sub'
+  });
+  subEl.textContent = geom.windowSummary;
+  illustLayer.appendChild(subEl);
 }
 
 function renderBotanicalSvg() {
@@ -2887,24 +3229,26 @@ function renderBotanicalSvg() {
     }
   });
 
-  const CARD_W = 264;
-  const ROOT_W = 304;
-  const BASE_H = 108;
-  const SPOUSE_H = 134;
-  const SIBLING_GAP = 26;
-  const TIER_GAP_Y = 74;
+  const PLAQUE_W = 244;
+  const ROOT_W = 312;
+  const TRUNK_HALF_GAP = 78;
+  const COL_GAP = 28;
+  const ROW_GAP = 12;
+  const MARGIN_X = 88;
+  const TOP_PAD = 114;
+  const BOTTOM_ROOT_PAD = 116;
+
   const houseTotals = {};
   people.forEach(p => { houseTotals[p.house_id] = (houseTotals[p.house_id] || 0) + 1; });
 
   const visited = new Set();
 
   function buildTreeUnit(pid, depth, isRootUnit) {
-    if (!byId[pid] || visited.has(pid) || depth > 10) return null;
+    if (!byId[pid] || visited.has(pid) || depth > MAX_BOTANICAL_DEPTH) return null;
     visited.add(pid);
     const person = byId[pid];
     const pairedSpouses = (spMap[pid] || []).filter(sid => byId[sid] && !visited.has(sid));
     pairedSpouses.forEach(sid => {
-      /* Mark married-in spouse as consumed inside this unit so they don't duplicate */
       if ((paMap[sid] || []).length === 0 || sid === 'P0005') {
         visited.add(sid);
       }
@@ -2918,13 +3262,19 @@ function renderBotanicalSvg() {
       person.generation_from_founders === 1 &&
       TREE_STATE.collapsedHouses.has(person.house_id);
 
+    /* Determine child set from current dataset and full catalog */
+    const childIdSet = new Set();
+    (chMap[pid] || []).forEach(cid => { if (byId[cid] && !visited.has(cid)) childIdSet.add(cid); });
+    if (isRootUnit && pid === 'P0004' && byId['P0005']) {
+      (chMap['P0005'] || []).forEach(cid => { if (byId[cid] && !visited.has(cid)) childIdSet.add(cid); });
+    }
+    const catalogKids = ((TREE_STATE.catalogChildrenById || {})[pid] || []);
+    const totalKnownChildren = Math.max(childIdSet.size, catalogKids.length);
+
+    /* Cap strictly at MAX_BOTANICAL_DEPTH (5-generation window: depth 0..4) */
+    const hasDeeperBranch = (depth === MAX_BOTANICAL_DEPTH) && (totalKnownChildren > 0);
     const childrenUnits = [];
-    if (!isCollapsedHouseHead) {
-      const childIdSet = new Set();
-      (chMap[pid] || []).forEach(cid => { if (byId[cid] && !visited.has(cid)) childIdSet.add(cid); });
-      if (isRootUnit && pid === 'P0004' && byId['P0005']) {
-        (chMap['P0005'] || []).forEach(cid => { if (byId[cid] && !visited.has(cid)) childIdSet.add(cid); });
-      }
+    if (!isCollapsedHouseHead && depth < MAX_BOTANICAL_DEPTH) {
       const sortedChildren = Array.from(childIdSet).sort((a, b) => {
         const pa = byId[a], pb = byId[b];
         if (pa.house_id !== pb.house_id) return pa.house_id.localeCompare(pb.house_id);
@@ -2936,8 +3286,20 @@ function renderBotanicalSvg() {
       });
     }
 
-    const w = isRootUnit ? ROOT_W : CARD_W;
-    const h = pairedSpouses.length ? SPOUSE_H : BASE_H;
+    const w = isRootUnit ? ROOT_W : PLAQUE_W;
+    const maxChars = isRootUnit ? 26 : 22;
+    const nameLines = wrapSvgLines(person.full_name, maxChars, 2);
+    const hasSpouseChip = pairedSpouses.length > 0;
+    const hasFooterAction =
+      hasDeeperBranch ||
+      (isCollapsedHouseHead && (houseTotals[person.house_id] || 1) > 1) ||
+      (!isRootUnit && totalKnownChildren > 0 && !(ds.isSubtree && pid === ds.rootId));
+
+    /* Compute guaranteed non-colliding plaque height */
+    let h = 16 + (nameLines.length * 17) + 18 + 18 + 10;
+    if (hasSpouseChip) h += 25;
+    if (hasFooterAction) h += 26;
+
     return {
       pid: pid,
       person: person,
@@ -2946,23 +3308,27 @@ function renderBotanicalSvg() {
       isRootUnit: isRootUnit,
       isCollapsedHouseHead: isCollapsedHouseHead,
       collapsedCount: isCollapsedHouseHead ? Math.max(0, (houseTotals[person.house_id] || 1) - 1) : 0,
+      hasDeeperBranch: hasDeeperBranch,
+      deeperChildCount: hasDeeperBranch ? totalKnownChildren : 0,
+      hasKids: totalKnownChildren > 0,
+      nameLines: nameLines,
       w: w,
       h: h,
       children: childrenUnits,
-      subtreeW: w,
+      wingH: h,
+      side: isRootUnit ? 'root' : 'right',
       x: 0,
       y: 0
     };
   }
 
-  /* Select botanical roots cleanly */
-  const roots = [];
+  /* Select active trunk root cleanly */
+  let primaryRoot = null;
+  const companionRoots = [];
   if (ds.isSubtree && ds.rootId && byId[ds.rootId]) {
-    const r = buildTreeUnit(ds.rootId, 0, true);
-    if (r) roots.push(r);
+    primaryRoot = buildTreeUnit(ds.rootId, 0, true);
   } else if (byId['P0004']) {
-    const r = buildTreeUnit('P0004', 0, true);
-    if (r) roots.push(r);
+    primaryRoot = buildTreeUnit('P0004', 0, true);
   } else {
     const topCandidates = people.filter(p => (paMap[p.person_id] || []).length === 0)
       .sort((a, b) => {
@@ -2973,168 +3339,321 @@ function renderBotanicalSvg() {
       });
     topCandidates.forEach(p => {
       if (!visited.has(p.person_id)) {
-        const u = buildTreeUnit(p.person_id, 0, roots.length === 0);
-        if (u) roots.push(u);
+        const u = buildTreeUnit(p.person_id, 0, !primaryRoot);
+        if (u) {
+          if (!primaryRoot) primaryRoot = u;
+          else companionRoots.push(u);
+        }
       }
     });
   }
 
-  /* If extended reference ancestors exist alongside Founders, attach Roderick & Dillie cleanly as a companion root */
   if (!ds.isSubtree && byId['P0001'] && !visited.has('P0001')) {
     const refRoot = buildTreeUnit('P0001', 0, true);
-    if (refRoot) roots.push(refRoot);
+    if (refRoot) companionRoots.push(refRoot);
   }
 
-  /* Deterministic Reingold-Tilford non-overlapping width allocation */
-  function measureSubtree(node) {
+  if (!primaryRoot) {
+    TREE_STATE.botanicalBoundsW = 1220;
+    TREE_STATE.botanicalBoundsH = 720;
+    applyBotanicalZoomDimensions(false);
+    return;
+  }
+
+  /* Measure vertical wing height & active depth for every subtree */
+  function measureWing(node) {
     if (!node.children.length) {
-      node.subtreeW = node.w;
-      return node.subtreeW;
+      node.wingH = node.h;
+      node.maxSubDepth = node.depth;
+      return node.wingH;
     }
-    let childrenSum = 0;
+    let sumH = 0;
+    let maxD = node.depth;
     node.children.forEach((c, idx) => {
-      childrenSum += measureSubtree(c);
-      if (idx > 0) childrenSum += SIBLING_GAP;
+      sumH += measureWing(c);
+      if (idx > 0) sumH += ROW_GAP;
+      if (c.maxSubDepth > maxD) maxD = c.maxSubDepth;
     });
-    node.subtreeW = Math.max(node.w, childrenSum);
-    return node.subtreeW;
+    node.wingH = Math.max(node.h, sumH);
+    node.maxSubDepth = maxD;
+    return node.wingH;
+  }
+
+  primaryRoot.children.forEach(c => measureWing(c));
+
+  /* Partition depth-1 branches symmetrically into balanced Left & Right canopy wings */
+  const leftBranches = [];
+  const rightBranches = [];
+  let leftSumH = 0;
+  let rightSumH = 0;
+  if (primaryRoot.children.length === 1) {
+    rightBranches.push(primaryRoot.children[0]);
+    rightSumH = primaryRoot.children[0].wingH;
+  } else {
+    /* Preserve intuitive lineage ordering while balancing wing heights */
+    primaryRoot.children.forEach((child, idx) => {
+      const addLeft = (leftSumH <= rightSumH);
+      if (addLeft) {
+        if (leftBranches.length > 0) leftSumH += ROW_GAP;
+        leftBranches.push(child);
+        leftSumH += child.wingH;
+      } else {
+        if (rightBranches.length > 0) rightSumH += ROW_GAP;
+        rightBranches.push(child);
+        rightSumH += child.wingH;
+      }
+    });
+  }
+
+  const leftMaxDepth = leftBranches.reduce((m, c) => Math.max(m, c.maxSubDepth || 1), 0);
+  const rightMaxDepth = rightBranches.reduce((m, c) => Math.max(m, c.maxSubDepth || 1), 0);
+  const activeWingDepths = Math.max(1, Math.min(MAX_BOTANICAL_DEPTH, Math.max(leftMaxDepth, rightMaxDepth)));
+
+  const halfCanopyW = TRUNK_HALF_GAP + activeWingDepths * PLAQUE_W + Math.max(0, activeWingDepths - 1) * COL_GAP;
+  const canvasW = Math.max(1220, Math.round(2 * (halfCanopyW + MARGIN_X)));
+  const centerX = Math.round(canvasW / 2);
+
+  function colXFor(side, depth) {
+    if (side === 'left') {
+      return centerX - TRUNK_HALF_GAP - depth * PLAQUE_W - (depth - 1) * COL_GAP;
+    }
+    return centerX + TRUNK_HALF_GAP + (depth - 1) * (PLAQUE_W + COL_GAP);
   }
 
   const allNodes = [];
   const allEdges = [];
 
-  function placeSubtree(node, leftX, topY) {
-    node.x = leftX + (node.subtreeW - node.w) / 2;
-    node.y = topY;
+  function placeWingSubtree(node, side, topY) {
+    node.side = side;
+    node.x = colXFor(side, node.depth);
+    node.y = topY + (node.wingH - node.h) / 2;
     allNodes.push(node);
 
     if (!node.children.length) return;
-    let childrenTotalW = 0;
+    let kidsTotalH = 0;
     node.children.forEach((c, idx) => {
-      childrenTotalW += c.subtreeW;
-      if (idx > 0) childrenTotalW += SIBLING_GAP;
+      kidsTotalH += c.wingH;
+      if (idx > 0) kidsTotalH += ROW_GAP;
     });
-    let childCursorX = leftX + (node.subtreeW - childrenTotalW) / 2;
-    const childY = topY + node.h + TIER_GAP_Y;
+    let cursorY = topY + (node.wingH - kidsTotalH) / 2;
     node.children.forEach(c => {
-      placeSubtree(c, childCursorX, childY);
-      allEdges.push({ parent: node, child: c });
-      childCursorX += c.subtreeW + SIBLING_GAP;
+      placeWingSubtree(c, side, cursorY);
+      allEdges.push({ parent: node, child: c, side: side, fromRoot: false });
+      cursorY += c.wingH + ROW_GAP;
     });
   }
 
-  let rootCursorX = 36;
-  roots.forEach((r, idx) => {
-    measureSubtree(r);
-    placeSubtree(r, rootCursorX, 34);
-    rootCursorX += r.subtreeW + 64;
+  const wingMaxH = Math.max(leftSumH, rightSumH, 240);
+  let leftY = TOP_PAD + Math.max(0, (wingMaxH - leftSumH) / 2);
+  leftBranches.forEach(b => {
+    placeWingSubtree(b, 'left', leftY);
+    allEdges.push({ parent: primaryRoot, child: b, side: 'left', fromRoot: true });
+    leftY += b.wingH + ROW_GAP;
   });
 
-  /* Draw graceful organic cubic-Bezier botanical boughs beneath cards */
+  let rightY = TOP_PAD + Math.max(0, (wingMaxH - rightSumH) / 2);
+  rightBranches.forEach(b => {
+    placeWingSubtree(b, 'right', rightY);
+    allEdges.push({ parent: primaryRoot, child: b, side: 'right', fromRoot: true });
+    rightY += b.wingH + ROW_GAP;
+  });
+
+  /* Anchor Primary Root Plaque proudly at the base of the central trunk */
+  primaryRoot.side = 'root';
+  primaryRoot.x = Math.round(centerX - primaryRoot.w / 2);
+  primaryRoot.y = Math.round(TOP_PAD + wingMaxH + 34);
+  allNodes.unshift(primaryRoot);
+
+  const continueBranchCount = allNodes.filter(n => n.hasDeeperBranch).length;
+  const maxRenderedDepth = allNodes.reduce((m, n) => Math.max(m, n.depth), 0);
+  const gensShown = maxRenderedDepth + 1;
+  const windowSummary =
+    'Rooted at ' + primaryRoot.person.full_name +
+    ' · Showing ' + gensShown + ' of 5 Focus Generations (' + allNodes.length + ' plaques)' +
+    (continueBranchCount > 0 ? (' · ' + continueBranchCount + ' outer branches continue deeper →') : '');
+
+  const focusPill = $('botanicalFocusWindowPill');
+  if (focusPill) {
+    focusPill.textContent =
+      '🌳 5-Gen Window (' + gensShown + ' Tiers · ' + allNodes.length + ' Plaques' +
+      (continueBranchCount > 0 ? (' · ' + continueBranchCount + ' Continue Branch →') : '') + ')';
+  }
+
+  /* 1. Draw Illustrated Heirloom Tree Backdrop underneath pedigree lines & plaques */
+  const illustLayer = svgEl('g', { id: 'botanicalIllustrationLayer', 'aria-hidden': 'true' });
+  const wingNodes = allNodes.filter(n => n.side !== 'root');
+  const canopyLeft = wingNodes.length ? Math.min(...wingNodes.map(n => n.x)) : (centerX - 380);
+  const canopyRight = wingNodes.length ? Math.max(...wingNodes.map(n => n.x + n.w)) : (centerX + 380);
+  const canopyTop = wingNodes.length ? Math.min(...wingNodes.map(n => n.y)) : TOP_PAD;
+  const canopyBottom = wingNodes.length ? Math.max(...wingNodes.map(n => n.y + n.h)) : (TOP_PAD + wingMaxH);
+
+  drawBotanicalHeirloomBackdrop(illustLayer, {
+    centerX: centerX,
+    canvasW: canvasW,
+    canopyLeft: canopyLeft,
+    canopyRight: canopyRight,
+    canopyTop: canopyTop,
+    canopyBottom: canopyBottom,
+    rootTopY: primaryRoot.y,
+    rootBottomY: primaryRoot.y + primaryRoot.h,
+    windowSummary: windowSummary
+  });
+  g.appendChild(illustLayer);
+
+  /* 2. Draw Crisp Branching / Orthogonal Pedigree Connectors */
   const boughsLayer = svgEl('g', { id: 'botanicalBoughsLayer' });
+  const trunkOriginX = primaryRoot.x + primaryRoot.w / 2;
+  const trunkOriginY = primaryRoot.y;
+
   allEdges.forEach(edge => {
     const p = edge.parent;
     const c = edge.child;
-    const pal = botanicalTierPalette(c.person, false);
-    const x1 = p.x + p.w / 2;
-    const y1 = p.y + p.h;
-    const x2 = c.x + c.w / 2;
-    const y2 = c.y;
-    const dy = y2 - y1;
-    const strokeW = Math.max(1.8, 4.2 - p.depth * 0.65);
-
-    boughsLayer.appendChild(svgEl('path', {
-      d: 'M ' + x1 + ' ' + y1 + ' C ' + x1 + ' ' + (y1 + dy * 0.6) + ', ' + x2 + ' ' + (y2 - dy * 0.45) + ', ' + x2 + ' ' + y2,
-      fill: 'none',
-      stroke: pal.branch,
-      'stroke-opacity': '0.72',
-      'stroke-width': strokeW.toFixed(1),
-      'stroke-linecap': 'round'
-    }));
-    /* Small organic bud marker at each child branch tip */
-    boughsLayer.appendChild(svgEl('circle', {
-      cx: x2, cy: y2, r: 3.6, fill: pal.accent, stroke: '#0B132B', 'stroke-width': 1.2
-    }));
+    const pal = botanicalTierPalette(c.person, false, c.depth);
+    if (edge.fromRoot) {
+      /* Organic trunk-to-bough curve rising from trunk root into left or right depth-1 plaque */
+      const dir = edge.side === 'left' ? -1 : 1;
+      const x2 = edge.side === 'left' ? (c.x + c.w) : c.x;
+      const y2 = c.y + c.h / 2;
+      const stemX = trunkOriginX + dir * 10;
+      const riseY = Math.min(trunkOriginY - 26, y2 + 34);
+      const d = [
+        'M', stemX.toFixed(1), trunkOriginY.toFixed(1),
+        'C', stemX.toFixed(1), riseY.toFixed(1),
+             (stemX + dir * 32).toFixed(1), y2.toFixed(1),
+             x2.toFixed(1), y2.toFixed(1)
+      ].join(' ');
+      boughsLayer.appendChild(svgEl('path', {
+        d: d,
+        fill: 'none',
+        stroke: pal.branch,
+        'stroke-opacity': '0.84',
+        'stroke-width': '2.8',
+        'stroke-linecap': 'round'
+      }));
+      boughsLayer.appendChild(svgEl('circle', {
+        cx: x2, cy: y2, r: 3.8, fill: pal.accent, stroke: '#0B132B', 'stroke-width': 1.2
+      }));
+    } else {
+      /* Crisp rounded-elbow orthogonal pedigree line between canopy tiers */
+      const isLeft = edge.side === 'left';
+      const x1 = isLeft ? p.x : (p.x + p.w);
+      const y1 = p.y + p.h / 2;
+      const x2 = isLeft ? (c.x + c.w) : c.x;
+      const y2 = c.y + c.h / 2;
+      const midX = (x1 + x2) / 2;
+      const strokeW = Math.max(1.6, 2.6 - p.depth * 0.25);
+      const dy = y2 - y1;
+      const r = Math.min(8, Math.abs(dy) / 2, Math.abs(midX - x1) / 2);
+      let d;
+      if (Math.abs(dy) < 2) {
+        d = 'M ' + x1.toFixed(1) + ' ' + y1.toFixed(1) + ' L ' + x2.toFixed(1) + ' ' + y2.toFixed(1);
+      } else {
+        const sgnX = isLeft ? -1 : 1;
+        const sgnY = dy > 0 ? 1 : -1;
+        d = [
+          'M', x1.toFixed(1), y1.toFixed(1),
+          'L', (midX - sgnX * r).toFixed(1), y1.toFixed(1),
+          'Q', midX.toFixed(1), y1.toFixed(1), midX.toFixed(1), (y1 + sgnY * r).toFixed(1),
+          'L', midX.toFixed(1), (y2 - sgnY * r).toFixed(1),
+          'Q', midX.toFixed(1), y2.toFixed(1), (midX + sgnX * r).toFixed(1), y2.toFixed(1),
+          'L', x2.toFixed(1), y2.toFixed(1)
+        ].join(' ');
+      }
+      boughsLayer.appendChild(svgEl('path', {
+        d: d,
+        fill: 'none',
+        stroke: pal.branch,
+        'stroke-opacity': '0.78',
+        'stroke-width': strokeW.toFixed(1),
+        'stroke-linecap': 'round',
+        'stroke-linejoin': 'round'
+      }));
+      boughsLayer.appendChild(svgEl('circle', {
+        cx: x2, cy: y2, r: 3.2, fill: pal.accent, stroke: '#0B132B', 'stroke-width': 1.1
+      }));
+    }
   });
   g.appendChild(boughsLayer);
 
-  /* Draw Botanical Person Cards */
+  /* 3. Draw Clean, Uncrowded Rounded Heirloom Name Plaques */
   const cardsLayer = svgEl('g', { id: 'botanicalNodesLayer' });
   allNodes.forEach(node => {
     const p = node.person;
-    const pal = botanicalTierPalette(p, node.isRootUnit);
+    const pal = botanicalTierPalette(p, node.isRootUnit, node.depth);
     const isSel = TREE_STATE.selectedPersonId === p.person_id;
     const genLabel = p.generation_label || ('Generation ' + p.generation);
-    const hasKids = ((TREE_STATE.catalogChildrenById || {})[p.person_id] || []).length > 0;
 
     const cardG = svgEl('g', {
       'data-person-id': p.person_id,
       'data-botanical-node': 'true',
+      'data-botanical-depth': String(node.depth),
+      'data-botanical-side': node.side,
       tabindex: '0',
       role: 'button',
       'aria-label': p.full_name + ', ' + formatShortHouse(p.house_id) + ', ' + genLabel,
       style: 'cursor:pointer'
     });
 
-    /* Main botanical card body */
+    /* Main heirloom plaque body */
     cardG.appendChild(svgEl('rect', {
       x: node.x, y: node.y, width: node.w, height: node.h, rx: 14,
       fill: isSel ? '#1E3A5F' : pal.fill,
       stroke: isSel ? '#38BDF8' : pal.stroke,
-      'stroke-width': isSel ? 2.8 : (node.isRootUnit ? 2.2 : 1.5)
+      'stroke-width': isSel ? 2.8 : (node.isRootUnit ? 2.4 : 1.6)
     }));
+
     /* Top generation-tier botanical accent bar */
     cardG.appendChild(svgEl('rect', {
-      x: node.x + 12, y: node.y + 1, width: node.w - 24, height: 4, rx: 2,
+      x: node.x + 14, y: node.y + 1, width: node.w - 28, height: 4, rx: 2,
       fill: pal.accent
     }));
 
-    /* Full Name (unclipped, word-wrapped) */
-    const maxChars = Math.max(20, Math.floor((node.w - 26) / 8.8));
-    const lines = wrapSvgLines(p.full_name, maxChars, 2);
+    /* Full Name (unclipped, word-wrapped cleanly — zero mid-word truncation) */
+    const longestLineLen = node.nameLines.reduce((m, s) => Math.max(m, s.length), 0);
+    const nameFontSize = node.isRootUnit ? (longestLineLen > 24 ? 14 : 15.5) : (longestLineLen > 21 ? 12.2 : 13.5);
     const nameEl = svgEl('text', {
-      x: node.x + 14, y: node.y + 27, fill: '#FFFFFF',
-      'font-size': node.isRootUnit ? 15.5 : 14.5, 'font-weight': 800,
+      x: node.x + 12, y: node.y + 24, fill: '#FFFFFF',
+      'font-size': nameFontSize, 'font-weight': 800,
       'data-node-name': 'true'
     });
-    lines.forEach((line, idx) => {
-      const ts = svgEl('tspan', { x: node.x + 14, dy: idx === 0 ? 0 : 18 });
+    node.nameLines.forEach((line, idx) => {
+      const ts = svgEl('tspan', { x: node.x + 12, dy: idx === 0 ? 0 : 17 });
       ts.textContent = line;
       nameEl.appendChild(ts);
     });
     cardG.appendChild(nameEl);
 
-    const genY = lines.length > 1 ? node.y + 66 : node.y + 50;
+    let cursorY = node.y + 24 + (node.nameLines.length - 1) * 17 + 18;
+    const genFontSize = genLabel.length > 38 ? 9.5 : (genLabel.length > 32 ? 10.1 : 10.6);
     const genEl = svgEl('text', {
-      x: node.x + 14, y: genY, fill: pal.badge,
-      'font-size': 11.8, 'font-weight': 700,
+      x: node.x + 12, y: cursorY, fill: pal.badge,
+      'font-size': genFontSize, 'font-weight': 700,
       'data-node-gen-label': 'true'
     });
     genEl.textContent = genLabel;
     cardG.appendChild(genEl);
 
-    /* House badge + Life Span / Privacy status */
-    const metaY = genY + 18;
+    cursorY += 16;
     const metaEl = svgEl('text', {
-      x: node.x + 14, y: metaY, fill: p.life_span ? '#F6DE8D' : '#CBD5E1',
-      'font-size': 11.5, 'font-weight': 600
+      x: node.x + 12, y: cursorY, fill: p.life_span ? '#F6DE8D' : '#CBD5E1',
+      'font-size': 10.6, 'font-weight': 600
     });
     const statusStr = p.life_span ? p.life_span : (p.is_deceased ? 'Deceased' : 'Living · Private');
     metaEl.textContent = formatShortHouse(p.house_id) + ' · ' + statusStr;
     cardG.appendChild(metaEl);
 
-    /* Paired Spouse chip inside botanical unit (clickable to open Spouse details) */
+    /* Paired Spouse chip inside plaque */
     if (node.spouses.length) {
+      cursorY += 8;
       const sp = node.spouses[0];
       const spG = svgEl('g', { style: 'cursor:pointer', 'data-botanical-spouse-id': sp.person_id });
-      const spY = node.y + node.h - 28;
       spG.appendChild(svgEl('rect', {
-        x: node.x + 10, y: spY, width: node.w - 20, height: 21, rx: 6,
+        x: node.x + 10, y: cursorY, width: node.w - 20, height: 21, rx: 6,
         fill: 'rgba(228,187,99,0.14)', stroke: 'rgba(228,187,99,0.65)', 'stroke-width': 1
       }));
       const spTxt = svgEl('text', {
-        x: node.x + 18, y: spY + 14.5, fill: '#FDE68A',
-        'font-size': 11, 'font-weight': 700
+        x: node.x + 16, y: cursorY + 14, fill: '#FDE68A',
+        'font-size': 10.4, 'font-weight': 700
       });
       const extraSp = node.spouses.length > 1 ? ' (+' + (node.spouses.length - 1) + ')' : '';
       spTxt.textContent = '💍 ' + sp.full_name + extraSp;
@@ -3144,48 +3663,73 @@ function renderBotanicalSvg() {
         selectPerson(sp.person_id, true);
       });
       cardG.appendChild(spG);
+      cursorY += 21;
     }
 
-    /* Quick Collapsed Expand badge OR 1-click Branch Spin-Off badge */
-    if (node.isCollapsedHouseHead && node.collapsedCount > 0) {
-      const expY = node.y + node.h - 24;
-      const expG = svgEl('g', { style: 'cursor:pointer', 'data-botanical-expand-house': p.house_id });
-      expG.appendChild(svgEl('rect', {
-        x: node.x + 12, y: expY, width: 132, height: 20, rx: 6,
-        fill: 'rgba(56,189,248,0.18)', stroke: '#38BDF8', 'stroke-width': 1
-      }));
-      const expTxt = svgEl('text', { x: node.x + 20, y: expY + 14, fill: '#BAE6FD', 'font-size': 10.6, 'font-weight': 800 });
-      expTxt.textContent = '▸ +' + node.collapsedCount + ' · Expand';
-      expG.appendChild(expTxt);
-      expG.addEventListener('click', ev => {
-        ev.stopPropagation();
-        toggleHouseBranch(p.house_id);
-      });
-      cardG.appendChild(expG);
-    }
-
-    if (hasKids && !(ds.isSubtree && p.person_id === ds.rootId)) {
-      const spOffW = 74;
-      const spOffX = node.x + node.w - spOffW - 10;
-      const spOffY = node.spouses.length ? (node.y + node.h - 52) : (node.y + node.h - 24);
-      const spOffG = svgEl('g', {
+    /* Outer-Edge 5th-Gen Continuation Trigger OR Expand / Spin-Off Controls */
+    const footerY = node.y + node.h - 26;
+    if (node.hasDeeperBranch) {
+      const contG = svgEl('g', {
         style: 'cursor:pointer',
+        'data-continue-branch-id': p.person_id,
         'data-spinoff-person-id': p.person_id,
         role: 'button',
-        'aria-label': 'Spin off branch from ' + p.full_name
+        'aria-label': 'Continue Branch from ' + p.full_name + ' for next 5 generations'
       });
-      spOffG.appendChild(svgEl('rect', {
-        x: spOffX, y: spOffY, width: spOffW, height: 20, rx: 6,
-        fill: 'rgba(5,150,105,0.26)', stroke: '#34D399', 'stroke-width': 1
+      contG.appendChild(svgEl('rect', {
+        x: node.x + 10, y: footerY, width: node.w - 20, height: 20, rx: 7,
+        fill: 'rgba(228,187,99,0.24)', stroke: '#E4BB63', 'stroke-width': 1.2
       }));
-      const spOffTxt = svgEl('text', { x: spOffX + 7, y: spOffY + 13.8, fill: '#A7F3D0', 'font-size': 10.5, 'font-weight': 800 });
-      spOffTxt.textContent = '🌿 Spin Off';
-      spOffG.appendChild(spOffTxt);
-      spOffG.addEventListener('click', ev => {
+      const contTxt = svgEl('text', {
+        x: node.x + node.w / 2, y: footerY + 13.8, 'text-anchor': 'middle',
+        fill: '#FEF3C7', 'font-size': 10.6, 'font-weight': 800
+      });
+      contTxt.textContent = 'Continue Branch →';
+      contG.appendChild(contTxt);
+      contG.addEventListener('click', ev => {
         ev.stopPropagation();
         spinOffBranch(p.person_id, true);
       });
-      cardG.appendChild(spOffG);
+      cardG.appendChild(contG);
+    } else {
+      if (node.isCollapsedHouseHead && node.collapsedCount > 0) {
+        const expG = svgEl('g', { style: 'cursor:pointer', 'data-botanical-expand-house': p.house_id });
+        expG.appendChild(svgEl('rect', {
+          x: node.x + 10, y: footerY, width: 118, height: 20, rx: 6,
+          fill: 'rgba(56,189,248,0.18)', stroke: '#38BDF8', 'stroke-width': 1
+        }));
+        const expTxt = svgEl('text', { x: node.x + 17, y: footerY + 13.8, fill: '#BAE6FD', 'font-size': 10.2, 'font-weight': 800 });
+        expTxt.textContent = '▸ +' + node.collapsedCount + ' · Expand';
+        expG.appendChild(expTxt);
+        expG.addEventListener('click', ev => {
+          ev.stopPropagation();
+          toggleHouseBranch(p.house_id);
+        });
+        cardG.appendChild(expG);
+      }
+
+      if (node.hasKids && !node.isRootUnit && !(ds.isSubtree && p.person_id === ds.rootId)) {
+        const spOffW = 74;
+        const spOffX = node.x + node.w - spOffW - 10;
+        const spOffG = svgEl('g', {
+          style: 'cursor:pointer',
+          'data-spinoff-person-id': p.person_id,
+          role: 'button',
+          'aria-label': 'Spin off branch from ' + p.full_name
+        });
+        spOffG.appendChild(svgEl('rect', {
+          x: spOffX, y: footerY, width: spOffW, height: 20, rx: 6,
+          fill: 'rgba(5,150,105,0.26)', stroke: '#34D399', 'stroke-width': 1
+        }));
+        const spOffTxt = svgEl('text', { x: spOffX + 7, y: footerY + 13.8, fill: '#A7F3D0', 'font-size': 10.2, 'font-weight': 800 });
+        spOffTxt.textContent = '🌿 Spin Off';
+        spOffG.appendChild(spOffTxt);
+        spOffG.addEventListener('click', ev => {
+          ev.stopPropagation();
+          spinOffBranch(p.person_id, true);
+        });
+        cardG.appendChild(spOffG);
+      }
     }
 
     cardG.addEventListener('click', ev => {
@@ -3202,13 +3746,8 @@ function renderBotanicalSvg() {
   });
   g.appendChild(cardsLayer);
 
-  if (allNodes.length) {
-    TREE_STATE.botanicalBoundsW = Math.max(...allNodes.map(n => n.x + n.w)) + 44;
-    TREE_STATE.botanicalBoundsH = Math.max(...allNodes.map(n => n.y + n.h)) + 48;
-  } else {
-    TREE_STATE.botanicalBoundsW = 1320;
-    TREE_STATE.botanicalBoundsH = 720;
-  }
+  TREE_STATE.botanicalBoundsW = canvasW;
+  TREE_STATE.botanicalBoundsH = Math.max(700, primaryRoot.y + primaryRoot.h + BOTTOM_ROOT_PAD);
   applyBotanicalZoomDimensions(false);
 }
 
@@ -4128,6 +4667,7 @@ async function loadFamilyTreeData() {
         ev.target.closest('[data-house-svg-toggle]') ||
         ev.target.closest('[data-house-spinoff]') ||
         ev.target.closest('[data-spinoff-person-id]') ||
+        ev.target.closest('[data-continue-branch-id]') ||
         ev.target.closest('[data-botanical-spouse-id]') ||
         ev.target.closest('[data-botanical-expand-house]')
       )) return;
