@@ -23,31 +23,36 @@ a{color:var(--cyan)}
 .brand-stack{display:flex;flex-direction:column;min-width:0;line-height:1.2}
 .brand-title{font-size:.78rem;font-weight:800;letter-spacing:.08em;color:#F8FAFC;white-space:normal}
 .brand-motto{font-size:.7rem;font-style:italic;color:#D8C48B;white-space:normal}
-header p{margin:.08rem 0 0;color:var(--muted);font-size:.82rem;max-width:960px;line-height:1.38}
-h1{font-size:clamp(1.12rem,1.5vw,1.34rem);line-height:1.18;font-weight:700;max-width:100%;margin:.06rem 0 .08rem}
+header p{margin:.06rem 0 0;color:var(--muted);font-size:.78rem;max-width:960px;line-height:1.34}
+h1{font-size:clamp(1.12rem,1.24vw,1.16rem);line-height:1.18;font-weight:700;max-width:100%;margin:.05rem 0 .06rem}
 h2,.chapter h2{font-size:clamp(.98rem,1.2vw,1.12rem);line-height:1.22;font-weight:700;margin:.12rem 0 .35rem}
 h3{font-size:.94rem;line-height:1.28;font-weight:700;margin:.45rem 0 .28rem}
 h4{font-size:.88rem;line-height:1.3;font-weight:700}
 .eyebrow,.tag{color:var(--gold);font-size:.69rem;font-weight:800;letter-spacing:.09em}
 .workspace{padding-top:0}
-.tabs{display:flex;gap:.45rem;flex-wrap:wrap;align-items:center;margin-bottom:.4rem}
-.mode,.transport,.quick-select,.chapter-pills{display:flex;gap:.3rem;flex-wrap:wrap;align-items:center}
-.tab{padding:.32rem .68rem;font-size:.82rem;font-weight:700}
+.tabs{display:flex;gap:.45rem;flex-wrap:wrap;align-items:center;margin-bottom:.38rem}
+.mode,.transport,.quick-select,.chapter-pills{display:flex;gap:.3rem;flex-wrap:wrap;align-items:center;min-width:0;max-width:100%}
+.tab{padding:.3rem .66rem;font-size:.81rem;font-weight:700}
 .tab[aria-selected=true],.mode .active,.speed.active,.chapter-pill-btn.active,.auto-advance-btn.active{background:#38bdf8;color:#0f172a;font-weight:800;border-color:#7dd3fc}
 .auto-advance-btn{font-size:.73rem;padding:.22rem .5rem;border-radius:999px;font-weight:800}
 .auto-advance-btn[aria-pressed="false"]{background:#172d49;color:#cbd5e1;border-color:var(--line)}
 .chapter-pill-btn{font-size:.72rem;padding:.2rem .48rem;border-radius:999px;background:#0d213a;color:#dbeafe;border:1px solid var(--line);font-weight:700}
 .simulator-layout{display:grid;grid-template-columns:316px minmax(0,1fr);gap:12px;align-items:start}
 .simulator-layout.orientation-collapsed{grid-template-columns:minmax(0,1fr)}
-.simulator-main{min-width:0;display:grid;gap:.45rem}
-.toolbar{position:static;display:grid;gap:.28rem;background:#071524f4;border:1px solid var(--line);border-radius:.8rem;padding:.42rem .64rem;margin:0}
-.toolbar button,.toolbar select{padding:.21rem .44rem;font-size:.74rem;border-radius:.44rem}
+.simulator-main{min-width:0;display:grid;grid-template-columns:minmax(0,1fr);gap:.42rem}
+.toolbar{position:static;display:grid;grid-template-columns:minmax(0,1fr);gap:.22rem;background:#071524f4;border:1px solid var(--line);border-radius:.8rem;padding:.34rem .58rem;margin:0;min-width:0;max-width:100%}
+.toolbar button,.toolbar select{padding:.2rem .42rem;font-size:.74rem;border-radius:.44rem}
 .toolbar-top-row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.34rem}
 .toolbar-badges{display:inline-flex;align-items:center;gap:.34rem;flex-wrap:wrap}
 .chapter-badge-pill{display:inline-flex;align-items:center;gap:6px;padding:.18rem .52rem;border-radius:999px;background:#0F2544;border:1px solid var(--cyan);color:#BAE6FD;font-size:.71rem;font-weight:800;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace}
-.audio-badge{border:1px solid var(--muted);border-radius:99px;padding:.15rem .48rem;color:var(--muted);font-size:.69rem;font-weight:800;max-width:295px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.audio-badge{border:1px solid var(--muted);border-radius:99px;padding:.14rem .46rem;color:var(--muted);font-size:.69rem;font-weight:800;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .audio-badge.active{color:#bfffea;border-color:var(--green);box-shadow:0 0 12px #34d39955}
-.voice-select{font-size:.73rem;max-width:162px;padding:.2rem .42rem}
+.studio-mentor-control{display:inline-flex;align-items:center;gap:.32rem;flex-wrap:wrap;min-width:0;max-width:100%;padding:.14rem .4rem;border-radius:.62rem;background:linear-gradient(135deg,#0f2544,#091729);border:1.5px solid var(--gold);box-shadow:0 0 0 2px rgba(56,189,248,.2),0 0 14px rgba(252,217,120,.28)}
+.studio-mentor-label{display:inline-flex;align-items:center;gap:4px;padding:.09rem .4rem;border-radius:999px;background:rgba(217,119,6,.24);border:1px solid var(--gold);color:#FEF08A;font-size:.66rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
+.voice-select{font-size:.73rem;font-weight:700;max-width:255px;min-width:0;padding:.17rem .42rem;background:#102542;color:#F8FAFC;border:1.5px solid var(--cyan);border-radius:.44rem}
+.voice-select:hover,.voice-select:focus-visible{border-color:var(--gold);outline:2px solid rgba(56,189,248,.45);outline-offset:1px}
+.active-voice-pill{display:inline-flex;align-items:center;gap:5px;padding:.1rem .44rem;border-radius:999px;background:rgba(5,150,105,.24);border:1px solid #34D399;color:#D1FAE5;font-size:.67rem;font-weight:800;letter-spacing:.02em;white-space:nowrap}
+.active-voice-pill::before{content:"";width:6px;height:6px;border-radius:50%;background:#34D399;box-shadow:0 0 6px #34D399;flex-shrink:0}
 .timeline-shell{position:relative;padding-top:.74rem}
 .timeline-shell input{width:100%;accent-color:var(--cyan);margin:0;height:13px}
 .ticks{position:absolute;top:0;left:0;right:0;display:grid;grid-template-columns:repeat(6,1fr);font-size:.62rem;color:var(--muted)}
@@ -194,19 +199,19 @@ abbr.pdeue-term:hover::after,abbr.pdeue-term:focus::after,abbr.pdeue-term:focus-
 .playbook-steps strong{color:#7DD3FC}
 .playbook-footer{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding-top:8px;border-top:1px solid var(--line);font-size:.76rem;color:var(--muted)}
 
-.portal-header-row3{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.portal-title-block{flex:1 1 460px;min-width:0}
-.campus-voice-switcher{display:inline-flex;align-items:center;gap:4px;padding:4px 6px;border-radius:999px;background:#091729;border:1.5px solid rgba(56,189,248,.65);box-shadow:0 4px 16px rgba(2,132,199,.18);flex-shrink:0}
-.voice-switcher-label{font-size:.74rem;font-weight:800;color:#BAE6FD;padding:0 6px;letter-spacing:.02em;white-space:nowrap}
-.voice-pill{padding:.26rem .72rem;border-radius:999px;border:1px solid transparent;background:transparent;color:#CBD5E1;font-size:.76rem;font-weight:800;line-height:1.2;transition:background .15s,color .15s,border-color .15s}
-.voice-pill:hover{color:#F8FAFC;border-color:rgba(56,189,248,.5)}
-.voice-pill.active{background:#38BDF8;color:#0B132B;border-color:#7DD3FC;box-shadow:0 0 12px rgba(56,189,248,.35)}
+.portal-header-row3{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.portal-title-block{flex:1 1 560px;min-width:0}
+.campus-voice-switcher{display:inline-flex;align-items:center;gap:4px;flex-wrap:wrap;min-width:0;max-width:100%;padding:3px 6px;border-radius:999px;background:linear-gradient(135deg,#0f2544,#091729);border:1.5px solid var(--gold);box-shadow:0 0 0 2px rgba(56,189,248,.18),0 0 16px rgba(252,217,120,.24);flex-shrink:0}
+.voice-switcher-label{font-size:.68rem;font-weight:800;color:#FEF08A;padding:0 4px;letter-spacing:.03em;text-transform:uppercase;white-space:nowrap}
+.voice-pill{padding:.2rem .55rem;border-radius:999px;border:1px solid rgba(56,189,248,.28);background:rgba(15,37,68,.55);color:#CBD5E1;font-size:.72rem;font-weight:800;line-height:1.2;transition:background .15s,color .15s,border-color .15s,box-shadow .15s}
+.voice-pill:hover{color:#F8FAFC;border-color:var(--cyan)}
+.voice-pill.active{background:#38BDF8;color:#0B132B;border-color:#BAE6FD;box-shadow:0 0 12px rgba(56,189,248,.42)}
 .walkthrough-cta-btn{margin-left:auto;background:linear-gradient(135deg,#0284C7,#0369A1);border-color:#38BDF8;color:#F8FAFC;font-weight:800}
 .walkthrough-cta-btn:hover{background:#0369A1}
-.toolbar-row-a,.toolbar-row-b{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.24rem .34rem}
-.toolbar-row-a{padding-bottom:.22rem;border-bottom:1px solid rgba(41,71,102,.65)}
+.toolbar-row-a,.toolbar-row-b{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.22rem .34rem;min-width:0;max-width:100%}
+.toolbar-row-a{padding-bottom:.2rem;border-bottom:1px solid rgba(41,71,102,.65)}
 .toolbar-row-a .chapter-pill-btn{font-size:.69rem;padding:.17rem .42rem}
-.toolbar-row-group{display:flex;align-items:center;flex-wrap:wrap;gap:.24rem}
+.toolbar-row-group{display:flex;align-items:center;flex-wrap:wrap;gap:.24rem;min-width:0;max-width:100%}
 .compact-nav-btn{padding:.17rem .38rem!important;font-size:.7rem!important}
 .walkthrough-hero{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding:14px 18px;border:1.5px solid var(--cyan);border-left:5px solid var(--gold);border-radius:14px;background:linear-gradient(145deg,#102642,#081526);margin:.75rem 0 1rem}
 .walkthrough-hero h2{margin:.12rem 0 .25rem;color:#F8FAFC;font-size:1.12rem}
@@ -272,7 +277,7 @@ abbr.pdeue-term:hover::after,abbr.pdeue-term:focus::after,abbr.pdeue-term:focus-
 @keyframes theaterPulse{0%,100%{box-shadow:0 0 0 9999px rgba(4,10,22,.46),0 0 18px rgba(251,191,36,.45)}50%{box-shadow:0 0 0 9999px rgba(4,10,22,.46),0 0 32px rgba(251,191,36,.85)}}
 
 @media(max-width:1080px){.simulator-layout{grid-template-columns:minmax(0,1fr)}.orientation-card{position:static}.orientation-grid{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}.ch1-visual-split{grid-template-columns:minmax(0,1fr)}.theater-body{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:650px){.toolbar{position:static}.seals{grid-template-columns:repeat(4,1fr)}.ch1-outputs-grid{grid-template-columns:minmax(0,1fr)}.playbook-cards-grid,.walkthrough-cards-grid{grid-template-columns:minmax(0,1fr)}.brand-lockup{gap:8px}.brand-title{font-size:.72rem}.brand-motto{font-size:.66rem}.walkthrough-cta-btn{margin-left:0}.theater-topbar,.theater-controls-bar{padding:8px 12px}.theater-body{padding:10px 12px}.theater-hotspot-btn{left:50%!important;top:76%!important;font-size:.72rem;padding:.28rem .58rem}}
+@media(max-width:650px){.toolbar{position:static}.portal-title-block{flex:1 1 100%}.seals{grid-template-columns:repeat(4,1fr)}.ch1-outputs-grid{grid-template-columns:minmax(0,1fr)}.playbook-cards-grid,.walkthrough-cards-grid{grid-template-columns:minmax(0,1fr)}.brand-lockup{gap:8px}.brand-title{font-size:.72rem}.brand-motto{font-size:.66rem}.walkthrough-cta-btn{margin-left:0}.campus-voice-switcher{width:100%;justify-content:flex-start;border-radius:.75rem;padding:6px 8px}.studio-mentor-control{width:100%;justify-content:flex-start;padding:.28rem .44rem}.studio-mentor-control .voice-select{width:100%;flex:1 1 100%;min-width:0;max-width:100%}.theater-topbar,.theater-controls-bar{padding:8px 12px}.theater-body{padding:10px 12px}.theater-hotspot-btn{left:50%!important;top:76%!important;font-size:.72rem;padding:.28rem .58rem}}
 @media print{body{background:#fff;color:#111}.portal-header-shell,.tabs,.toolbar,#simulator,.manual-tools,.manual-cards-grid,.manual-reader-bar,.pdeue-colophon,.theater-modal{display:none!important}.page-shell{max-width:none;padding:0}.hidden{display:block!important}#colleges,#manual-reader-panel{display:block!important}.manual-reader-panel{border:0;box-shadow:none}.manual-reader{border:0;background:#fff;color:#111;padding:0}.manual-reader details{break-inside:avoid;border-color:#bbb}.manual-reader details>*{display:block!important}.manual-reader summary{color:#111}.manual-reader pre{color:#111;font-size:10pt}}
 </style>
 </head>
@@ -317,10 +322,11 @@ abbr.pdeue-term:hover::after,abbr.pdeue-term:focus::after,abbr.pdeue-term:focus-
         <h1>PDEUE University: Sovereign Academy of Lineage Capital &amp; Systems Engineering</h1>
         <p>Plain-English lessons and interactive simulators teach exact-cent stewardship, isolated accounts, human approval, and safe banking walls.</p>
       </div>
-      <div id="campusVoiceSwitcher" class="campus-voice-switcher" role="group" aria-label="Guide Voice selector">
-        <span class="voice-switcher-label">Guide Voice:</span>
-        <button id="voicePillMaya" type="button" class="voice-pill active" data-voice="studio:mentor_f_aa" aria-pressed="true">Maya</button>
-        <button id="voicePillMarcus" type="button" class="voice-pill" data-voice="studio:mentor_m_aa" aria-pressed="false">Marcus</button>
+      <div id="campusVoiceSwitcher" class="campus-voice-switcher" role="group" aria-label="Studio Mentor voice selector" data-active-voice="studio:mentor_m_aa">
+        <span class="voice-switcher-label">Studio Mentor:</span>
+        <button id="voicePillMarcus" type="button" class="voice-pill active" data-voice="studio:mentor_m_aa" aria-pressed="true">Marcus</button>
+        <button id="voicePillMaya" type="button" class="voice-pill" data-voice="studio:mentor_f_aa" aria-pressed="false">Maya</button>
+        <span id="campusActiveVoicePill" class="active-voice-pill" role="status" aria-live="polite">Active: Marcus</span>
       </div>
     </header>
   </div>
@@ -389,11 +395,15 @@ abbr.pdeue-term:hover::after,abbr.pdeue-term:focus::after,abbr.pdeue-term:focus-
         <button type="button" class="speed" data-speed="1.5">1.5x</button>
         <button id="autoAdvanceToggle" type="button" class="auto-advance-btn active" aria-pressed="true" title="Automatically continue through all 18 beats and 6 chapters">Auto-Advance: On</button>
         <button id="mute" type="button" aria-pressed="false">🔊 Mute</button>
-        <select id="voiceSelect" class="voice-select" aria-label="Narration voice selection">
+      </div>
+      <div id="studioMentorSelector" class="studio-mentor-control" role="group" aria-label="Studio Mentor voice control" data-active-voice="studio:mentor_m_aa">
+        <label id="voiceSelectLabel" class="studio-mentor-label" for="voiceSelect">Studio Mentor</label>
+        <select id="voiceSelect" class="voice-select" aria-label="Studio Mentor voice selection">
+          <option value="studio:mentor_m_aa" selected>Studio Mentor: Marcus (African American Male)</option>
           <option value="studio:mentor_f_aa">Studio Mentor: Maya (African American Female)</option>
-          <option value="studio:mentor_m_aa">Studio Mentor: Marcus (African American Male)</option>
           <option value="default">Voice: Browser / Silent Visual Timer</option>
         </select>
+        <span id="activeVoicePill" class="active-voice-pill" role="status" aria-live="polite">Active: Marcus</span>
       </div>
       <span id="audioBadge" class="audio-badge">Paced Narration: Ready</span>
     </div>
@@ -760,10 +770,11 @@ abbr.pdeue-term:hover::after,abbr.pdeue-term:focus::after,abbr.pdeue-term:focus-
       <h2 id="theaterTitle" class="theater-title">Interactive Portal Walkthrough</h2>
     </div>
     <div class="theater-topbar-actions">
-      <div id="theaterVoiceSwitcher" class="campus-voice-switcher" role="group" aria-label="Theater Guide Voice selector">
-        <span class="voice-switcher-label">Guide Voice:</span>
-        <button id="theaterVoicePillMaya" type="button" class="voice-pill active" data-voice="studio:mentor_f_aa" aria-pressed="true">Maya</button>
-        <button id="theaterVoicePillMarcus" type="button" class="voice-pill" data-voice="studio:mentor_m_aa" aria-pressed="false">Marcus</button>
+      <div id="theaterVoiceSwitcher" class="campus-voice-switcher" role="group" aria-label="Theater Studio Mentor voice selector" data-active-voice="studio:mentor_m_aa">
+        <span class="voice-switcher-label">Studio Mentor:</span>
+        <button id="theaterVoicePillMarcus" type="button" class="voice-pill active" data-voice="studio:mentor_m_aa" aria-pressed="true">Marcus</button>
+        <button id="theaterVoicePillMaya" type="button" class="voice-pill" data-voice="studio:mentor_f_aa" aria-pressed="false">Maya</button>
+        <span id="theaterHeaderActiveVoicePill" class="active-voice-pill" role="status" aria-live="polite">Active: Marcus</span>
       </div>
       <button id="closeTheaterBtn" type="button" class="theater-close-btn" aria-label="Close Walkthrough Theater">Close Theater (✕)</button>
     </div>
@@ -806,7 +817,7 @@ abbr.pdeue-term:hover::after,abbr.pdeue-term:focus::after,abbr.pdeue-term:focus-
 
       <div id="theaterTranscriptBox" class="theater-transcript-box">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:.74rem;">
-          <strong id="theaterActiveVoiceBadge" style="color:#7DD3FC;">Guide Voice: Maya</strong>
+          <strong id="theaterActiveVoiceBadge" style="color:#7DD3FC;">Studio Mentor: Marcus</strong>
           <span id="theaterAudioStatus" style="color:#94A3B8;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;">Self-Paced · Ready</span>
         </div>
         <div id="theaterAudioModeBadge" class="theater-mode-badge" role="status" aria-live="polite">Reading Pace Mode — Step Audio Ready on Next Voice Build</div>
@@ -1170,19 +1181,53 @@ fetch('/api/v1/portal/companion/state')
   })
   .catch(()=>{});
 
+const DEFAULT_GUIDE_VOICE='studio:mentor_m_aa';
+const GUIDE_VOICE_STORAGE_KEY='pdeue_guide_voice';
+function readStoredGuideVoice(){
+  try{
+    const raw=localStorage.getItem(GUIDE_VOICE_STORAGE_KEY);
+    return raw?String(raw).trim():'';
+  }catch(_e){
+    return '';
+  }
+}
+function writeStoredGuideVoice(val){
+  try{
+    if(val)localStorage.setItem(GUIDE_VOICE_STORAGE_KEY,String(val));
+  }catch(_e){}
+}
+let pendingStoredVoice=readStoredGuideVoice();
+function applyInitialGuideVoice(){
+  if(pendingStoredVoice&&[...voiceSelect.options].some(o=>o.value===pendingStoredVoice)){
+    voiceSelect.value=pendingStoredVoice;
+    pendingStoredVoice='';
+  }else{
+    voiceSelect.value=DEFAULT_GUIDE_VOICE;
+  }
+}
+applyInitialGuideVoice();
+
 function populateVoices(){
   if(!('speechSynthesis' in window)||typeof window.speechSynthesis.getVoices!=='function')return;
   const list=window.speechSynthesis.getVoices()||[];
   availableVoices=list;
-  const currentVal=voiceSelect.value||'studio:mentor_f_aa';
-  voiceSelect.innerHTML='<option value="studio:mentor_f_aa">Studio Mentor: Maya (African American Female)</option><option value="studio:mentor_m_aa">Studio Mentor: Marcus (African American Male)</option><option value="default">Voice: Browser / Silent Visual Timer</option>';
+  const currentVal=voiceSelect.value||DEFAULT_GUIDE_VOICE;
+  voiceSelect.innerHTML='<option value="studio:mentor_m_aa">Studio Mentor: Marcus (African American Male)</option><option value="studio:mentor_f_aa">Studio Mentor: Maya (African American Female)</option><option value="default">Voice: Browser / Silent Visual Timer</option>';
   list.slice(0,10).forEach((v,idx)=>{
     const opt=document.createElement('option');
     opt.value=String(idx);
     opt.textContent=`Browser: ${v.name} (${v.lang})`;
     voiceSelect.appendChild(opt);
   });
-  if([...voiceSelect.options].some(o=>o.value===currentVal))voiceSelect.value=currentVal;
+  if(pendingStoredVoice&&[...voiceSelect.options].some(o=>o.value===pendingStoredVoice)){
+    voiceSelect.value=pendingStoredVoice;
+    pendingStoredVoice='';
+  }else if([...voiceSelect.options].some(o=>o.value===currentVal)){
+    voiceSelect.value=currentVal;
+  }else{
+    voiceSelect.value=DEFAULT_GUIDE_VOICE;
+  }
+  syncVoiceUI(voiceSelect.value);
 }
 if('speechSynthesis' in window){
   populateVoices();
@@ -1381,16 +1426,22 @@ $('toggleOrientationBtn').onclick=()=>{
   setOrientationCollapsed(!currentlyCollapsed);
 };
 
-/* Top-level Guide Voice (Maya | Marcus) switcher synced with #voiceSelect & Theater */
+/* Top-level Studio Mentor (Marcus | Maya) switcher synced with #voiceSelect & Theater */
 function getVoiceDisplayName(val){
-  if(val==='studio:mentor_f_aa')return 'Maya';
   if(val==='studio:mentor_m_aa')return 'Marcus';
+  if(val==='studio:mentor_f_aa')return 'Maya';
+  if(val==='default'||!val)return 'Browser / Timer';
+  const idx=Number(val);
+  if(!Number.isNaN(idx)&&availableVoices[idx]&&availableVoices[idx].name){
+    return availableVoices[idx].name;
+  }
   return 'Browser / Timer';
 }
 function syncVoiceUI(val){
-  const activeVal=val||voiceSelect.value||'studio:mentor_f_aa';
+  const activeVal=val||voiceSelect.value||DEFAULT_GUIDE_VOICE;
   const isMaya=activeVal==='studio:mentor_f_aa';
   const isMarcus=activeVal==='studio:mentor_m_aa';
+  const displayName=getVoiceDisplayName(activeVal);
   [
     [$('voicePillMaya'),isMaya],
     [$('voicePillMarcus'),isMarcus],
@@ -1401,16 +1452,28 @@ function syncVoiceUI(val){
     btn.classList.toggle('active',active);
     btn.setAttribute('aria-pressed',String(active));
   });
+  ['activeVoicePill','campusActiveVoicePill','theaterHeaderActiveVoicePill'].forEach(id=>{
+    const pill=$(id);
+    if(pill)pill.textContent='Active: '+displayName;
+  });
+  ['studioMentorSelector','campusVoiceSwitcher','theaterVoiceSwitcher'].forEach(id=>{
+    const wrap=$(id);
+    if(wrap)wrap.setAttribute('data-active-voice',activeVal);
+  });
   if($('theaterActiveVoiceBadge')){
-    $('theaterActiveVoiceBadge').textContent='Guide Voice: '+getVoiceDisplayName(activeVal);
+    $('theaterActiveVoiceBadge').textContent='Studio Mentor: '+displayName;
   }
 }
-function setGuideVoice(val){
-  const nextVal=val||'studio:mentor_f_aa';
+function setGuideVoice(val,opts){
+  const nextVal=val||DEFAULT_GUIDE_VOICE;
+  const shouldPersist=!opts||opts.persist!==false;
+  pendingStoredVoice='';
   if([...voiceSelect.options].some(o=>o.value===nextVal)){
     voiceSelect.value=nextVal;
   }
-  try{localStorage.setItem('pdeue_guide_voice',nextVal);}catch(_e){}
+  if(shouldPersist){
+    writeStoredGuideVoice(nextVal);
+  }
   syncVoiceUI(nextVal);
   if(playing){
     speakBeat(beats[Math.max(0,activeBeatIndex)]);
@@ -1423,17 +1486,18 @@ function setGuideVoice(val){
   }
 }
 voiceSelect.addEventListener('change',()=>{
+  pendingStoredVoice='';
+  writeStoredGuideVoice(voiceSelect.value);
   syncVoiceUI(voiceSelect.value);
-  try{localStorage.setItem('pdeue_guide_voice',voiceSelect.value);}catch(_e){}
   if(playing)speakBeat(beats[Math.max(0,activeBeatIndex)]);
   if(theaterOpen){
     refreshTheaterAudioBadge();
     if(theaterPlaying)playTheaterStepAudio();
   }
 });
-['voicePillMaya','voicePillMarcus','theaterVoicePillMaya','theaterVoicePillMarcus'].forEach(id=>{
+['voicePillMarcus','voicePillMaya','theaterVoicePillMarcus','theaterVoicePillMaya'].forEach(id=>{
   const el=$(id);
-  if(el)el.onclick=()=>setGuideVoice(el.dataset.voice);
+  if(el)el.onclick=()=>setGuideVoice(el.dataset.voice,{persist:true});
 });
 syncVoiceUI(voiceSelect.value);
 
@@ -2357,6 +2421,8 @@ window.PDEUECompanion={
     activeIndex,
     activeBeatIndex,
     voice:voiceSelect.value,
+    voiceDisplayName:getVoiceDisplayName(voiceSelect.value),
+    hasManualVoicePreference:Boolean(readStoredGuideVoice()),
     theaterOpen,
     theaterStepIdx,
     theaterPlaying,

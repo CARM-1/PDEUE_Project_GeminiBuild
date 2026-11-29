@@ -307,9 +307,26 @@ def test_pr106_walkthrough_theater_audio_sync_reading_pace_and_voice_switch_e2e(
         sys.path.insert(0, str(BACKEND_DIR))
     from scripts import build_companion_audio as audio_builder
 
-    # 1. Verify Reading Pace Mode (when dedicated walkthrough .mp3 clips are not baked yet)
+    # 1. Verify Reading Pace Mode fallback (when dedicated walkthrough .mp3 clips are unavailable/unbaked)
     context, page, diag = _create_monitored_page(browser, live_server, vp_size)
     try:
+        def _strip_walkthrough_tracks(route: Any) -> None:
+            if route.request.url.endswith("/api/v1/portal/companion/state"):
+                resp = route.fetch()
+                payload = resp.json()
+                if isinstance(payload.get("media_manifest"), dict):
+                    payload["media_manifest"]["walkthrough_tracks"] = {}
+                payload["walkthrough_tracks"] = {}
+                payload["walkthrough_audio_ready"] = False
+                route.fulfill(
+                    status=200,
+                    content_type="application/json",
+                    body=json.dumps(payload),
+                )
+                return
+            route.continue_()
+
+        page.route("**/*", _strip_walkthrough_tracks)
         page.goto(f"{live_server}/companion?walkthrough=wt-member-vault", wait_until="networkidle")
         page.wait_for_selector("#walkthroughTheaterModal:not(.hidden)")
         page.wait_for_timeout(200)
@@ -342,7 +359,7 @@ def test_pr106_walkthrough_theater_audio_sync_reading_pace_and_voice_switch_e2e(
         context.close()
 
     # 2. Verify Studio Step Audio Mode (dedicated per-step .mp3 + WebVTT, audio `ended` advancement,
-    #    live Maya | Marcus switching, and clean pause at "Your Turn" interactive checkpoints)
+    #    default Marcus -> live Maya switching, and clean pause at "Your Turn" interactive checkpoints)
     mock_mp3 = audio_builder.build_mock_mp3_bytes(duration_seconds=0.8)
     mock_vtt_s1 = (
         "WEBVTT\n\n"
@@ -406,20 +423,20 @@ def test_pr106_walkthrough_theater_audio_sync_reading_pace_and_voice_switch_e2e(
         page2.wait_for_function(
             "() => (document.getElementById('theaterAudioModeBadge')?.textContent || '').includes('Studio Step Audio')"
         )
-        assert "Studio Step Audio · Maya" in page2.locator("#theaterAudioModeBadge").inner_text()
+        assert "Studio Step Audio · Marcus" in page2.locator("#theaterAudioModeBadge").inner_text()
 
-        # Press Play -> plays Maya's dedicated Step 1 .mp3 clip (never ch0_orientation.mp3)
+        # Press Play -> plays Marcus's dedicated Step 1 .mp3 clip by default (never ch0_orientation.mp3)
         page2.locator("#theaterPlayPauseBtn").click()
         page2.wait_for_function("() => window.PDEUECompanion.getState().theaterMode === 'studio_audio'")
-        s_maya = page2.evaluate("() => window.PDEUECompanion.getState()")
-        assert s_maya["theaterAudioSrc"] == "/static/media/companion/walkthroughs/mentor_f_aa/wt_member_vault_s1.mp3"
+        s_marcus = page2.evaluate("() => window.PDEUECompanion.getState()")
+        assert s_marcus["theaterAudioSrc"] == "/static/media/companion/walkthroughs/mentor_m_aa/wt_member_vault_s1.mp3"
 
-        # Switch Guide Voice to Marcus mid-playback -> switches immediately to Marcus's dedicated .mp3 track
-        page2.locator("#theaterVoicePillMarcus").click()
+        # Switch Studio Mentor to Maya mid-playback -> switches immediately to Maya's dedicated .mp3 track
+        page2.locator("#theaterVoicePillMaya").click()
         page2.wait_for_function(
-            "() => window.PDEUECompanion.getState().theaterAudioSrc.includes('/mentor_m_aa/wt_member_vault_s1.mp3')"
+            "() => window.PDEUECompanion.getState().theaterAudioSrc.includes('/mentor_f_aa/wt_member_vault_s1.mp3')"
         )
-        assert "Studio Step Audio · Marcus" in page2.locator("#theaterAudioModeBadge").inner_text()
+        assert "Studio Step Audio · Maya" in page2.locator("#theaterAudioModeBadge").inner_text()
 
         # Audio `ended` on Step 1 advances to Step 2, then Step 2 `ended` advances to Step 3 (Your Turn),
         # and Step 3 pauses cleanly at "Paused · Your Turn Checkpoint" (never skipping Your Turn!)
