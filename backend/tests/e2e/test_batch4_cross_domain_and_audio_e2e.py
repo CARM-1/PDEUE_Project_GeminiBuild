@@ -293,7 +293,7 @@ def test_companion_plays_local_static_studio_audio_and_webvtt_with_zero_runtime_
 
             assert "Studio Audio Ready" in page.locator("#audioBadge").inner_text()
 
-            # Trigger Chapter 0 Orientation narration (Studio Mentor Maya)
+            # Trigger Chapter 0 Orientation narration (defaults to Studio Mentor Marcus)
             page.locator("#playOrientationBtn").click()
             page.wait_for_function(
                 "() => document.getElementById('companionAudioPlayer').dataset.studioActive === 'true'"
@@ -317,22 +317,22 @@ def test_companion_plays_local_static_studio_audio_and_webvtt_with_zero_runtime_
             )
             assert audio_state["studioActive"] == "true"
             assert audio_state["studioTrack"] == "ch0_orientation"
-            assert audio_state["sourceSrc"] == "/static/media/companion/mentor_f_aa/ch0_orientation.mp3"
+            assert audio_state["sourceSrc"] == "/static/media/companion/mentor_m_aa/ch0_orientation.mp3"
             assert audio_state["sourceType"] == "audio/mpeg"
             assert audio_state["trackKind"] == "captions"
-            assert audio_state["trackSrc"] == "/static/media/companion/mentor_f_aa/ch0_orientation.vtt"
+            assert audio_state["trackSrc"] == "/static/media/companion/mentor_m_aa/ch0_orientation.vtt"
             assert audio_state["badge"] == "Studio Mentor Audio + Synced Captions"
 
-            # Switch to Studio Mentor Marcus and play Chapter 1 Beat 1
-            page.locator("#voiceSelect").select_option("studio:mentor_m_aa")
+            # Switch to Studio Mentor Maya and play Chapter 1 Beat 1
+            page.locator("#voiceSelect").select_option("studio:mentor_f_aa")
             page.locator("#playPause").click()
             page.wait_for_function(
                 "() => document.getElementById('companionAudioPlayer').dataset.studioTrack === 'ch1_b1'"
             )
-            marcus_src = page.locator("#companionAudioPlayer source").get_attribute("src")
-            marcus_vtt = page.locator("#companionAudioPlayer track").get_attribute("src")
-            assert marcus_src == "/static/media/companion/mentor_m_aa/ch1_b1.mp3"
-            assert marcus_vtt == "/static/media/companion/mentor_m_aa/ch1_b1.vtt"
+            maya_src = page.locator("#companionAudioPlayer source").get_attribute("src")
+            maya_vtt = page.locator("#companionAudioPlayer track").get_attribute("src")
+            assert maya_src == "/static/media/companion/mentor_f_aa/ch1_b1.mp3"
+            assert maya_vtt == "/static/media/companion/mentor_f_aa/ch1_b1.vtt"
 
             page.screenshot(path=str(SCREENSHOTS_DIR / "companion_studio_audio_webvtt.png"))
             ctx.close()
