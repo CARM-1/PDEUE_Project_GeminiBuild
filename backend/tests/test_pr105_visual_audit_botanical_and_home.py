@@ -181,7 +181,7 @@ def test_pr105_marcus_default_deepgram_model_is_aura_2_jupiter_en(
 ) -> None:
     marcus = audio_builder.VOICE_BY_ID["mentor_m_aa"]
     assert marcus.deepgram_default_model == "aura-2-jupiter-en"
-    assert audio_builder.VOICE_BY_ID["mentor_f_aa"].deepgram_default_model == "aura-2-thalia-en"
+    assert audio_builder.VOICE_BY_ID["mentor_f_aa"].deepgram_default_model == "aura-2-athena-en"
 
     # Verify DeepgramTTSProvider actually resolves mentor_m_aa to aura-2-jupiter-en
     fake_mp3 = audio_builder.build_mock_mp3_bytes(duration_seconds=1.2)

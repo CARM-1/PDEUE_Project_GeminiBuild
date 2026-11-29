@@ -398,6 +398,7 @@ def validate_walkthrough_catalog(
         return errors
 
     seen_ids: set[str] = set()
+    seen_clip_ids: set[str] = set()
     covered_portals: set[str] = set()
     covered_families: set[str] = set()
 
@@ -462,25 +463,52 @@ def validate_walkthrough_catalog(
             if not isinstance(step, dict):
                 errors.append(f"{wt_id}: steps[{s_idx}] must be an object")
                 continue
-            for req_key in ("title", "sub_tab", "target_control", "narration"):
+            for req_key in ("title", "sub_tab", "target_control", "narration", "narration_script", "caption_text"):
                 val = str(step.get(req_key) or "").strip()
                 if not val:
                     errors.append(f"{wt_id}: steps[{s_idx}] missing {req_key}")
                 elif _DISALLOWED_TONE_RE.search(val):
                     errors.append(f"{wt_id}: steps[{s_idx}].{req_key} violates copy hygiene lock")
 
+            clip_id = str(step.get("audio_clip_id") or "").strip()
+            if not clip_id:
+                errors.append(f"{wt_id}: steps[{s_idx}] missing audio_clip_id")
+            elif not re.fullmatch(r"wt_[a-z0-9_]+_s\d+", clip_id):
+                errors.append(f"{wt_id}: steps[{s_idx}].audio_clip_id invalid format ({clip_id!r})")
+            elif clip_id in seen_clip_ids:
+                errors.append(f"{wt_id}: duplicate audio_clip_id {clip_id!r}")
+            else:
+                seen_clip_ids.add(clip_id)
+
+            if step.get("stage_image"):
+                step_img = str(step.get("stage_image") or "").strip()
+                resolved_step_img = _resolve_static_asset_path(step_img, root)
+                if resolved_step_img is None:
+                    errors.append(f"{wt_id}: steps[{s_idx}].stage_image must be local under {PLAYBOOKS_URL_PREFIX}")
+                elif check_files and (not resolved_step_img.is_file() or resolved_step_img.stat().st_size == 0):
+                    errors.append(f"{wt_id}: steps[{s_idx}].stage_image missing or empty on disk: {resolved_step_img}")
+
             spot = step.get("spotlight")
             if not isinstance(spot, dict):
                 errors.append(f"{wt_id}: steps[{s_idx}] missing spotlight coordinates")
             else:
+                coords_ok = True
                 for coord in ("x_pct", "y_pct", "w_pct", "h_pct"):
                     raw_c = spot.get(coord)
                     if not isinstance(raw_c, (int, float)) or isinstance(raw_c, bool):
                         errors.append(f"{wt_id}: steps[{s_idx}].spotlight.{coord} must be numeric")
+                        coords_ok = False
                     elif coord in ("x_pct", "y_pct") and not (0 <= raw_c <= 100):
                         errors.append(f"{wt_id}: steps[{s_idx}].spotlight.{coord} out of 0..100 range")
+                        coords_ok = False
                     elif coord in ("w_pct", "h_pct") and not (0 < raw_c <= 100):
                         errors.append(f"{wt_id}: steps[{s_idx}].spotlight.{coord} must be > 0 and <= 100")
+                        coords_ok = False
+                if coords_ok:
+                    if float(spot["x_pct"]) + float(spot["w_pct"]) > 100.5:
+                        errors.append(f"{wt_id}: steps[{s_idx}].spotlight x_pct+w_pct exceeds 100")
+                    if float(spot["y_pct"]) + float(spot["h_pct"]) > 100.5:
+                        errors.append(f"{wt_id}: steps[{s_idx}].spotlight y_pct+h_pct exceeds 100")
                 if not str(spot.get("label") or "").strip():
                     errors.append(f"{wt_id}: steps[{s_idx}].spotlight missing label")
 

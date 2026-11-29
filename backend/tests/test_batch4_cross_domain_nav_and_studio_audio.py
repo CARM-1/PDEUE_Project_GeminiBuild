@@ -374,7 +374,7 @@ def test_deepgram_and_deepseek_providers_request_contracts_retries_and_zero_secr
     assert len(dg_calls) == 2
     req = dg_calls[-1]
     assert req.url.path == "/v1/speak"
-    assert req.url.params.get("model") == "aura-2-thalia-en"
+    assert req.url.params.get("model") == "aura-2-athena-en"
     assert req.url.params.get("encoding") == "mp3"
     assert req.headers.get("authorization") == f"Token {dg_secret}"
     body = json.loads(req.content.decode("utf-8"))

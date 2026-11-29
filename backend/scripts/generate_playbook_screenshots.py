@@ -187,11 +187,10 @@ SHOT_LIST: List[Dict[str, Any]] = [
         "id": "admin_tech_t3_desk",
         "filename": "admin_tech_t3_desk.png",
         "route": "/admin/tech?tier=T3",
-        "viewport": {"width": 1280, "height": 900},
+        "viewport": {"width": 1280, "height": 1140},
         "full_page": False,
         "actions": [
             {"type": "wait", "ms": 350},
-            {"type": "scroll_to", "selector": "#tier-scope-banner", "offset_y": -110},
         ],
         "callouts": [
             {"badge": 1, "selector": "#grant", "label": "Audited CA R-12 Override"},
@@ -275,6 +274,84 @@ SHOT_LIST: List[Dict[str, Any]] = [
             {"badge": 3, "selector": "#playOrientationBtn", "label": "30-Second Studio Orientation"},
             {"badge": 4, "selector": "#voiceSelect", "label": "Local Studio Mentor Voices (Maya/Marcus)"},
             {"badge": 5, "selector": "#profitCents", "label": "Interactive 87/10/3 + HWM Simulator"},
+        ],
+    },
+    {
+        "id": "login_signin",
+        "filename": "login_signin.png",
+        "route": "/login",
+        "viewport": {"width": 1280, "height": 1340},
+        "full_page": False,
+        "actions": [
+            {"type": "wait", "ms": 300},
+            {"type": "open_details", "selector": "#apexLoginDrawer"},
+            {"type": "wait", "ms": 200},
+            {"type": "scroll_to", "selector": ".auth-hero", "offset_y": -12},
+        ],
+        "callouts": [
+            {"badge": 1, "selector": "#loginEmailInput", "label": "Allowlisted Family Email"},
+            {"badge": 2, "selector": "#sendCodeBtn", "label": "Send 6-Digit Sign-In Code"},
+            {"badge": 3, "selector": "#verifyCodeBtn", "label": "Verify Single-Use 6-Digit Code"},
+            {"badge": 4, "selector": "#apexLoginDrawer", "label": "Apex Officer Passphrase & MFA Lane"},
+            {"badge": 5, "selector": "#apexLoginBtn", "label": "Sign In as Apex Officer"},
+        ],
+    },
+    {
+        "id": "activate_invite",
+        "filename": "activate_invite.png",
+        "route": "/activate?token={DEMO_INVITE_TOKEN}",
+        "requires_demo_invite": True,
+        "viewport": {"width": 1280, "height": 1320},
+        "full_page": False,
+        "actions": [
+            {"type": "wait", "ms": 500},
+            {"type": "scroll_to", "selector": "#step1IdentityCard", "offset_y": -16},
+        ],
+        "callouts": [
+            {"badge": 1, "selector": "#step1IdentityCard", "label": "Step 1: Verify 48-Hour Invite & House"},
+            {"badge": 2, "selector": "#activateEmailInput", "label": "Allowlist Email Confirmation"},
+            {"badge": 3, "selector": "#step2CovenantCard", "label": "Step 2: ADR-011 Zero-Bank Pledge"},
+            {"badge": 4, "selector": "#covenantAckCheckbox", "label": "Confirm Zero-Bank Pledge"},
+            {"badge": 5, "selector": "#activateAccountBtn", "label": "Step 3: Activate Private Family Login"},
+        ],
+    },
+    {
+        "id": "heritage_hall_overview",
+        "filename": "heritage_hall_overview.png",
+        "route": "/community/heritage",
+        "viewport": {"width": 1280, "height": 1060},
+        "full_page": False,
+        "actions": [
+            {"type": "wait", "ms": 400},
+            {"type": "scroll_to", "selector": ".portal-header-row3", "offset_y": -14},
+        ],
+        "callouts": [
+            {"badge": 1, "selector": "#foundingAchievementsShowcase", "label": "Carmichael & McCormick Heraldic Achievements"},
+            {"badge": 2, "selector": "#exploreFamilyTreeBtn", "label": "Open 919-Person Interactive Family Tree"},
+            {"badge": 3, "selector": "#heritageSearchInput", "label": "Search 12 Houses & 28+ Allied Surnames"},
+            {"badge": 4, "selector": "#housesGalleryGrid", "label": "12 Founding Houses Gallery"},
+        ],
+    },
+    {
+        "id": "heritage_tree_botanical",
+        "filename": "heritage_tree_botanical.png",
+        "route": "/community/heritage/tree",
+        "viewport": {"width": 1280, "height": 960},
+        "full_page": False,
+        "actions": [
+            {"type": "wait", "ms": 500},
+            {"type": "click", "selector": "#viewModeBotanicalBtn"},
+            {"type": "wait", "ms": 400},
+            {"type": "click", "selector": "#botanicalFitBtn"},
+            {"type": "wait", "ms": 350},
+            {"type": "scroll_to", "selector": "#treeViewModeSwitcher", "offset_y": -20},
+        ],
+        "callouts": [
+            {"badge": 1, "selector": "#openTreeStudioBtn", "label": "Full-Screen Family Tree Studio"},
+            {"badge": 2, "selector": "#viewModeBotanicalBtn", "label": "Illustrated 5-Generation Botanical Tree"},
+            {"badge": 3, "selector": "#viewModeTableBtn", "label": "Structured 7-Column Family Table"},
+            {"badge": 4, "selector": "#printTreeBtn", "label": "Print / Save PDF Reunion Sheet"},
+            {"badge": 5, "selector": "#botanicalViewport", "label": "Interactive 5-Gen Botanical Canopy & Trunk"},
         ],
     },
 ]
@@ -398,6 +475,12 @@ def _inject_svg_callouts(page: Any, callouts: List[Dict[str, Any]]) -> Dict[str,
                     selector: item.selector,
                     label: item.label,
                     rect: { x: Math.round(x), y: Math.round(y), w: Math.round(w), h: Math.round(h) },
+                    pct: {
+                        x_pct: Number(((x / vw) * 100).toFixed(1)),
+                        y_pct: Number(((y / vh) * 100).toFixed(1)),
+                        w_pct: Number(((w / vw) * 100).toFixed(1)),
+                        h_pct: Number(((h / vh) * 100).toFixed(1)),
+                    },
                 });
             }
 
@@ -406,6 +489,37 @@ def _inject_svg_callouts(page: Any, callouts: List[Dict[str, Any]]) -> Dict[str,
         }""",
         callouts,
     )
+
+
+def _provision_demo_invite_token(base_url: str) -> str:
+    """Create a temporary sample 48-hour invite token on the local isolated server for /activate screenshots."""
+    from urllib.request import Request
+
+    payload = json.dumps(
+        {
+            "full_name": "Naomi Carmichael",
+            "member_id": "MEM-NAOMI-SHOT",
+            "email": "naomi.carmichael@family.local",
+            "lineage_house": "HOUSE-01",
+            "role_tier": "MEMBER_USER",
+            "seed_cents": 100_000,
+            "risk_dial_pct": 1.25,
+            "bank_ref_token": "EXT-REF-PENFED-****1904",
+        }
+    ).encode("utf-8")
+    req = Request(
+        f"{base_url}/api/v1/onboarding/provision",
+        data=payload,
+        headers={"Content-Type": "application/json"},
+        method="POST",
+    )
+    with urlopen(req, timeout=5.0) as resp:
+        data = json.loads(resp.read().decode("utf-8"))
+    invite_obj = data.get("invite") if isinstance(data.get("invite"), dict) else {}
+    token = str(invite_obj.get("token") or data.get("invite_token") or "").strip()
+    if not token:
+        raise RuntimeError(f"Onboarding provision did not return invite_token: {data}")
+    return token
 
 
 def _apply_actions(page: Any, actions: List[Dict[str, Any]]) -> None:
@@ -445,6 +559,10 @@ def generate_playbook_screenshots(
     if not shots:
         raise ValueError(f"No matching shots found for {only_ids}")
 
+    demo_invite_token: Optional[str] = None
+    if any(s.get("requires_demo_invite") for s in shots):
+        demo_invite_token = _provision_demo_invite_token(base_url)
+
     report: Dict[str, Any] = {"base_url": base_url, "out_dir": str(out_dir), "shots": []}
 
     with sync_playwright() as p:
@@ -479,7 +597,11 @@ def generate_playbook_screenshots(
                 page.on("console", lambda m, ce=console_errors: ce.append(m.text) if m.type == "error" else None)
                 page.on("pageerror", lambda e, pe=page_errors: pe.append(str(e)))
 
-                page.goto(f"{base_url}{shot['route']}", wait_until="networkidle")
+                route_str = str(shot["route"])
+                if "{DEMO_INVITE_TOKEN}" in route_str and demo_invite_token:
+                    route_str = route_str.replace("{DEMO_INVITE_TOKEN}", demo_invite_token)
+
+                page.goto(f"{base_url}{route_str}", wait_until="networkidle")
                 page.wait_for_timeout(350)
                 _apply_actions(page, shot.get("actions", []))
 
@@ -496,8 +618,10 @@ def generate_playbook_screenshots(
                         "id": shot["id"],
                         "filename": shot["filename"],
                         "route": shot["route"],
+                        "viewport": vp,
                         "bytes": len(optimized_png),
                         "matched_callouts": len(callout_res["matched"]),
+                        "callouts": callout_res["matched"],
                         "missing_callouts": callout_res["missing"],
                         "console_errors": console_errors,
                         "page_errors": page_errors,
@@ -516,6 +640,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     parser.add_argument("--base-url", default="", help="Optional running FastAPI base URL")
     parser.add_argument("--out-dir", default=str(DEFAULT_OUT_DIR), help="Output directory for PNG screenshots")
     parser.add_argument("--only", default="", help="Optional comma-separated shot IDs to generate")
+    parser.add_argument("--report-json", default="", help="Optional path to write detailed bounding-box report JSON")
     args = parser.parse_args(argv)
 
     out_dir = Path(args.out_dir).resolve()
@@ -529,6 +654,8 @@ def main(argv: Optional[List[str]] = None) -> int:
         with tempfile.TemporaryDirectory(prefix="pdeue_playbook_shots_") as tmp_dir:
             db_path = Path(tmp_dir) / "pdeue_playbooks.db"
             env = os.environ.copy()
+            existing_pp = env.get("PYTHONPATH", "").strip()
+            env["PYTHONPATH"] = f"{REPO_ROOT}:{BACKEND_DIR}" + (f":{existing_pp}" if existing_pp else "")
             env["DATABASE_URL"] = f"sqlite:///{db_path}"
             env["PDEUE_VENUE_MODE"] = "paper"
             env["PDEUE_LIVE_TRADING_ENABLED"] = "false"
@@ -563,14 +690,26 @@ def main(argv: Optional[List[str]] = None) -> int:
             )
             try:
                 deadline = time.monotonic() + 25.0
+                booted = False
                 while time.monotonic() < deadline:
-                    try:
-                        with urlopen(f"{base_url}/health", timeout=1.5) as resp:
-                            if resp.status == 200:
-                                break
-                    except Exception:
-                        time.sleep(0.25)
-                else:
+                    if proc.poll() is not None:
+                        out, err = proc.communicate(timeout=2)
+                        raise RuntimeError(
+                            f"Uvicorn exited early ({proc.returncode})\n"
+                            f"STDOUT: {out.decode(errors='replace')}\nSTDERR: {err.decode(errors='replace')}"
+                        )
+                    for probe in ("/healthz", "/health"):
+                        try:
+                            with urlopen(f"{base_url}{probe}", timeout=1.5) as resp:
+                                if resp.status == 200:
+                                    booted = True
+                                    break
+                        except Exception:
+                            pass
+                    if booted:
+                        break
+                    time.sleep(0.25)
+                if not booted:
                     raise RuntimeError("FastAPI server failed to boot within 25s")
                 report = generate_playbook_screenshots(base_url, out_dir=out_dir, only_ids=only_ids)
             finally:
@@ -579,6 +718,9 @@ def main(argv: Optional[List[str]] = None) -> int:
                     proc.wait(timeout=8)
                 except subprocess.TimeoutExpired:
                     proc.kill()
+
+    if args.report_json:
+        Path(args.report_json).write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
 
     total_kb = sum(s["bytes"] for s in report["shots"]) / 1024.0
     print(f"[PDEUE Playbook Screenshots] generated={len(report['shots'])} total_kb={total_kb:.1f} out_dir={out_dir}")

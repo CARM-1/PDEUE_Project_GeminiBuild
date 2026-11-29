@@ -255,7 +255,13 @@ abbr.pdeue-term:hover::after,abbr.pdeue-term:focus::after,abbr.pdeue-term:focus-
 .theater-checkpoint-title{font-size:.76rem;font-weight:900;letter-spacing:.05em;text-transform:uppercase;color:#FCD34D}
 .theater-checkpoint.completed .theater-checkpoint-title{color:#6EE7B7}
 .theater-checkpoint-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.theater-transcript-box{padding:12px 14px;border-radius:10px;background:#050E1C;border:1px solid rgba(56,189,248,.35);border-left:4px solid var(--cyan);display:grid;gap:6px}
+.theater-transcript-box{padding:12px 14px;border-radius:10px;background:#050E1C;border:1px solid rgba(56,189,248,.35);border-left:4px solid var(--cyan);display:grid;gap:8px}
+.theater-mode-badge{display:inline-flex;align-items:center;gap:6px;width:fit-content;max-width:100%;padding:3px 9px;border-radius:999px;font-size:.71rem;font-weight:800;letter-spacing:.02em;background:rgba(217,119,6,.18);border:1px solid #FBBF24;color:#FDE68A}
+.theater-mode-badge.audio-live{background:rgba(5,150,105,.22);border-color:#34D399;color:#A7F3D0}
+.theater-progress-wrap{display:grid;gap:4px}
+.theater-progress-track{height:7px;width:100%;border-radius:999px;background:#0F233D;border:1px solid rgba(56,189,248,.28);overflow:hidden}
+.theater-progress-fill{height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,#0284C7,#38BDF8);transition:width .12s linear}
+.theater-progress-meta{display:flex;justify-content:space-between;align-items:center;font-size:.7rem;color:#94A3B8;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-variant-numeric:tabular-nums}
 .theater-transcript{margin:0;color:#F8FAFC;font-size:.88rem;line-height:1.52}
 .theater-controls-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 18px;background:#0B192E;border-top:1px solid var(--line);flex-shrink:0}
 .theater-step-dots{display:flex;gap:6px;align-items:center;flex-wrap:wrap;flex:1 1 200px;justify-content:center}
@@ -803,6 +809,16 @@ abbr.pdeue-term:hover::after,abbr.pdeue-term:focus::after,abbr.pdeue-term:focus-
           <strong id="theaterActiveVoiceBadge" style="color:#7DD3FC;">Guide Voice: Maya</strong>
           <span id="theaterAudioStatus" style="color:#94A3B8;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;">Self-Paced · Ready</span>
         </div>
+        <div id="theaterAudioModeBadge" class="theater-mode-badge" role="status" aria-live="polite">Reading Pace Mode — Step Audio Ready on Next Voice Build</div>
+        <div class="theater-progress-wrap">
+          <div id="theaterProgressTrack" class="theater-progress-track" role="progressbar" aria-label="Walkthrough step pacing progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div id="theaterStepProgressFill" class="theater-progress-fill" style="width:0%;"></div>
+          </div>
+          <div class="theater-progress-meta">
+            <span id="theaterElapsedLabel">0:00</span>
+            <span id="theaterDurationLabel">0:06</span>
+          </div>
+        </div>
         <p id="theaterTranscript" class="theater-transcript" role="status" aria-live="polite"></p>
       </div>
       <audio id="theaterAudioPlayer" preload="none"></audio>
@@ -1132,15 +1148,23 @@ audio.addEventListener('ended',()=>{
   }
 });
 
-/* Load zero-404 studio manifest so Batch 4 .mp3/.vtt assets auto-activate when dropped in */
+/* Load zero-404 studio manifest so Batch 4 .mp3/.vtt and Walkthrough step tracks auto-activate when dropped in */
 fetch('/api/v1/portal/companion/state')
   .then(r=>r.ok?r.json():null)
   .then(s=>{
     if(s&&s.media_manifest){
       studioManifest=s.media_manifest;
-      window.PDEUECompanionMedia={manifest:studioManifest,getStudioTrack:getStudioTrack};
+      window.PDEUECompanionMedia={
+        manifest:studioManifest,
+        getStudioTrack:getStudioTrack,
+        getWalkthroughStepTrack:getWalkthroughStepTrack,
+        computeReadingPaceSeconds:computeReadingPaceSeconds
+      };
       if(s.studio_audio_ready&&!playing){
         $('audioBadge').textContent='Studio Audio Ready (Local Offline .mp3 + WebVTT)';
+      }
+      if(typeof refreshTheaterAudioBadge==='function'&&theaterOpen){
+        refreshTheaterAudioBadge();
       }
     }
   })
@@ -1172,6 +1196,26 @@ function getStudioTrack(beatId){
   if(!sel.startsWith('studio:')||!studioManifest||!studioManifest.tracks)return null;
   const vid=sel.slice(7);
   return (studioManifest.tracks[vid]&&studioManifest.tracks[vid][beatId])||null;
+}
+
+function getWalkthroughStepTrack(audioClipId){
+  if(!audioClipId)return null;
+  const sel=voiceSelect.value||'';
+  if(!sel.startsWith('studio:')||!studioManifest||!studioManifest.walkthrough_tracks)return null;
+  const vid=sel.slice(7);
+  const voiceMap=studioManifest.walkthrough_tracks[vid];
+  return (voiceMap&&voiceMap[audioClipId])||null;
+}
+
+function computeReadingPaceSeconds(scriptText,playbackRate=1){
+  const words=(String(scriptText||'').trim().match(/\S+/g)||[]).length;
+  const rate=Math.max(0.5,Number(playbackRate)||1);
+  return Math.max(6,Math.ceil(words/2.4/rate));
+}
+
+function formatClockSeconds(totalSec){
+  const safe=Math.max(0,Math.floor(Number(totalSec)||0));
+  return Math.floor(safe/60)+':'+String(safe%60).padStart(2,'0');
 }
 
 function clearSpotlight(){
@@ -1371,15 +1415,21 @@ function setGuideVoice(val){
   if(playing){
     speakBeat(beats[Math.max(0,activeBeatIndex)]);
   }
-  if(theaterOpen&&theaterPlaying){
-    playTheaterStepAudio();
+  if(theaterOpen){
+    refreshTheaterAudioBadge();
+    if(theaterPlaying){
+      playTheaterStepAudio();
+    }
   }
 }
 voiceSelect.addEventListener('change',()=>{
   syncVoiceUI(voiceSelect.value);
   try{localStorage.setItem('pdeue_guide_voice',voiceSelect.value);}catch(_e){}
   if(playing)speakBeat(beats[Math.max(0,activeBeatIndex)]);
-  if(theaterOpen&&theaterPlaying)playTheaterStepAudio();
+  if(theaterOpen){
+    refreshTheaterAudioBadge();
+    if(theaterPlaying)playTheaterStepAudio();
+  }
 });
 ['voicePillMaya','voicePillMarcus','theaterVoicePillMaya','theaterVoicePillMarcus'].forEach(id=>{
   const el=$(id);
@@ -1716,55 +1766,245 @@ if($('resetWalkthroughFiltersBtn'))$('resetWalkthroughFiltersBtn').onclick=()=>{
 };
 if($('launchFeaturedWalkthroughBtn'))$('launchFeaturedWalkthroughBtn').onclick=()=>openWalkthroughTheater('wt-member-vault');
 
-function stopTheaterPlayback(statusLabel='Self-Paced · Paused'){
-  theaterPlaying=false;
+let theaterRaf=0;
+let theaterPlaySessionId=0;
+let theaterMode='idle';
+let theaterStepDurationSec=6;
+let theaterReadingStartTs=0;
+let theaterReadingElapsedSec=0;
+let theaterActiveClipId='';
+let theaterActiveAudioSrc='';
+
+function updateTheaterProgressUI(elapsedSec,durationSec){
+  const dur=Math.max(0.5,Number(durationSec)||6);
+  const el=Math.max(0,Math.min(dur,Number(elapsedSec)||0));
+  const pct=Math.max(0,Math.min(100,Math.round((el/dur)*100)));
+  if($('theaterStepProgressFill'))$('theaterStepProgressFill').style.width=pct+'%';
+  if($('theaterProgressTrack'))$('theaterProgressTrack').setAttribute('aria-valuenow',String(pct));
+  if($('theaterElapsedLabel'))$('theaterElapsedLabel').textContent=formatClockSeconds(el);
+  if($('theaterDurationLabel'))$('theaterDurationLabel').textContent=formatClockSeconds(dur);
+}
+
+function getTheaterStepScript(step){
+  if(!step)return '';
+  return String(step.narration_script||step.caption_text||step.narration||'').trim();
+}
+
+function refreshTheaterAudioBadge(){
+  if(!theaterOpen||!theaterWalkthrough)return;
+  const step=(theaterWalkthrough.steps||[])[theaterStepIdx];
+  if(!step)return;
+  const clipId=String(step.audio_clip_id||'').trim();
+  const track=getWalkthroughStepTrack(clipId);
+  const voiceName=getVoiceDisplayName(voiceSelect.value);
+  const badge=$('theaterAudioModeBadge');
+  if(!badge)return;
+  if(track&&track.mp3&&!theaterMuted){
+    badge.textContent=`Studio Step Audio · ${voiceName} (.mp3 + WebVTT)`;
+    badge.classList.add('audio-live');
+  }else if(track&&track.mp3&&theaterMuted){
+    badge.textContent='Reading Pace Mode (Muted) — Dedicated Step Audio Muted';
+    badge.classList.remove('audio-live');
+  }else{
+    badge.textContent='Reading Pace Mode — Step Audio Ready on Next Voice Build';
+    badge.classList.remove('audio-live');
+  }
+}
+
+function clearTheaterMediaAndTimers(){
   clearTimeout(theaterTimer);
   theaterTimer=0;
-  try{if(theaterAudio){theaterAudio.pause();theaterAudio.currentTime=0;}}catch(_e){}
+  cancelAnimationFrame(theaterRaf);
+  theaterRaf=0;
+  theaterReadingStartTs=0;
+  theaterReadingElapsedSec=0;
+  theaterActiveAudioSrc='';
+  try{
+    if(theaterAudio){
+      theaterAudio.onended=null;
+      theaterAudio.onerror=null;
+      theaterAudio.pause();
+      theaterAudio.removeAttribute('src');
+      theaterAudio.innerHTML='';
+    }
+  }catch(_e){}
+}
+
+function stopTheaterPlayback(statusLabel='Self-Paced · Paused'){
+  theaterPlaySessionId++;
+  theaterPlaying=false;
+  theaterMode='idle';
+  clearTheaterMediaAndTimers();
   if($('theaterPlayPauseBtn'))$('theaterPlayPauseBtn').textContent='▶ Play';
   if($('theaterAudioStatus'))$('theaterAudioStatus').textContent=statusLabel;
+  refreshTheaterAudioBadge();
+}
+
+function advanceTheaterStepAfterCompletion(sessionId){
+  if(sessionId!==theaterPlaySessionId||!theaterPlaying||!theaterOpen||!theaterWalkthrough)return;
+  const steps=theaterWalkthrough.steps||[];
+  const currentStep=steps[theaterStepIdx];
+  if(currentStep&&currentStep.interactive&&!theaterCompletedSteps.has(theaterStepIdx)){
+    stopTheaterPlayback('Paused · Your Turn Checkpoint');
+    return;
+  }
+  if(theaterStepIdx<steps.length-1){
+    renderTheaterStep(theaterStepIdx+1);
+    if(theaterPlaying)playTheaterStepAudio();
+  }else{
+    updateTheaterProgressUI(theaterStepDurationSec,theaterStepDurationSec);
+    stopTheaterPlayback('Walkthrough Complete ✓');
+  }
+}
+
+function startTheaterReadingPaceTimer(step,sessionId){
+  const script=getTheaterStepScript(step);
+  const readingDurSec=computeReadingPaceSeconds(script,theaterSpeed);
+  theaterMode='reading_pace';
+  theaterStepDurationSec=readingDurSec;
+  theaterReadingElapsedSec=0;
+  theaterReadingStartTs=performance.now();
+  theaterActiveAudioSrc='';
+  updateTheaterProgressUI(0,readingDurSec);
+  refreshTheaterAudioBadge();
+  const voiceName=getVoiceDisplayName(voiceSelect.value);
+  if($('theaterAudioStatus')){
+    $('theaterAudioStatus').textContent=theaterMuted
+      ?`Reading Pace (${readingDurSec}s · ${theaterSpeed}x · Muted)`
+      :`Reading Pace (${readingDurSec}s · ${voiceName} · ${theaterSpeed}x)`;
+  }
+
+  function tick(now){
+    if(sessionId!==theaterPlaySessionId||!theaterPlaying||!theaterOpen)return;
+    const elapsedSec=(now-theaterReadingStartTs)/1000;
+    theaterReadingElapsedSec=elapsedSec;
+    updateTheaterProgressUI(elapsedSec,theaterStepDurationSec);
+    if(elapsedSec>=theaterStepDurationSec){
+      updateTheaterProgressUI(theaterStepDurationSec,theaterStepDurationSec);
+      advanceTheaterStepAfterCompletion(sessionId);
+      return;
+    }
+    theaterRaf=requestAnimationFrame(tick);
+  }
+  theaterRaf=requestAnimationFrame(tick);
 }
 
 function playTheaterStepAudio(){
   if(!theaterOpen||!theaterWalkthrough)return;
-  clearTimeout(theaterTimer);
+  const sessionId=++theaterPlaySessionId;
+  clearTheaterMediaAndTimers();
   const step=(theaterWalkthrough.steps||[])[theaterStepIdx];
   if(!step)return;
-  if(step.interactive&&!theaterCompletedSteps.has(theaterStepIdx)){
+
+  const clipId=String(step.audio_clip_id||'').trim();
+  theaterActiveClipId=clipId;
+  const fullCaption=String(step.caption_text||step.narration_script||step.narration||'').trim();
+  if($('theaterTranscript'))$('theaterTranscript').textContent=fullCaption;
+
+  const mappedTrack=(!theaterMuted&&clipId)?getWalkthroughStepTrack(clipId):null;
+
+  // On an uncompleted "Your Turn" checkpoint with no baked audio, pause immediately so learner can interact.
+  // When dedicated step audio IS baked, play the guide's spoken instruction and pause strictly on `ended`.
+  if(step.interactive&&!theaterCompletedSteps.has(theaterStepIdx)&&!(mappedTrack&&mappedTrack.mp3)){
+    const estSec=computeReadingPaceSeconds(getTheaterStepScript(step),theaterSpeed);
+    theaterStepDurationSec=estSec;
+    updateTheaterProgressUI(0,estSec);
     stopTheaterPlayback('Paused · Your Turn Checkpoint');
     return;
   }
-  const trackId=step.audio_track_id||'';
-  const mappedTrack=(!theaterMuted&&trackId)?getStudioTrack(trackId):null;
+
   if(mappedTrack&&mappedTrack.mp3&&theaterAudio){
     try{
-      theaterAudio.pause();
-      theaterAudio.innerHTML='';
+      theaterMode='studio_audio';
+      theaterActiveAudioSrc=mappedTrack.mp3;
+      const fallbackDur=Number(mappedTrack.duration_seconds)||computeReadingPaceSeconds(getTheaterStepScript(step),theaterSpeed);
+      theaterStepDurationSec=fallbackDur;
+      updateTheaterProgressUI(0,fallbackDur);
+
       const srcEl=document.createElement('source');
       srcEl.src=mappedTrack.mp3;
       srcEl.type='audio/mpeg';
       theaterAudio.appendChild(srcEl);
+
+      if(mappedTrack.vtt){
+        const tr=document.createElement('track');
+        tr.kind='captions';
+        tr.srclang='en';
+        tr.label='English';
+        tr.default=true;
+        tr.src=mappedTrack.vtt;
+        tr.addEventListener('load',()=>{
+          try{if(tr.track)tr.track.mode='hidden';}catch(_e){}
+        });
+        theaterAudio.appendChild(tr);
+        if(tr.track){
+          tr.track.mode='hidden';
+          tr.track.addEventListener('cuechange',()=>{
+            if(sessionId!==theaterPlaySessionId||!theaterOpen)return;
+            const active=tr.track.activeCues;
+            if(active&&active.length&&active[0].text&&$('theaterTranscript')){
+              $('theaterTranscript').textContent=active[0].text;
+            }
+          });
+        }
+      }
+
+      theaterAudio.onended=()=>{
+        if(sessionId!==theaterPlaySessionId)return;
+        cancelAnimationFrame(theaterRaf);
+        const finalDur=Number.isFinite(theaterAudio.duration)&&theaterAudio.duration>0?theaterAudio.duration:theaterStepDurationSec;
+        updateTheaterProgressUI(finalDur,finalDur);
+        advanceTheaterStepAfterCompletion(sessionId);
+      };
+      theaterAudio.onerror=()=>{
+        if(sessionId!==theaterPlaySessionId||!theaterPlaying)return;
+        clearTheaterMediaAndTimers();
+        if(step.interactive&&!theaterCompletedSteps.has(theaterStepIdx)){
+          stopTheaterPlayback('Paused · Your Turn Checkpoint');
+          return;
+        }
+        startTheaterReadingPaceTimer(step,sessionId);
+      };
+
       theaterAudio.load();
       theaterAudio.playbackRate=theaterSpeed;
       theaterAudio.muted=theaterMuted;
-      const p=theaterAudio.play();
-      if(p&&typeof p.catch==='function')p.catch(()=>{});
-      $('theaterAudioStatus').textContent=`Playing (${getVoiceDisplayName(voiceSelect.value)} · ${theaterSpeed}x)`;
-    }catch(_e){}
-  }else{
-    $('theaterAudioStatus').textContent=theaterMuted?`Visual Timer (${theaterSpeed}x · Muted)`:`Synced Captions (${getVoiceDisplayName(voiceSelect.value)} · ${theaterSpeed}x)`;
-  }
-  const delayMs=Math.max(1800,Math.round(4800/theaterSpeed));
-  theaterTimer=setTimeout(()=>{
-    if(!theaterPlaying||!theaterOpen||!theaterWalkthrough)return;
-    const total=(theaterWalkthrough.steps||[]).length;
-    if(theaterStepIdx<total-1){
-      renderTheaterStep(theaterStepIdx+1);
-      if(theaterPlaying)playTheaterStepAudio();
-    }else{
-      stopTheaterPlayback('Walkthrough Complete ✓');
+      refreshTheaterAudioBadge();
+      const voiceName=getVoiceDisplayName(voiceSelect.value);
+      if($('theaterAudioStatus')){
+        $('theaterAudioStatus').textContent=`Studio Audio (${voiceName} · ${theaterSpeed}x)`;
+      }
+
+      const playPromise=theaterAudio.play();
+      if(playPromise&&typeof playPromise.catch==='function'){
+        playPromise.catch(()=>{
+          if(sessionId!==theaterPlaySessionId||!theaterPlaying)return;
+          clearTheaterMediaAndTimers();
+          if(step.interactive&&!theaterCompletedSteps.has(theaterStepIdx)){
+            stopTheaterPlayback('Paused · Your Turn Checkpoint');
+            return;
+          }
+          startTheaterReadingPaceTimer(step,sessionId);
+        });
+      }
+
+      function audioProgressTick(){
+        if(sessionId!==theaterPlaySessionId||!theaterPlaying||!theaterOpen)return;
+        const dur=Number.isFinite(theaterAudio.duration)&&theaterAudio.duration>0?theaterAudio.duration:theaterStepDurationSec;
+        theaterStepDurationSec=dur;
+        updateTheaterProgressUI(theaterAudio.currentTime||0,dur);
+        if(!theaterAudio.ended){
+          theaterRaf=requestAnimationFrame(audioProgressTick);
+        }
+      }
+      theaterRaf=requestAnimationFrame(audioProgressTick);
+      return;
+    }catch(_e){
+      clearTheaterMediaAndTimers();
     }
-  },delayMs);
+  }
+
+  startTheaterReadingPaceTimer(step,sessionId);
 }
 
 function renderTheaterDots(){
@@ -1794,13 +2034,25 @@ function renderTheaterStep(idx){
   const isInteractive=step.interactive===true;
   const isDone=theaterCompletedSteps.has(theaterStepIdx);
   const spot=step.spotlight||{x_pct:10,y_pct:15,w_pct:40,h_pct:25,label:step.title};
+  const stageSrc=step.stage_image||theaterWalkthrough.stage_image||'';
+  if(stageSrc&&$('theaterStageImg')&&$('theaterStageImg').getAttribute('src')!==stageSrc){
+    $('theaterStageImg').src=stageSrc;
+  }
 
   $('theaterSubTabBadge').textContent=step.sub_tab||theaterWalkthrough.portal_name;
   $('theaterStepCounter').textContent=`Step ${theaterStepIdx+1} of ${steps.length}`;
   $('theaterStepTitle').textContent=step.title||'';
   $('theaterControlChip').textContent=step.target_control||'';
-  $('theaterTranscript').textContent=step.narration||'';
+  $('theaterTranscript').textContent=step.caption_text||step.narration_script||step.narration||'';
+  theaterActiveClipId=String(step.audio_clip_id||'').trim();
+  const trackForStep=getWalkthroughStepTrack(theaterActiveClipId);
+  const estDuration=(trackForStep&&Number(trackForStep.duration_seconds))||computeReadingPaceSeconds(getTheaterStepScript(step),theaterSpeed);
+  theaterStepDurationSec=estDuration;
+  if(!theaterPlaying){
+    updateTheaterProgressUI(0,estDuration);
+  }
   syncVoiceUI(voiceSelect.value);
+  refreshTheaterAudioBadge();
 
   const ring=$('theaterSpotlightRing');
   ring.style.left=spot.x_pct+'%';
@@ -1834,7 +2086,7 @@ function renderTheaterStep(idx){
     $('theaterStateBadge').textContent=stateObj.badge||(isDone?'Action Completed ✓':'Ready for Interaction');
     $('theaterStateDetail').textContent=stateObj.detail||'';
     liveBanner.classList.toggle('verified',isDone);
-    if(theaterPlaying&&!isDone){
+    if(theaterPlaying&&!isDone&&!(trackForStep&&trackForStep.mp3&&!theaterMuted)){
       stopTheaterPlayback('Paused · Your Turn Checkpoint');
     }
   }else{
@@ -1912,6 +2164,7 @@ if($('theaterSkipStepBtn'))$('theaterSkipStepBtn').onclick=()=>{
   const total=(theaterWalkthrough.steps||[]).length;
   if(theaterStepIdx<total-1){
     renderTheaterStep(theaterStepIdx+1);
+    if(theaterPlaying)playTheaterStepAudio();
   }else{
     closeWalkthroughTheater();
   }
@@ -1946,8 +2199,33 @@ document.querySelectorAll('.theater-speed-btn').forEach(btn=>{
   btn.onclick=()=>{
     theaterSpeed=Number(btn.dataset.theaterSpeed)||1;
     document.querySelectorAll('.theater-speed-btn').forEach(x=>x.classList.toggle('active',x===btn));
-    if(theaterAudio)theaterAudio.playbackRate=theaterSpeed;
-    if(theaterPlaying)playTheaterStepAudio();
+    if(theaterPlaying&&theaterMode==='studio_audio'&&theaterAudio){
+      theaterAudio.playbackRate=theaterSpeed;
+      if($('theaterAudioStatus')){
+        $('theaterAudioStatus').textContent=`Studio Audio (${getVoiceDisplayName(voiceSelect.value)} · ${theaterSpeed}x)`;
+      }
+      return;
+    }
+    if(theaterPlaying&&theaterMode==='reading_pace'&&theaterWalkthrough){
+      const step=(theaterWalkthrough.steps||[])[theaterStepIdx];
+      if(step){
+        const prevFrac=Math.max(0,Math.min(0.99,theaterReadingElapsedSec/Math.max(1,theaterStepDurationSec)));
+        const nextDur=computeReadingPaceSeconds(getTheaterStepScript(step),theaterSpeed);
+        theaterStepDurationSec=nextDur;
+        theaterReadingStartTs=performance.now()-(prevFrac*nextDur*1000);
+        if($('theaterAudioStatus')){
+          $('theaterAudioStatus').textContent=theaterMuted
+            ?`Reading Pace (${nextDur}s · ${theaterSpeed}x · Muted)`
+            :`Reading Pace (${nextDur}s · ${getVoiceDisplayName(voiceSelect.value)} · ${theaterSpeed}x)`;
+        }
+      }
+    }else if(theaterOpen&&theaterWalkthrough){
+      const step=(theaterWalkthrough.steps||[])[theaterStepIdx];
+      if(step&&!getWalkthroughStepTrack(step.audio_clip_id)){
+        theaterStepDurationSec=computeReadingPaceSeconds(getTheaterStepScript(step),theaterSpeed);
+        updateTheaterProgressUI(0,theaterStepDurationSec);
+      }
+    }
   };
 });
 if($('theaterMuteBtn'))$('theaterMuteBtn').onclick=()=>{
@@ -1955,6 +2233,10 @@ if($('theaterMuteBtn'))$('theaterMuteBtn').onclick=()=>{
   $('theaterMuteBtn').setAttribute('aria-pressed',String(theaterMuted));
   $('theaterMuteBtn').textContent=theaterMuted?'🔇 Unmute':'🔊 Mute';
   if(theaterAudio)theaterAudio.muted=theaterMuted;
+  refreshTheaterAudioBadge();
+  if(theaterOpen&&theaterPlaying){
+    playTheaterStepAudio();
+  }
 };
 document.addEventListener('keydown',ev=>{
   if(ev.key==='Escape'&&theaterOpen){
@@ -2068,7 +2350,23 @@ window.PDEUECompanion={
   play,
   pause,
   setAutoAdvance,
-  getState:()=>({guided,playing,autoAdvance,activeIndex,activeBeatIndex,voice:voiceSelect.value,theaterOpen,theaterStepIdx})
+  getState:()=>({
+    guided,
+    playing,
+    autoAdvance,
+    activeIndex,
+    activeBeatIndex,
+    voice:voiceSelect.value,
+    theaterOpen,
+    theaterStepIdx,
+    theaterPlaying,
+    theaterSpeed,
+    theaterMuted,
+    theaterMode,
+    theaterStepDurationSec,
+    theaterAudioClipId:theaterActiveClipId,
+    theaterAudioSrc:theaterActiveAudioSrc
+  })
 };
 
 /* Always start cleanly at Chapter 1 unless explicitly deep-linked to Chapter 6 certification gate or a Walkthrough */

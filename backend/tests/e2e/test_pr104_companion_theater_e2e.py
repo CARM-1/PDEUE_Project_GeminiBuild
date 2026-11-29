@@ -292,3 +292,154 @@ def test_pr104_decluttered_header_voice_switcher_and_walkthrough_theater_e2e(
         _assert_clean_and_no_overflow(page, diag, f"walkthrough_deeplink_after_close_{vp_name}")
     finally:
         context.close()
+
+
+@pytest.mark.parametrize("vp_name,vp_size", list(VIEWPORTS.items()))
+def test_pr106_walkthrough_theater_audio_sync_reading_pace_and_voice_switch_e2e(
+    live_server: str,
+    browser: Any,
+    vp_name: str,
+    vp_size: dict[str, int],
+) -> None:
+    import json
+
+    if str(BACKEND_DIR) not in sys.path:
+        sys.path.insert(0, str(BACKEND_DIR))
+    from scripts import build_companion_audio as audio_builder
+
+    # 1. Verify Reading Pace Mode (when dedicated walkthrough .mp3 clips are not baked yet)
+    context, page, diag = _create_monitored_page(browser, live_server, vp_size)
+    try:
+        page.goto(f"{live_server}/companion?walkthrough=wt-member-vault", wait_until="networkidle")
+        page.wait_for_selector("#walkthroughTheaterModal:not(.hidden)")
+        page.wait_for_timeout(200)
+
+        # Badge must explicitly indicate Reading Pace Mode (never silently reusing ch0_orientation.mp3)
+        mode_badge = page.locator("#theaterAudioModeBadge").inner_text()
+        assert "Reading Pace Mode — Step Audio Ready on Next Voice Build" in mode_badge
+
+        # Start playback and verify word-count-proportional duration (> 6s, no 5s cutoff, no ch0_orientation)
+        page.locator("#theaterPlayPauseBtn").click()
+        page.wait_for_timeout(450)
+        state = page.evaluate("() => window.PDEUECompanion.getState()")
+        assert state["theaterPlaying"] is True
+        assert state["theaterMode"] == "reading_pace"
+        assert state["theaterStepDurationSec"] >= 15, f"Expected word-count duration >= 15s, got {state}"
+        assert state["theaterAudioClipId"] == "wt_member_vault_s1"
+        assert "ch0_orientation" not in str(state.get("theaterAudioSrc") or "")
+        assert page.locator("#theaterAudioPlayer source").count() == 0
+
+        # Progress bar visibly moves forward while remaining on Step 1 (no premature cutoff)
+        progress_now = int(page.locator("#theaterProgressTrack").get_attribute("aria-valuenow") or "0")
+        assert progress_now >= 1, f"Expected live Reading Pace progress > 0%, got {progress_now}%"
+        assert "Step 1 of 5" in page.locator("#theaterStepCounter").inner_text()
+
+        # Pause cleanly and verify zero errors / overflow
+        page.locator("#theaterPlayPauseBtn").click()
+        assert page.evaluate("() => window.PDEUECompanion.getState().theaterPlaying") is False
+        _assert_clean_and_no_overflow(page, diag, f"pr106_reading_pace_{vp_name}")
+    finally:
+        context.close()
+
+    # 2. Verify Studio Step Audio Mode (dedicated per-step .mp3 + WebVTT, audio `ended` advancement,
+    #    live Maya | Marcus switching, and clean pause at "Your Turn" interactive checkpoints)
+    mock_mp3 = audio_builder.build_mock_mp3_bytes(duration_seconds=0.8)
+    mock_vtt_s1 = (
+        "WEBVTT\n\n"
+        "1\n"
+        "00:00:00.000 --> 00:00:00.800\n"
+        "Live synced WebVTT caption for Step 1 Personal Vault.\n"
+    )
+    mock_vtt_s2 = (
+        "WEBVTT\n\n"
+        "1\n"
+        "00:00:00.000 --> 00:00:00.800\n"
+        "Live synced WebVTT caption for Step 2 Shadow Practice.\n"
+    )
+    mock_vtt_s3 = (
+        "WEBVTT\n\n"
+        "1\n"
+        "00:00:00.000 --> 00:00:00.800\n"
+        "Live synced WebVTT caption for Step 3 Risk Dial Your Turn.\n"
+    )
+
+    context2, page2, diag2 = _create_monitored_page(browser, live_server, vp_size)
+    try:
+        def _inject_walkthrough_audio(route: Any) -> None:
+            url = route.request.url
+            if url.endswith("/api/v1/portal/companion/state"):
+                resp = route.fetch()
+                payload = resp.json()
+                wt_tracks: dict[str, dict[str, Any]] = {}
+                for vid, model in (("mentor_f_aa", "aura-2-athena-en"), ("mentor_m_aa", "aura-2-jupiter-en")):
+                    wt_tracks[vid] = {
+                        clip_id: {
+                            "id": clip_id,
+                            "mp3": f"/static/media/companion/walkthroughs/{vid}/{clip_id}.mp3",
+                            "vtt": f"/static/media/companion/walkthroughs/{vid}/{clip_id}.vtt",
+                            "duration_seconds": 0.8,
+                            "model": model,
+                        }
+                        for clip_id in ("wt_member_vault_s1", "wt_member_vault_s2", "wt_member_vault_s3")
+                    }
+                payload["media_manifest"]["walkthrough_tracks"] = wt_tracks
+                payload["walkthrough_tracks"] = wt_tracks
+                payload["walkthrough_audio_ready"] = True
+                route.fulfill(
+                    status=200,
+                    content_type="application/json",
+                    body=json.dumps(payload),
+                )
+                return
+            if "/static/media/companion/walkthroughs/" in url and url.endswith(".mp3"):
+                route.fulfill(status=200, content_type="audio/mpeg", body=mock_mp3)
+                return
+            if "/static/media/companion/walkthroughs/" in url and url.endswith(".vtt"):
+                body = mock_vtt_s1 if "_s1.vtt" in url else (mock_vtt_s2 if "_s2.vtt" in url else mock_vtt_s3)
+                route.fulfill(status=200, content_type="text/vtt; charset=utf-8", body=body)
+                return
+            route.continue_()
+
+        page2.route("**/*", _inject_walkthrough_audio)
+        page2.goto(f"{live_server}/companion?walkthrough=wt-member-vault", wait_until="networkidle")
+        page2.wait_for_selector("#walkthroughTheaterModal:not(.hidden)")
+        page2.wait_for_function(
+            "() => (document.getElementById('theaterAudioModeBadge')?.textContent || '').includes('Studio Step Audio')"
+        )
+        assert "Studio Step Audio · Maya" in page2.locator("#theaterAudioModeBadge").inner_text()
+
+        # Press Play -> plays Maya's dedicated Step 1 .mp3 clip (never ch0_orientation.mp3)
+        page2.locator("#theaterPlayPauseBtn").click()
+        page2.wait_for_function("() => window.PDEUECompanion.getState().theaterMode === 'studio_audio'")
+        s_maya = page2.evaluate("() => window.PDEUECompanion.getState()")
+        assert s_maya["theaterAudioSrc"] == "/static/media/companion/walkthroughs/mentor_f_aa/wt_member_vault_s1.mp3"
+
+        # Switch Guide Voice to Marcus mid-playback -> switches immediately to Marcus's dedicated .mp3 track
+        page2.locator("#theaterVoicePillMarcus").click()
+        page2.wait_for_function(
+            "() => window.PDEUECompanion.getState().theaterAudioSrc.includes('/mentor_m_aa/wt_member_vault_s1.mp3')"
+        )
+        assert "Studio Step Audio · Marcus" in page2.locator("#theaterAudioModeBadge").inner_text()
+
+        # Audio `ended` on Step 1 advances to Step 2, then Step 2 `ended` advances to Step 3 (Your Turn),
+        # and Step 3 pauses cleanly at "Paused · Your Turn Checkpoint" (never skipping Your Turn!)
+        page2.wait_for_function(
+            "() => (document.getElementById('theaterStepCounter')?.textContent || '').includes('Step 3 of 5')",
+            timeout=10000,
+        )
+        page2.wait_for_function(
+            "() => (document.getElementById('theaterAudioStatus')?.textContent || '').includes('Paused · Your Turn Checkpoint')",
+            timeout=10000,
+        )
+        assert page2.evaluate("() => window.PDEUECompanion.getState().theaterPlaying") is False
+        assert page2.locator("#theaterHotspotBtn").is_visible()
+
+        # Click the spotlighted "Your Turn" hotspot to verify live state updates cleanly
+        page2.locator("#theaterHotspotBtn").click()
+        assert "1.25%" in page2.locator("#theaterStateBadge").inner_text()
+        page2.screenshot(path=str(SCREENSHOTS_DIR / f"pr106_walkthrough_audio_sync_{vp_name}.png"), full_page=False)
+
+        _assert_clean_and_no_overflow(page2, diag2, f"pr106_studio_audio_sync_{vp_name}")
+    finally:
+        context2.close()
+
