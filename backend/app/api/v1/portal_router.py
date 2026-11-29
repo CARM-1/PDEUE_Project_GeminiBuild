@@ -972,7 +972,7 @@ def _verify_local_companion_asset(media_dir: pathlib.Path, asset_url: Any) -> Op
 
 
 def _load_companion_media_manifest() -> Dict[str, Any]:
-    """Load and verify local Batch 4 Studio Audio & WebVTT manifest.json (zero runtime TTS API calls)."""
+    """Load and verify local Batch 4 Studio Audio & Walkthrough Theater WebVTT manifest.json (zero runtime TTS API calls)."""
     media_dir = _resolve_companion_media_dir()
     manifest_path = media_dir / "manifest.json"
     fallback: Dict[str, Any] = {
@@ -981,6 +981,7 @@ def _load_companion_media_manifest() -> Dict[str, Any]:
         "zero_runtime_tts_api": True,
         "voices": [],
         "tracks": {},
+        "walkthrough_tracks": {},
     }
     if not manifest_path.is_file():
         return fallback
@@ -991,28 +992,34 @@ def _load_companion_media_manifest() -> Dict[str, Any]:
     if not isinstance(raw, dict):
         return fallback
 
-    raw_tracks = raw.get("tracks") if isinstance(raw.get("tracks"), dict) else {}
-    verified_tracks: Dict[str, Dict[str, Dict[str, Any]]] = {}
-    for voice_id, beats_map in raw_tracks.items():
-        if not isinstance(voice_id, str) or not isinstance(beats_map, dict):
-            continue
-        voice_verified: Dict[str, Dict[str, Any]] = {}
-        for beat_id, entry in beats_map.items():
-            if not isinstance(beat_id, str) or not isinstance(entry, dict):
+    def _verify_track_group(raw_group: Any) -> Dict[str, Dict[str, Dict[str, Any]]]:
+        verified_group: Dict[str, Dict[str, Dict[str, Any]]] = {}
+        if not isinstance(raw_group, dict):
+            return verified_group
+        for voice_id, beats_map in raw_group.items():
+            if not isinstance(voice_id, str) or not isinstance(beats_map, dict):
                 continue
-            mp3_url = _verify_local_companion_asset(media_dir, entry.get("mp3"))
-            if not mp3_url:
-                continue
-            verified_entry: Dict[str, Any] = dict(entry)
-            verified_entry["mp3"] = mp3_url
-            vtt_url = _verify_local_companion_asset(media_dir, entry.get("vtt"))
-            if vtt_url:
-                verified_entry["vtt"] = vtt_url
-            else:
-                verified_entry.pop("vtt", None)
-            voice_verified[beat_id] = verified_entry
-        if voice_verified:
-            verified_tracks[voice_id] = voice_verified
+            voice_verified: Dict[str, Dict[str, Any]] = {}
+            for beat_id, entry in beats_map.items():
+                if not isinstance(beat_id, str) or not isinstance(entry, dict):
+                    continue
+                mp3_url = _verify_local_companion_asset(media_dir, entry.get("mp3"))
+                if not mp3_url:
+                    continue
+                verified_entry: Dict[str, Any] = dict(entry)
+                verified_entry["mp3"] = mp3_url
+                vtt_url = _verify_local_companion_asset(media_dir, entry.get("vtt"))
+                if vtt_url:
+                    verified_entry["vtt"] = vtt_url
+                else:
+                    verified_entry.pop("vtt", None)
+                voice_verified[beat_id] = verified_entry
+            if voice_verified:
+                verified_group[voice_id] = voice_verified
+        return verified_group
+
+    verified_tracks = _verify_track_group(raw.get("tracks"))
+    verified_walkthrough_tracks = _verify_track_group(raw.get("walkthrough_tracks"))
 
     voices_out: List[Dict[str, Any]] = []
     raw_voices = raw.get("voices") if isinstance(raw.get("voices"), list) else []
@@ -1021,9 +1028,12 @@ def _load_companion_media_manifest() -> Dict[str, Any]:
             continue
         vid = str(voice["id"])
         v_tracks = verified_tracks.get(vid, {})
+        v_wt_tracks = verified_walkthrough_tracks.get(vid, {})
         voice_copy = dict(voice)
         voice_copy["audio_ready"] = bool(v_tracks)
         voice_copy["track_count"] = len(v_tracks)
+        voice_copy["walkthrough_audio_ready"] = bool(v_wt_tracks)
+        voice_copy["walkthrough_track_count"] = len(v_wt_tracks)
         voices_out.append(voice_copy)
 
     any_ready = any(bool(v.get("audio_ready")) for v in voices_out) or bool(verified_tracks)
@@ -1035,6 +1045,7 @@ def _load_companion_media_manifest() -> Dict[str, Any]:
         "zero_runtime_tts_api": True,
         "voices": voices_out,
         "tracks": verified_tracks,
+        "walkthrough_tracks": verified_walkthrough_tracks,
     }
     return manifest
 
@@ -1052,6 +1063,7 @@ def get_companion_state() -> Dict[str, Any]:
     ]
     media_manifest = _load_companion_media_manifest()
     studio_audio_ready = bool(media_manifest.get("tracks"))
+    walkthrough_tracks = media_manifest.get("walkthrough_tracks") or {}
     return {
         "curriculum": "PDEUE University",
         "lexicon_version": "0.5",
@@ -1071,6 +1083,8 @@ def get_companion_state() -> Dict[str, Any]:
             ],
         },
         "media_manifest": media_manifest,
+        "walkthrough_tracks": walkthrough_tracks,
+        "walkthrough_audio_ready": bool(walkthrough_tracks),
         "studio_audio_ready": studio_audio_ready,
         "zero_runtime_tts_api": True,
         "invariants": {

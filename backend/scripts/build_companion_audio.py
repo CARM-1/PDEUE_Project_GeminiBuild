@@ -36,11 +36,13 @@ import httpx
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_COMPANION_HTML = REPO_ROOT / "backend" / "app" / "api" / "v1" / "companion.html"
+DEFAULT_WALKTHROUGHS_JSON = REPO_ROOT / "backend" / "app" / "static" / "media" / "playbooks" / "walkthroughs.json"
 DEFAULT_OUTPUT_DIR = REPO_ROOT / "backend" / "app" / "static" / "media" / "companion"
 DEFAULT_URL_PREFIX = "/static/media/companion"
 
 DEEPGRAM_DEFAULT_URL = "https://api.deepgram.com/v1/speak"
 DEEPSEEK_DEFAULT_URL = "https://api.deepseek.com/v1/audio/speech"
+DEEPGRAM_AURA2_COST_PER_1K_CHARS_USD = 0.030
 
 # MPEG-1 Layer 3 128 kbps, 44.1 kHz, stereo, no padding:
 # Frame size = floor(144 * 128000 / 44100) + 0 = 417 bytes, duration = 1152 / 44100 s.
@@ -79,7 +81,7 @@ VOICE_PROFILES: Tuple[VoiceProfile, ...] = (
         id="mentor_f_aa",
         label="Studio Mentor: Maya (African American Female)",
         description="Warm, clear kitchen-table mentor cadence",
-        deepgram_default_model="aura-2-thalia-en",
+        deepgram_default_model="aura-2-athena-en",
         deepseek_default_voice="maya",
     ),
     VoiceProfile(
@@ -98,8 +100,10 @@ class NarrationBeat:
     id: str
     title: str
     text: str
-    kind: str  # "orientation" | "chapter_beat" | "deep_dive"
+    kind: str  # "orientation" | "chapter_beat" | "deep_dive" | "walkthrough_step"
     chapter: Optional[int] = None
+    walkthrough_id: Optional[str] = None
+    step_number: Optional[int] = None
 
     @property
     def text_sha256(self) -> str:
@@ -602,34 +606,301 @@ def _load_existing_manifest(manifest_path: Path) -> Dict[str, Any]:
         return {}
 
 
+def extract_walkthrough_beats(
+    walkthroughs_json_path: Path = DEFAULT_WALKTHROUGHS_JSON,
+) -> List[NarrationBeat]:
+    """Extract all per-step Walkthrough Theater narration beats from walkthroughs.json."""
+    if not walkthroughs_json_path.is_file():
+        raise FileNotFoundError(f"Walkthrough catalog not found: {walkthroughs_json_path}")
+    data = json.loads(walkthroughs_json_path.read_text(encoding="utf-8"))
+    walkthroughs = data.get("walkthroughs") if isinstance(data, dict) else None
+    if not isinstance(walkthroughs, list) or not walkthroughs:
+        raise ValueError(f"Walkthrough catalog has no walkthroughs: {walkthroughs_json_path}")
+
+    extracted: List[NarrationBeat] = []
+    seen_ids: set[str] = set()
+    for wt in walkthroughs:
+        if not isinstance(wt, dict):
+            continue
+        wt_id = str(wt.get("walkthrough_id") or "").strip()
+        wt_title = str(wt.get("title") or wt_id).strip()
+        slug = re.sub(r"[^a-z0-9]+", "_", wt_id.lower()).strip("_")
+        if not slug.startswith("wt_"):
+            slug = f"wt_{slug}"
+        for idx, step in enumerate(wt.get("steps") or [], start=1):
+            if not isinstance(step, dict):
+                continue
+            step_num = int(step.get("step_number") or idx)
+            clip_id = str(step.get("audio_clip_id") or "").strip() or f"{slug}_s{step_num}"
+            if clip_id in seen_ids:
+                raise ValueError(f"Duplicate walkthrough audio_clip_id detected: {clip_id}")
+            seen_ids.add(clip_id)
+            spoken_text = str(
+                step.get("narration_script") or step.get("caption_text") or step.get("narration") or ""
+            ).strip()
+            if not spoken_text:
+                raise ValueError(f"Walkthrough step {clip_id} has empty narration script")
+            step_title = str(step.get("title") or f"Step {step_num}").strip()
+            extracted.append(
+                NarrationBeat(
+                    id=clip_id,
+                    title=f"{wt_title} — Step {step_num}: {step_title}",
+                    text=spoken_text,
+                    kind="walkthrough_step",
+                    chapter=None,
+                    walkthrough_id=wt_id,
+                    step_number=step_num,
+                )
+            )
+    if not extracted:
+        raise ValueError(f"No walkthrough steps extracted from {walkthroughs_json_path}")
+    return extracted
+
+
+def resolve_deepgram_model_for_voice(
+    voice: VoiceProfile,
+    *,
+    deepgram_female_model: Optional[str] = None,
+    deepgram_male_model: Optional[str] = None,
+) -> str:
+    """Resolve the target Deepgram Aura-2 model ID for a voice without requiring DEEPGRAM_API_KEY."""
+    if voice.id == "mentor_f_aa":
+        return (deepgram_female_model or os.getenv("DEEPGRAM_VOICE_FEMALE") or voice.deepgram_default_model).strip()
+    if voice.id == "mentor_m_aa":
+        return (deepgram_male_model or os.getenv("DEEPGRAM_VOICE_MALE") or voice.deepgram_default_model).strip()
+    return voice.deepgram_default_model
+
+
+def _resolve_selected_voices(voice_ids: Optional[Sequence[str]]) -> List[VoiceProfile]:
+    if not voice_ids:
+        return list(VOICE_PROFILES)
+    selected: List[VoiceProfile] = []
+    seen: set[str] = set()
+    for vid in voice_ids:
+        cleaned = vid.strip()
+        if not cleaned:
+            continue
+        if cleaned not in VOICE_BY_ID:
+            raise ValueError(f"Unknown voice id {cleaned!r}; valid voices: {sorted(VOICE_BY_ID)}")
+        if cleaned not in seen:
+            selected.append(VOICE_BY_ID[cleaned])
+            seen.add(cleaned)
+    return selected or list(VOICE_PROFILES)
+
+
+def compute_preflight_summary(
+    *,
+    provider_name: str,
+    selected_voices: Sequence[VoiceProfile],
+    campus_beats: Sequence[NarrationBeat],
+    walkthrough_beats: Sequence[NarrationBeat],
+    output_dir: Path,
+    existing_manifest: Dict[str, Any],
+    force: bool = False,
+    voice_models: Optional[Dict[str, str]] = None,
+    deepgram_female_model: Optional[str] = None,
+    deepgram_male_model: Optional[str] = None,
+) -> Dict[str, Any]:
+    """Compute exact pre-flight character counts and estimated Deepgram Aura-2 cost before any API call."""
+    existing_tracks = (
+        existing_manifest.get("tracks") if isinstance(existing_manifest.get("tracks"), dict) else {}
+    )
+    existing_wt_tracks = (
+        existing_manifest.get("walkthrough_tracks")
+        if isinstance(existing_manifest.get("walkthrough_tracks"), dict)
+        else {}
+    )
+
+    resolved_models: Dict[str, str] = {}
+    deepgram_models: Dict[str, str] = {}
+    for voice in selected_voices:
+        dg_model = resolve_deepgram_model_for_voice(
+            voice,
+            deepgram_female_model=deepgram_female_model,
+            deepgram_male_model=deepgram_male_model,
+        )
+        deepgram_models[voice.id] = dg_model
+        resolved_models[voice.id] = (voice_models or {}).get(voice.id, dg_model)
+
+    campus_chars_per_voice = sum(len(b.text) for b in campus_beats)
+    walkthrough_chars_per_voice = sum(len(b.text) for b in walkthrough_beats)
+
+    campus_to_synth = 0
+    campus_cached = 0
+    campus_chars_to_synth = 0
+    wt_to_synth = 0
+    wt_cached = 0
+    wt_chars_to_synth = 0
+    per_voice_breakdown: Dict[str, Dict[str, Any]] = {}
+
+    for voice in selected_voices:
+        v_model = resolved_models[voice.id]
+        prev_c = existing_tracks.get(voice.id) if isinstance(existing_tracks.get(voice.id), dict) else {}
+        prev_w = existing_wt_tracks.get(voice.id) if isinstance(existing_wt_tracks.get(voice.id), dict) else {}
+
+        v_c_synth = 0
+        v_c_cached = 0
+        v_c_chars = 0
+        for beat in campus_beats:
+            prev_entry = prev_c.get(beat.id) if isinstance(prev_c.get(beat.id), dict) else None
+            mp3_path = output_dir / voice.id / f"{beat.id}.mp3"
+            vtt_path = output_dir / voice.id / f"{beat.id}.vtt"
+            reusable = (
+                not force
+                and prev_entry is not None
+                and prev_entry.get("text_sha256") == beat.text_sha256
+                and prev_entry.get("provider") == provider_name
+                and prev_entry.get("model") == v_model
+                and mp3_path.is_file()
+                and mp3_path.stat().st_size > 0
+                and vtt_path.is_file()
+                and vtt_path.stat().st_size > 0
+            )
+            if reusable:
+                v_c_cached += 1
+            else:
+                v_c_synth += 1
+                v_c_chars += len(beat.text)
+
+        v_w_synth = 0
+        v_w_cached = 0
+        v_w_chars = 0
+        for beat in walkthrough_beats:
+            prev_entry = prev_w.get(beat.id) if isinstance(prev_w.get(beat.id), dict) else None
+            mp3_path = output_dir / "walkthroughs" / voice.id / f"{beat.id}.mp3"
+            vtt_path = output_dir / "walkthroughs" / voice.id / f"{beat.id}.vtt"
+            reusable = (
+                not force
+                and prev_entry is not None
+                and prev_entry.get("text_sha256") == beat.text_sha256
+                and prev_entry.get("provider") == provider_name
+                and prev_entry.get("model") == v_model
+                and mp3_path.is_file()
+                and mp3_path.stat().st_size > 0
+                and vtt_path.is_file()
+                and vtt_path.stat().st_size > 0
+            )
+            if reusable:
+                v_w_cached += 1
+            else:
+                v_w_synth += 1
+                v_w_chars += len(beat.text)
+
+        campus_to_synth += v_c_synth
+        campus_cached += v_c_cached
+        campus_chars_to_synth += v_c_chars
+        wt_to_synth += v_w_synth
+        wt_cached += v_w_cached
+        wt_chars_to_synth += v_w_chars
+        per_voice_breakdown[voice.id] = {
+            "model": v_model,
+            "deepgram_aura2_model": deepgram_models[voice.id],
+            "campus_tracks_to_synthesize": v_c_synth,
+            "campus_tracks_cached": v_c_cached,
+            "campus_chars_to_synthesize": v_c_chars,
+            "walkthrough_tracks_to_synthesize": v_w_synth,
+            "walkthrough_tracks_cached": v_w_cached,
+            "walkthrough_chars_to_synthesize": v_w_chars,
+            "total_chars_to_synthesize": v_c_chars + v_w_chars,
+        }
+
+    total_chars_to_synth = campus_chars_to_synth + wt_chars_to_synth
+    est_cost_usd = round((total_chars_to_synth / 1000.0) * DEEPGRAM_AURA2_COST_PER_1K_CHARS_USD, 4)
+
+    return {
+        "provider": provider_name,
+        "force": force,
+        "voices": [v.id for v in selected_voices],
+        "voice_models": resolved_models,
+        "deepgram_aura2_models": deepgram_models,
+        "campus_beat_count": len(campus_beats),
+        "campus_chars_per_voice": campus_chars_per_voice,
+        "campus_tracks_to_synthesize": campus_to_synth,
+        "campus_tracks_cached": campus_cached,
+        "campus_chars_to_synthesize": campus_chars_to_synth,
+        "walkthrough_step_count": len(walkthrough_beats),
+        "walkthrough_chars_per_voice": walkthrough_chars_per_voice,
+        "walkthrough_tracks_to_synthesize": wt_to_synth,
+        "walkthrough_tracks_cached": wt_cached,
+        "walkthrough_chars_to_synthesize": wt_chars_to_synth,
+        "total_tracks_to_synthesize": campus_to_synth + wt_to_synth,
+        "total_tracks_cached": campus_cached + wt_cached,
+        "total_chars_to_synthesize": total_chars_to_synth,
+        "deepgram_aura2_rate_per_1k_chars_usd": DEEPGRAM_AURA2_COST_PER_1K_CHARS_USD,
+        "estimated_deepgram_aura2_cost_usd": est_cost_usd,
+        "per_voice": per_voice_breakdown,
+    }
+
+
+def format_preflight_summary(preflight: Dict[str, Any]) -> str:
+    """Format a concise pre-flight character count & Deepgram Aura-2 cost summary."""
+    lines = [
+        "[PDEUE Audio Pre-Flight Summary]",
+        f"  provider={preflight['provider']} force={preflight['force']} voices={','.join(preflight['voices'])}",
+        (
+            f"  campus: beats={preflight['campus_beat_count']} chars_per_voice={preflight['campus_chars_per_voice']:,} "
+            f"to_synthesize={preflight['campus_tracks_to_synthesize']} cached={preflight['campus_tracks_cached']} "
+            f"synth_chars={preflight['campus_chars_to_synthesize']:,}"
+        ),
+        (
+            f"  walkthroughs: steps={preflight['walkthrough_step_count']} "
+            f"chars_per_voice={preflight['walkthrough_chars_per_voice']:,} "
+            f"to_synthesize={preflight['walkthrough_tracks_to_synthesize']} "
+            f"cached={preflight['walkthrough_tracks_cached']} "
+            f"synth_chars={preflight['walkthrough_chars_to_synthesize']:,}"
+        ),
+        (
+            f"  total_to_synthesize={preflight['total_tracks_to_synthesize']} tracks "
+            f"({preflight['total_chars_to_synthesize']:,} chars) | "
+            f"est_deepgram_aura2_cost=${preflight['estimated_deepgram_aura2_cost_usd']:.4f} "
+            f"(@ ${preflight['deepgram_aura2_rate_per_1k_chars_usd']:.3f}/1k chars)"
+        ),
+    ]
+    for vid, info in preflight["per_voice"].items():
+        lines.append(
+            f"  - {vid}: deepgram_model={info['deepgram_aura2_model']} active_model={info['model']} "
+            f"campus_synth={info['campus_tracks_to_synthesize']} wt_synth={info['walkthrough_tracks_to_synthesize']} "
+            f"chars={info['total_chars_to_synthesize']:,}"
+        )
+    return "\n".join(lines)
+
+
 def build_companion_audio(
     *,
     provider: BaseTTSProvider,
     companion_html_path: Path = DEFAULT_COMPANION_HTML,
+    walkthroughs_json_path: Path = DEFAULT_WALKTHROUGHS_JSON,
     output_dir: Path = DEFAULT_OUTPUT_DIR,
     url_prefix: str = DEFAULT_URL_PREFIX,
     voice_ids: Optional[Sequence[str]] = None,
     only_beat_ids: Optional[Sequence[str]] = None,
+    include_campus: bool = True,
+    include_walkthroughs: bool = False,
     force: bool = False,
     dry_run: bool = False,
 ) -> Dict[str, Any]:
-    """Build `.mp3` + `.vtt` assets for selected Studio Mentors & beats and write manifest.json."""
-    beats = extract_narration_beats(companion_html_path)
-    if only_beat_ids:
-        wanted = {b.strip() for b in only_beat_ids if b.strip()}
-        beats = [b for b in beats if b.id in wanted]
-        if not beats:
-            raise ValueError(f"No matching narration beats found for --only={sorted(wanted)}")
+    """Build `.mp3` + `.vtt` assets for selected Studio Mentors, Campus beats, and/or Walkthrough steps."""
+    if not include_campus and not include_walkthroughs:
+        raise ValueError("At least one of include_campus or include_walkthroughs must be True")
 
-    selected_voices: List[VoiceProfile] = []
-    if voice_ids:
-        for vid in voice_ids:
-            cleaned = vid.strip()
-            if cleaned not in VOICE_BY_ID:
-                raise ValueError(f"Unknown voice id {cleaned!r}; valid voices: {sorted(VOICE_BY_ID)}")
-            selected_voices.append(VOICE_BY_ID[cleaned])
-    else:
-        selected_voices = list(VOICE_PROFILES)
+    wanted = {b.strip() for b in (only_beat_ids or []) if b.strip()}
+
+    campus_beats: List[NarrationBeat] = []
+    if include_campus:
+        campus_beats = extract_narration_beats(companion_html_path)
+        if wanted:
+            campus_beats = [b for b in campus_beats if b.id in wanted]
+
+    walkthrough_beats: List[NarrationBeat] = []
+    if include_walkthroughs:
+        walkthrough_beats = extract_walkthrough_beats(walkthroughs_json_path)
+        if wanted:
+            walkthrough_beats = [b for b in walkthrough_beats if b.id in wanted]
+
+    if wanted and not campus_beats and not walkthrough_beats:
+        raise ValueError(f"No matching narration beats found for --only={sorted(wanted)}")
+
+    selected_voices = _resolve_selected_voices(voice_ids)
 
     output_dir = output_dir.resolve()
     manifest_path = output_dir / "manifest.json"
@@ -637,76 +908,82 @@ def build_companion_audio(
     existing_tracks = (
         existing_manifest.get("tracks") if isinstance(existing_manifest.get("tracks"), dict) else {}
     )
+    existing_wt_tracks = (
+        existing_manifest.get("walkthrough_tracks")
+        if isinstance(existing_manifest.get("walkthrough_tracks"), dict)
+        else {}
+    )
+    existing_voices_by_id: Dict[str, Dict[str, Any]] = {}
+    if isinstance(existing_manifest.get("voices"), list):
+        for entry in existing_manifest["voices"]:
+            if isinstance(entry, dict) and entry.get("id"):
+                existing_voices_by_id[str(entry["id"])] = entry
+
+    preflight = compute_preflight_summary(
+        provider_name=provider.name,
+        selected_voices=selected_voices,
+        campus_beats=campus_beats,
+        walkthrough_beats=walkthrough_beats,
+        output_dir=output_dir,
+        existing_manifest=existing_manifest,
+        force=force,
+        voice_models={v.id: provider.model_for_voice(v) for v in selected_voices},
+    )
 
     clean_prefix = url_prefix.rstrip("/")
+
+    # Preserve untouched voices and untouched tracks from existing manifest.json
     tracks_manifest: Dict[str, Dict[str, Dict[str, Any]]] = {}
+    for vid, vmap in existing_tracks.items():
+        if isinstance(vmap, dict):
+            tracks_manifest[vid] = {k: dict(v) for k, v in vmap.items() if isinstance(v, dict)}
+
+    walkthrough_tracks_manifest: Dict[str, Dict[str, Dict[str, Any]]] = {}
+    for vid, vmap in existing_wt_tracks.items():
+        if isinstance(vmap, dict):
+            walkthrough_tracks_manifest[vid] = {k: dict(v) for k, v in vmap.items() if isinstance(v, dict)}
+
     synthesized_count = 0
     skipped_cached_count = 0
+    walkthrough_synthesized_count = 0
+    walkthrough_cached_count = 0
 
-    for voice in selected_voices:
-        voice_dir = output_dir / voice.id
-        if not dry_run:
-            voice_dir.mkdir(parents=True, exist_ok=True)
+    def _process_beat(
+        *,
+        voice: VoiceProfile,
+        beat: NarrationBeat,
+        target_dir: Path,
+        mp3_url: str,
+        vtt_url: str,
+        prev_voice_map: Dict[str, Dict[str, Any]],
+        out_voice_map: Dict[str, Dict[str, Any]],
+        is_walkthrough: bool,
+    ) -> Tuple[int, int]:
+        mp3_path = target_dir / f"{beat.id}.mp3"
+        vtt_path = target_dir / f"{beat.id}.vtt"
         voice_model = provider.model_for_voice(voice)
-        prev_voice_tracks = (
-            existing_tracks.get(voice.id) if isinstance(existing_tracks.get(voice.id), dict) else {}
+        prev_entry = prev_voice_map.get(beat.id) if isinstance(prev_voice_map.get(beat.id), dict) else None
+        can_reuse = (
+            not force
+            and prev_entry is not None
+            and prev_entry.get("text_sha256") == beat.text_sha256
+            and prev_entry.get("provider") == provider.name
+            and prev_entry.get("model") == voice_model
+            and mp3_path.is_file()
+            and mp3_path.stat().st_size > 0
+            and vtt_path.is_file()
+            and vtt_path.stat().st_size > 0
         )
-        voice_tracks: Dict[str, Dict[str, Any]] = {}
+        if can_reuse:
+            reused = dict(prev_entry)
+            reused["mp3"] = mp3_url
+            reused["vtt"] = vtt_url
+            out_voice_map[beat.id] = reused
+            return (0, 1)
 
-        for beat in beats:
-            mp3_path = voice_dir / f"{beat.id}.mp3"
-            vtt_path = voice_dir / f"{beat.id}.vtt"
-            mp3_url = f"{clean_prefix}/{voice.id}/{beat.id}.mp3"
-            vtt_url = f"{clean_prefix}/{voice.id}/{beat.id}.vtt"
-
-            prev_entry = prev_voice_tracks.get(beat.id) if isinstance(prev_voice_tracks.get(beat.id), dict) else None
-            can_reuse = (
-                not force
-                and prev_entry is not None
-                and prev_entry.get("text_sha256") == beat.text_sha256
-                and prev_entry.get("provider") == provider.name
-                and prev_entry.get("model") == voice_model
-                and mp3_path.is_file()
-                and mp3_path.stat().st_size > 0
-                and vtt_path.is_file()
-                and vtt_path.stat().st_size > 0
-            )
-            if can_reuse:
-                reused = dict(prev_entry)
-                reused["mp3"] = mp3_url
-                reused["vtt"] = vtt_url
-                voice_tracks[beat.id] = reused
-                skipped_cached_count += 1
-                continue
-
-            if dry_run:
-                est_dur = estimate_speech_duration_seconds(beat.text)
-                voice_tracks[beat.id] = {
-                    "id": beat.id,
-                    "title": beat.title,
-                    "kind": beat.kind,
-                    "chapter": beat.chapter,
-                    "mp3": mp3_url,
-                    "vtt": vtt_url,
-                    "provider": provider.name,
-                    "model": voice_model,
-                    "duration_seconds": est_dur,
-                    "text_sha256": beat.text_sha256,
-                    "dry_run": True,
-                }
-                continue
-
-            mp3_bytes = provider.synthesize_mp3(beat.text, voice)
-            duration_s = estimate_mp3_duration_seconds(mp3_bytes, beat.text)
-            vtt_content = generate_webvtt(beat.text, duration_s)
-
-            mp3_path.write_bytes(mp3_bytes)
-            vtt_path.write_text(vtt_content, encoding="utf-8")
-
-            mp3_sha256 = hashlib.sha256(mp3_bytes).hexdigest()
-            vtt_sha256 = hashlib.sha256(vtt_content.encode("utf-8")).hexdigest()
-
-            voice_tracks[beat.id] = {
+        if dry_run:
+            est_dur = estimate_speech_duration_seconds(beat.text)
+            entry: Dict[str, Any] = {
                 "id": beat.id,
                 "title": beat.title,
                 "kind": beat.kind,
@@ -715,41 +992,146 @@ def build_companion_audio(
                 "vtt": vtt_url,
                 "provider": provider.name,
                 "model": voice_model,
-                "duration_seconds": duration_s,
-                "bytes": len(mp3_bytes),
-                "sha256": mp3_sha256,
-                "vtt_sha256": vtt_sha256,
+                "duration_seconds": est_dur,
                 "text_sha256": beat.text_sha256,
+                "dry_run": True,
             }
-            synthesized_count += 1
+            if is_walkthrough:
+                entry["walkthrough_id"] = beat.walkthrough_id
+                entry["step_number"] = beat.step_number
+            out_voice_map[beat.id] = entry
+            return (0, 0)
 
-        tracks_manifest[voice.id] = voice_tracks
+        mp3_bytes = provider.synthesize_mp3(beat.text, voice)
+        duration_s = estimate_mp3_duration_seconds(mp3_bytes, beat.text)
+        vtt_content = generate_webvtt(beat.text, duration_s)
+
+        mp3_path.write_bytes(mp3_bytes)
+        vtt_path.write_text(vtt_content, encoding="utf-8")
+
+        mp3_sha256 = hashlib.sha256(mp3_bytes).hexdigest()
+        vtt_sha256 = hashlib.sha256(vtt_content.encode("utf-8")).hexdigest()
+
+        entry = {
+            "id": beat.id,
+            "title": beat.title,
+            "kind": beat.kind,
+            "chapter": beat.chapter,
+            "mp3": mp3_url,
+            "vtt": vtt_url,
+            "provider": provider.name,
+            "model": voice_model,
+            "duration_seconds": duration_s,
+            "bytes": len(mp3_bytes),
+            "sha256": mp3_sha256,
+            "vtt_sha256": vtt_sha256,
+            "text_sha256": beat.text_sha256,
+        }
+        if is_walkthrough:
+            entry["walkthrough_id"] = beat.walkthrough_id
+            entry["step_number"] = beat.step_number
+        out_voice_map[beat.id] = entry
+        return (1, 0)
+
+    selected_voice_id_set = {v.id for v in selected_voices}
+
+    for voice in selected_voices:
+        if include_campus and campus_beats:
+            voice_dir = output_dir / voice.id
+            if not dry_run:
+                voice_dir.mkdir(parents=True, exist_ok=True)
+            prev_voice_tracks = (
+                existing_tracks.get(voice.id) if isinstance(existing_tracks.get(voice.id), dict) else {}
+            )
+            voice_tracks = dict(tracks_manifest.get(voice.id, {}))
+            for beat in campus_beats:
+                s_inc, c_inc = _process_beat(
+                    voice=voice,
+                    beat=beat,
+                    target_dir=voice_dir,
+                    mp3_url=f"{clean_prefix}/{voice.id}/{beat.id}.mp3",
+                    vtt_url=f"{clean_prefix}/{voice.id}/{beat.id}.vtt",
+                    prev_voice_map=prev_voice_tracks,
+                    out_voice_map=voice_tracks,
+                    is_walkthrough=False,
+                )
+                synthesized_count += s_inc
+                skipped_cached_count += c_inc
+            tracks_manifest[voice.id] = voice_tracks
+
+        if include_walkthroughs and walkthrough_beats:
+            wt_voice_dir = output_dir / "walkthroughs" / voice.id
+            if not dry_run:
+                wt_voice_dir.mkdir(parents=True, exist_ok=True)
+            prev_wt_tracks = (
+                existing_wt_tracks.get(voice.id) if isinstance(existing_wt_tracks.get(voice.id), dict) else {}
+            )
+            wt_voice_tracks = dict(walkthrough_tracks_manifest.get(voice.id, {}))
+            for beat in walkthrough_beats:
+                s_inc, c_inc = _process_beat(
+                    voice=voice,
+                    beat=beat,
+                    target_dir=wt_voice_dir,
+                    mp3_url=f"{clean_prefix}/walkthroughs/{voice.id}/{beat.id}.mp3",
+                    vtt_url=f"{clean_prefix}/walkthroughs/{voice.id}/{beat.id}.vtt",
+                    prev_voice_map=prev_wt_tracks,
+                    out_voice_map=wt_voice_tracks,
+                    is_walkthrough=True,
+                )
+                synthesized_count += s_inc
+                skipped_cached_count += c_inc
+                walkthrough_synthesized_count += s_inc
+                walkthrough_cached_count += c_inc
+            walkthrough_tracks_manifest[voice.id] = wt_voice_tracks
 
     generated_at = datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
     voices_manifest = []
     for voice in VOICE_PROFILES:
         v_tracks = tracks_manifest.get(voice.id, {})
+        v_wt_tracks = walkthrough_tracks_manifest.get(voice.id, {})
+        prev_voice_meta = existing_voices_by_id.get(voice.id, {})
+        sample_track = next(iter(v_tracks.values()), {}) if v_tracks else (
+            next(iter(v_wt_tracks.values()), {}) if v_wt_tracks else {}
+        )
+        was_selected = voice.id in selected_voice_id_set
+        v_provider = (
+            provider.name
+            if (was_selected and (v_tracks or v_wt_tracks))
+            else sample_track.get("provider") or prev_voice_meta.get("provider")
+        )
+        v_model = (
+            provider.model_for_voice(voice)
+            if (was_selected and (v_tracks or v_wt_tracks))
+            else sample_track.get("model") or prev_voice_meta.get("model")
+        )
         voices_manifest.append(
             {
                 "id": voice.id,
                 "label": voice.label,
                 "description": voice.description,
-                "provider": provider.name if v_tracks else None,
-                "model": provider.model_for_voice(voice) if v_tracks else None,
+                "provider": v_provider,
+                "model": v_model,
                 "audio_ready": bool(v_tracks) and not dry_run,
                 "track_count": len(v_tracks),
+                "walkthrough_audio_ready": bool(v_wt_tracks) and not dry_run,
+                "walkthrough_track_count": len(v_wt_tracks),
             }
         )
 
+    has_any_audio = any(tracks_manifest.values()) or any(walkthrough_tracks_manifest.values())
     manifest: Dict[str, Any] = {
         "schema_version": "1.0",
-        "status": "studio_audio_ready" if (not dry_run and any(tracks_manifest.values())) else "ready_for_batch4_audio",
+        "status": "studio_audio_ready" if (not dry_run and has_any_audio) else "ready_for_batch4_audio",
         "provider": provider.name,
         "generated_at_utc": generated_at,
         "zero_runtime_tts_api": True,
-        "track_count_per_voice": len(beats),
+        "track_count_per_voice": max((len(v) for v in tracks_manifest.values()), default=len(campus_beats)),
+        "walkthrough_track_count_per_voice": max(
+            (len(v) for v in walkthrough_tracks_manifest.values()), default=len(walkthrough_beats)
+        ),
         "voices": voices_manifest,
         "tracks": tracks_manifest,
+        "walkthrough_tracks": walkthrough_tracks_manifest,
     }
 
     if not dry_run:
@@ -763,9 +1145,13 @@ def build_companion_audio(
         "manifest_path": str(manifest_path),
         "synthesized_count": synthesized_count,
         "skipped_cached_count": skipped_cached_count,
-        "beat_count": len(beats),
+        "walkthrough_synthesized_count": walkthrough_synthesized_count,
+        "walkthrough_cached_count": walkthrough_cached_count,
+        "beat_count": len(campus_beats),
+        "walkthrough_beat_count": len(walkthrough_beats),
         "voice_count": len(selected_voices),
         "dry_run": dry_run,
+        "preflight": preflight,
     }
 
 
@@ -786,21 +1172,18 @@ def resync_companion_vtt_only(
         if not beats:
             raise ValueError(f"No matching narration beats found for --only={sorted(wanted)}")
 
-    selected_voices: List[VoiceProfile] = []
-    if voice_ids:
-        for vid in voice_ids:
-            cleaned = vid.strip()
-            if cleaned not in VOICE_BY_ID:
-                raise ValueError(f"Unknown voice id {cleaned!r}; valid voices: {sorted(VOICE_BY_ID)}")
-            selected_voices.append(VOICE_BY_ID[cleaned])
-    else:
-        selected_voices = list(VOICE_PROFILES)
+    selected_voices = _resolve_selected_voices(voice_ids)
 
     output_dir = output_dir.resolve()
     manifest_path = output_dir / "manifest.json"
     existing_manifest = _load_existing_manifest(manifest_path)
     existing_tracks = (
         existing_manifest.get("tracks") if isinstance(existing_manifest.get("tracks"), dict) else {}
+    )
+    existing_wt_tracks = (
+        existing_manifest.get("walkthrough_tracks")
+        if isinstance(existing_manifest.get("walkthrough_tracks"), dict)
+        else {}
     )
     existing_voices_by_id: Dict[str, Dict[str, Any]] = {}
     if isinstance(existing_manifest.get("voices"), list):
@@ -869,6 +1252,7 @@ def resync_companion_vtt_only(
     voices_manifest = []
     for voice in VOICE_PROFILES:
         v_tracks = tracks_manifest.get(voice.id, {})
+        v_wt_tracks = existing_wt_tracks.get(voice.id, {}) if isinstance(existing_wt_tracks.get(voice.id), dict) else {}
         prev_voice_meta = existing_voices_by_id.get(voice.id, {})
         sample_track = next(iter(v_tracks.values()), {}) if v_tracks else {}
         voices_manifest.append(
@@ -880,6 +1264,8 @@ def resync_companion_vtt_only(
                 "model": sample_track.get("model") or prev_voice_meta.get("model") or (voice.deepgram_default_model if v_tracks else None),
                 "audio_ready": bool(v_tracks) and not dry_run,
                 "track_count": len(v_tracks),
+                "walkthrough_audio_ready": bool(v_wt_tracks) and not dry_run,
+                "walkthrough_track_count": len(v_wt_tracks),
             }
         )
 
@@ -890,8 +1276,12 @@ def resync_companion_vtt_only(
         "generated_at_utc": generated_at,
         "zero_runtime_tts_api": True,
         "track_count_per_voice": max((len(v) for v in tracks_manifest.values()), default=len(beats)),
+        "walkthrough_track_count_per_voice": max(
+            (len(v) for v in existing_wt_tracks.values() if isinstance(v, dict)), default=0
+        ),
         "voices": voices_manifest,
         "tracks": tracks_manifest,
+        "walkthrough_tracks": existing_wt_tracks,
     }
 
     if not dry_run:
@@ -929,6 +1319,12 @@ def parse_args(argv: Optional[Sequence[str]] = None) -> argparse.Namespace:
         help="Path to canonical companion.html containing curriculum beats.",
     )
     parser.add_argument(
+        "--walkthroughs-json",
+        type=Path,
+        default=DEFAULT_WALKTHROUGHS_JSON,
+        help="Path to walkthroughs.json containing Walkthrough Theater step scripts.",
+    )
+    parser.add_argument(
         "--output-dir",
         type=Path,
         default=DEFAULT_OUTPUT_DIR,
@@ -940,6 +1336,22 @@ def parse_args(argv: Optional[Sequence[str]] = None) -> argparse.Namespace:
         help="Static URL prefix written into manifest.json (default: /static/media/companion).",
     )
     parser.add_argument(
+        "--walkthroughs",
+        action="store_true",
+        help="Synthesize per-step Walkthrough Theater audio from walkthroughs.json into walkthroughs/<voice>/<clip_id>.{mp3,vtt}.",
+    )
+    parser.add_argument(
+        "--all",
+        action="store_true",
+        help="Synthesize BOTH Campus 25-beat audio AND all Walkthrough Theater per-step audio in one pass.",
+    )
+    parser.add_argument(
+        "--voice",
+        action="append",
+        default=[],
+        help="Filter to a single voice ID (e.g. --voice mentor_m_aa); may be repeated.",
+    )
+    parser.add_argument(
         "--voices",
         default="",
         help="Comma-separated subset of voice IDs (e.g. mentor_f_aa,mentor_m_aa).",
@@ -947,7 +1359,7 @@ def parse_args(argv: Optional[Sequence[str]] = None) -> argparse.Namespace:
     parser.add_argument(
         "--only",
         default="",
-        help="Comma-separated subset of beat IDs (e.g. ch0_orientation,ch1_b1).",
+        help="Comma-separated subset of beat or walkthrough clip IDs (e.g. ch0_orientation,wt_home_hub_s1).",
     )
     parser.add_argument(
         "--deepgram-female-model",
@@ -982,7 +1394,7 @@ def parse_args(argv: Optional[Sequence[str]] = None) -> argparse.Namespace:
     parser.add_argument(
         "--dry-run",
         action="store_true",
-        help="Parse beats and plan outputs without making API calls or writing files.",
+        help="Parse beats and print pre-flight character count & cost summary without making API calls or writing files.",
     )
     parser.add_argument(
         "--resync-vtt-only",
@@ -994,7 +1406,12 @@ def parse_args(argv: Optional[Sequence[str]] = None) -> argparse.Namespace:
 
 def main(argv: Optional[Sequence[str]] = None) -> int:
     args = parse_args(argv)
-    voice_ids = [v.strip() for v in args.voices.split(",") if v.strip()] or None
+    voice_list: List[str] = []
+    for raw_v in (args.voice or []):
+        voice_list.extend(v.strip() for v in str(raw_v).split(",") if v.strip())
+    if args.voices:
+        voice_list.extend(v.strip() for v in str(args.voices).split(",") if v.strip())
+    voice_ids = voice_list or None
     only_beats = [b.strip() for b in args.only.split(",") if b.strip()] or None
 
     if args.resync_vtt_only:
@@ -1013,9 +1430,29 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         )
         return 0
 
+    include_campus = bool(args.all) or (not bool(args.walkthroughs))
+    include_walkthroughs = bool(args.all) or bool(args.walkthroughs)
+
+    selected_voices = _resolve_selected_voices(voice_ids)
+    wanted = {b.strip() for b in (only_beats or []) if b.strip()}
+    preview_campus = extract_narration_beats(args.companion_html) if include_campus else []
+    preview_wt = extract_walkthrough_beats(args.walkthroughs_json) if include_walkthroughs else []
+    if wanted:
+        preview_campus = [b for b in preview_campus if b.id in wanted]
+        preview_wt = [b for b in preview_wt if b.id in wanted]
+    existing_manifest = _load_existing_manifest(args.output_dir.resolve() / "manifest.json")
+
     if args.dry_run and args.provider != "mock":
         # Dry-run never contacts external APIs or requires live credentials
         provider: BaseTTSProvider = MockTTSProvider()
+        voice_models_for_preflight = {
+            v.id: resolve_deepgram_model_for_voice(
+                v,
+                deepgram_female_model=args.deepgram_female_model,
+                deepgram_male_model=args.deepgram_male_model,
+            )
+            for v in selected_voices
+        }
     else:
         provider = create_provider(
             args.provider,
@@ -1025,22 +1462,40 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
             deepseek_female_voice=args.deepseek_female_voice,
             deepseek_male_voice=args.deepseek_male_voice,
         )
+        voice_models_for_preflight = {v.id: provider.model_for_voice(v) for v in selected_voices}
+
+    preflight = compute_preflight_summary(
+        provider_name=args.provider,
+        selected_voices=selected_voices,
+        campus_beats=preview_campus,
+        walkthrough_beats=preview_wt,
+        output_dir=args.output_dir.resolve(),
+        existing_manifest=existing_manifest,
+        force=args.force,
+        voice_models=voice_models_for_preflight,
+        deepgram_female_model=args.deepgram_female_model,
+        deepgram_male_model=args.deepgram_male_model,
+    )
+    print(format_preflight_summary(preflight))
 
     summary = build_companion_audio(
         provider=provider,
         companion_html_path=args.companion_html,
+        walkthroughs_json_path=args.walkthroughs_json,
         output_dir=args.output_dir,
         url_prefix=args.url_prefix,
         voice_ids=voice_ids,
         only_beat_ids=only_beats,
+        include_campus=include_campus,
+        include_walkthroughs=include_walkthroughs,
         force=args.force,
         dry_run=args.dry_run,
     )
     print(
-        f"[PDEUE Batch 4 Audio] provider={args.provider} beats={summary['beat_count']} "
-        f"voices={summary['voice_count']} synthesized={summary['synthesized_count']} "
-        f"cached={summary['skipped_cached_count']} dry_run={summary['dry_run']} "
-        f"manifest={summary['manifest_path']}"
+        f"[PDEUE Batch 4 Audio] provider={args.provider} campus_beats={summary['beat_count']} "
+        f"walkthrough_steps={summary['walkthrough_beat_count']} voices={summary['voice_count']} "
+        f"synthesized={summary['synthesized_count']} cached={summary['skipped_cached_count']} "
+        f"dry_run={summary['dry_run']} manifest={summary['manifest_path']}"
     )
     return 0
 
