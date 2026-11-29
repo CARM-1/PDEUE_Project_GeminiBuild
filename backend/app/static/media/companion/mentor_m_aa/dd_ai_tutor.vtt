@@ -1,73 +1,73 @@
 WEBVTT
 
 1
-00:00:00.000 --> 00:00:06.855
+00:00:00.000 --> 00:00:06.638
 Where can I ask everyday questions about our family rules—or about public market topics like
 
 2
-00:00:06.855 --> 00:00:07.600
+00:00:06.638 --> 00:00:07.359
 inflation,
 
 3
-00:00:07.600 --> 00:00:08.941
+00:00:07.359 --> 00:00:08.658
 weather contracts,
 
 4
-00:00:08.941 --> 00:00:12.145
+00:00:08.658 --> 00:00:11.761
 or Treasury yields—without risking a penny?
 
 5
-00:00:12.145 --> 00:00:17.212
+00:00:11.761 --> 00:00:16.667
 The Dual-Lane AI Tutor is live today on both /community and /member.
 
 6
-00:00:17.212 --> 00:00:21.161
+00:00:16.667 --> 00:00:20.491
 Picture a librarian with two clearly labeled shelves:
 
 7
-00:00:21.161 --> 00:00:25.930
+00:00:20.491 --> 00:00:25.109
 Lane 1 (Local Family Canon) answers questions about PDEUE rules,
 
 8
-00:00:25.930 --> 00:00:26.526
+00:00:25.109 --> 00:00:25.686
 87/10/3,
 
 9
-00:00:26.526 --> 00:00:27.718
+00:00:25.686 --> 00:00:26.840
 High-Water Mark,
 
 10
-00:00:27.718 --> 00:00:31.519
+00:00:26.840 --> 00:00:30.520
 and roles strictly from our verified local manuals.
 
 11
-00:00:31.519 --> 00:00:38.225
+00:00:30.520 --> 00:00:37.014
 Lane 2 (Public Market Research) answers broader economic or weather-market questions using
 
 12
-00:00:38.225 --> 00:00:42.397
+00:00:37.014 --> 00:00:41.054
 read-only public research with visible source citations.
 
 13
-00:00:42.397 --> 00:00:44.856
+00:00:41.054 --> 00:00:43.435
 Neither lane can execute a trade,
 
 14
-00:00:44.856 --> 00:00:46.495
+00:00:43.435 --> 00:00:45.022
 change your risk dial,
 
 15
-00:00:46.495 --> 00:00:47.315
+00:00:45.022 --> 00:00:45.816
 move funds,
 
 16
-00:00:47.315 --> 00:00:51.711
+00:00:45.816 --> 00:00:50.073
 or view banking credentials (unilateral_execution = False).
 
 17
-00:00:51.711 --> 00:00:58.492
+00:00:50.073 --> 00:00:56.639
 Lane 2 outputs are general public education—never personal financial advice or an execution
 
 18
-00:00:58.492 --> 00:00:59.088
+00:00:56.639 --> 00:00:57.216
 command.

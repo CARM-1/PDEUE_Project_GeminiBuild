@@ -1,0 +1,17 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.407
+Whenever any family member misplaces a phone or laptop,
+
+2
+00:00:03.407 --> 00:00:08.921
+Tab 4's Active Sessions panel gives the Chief Administrator one-click session revocation.
+
+3
+00:00:08.921 --> 00:00:14.620
+Revoking a session invalidates that device's signed cookie immediately and logs an auditable
+
+4
+00:00:14.620 --> 00:00:19.824
+security record while letting the relative sign back in cleanly on a trusted device.

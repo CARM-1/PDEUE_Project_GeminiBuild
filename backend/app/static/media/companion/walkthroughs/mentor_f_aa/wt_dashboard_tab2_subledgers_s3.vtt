@@ -1,0 +1,21 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.556
+Click Onboard Member or Batch CSV/JSON Ingest on the right toolbar to provision new family
+
+2
+00:00:06.556 --> 00:00:09.033
+accounts with exact integer cents,
+
+3
+00:00:09.033 --> 00:00:11.000
+opaque EXT-REF bank tokens,
+
+4
+00:00:11.000 --> 00:00:17.556
+and forty-eight-hour single-use activation links—automatically emitting signed HMAC-SHA256
+
+5
+00:00:17.556 --> 00:00:20.616
+outbox notices across the air gap to IFAS.

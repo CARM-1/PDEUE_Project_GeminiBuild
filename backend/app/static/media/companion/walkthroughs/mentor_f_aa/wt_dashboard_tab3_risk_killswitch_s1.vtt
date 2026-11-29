@@ -1,0 +1,25 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.137
+Tab 3 tracks Strategy D's observed walk-forward equity curve,
+
+2
+00:00:04.137 --> 00:00:07.527
+spread-band guardrails between four and ten cents,
+
+3
+00:00:07.527 --> 00:00:09.291
+and venue velocity limits.
+
+4
+00:00:09.291 --> 00:00:15.326
+All historical replay metrics enforce zero synthetic fills—if there is no observed market
+
+5
+00:00:15.326 --> 00:00:15.733
+print,
+
+6
+00:00:15.733 --> 00:00:17.496
+there is no recorded fill.
