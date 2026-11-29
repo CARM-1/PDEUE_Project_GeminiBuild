@@ -189,6 +189,92 @@
       max-width: 760px;
     }
 
+    .home-onboarding-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px 20px;
+      flex-wrap: wrap;
+      padding: 16px 20px;
+      margin-bottom: 18px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #162B4E 0%, #0F1E3A 100%);
+      border: 1.5px solid var(--gold);
+      border-left: 5px solid var(--accent-sky);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.3);
+    }
+    .home-onboarding-copy {
+      flex: 1 1 420px;
+      min-width: 0;
+    }
+    .home-onboarding-eyebrow {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+    .home-onboarding-copy h2 {
+      margin: 0 0 5px;
+      font-size: 1.18rem;
+      line-height: 1.24;
+      color: var(--text-primary);
+    }
+    .home-onboarding-copy p {
+      margin: 0;
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+      line-height: 1.48;
+    }
+    .home-onboarding-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+      flex: 0 0 auto;
+      max-width: 100%;
+    }
+    .home-onboarding-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 11px 20px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #0284C7, #0369A1);
+      border: 1.5px solid var(--gold);
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 0.96rem;
+      text-decoration: none;
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.28);
+      transition: transform 0.15s ease, background 0.15s ease;
+      max-width: 100%;
+      text-align: center;
+    }
+    .home-onboarding-cta:hover,
+    .home-onboarding-cta:focus-visible {
+      transform: translateY(-1px);
+      background: #0369A1;
+      outline: 2px solid #7DD3FC;
+      outline-offset: 2px;
+    }
+    .home-onboarding-hint {
+      font-size: 0.78rem;
+      color: #BAE6FD;
+      font-weight: 700;
+    }
+    @media (max-width: 780px) {
+      .home-onboarding-actions {
+        align-items: stretch;
+        width: 100%;
+      }
+      .home-onboarding-cta {
+        width: 100%;
+      }
+    }
+
     .doorway-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -484,13 +570,25 @@
     </header>
   </div>
 
+  <section id="homeOnboardingBanner" class="home-onboarding-banner" aria-label="Guided Family Onboarding with Marcus">
+    <div class="home-onboarding-copy">
+      <div class="home-onboarding-eyebrow">UNIFIED GUIDED ONBOARDING · STUDIO MENTOR MARCUS</div>
+      <h2>New Here or Want a Guided Refresher?</h2>
+      <p>Follow Marcus step by step—starting with Lesson 1 (Family Tree, Family Hearth, and Personal Account), continuing through plain-English financial safeguards, and finishing with Stewardship L1 Certification at your own pace.</p>
+    </div>
+    <div class="home-onboarding-actions">
+      <a id="homeStartOnboardingBtn" class="home-onboarding-cta" href="__COMPANION_URL__?onboarding=1" data-plane-doorway="companion">▶ Start Guided Onboarding with Marcus</a>
+      <span id="homeOnboardingProgressHint" class="home-onboarding-hint" role="status" aria-live="polite">Self-paced · Pause, replay, or save &amp; resume anytime</span>
+    </div>
+  </section>
+
   <section class="doorway-grid" aria-label="Family Home Hub Doorways">
     <a id="doorwayMyAccount" class="doorway-card" href="__MEMBER_URL__" data-plane-doorway="member">
       <div>
         <span class="doorway-icon" aria-hidden="true">💼</span>
         <div style="margin-top:8px;"><span class="doorway-tag">Personal Account Vault</span></div>
         <h2>My Account</h2>
-        <p>See your balance, your growth, and ask your personal AI Tutor questions.</p>
+        <p>Advanced Artificial Intelligence governed software monitors the markets and public events/news 24/7 up to the second, handles the math, and makes decisions—so you never have to trade or watch charts. Check your balance, growth, and AI Tutor anytime.</p>
       </div>
       <span class="doorway-cta">Open My Account →</span>
     </a>
@@ -572,5 +670,31 @@
 </aside>
 
 <script src="/static/js/senior_a11y.js"></script>
+<script>
+(function () {
+  'use strict';
+  try {
+    var raw = window.localStorage.getItem('pdeue_unified_onboarding_state');
+    if (!raw) return;
+    var saved = JSON.parse(raw);
+    var total = Number(saved && saved.totalSteps) || 0;
+    var idx = Number(saved && saved.stepIndex);
+    var stage = Number(saved && saved.stageNumber) || 1;
+    if (saved && !saved.completed && total > 0 && Number.isFinite(idx) && idx >= 0 && idx < total) {
+      var stepNum = idx + 1;
+      var cta = document.getElementById('homeStartOnboardingBtn');
+      var hint = document.getElementById('homeOnboardingProgressHint');
+      if (cta) {
+        cta.textContent = '▶ Resume Onboarding (Step ' + stepNum + ' of ' + total + ')';
+      }
+      if (hint) {
+        hint.textContent = 'Saved progress: Stage ' + stage + ' of 3 · Step ' + stepNum + ' of ' + total;
+      }
+    }
+  } catch (_e) {
+    /* ignore storage errors cleanly */
+  }
+})();
+</script>
 </body>
 </html>
