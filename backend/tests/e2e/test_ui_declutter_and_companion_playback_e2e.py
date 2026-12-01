@@ -173,12 +173,12 @@ def test_companion_orientation_and_illustration_both_above_fold_and_continuous_p
         page.evaluate("() => { window.PDEUECompanion.seek(44.6, false); }")
         assert page.evaluate("() => window.PDEUECompanion.getState().activeIndex") == 0
         page.click("#playPause")
-        page.wait_for_function("() => window.PDEUECompanion.getState().activeIndex === 1", timeout=4000)
+        page.wait_for_function("() => window.PDEUECompanion.getState().activeIndex === 1", timeout=5500)
         assert page.locator("#chapter-risk-governor").is_visible()
         assert "Chapter 2 of 6" in page.locator("#activeChapterBadge").inner_text()
         assert page.evaluate("() => window.PDEUECompanion.getState().playing") is True
 
-        # 4. Verify Studio Audio `ended` event auto-advances across beats/chapters seamlessly
+        # 4. Verify Studio Audio `ended` event auto-advances across beats/chapters seamlessly (after 3s comprehension pause)
         page.click("#playPause")  # pause first
         page.select_option("#voiceSelect", "studio:mentor_f_aa")
         page.evaluate("() => { window.PDEUECompanion.seek(89.0, false); }")  # Beat 6 (end of Ch 2)
@@ -186,7 +186,7 @@ def test_companion_orientation_and_illustration_both_above_fold_and_continuous_p
         page.click("#playPause")
         page.wait_for_timeout(150)
         page.evaluate("() => { document.getElementById('companionAudioPlayer').dispatchEvent(new Event('ended')); }")
-        page.wait_for_function("() => window.PDEUECompanion.getState().activeIndex === 2", timeout=3000)
+        page.wait_for_function("() => window.PDEUECompanion.getState().activeIndex === 2", timeout=5500)
         assert page.locator("#chapter-segregation").is_visible()
         assert "Chapter 3 of 6" in page.locator("#activeChapterBadge").inner_text()
 

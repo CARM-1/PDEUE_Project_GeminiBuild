@@ -30,18 +30,18 @@ h3{font-size:.94rem;line-height:1.28;font-weight:700;margin:.45rem 0 .28rem}
 h4{font-size:.88rem;line-height:1.3;font-weight:700}
 .eyebrow,.tag{color:var(--gold);font-size:.69rem;font-weight:800;letter-spacing:.09em}
 .workspace{padding-top:0}
-.tabs{display:flex;gap:.45rem;flex-wrap:wrap;align-items:center;margin-bottom:.38rem}
-.mode,.transport,.quick-select,.chapter-pills{display:flex;gap:.3rem;flex-wrap:wrap;align-items:center;min-width:0;max-width:100%}
-.tab{padding:.3rem .66rem;font-size:.81rem;font-weight:700}
+.tabs{display:flex;gap:.38rem;flex-wrap:wrap;align-items:center;margin-bottom:.3rem}
+.mode,.transport,.quick-select,.chapter-pills{display:flex;gap:.26rem;flex-wrap:wrap;align-items:center;min-width:0;max-width:100%}
+.tab{padding:.25rem .54rem;font-size:.77rem;font-weight:700}
 .tab[aria-selected=true],.mode .active,.speed.active,.chapter-pill-btn.active,.auto-advance-btn.active{background:#38bdf8;color:#0f172a;font-weight:800;border-color:#7dd3fc}
-.auto-advance-btn{font-size:.73rem;padding:.22rem .5rem;border-radius:999px;font-weight:800}
+.auto-advance-btn{font-size:.72rem;padding:.2rem .46rem;border-radius:999px;font-weight:800}
 .auto-advance-btn[aria-pressed="false"]{background:#172d49;color:#cbd5e1;border-color:var(--line)}
-.chapter-pill-btn{font-size:.72rem;padding:.2rem .48rem;border-radius:999px;background:#0d213a;color:#dbeafe;border:1px solid var(--line);font-weight:700}
+.chapter-pill-btn{font-size:.72rem;padding:.18rem .44rem;border-radius:999px;background:#0d213a;color:#dbeafe;border:1px solid var(--line);font-weight:700}
 .simulator-layout{display:grid;grid-template-columns:316px minmax(0,1fr);gap:12px;align-items:start}
 .simulator-layout.orientation-collapsed{grid-template-columns:minmax(0,1fr)}
-.simulator-main{min-width:0;display:grid;grid-template-columns:minmax(0,1fr);gap:.42rem}
-.toolbar{position:static;display:grid;grid-template-columns:minmax(0,1fr);gap:.22rem;background:#071524f4;border:1px solid var(--line);border-radius:.8rem;padding:.34rem .58rem;margin:0;min-width:0;max-width:100%}
-.toolbar button,.toolbar select{padding:.2rem .42rem;font-size:.74rem;border-radius:.44rem}
+.simulator-main{min-width:0;display:grid;grid-template-columns:minmax(0,1fr);gap:.36rem}
+.toolbar{position:static;display:grid;grid-template-columns:minmax(0,1fr);gap:.18rem;background:#071524f4;border:1px solid var(--line);border-radius:.8rem;padding:.28rem .52rem;margin:0;min-width:0;max-width:100%}
+.toolbar button,.toolbar select{padding:.18rem .36rem;font-size:.72rem;border-radius:.44rem}
 .toolbar-top-row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.34rem}
 .toolbar-badges{display:inline-flex;align-items:center;gap:.34rem;flex-wrap:wrap}
 .chapter-badge-pill{display:inline-flex;align-items:center;gap:6px;padding:.18rem .52rem;border-radius:999px;background:#0F2544;border:1px solid var(--cyan);color:#BAE6FD;font-size:.71rem;font-weight:800;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace}
@@ -145,26 +145,62 @@ abbr.pdeue-term:hover::after,abbr.pdeue-term:focus::after,abbr.pdeue-term:focus-
 .colophon-mode-badge{display:inline-flex;align-items:center;gap:6px;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-size:.7rem;font-weight:700;padding:3px 9px;border-radius:999px;background:#102038;border:1px solid var(--line);color:#dbe8f7}
 .hidden{display:none!important}
 @keyframes pulseRed{50%{box-shadow:0 0 25px #fb7185}}
-.orientation-card{margin:0;padding:.72rem .82rem;border:1.5px solid rgba(56,189,248,.55);border-left:4px solid var(--gold);border-radius:.85rem;background:linear-gradient(155deg,rgba(15,37,66,.95),rgba(8,21,38,.97));position:sticky;top:10px;min-width:0}
+.orientation-card{margin:0;padding:.58rem .74rem;border:1.5px solid rgba(56,189,248,.55);border-left:4px solid var(--gold);border-radius:.85rem;background:linear-gradient(155deg,rgba(15,37,66,.95),rgba(8,21,38,.97));position:sticky;top:10px;min-width:0}
 .simulator-layout.orientation-collapsed .orientation-card{position:static;padding:.45rem .78rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.45rem .8rem}
 .simulator-layout.orientation-collapsed .orientation-head{margin-bottom:0}
 .simulator-layout.orientation-collapsed .orientation-actions{margin-top:0}
 .simulator-layout.orientation-collapsed .orientation-card h2{display:none}
-.orientation-head{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:.3rem}
-.orientation-eyebrow{font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
-.phase-pill{display:inline-flex;align-items:center;gap:5px;padding:.16rem .48rem;border-radius:999px;font-size:.66rem;font-weight:800;background:rgba(5,150,105,.18);border:1px solid var(--green);color:#A7F3D0}
-.orientation-title{margin:.12rem 0 .25rem;font-size:.96rem;line-height:1.25;color:#F8FAFC}
-.orientation-intro{margin:0;color:#DBEAFE;font-size:.8rem;line-height:1.4}
-.orientation-grid{display:grid;grid-template-columns:1fr;gap:.42rem;margin:.48rem 0}
-.orientation-pillar{background:rgba(7,20,33,.76);border:1px solid var(--line);border-radius:.55rem;padding:.46rem .6rem;font-size:.77rem;line-height:1.38;color:#E2E8F0}
-.orientation-pillar strong{display:block;color:#7DD3FC;margin-bottom:.1rem;font-size:.75rem}
-.orientation-actions{display:flex;gap:.4rem;align-items:center;flex-wrap:wrap;margin-top:.48rem}
-.orientation-actions button{padding:.32rem .6rem;font-size:.76rem}
-.orientation-status{font-size:.74rem;color:#BAE6FD;line-height:1.35;width:100%}
+.orientation-head{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:.22rem}
+.orientation-eyebrow{font-size:.66rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+.phase-pill{display:inline-flex;align-items:center;gap:5px;padding:.14rem .44rem;border-radius:999px;font-size:.65rem;font-weight:800;background:rgba(5,150,105,.18);border:1px solid var(--green);color:#A7F3D0}
+.orientation-title{margin:.08rem 0 .2rem;font-size:.92rem;line-height:1.22;color:#F8FAFC}
+.orientation-intro{margin:0;color:#DBEAFE;font-size:.77rem;line-height:1.34}
+.orientation-grid{display:grid;grid-template-columns:1fr;gap:.34rem;margin:.38rem 0}
+.orientation-pillar{background:rgba(7,20,33,.76);border:1px solid var(--line);border-radius:.55rem;padding:.38rem .52rem;font-size:.74rem;line-height:1.32;color:#E2E8F0}
+.orientation-pillar strong{display:block;color:#7DD3FC;margin-bottom:.06rem;font-size:.73rem}
+.orientation-actions{display:flex;gap:.35rem;align-items:center;flex-wrap:wrap;margin-top:.38rem}
+.orientation-actions button{padding:.28rem .54rem;font-size:.74rem}
+.orientation-status{font-size:.72rem;color:#BAE6FD;line-height:1.3;width:100%}
 .simulator-layout.orientation-collapsed .orientation-status{width:auto}
-.beat-choreo-row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:.22rem;padding-top:.24rem;border-top:1px dashed rgba(125,211,252,.25);font-size:.76rem;color:#BAE6FD}
-.beat-demo-btn{padding:.18rem .52rem!important;font-size:.73rem!important;background:rgba(2,132,199,.28);border-color:var(--cyan);color:#E0F2FE;font-weight:800}
-.beat-spotlight{outline:3px solid var(--gold)!important;outline-offset:4px;box-shadow:0 0 0 6px rgba(251,191,36,.22),0 0 24px rgba(56,189,248,.45)!important;border-radius:.65rem;transition:box-shadow .25s ease,outline .25s ease}
+.beat-choreo-row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:.18rem;padding-top:.2rem;border-top:1px dashed rgba(125,211,252,.25);font-size:.74rem;color:#BAE6FD}
+.beat-demo-btn{padding:.16rem .48rem!important;font-size:.72rem!important;background:rgba(2,132,199,.28);border-color:var(--cyan);color:#E0F2FE;font-weight:800}
+.beat-spotlight{position:relative;outline:3px solid var(--gold)!important;outline-offset:4px;border-radius:.65rem;animation:spotlightBeaconPulse 1.35s ease-in-out infinite;scroll-margin-top:88px;transition:box-shadow .25s ease,outline .25s ease}
+.beat-spotlight::before{content:"👀 Look Here";position:absolute;top:-13px;right:10px;z-index:25;padding:2px 9px;border-radius:999px;background:linear-gradient(90deg,#F59E0B,#38BDF8);color:#06101E;font-size:.68rem;font-weight:900;letter-spacing:.03em;box-shadow:0 4px 14px rgba(56,189,248,.55);pointer-events:none;white-space:nowrap}
+.look-here-badge{display:inline-flex;align-items:center;gap:4px;padding:2px 9px;border-radius:999px;background:linear-gradient(90deg,#F59E0B,#38BDF8);color:#06101E;font-size:.69rem;font-weight:900;letter-spacing:.03em;box-shadow:0 4px 14px rgba(56,189,248,.55);white-space:nowrap;animation:lookHereBlink 1.35s ease-in-out infinite}
+.spotlight-look-here-badge{position:absolute;left:8px;top:-14px;z-index:8;display:inline-flex;align-items:center;gap:4px;padding:2px 9px;border-radius:999px;background:linear-gradient(90deg,#F59E0B,#38BDF8);color:#06101E;font-size:.69rem;font-weight:900;letter-spacing:.03em;box-shadow:0 4px 14px rgba(56,189,248,.6);white-space:nowrap;pointer-events:none;animation:lookHereBlink 1.35s ease-in-out infinite}
+@keyframes spotlightBeaconPulse{0%,100%{outline-color:#FCD978;box-shadow:0 0 0 4px rgba(252,217,120,.38),0 0 22px rgba(56,189,248,.55)}50%{outline-color:#38BDF8;box-shadow:0 0 0 10px rgba(56,189,248,.34),0 0 34px rgba(252,217,120,.85)}}
+@keyframes lookHereBlink{0%,100%{transform:translateY(0);filter:brightness(1)}50%{transform:translateY(-2px);filter:brightness(1.16)}}
+.onboarding-cta-btn{background:linear-gradient(135deg,#D97706,#0284C7);border:1.5px solid var(--gold);color:#FFFFFF;font-weight:900;box-shadow:0 0 16px rgba(252,217,120,.28)}
+.onboarding-cta-btn:hover,.onboarding-cta-btn:focus-visible{background:linear-gradient(135deg,#B45309,#0369A1);border-color:#FEF08A}
+.comprehension-pause-bar{margin-top:.32rem;padding:.45rem .65rem;border-radius:.62rem;background:linear-gradient(135deg,rgba(217,119,6,.2),rgba(2,132,199,.18));border:1.5px solid var(--gold);display:grid;gap:.35rem}
+.comprehension-pause-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:.77rem;font-weight:800;color:#FEF08A}
+.pause-progress-track{height:6px;width:100%;border-radius:999px;background:#0F233D;border:1px solid rgba(252,217,120,.4);overflow:hidden}
+.pause-progress-fill{height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,#F59E0B,#38BDF8);transition:width .08s linear}
+.comprehension-pause-actions{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.continue-now-btn{background:#059669!important;border-color:#34D399!important;color:#FFFFFF!important;font-weight:900!important;padding:.24rem .68rem!important;font-size:.76rem!important}
+.continue-now-btn:hover{background:#047857!important}
+.wait-for-me-label{display:inline-flex;align-items:center;gap:5px;font-size:.74rem;font-weight:700;color:#E0F2FE;cursor:pointer;padding:.16rem .46rem;border-radius:.44rem;background:rgba(15,37,68,.75);border:1px solid rgba(56,189,248,.38);white-space:nowrap}
+.wait-for-me-label input{margin:0;accent-color:var(--gold);width:14px;height:14px;cursor:pointer}
+.return-onboarding-banner{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 14px;margin-bottom:12px;border-radius:10px;background:linear-gradient(135deg,rgba(217,119,6,.24),rgba(2,132,199,.22));border:1.5px solid var(--gold)}
+.return-onboarding-btn{background:#F59E0B;border-color:#FEF08A;color:#06101E;font-weight:900;padding:.42rem .88rem}
+.return-onboarding-btn:hover{background:#FBBF24;color:#06101E}
+.onboarding-stage-progress-wrap{width:100%;display:grid;gap:4px;margin-top:4px}
+.onboarding-stage-progress-track{height:7px;width:100%;border-radius:999px;background:#0F233D;border:1px solid rgba(56,189,248,.35);overflow:hidden}
+.onboarding-stage-progress-fill{height:100%;width:8%;border-radius:999px;background:linear-gradient(90deg,#F59E0B,#38BDF8,#34D399);transition:width .25s ease}
+.onboarding-jumpoff-panel{padding:14px 16px;border-radius:12px;background:linear-gradient(145deg,rgba(16,38,66,.98),rgba(8,21,38,.98));border:2px solid var(--gold);display:grid;gap:10px;box-shadow:0 10px 28px rgba(0,0,0,.45)}
+.onboarding-jumpoff-panel h3{margin:0;color:#FEF08A;font-size:1.05rem}
+.onboarding-jumpoff-panel p{margin:0;color:#E2E8F0;font-size:.88rem;line-height:1.48}
+.onboarding-jumpoff-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.onboarding-jumpoff-deepdive-btn{background:#172D49;border:1.5px solid var(--gold);color:#FEF08A;font-weight:800;padding:.52rem .96rem}
+.onboarding-jumpoff-deepdive-btn:hover{background:#1E3A5F;border-color:#FFFFFF}
+.onboarding-jumpoff-continue-btn{background:#0284C7;border:1.5px solid #7DD3FC;color:#FFFFFF;font-weight:900;padding:.52rem 1rem}
+.onboarding-jumpoff-continue-btn:hover{background:#0369A1}
+.onboarding-layman-note{padding:10px 12px;border-radius:10px;background:rgba(5,150,105,.14);border:1px solid rgba(52,211,153,.52);border-left:4px solid var(--green);color:#ECFDF5;font-size:.84rem;line-height:1.45}
+.onboarding-layman-note strong{display:block;color:#A7F3D0;font-size:.73rem;letter-spacing:.05em;text-transform:uppercase;margin-bottom:3px}
+.onboarding-quiz-panel{padding:14px 16px;border-radius:12px;background:#091729;border:1.5px solid var(--cyan);display:grid;gap:10px}
+.onboarding-restart-confirm{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;padding:4px 8px;border-radius:8px;background:rgba(127,29,45,.45);border:1px solid #F87171;font-size:.75rem;color:#FFE4E6}
+.vesting-placeholder-box{background:rgba(217,119,6,.12);border:1px solid rgba(251,191,36,.52);border-left:4px solid var(--gold);border-radius:.58rem;padding:.45rem .7rem;margin:.45rem 0;font-size:.82rem;color:#FEF3C7;line-height:1.42}
+.fsap-sponsor-box{background:rgba(5,150,105,.14);border:1px solid rgba(52,211,153,.55);border-left:4px solid var(--green);border-radius:.58rem;padding:.45rem .7rem;margin:.45rem 0;font-size:.82rem;color:#ECFDF5;line-height:1.42}
 .library-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(265px,1fr));gap:14px;margin:14px 0 18px}
 .library-card{background:linear-gradient(145deg,#11243e,#091729);border:1.5px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
 .library-card.active-lesson{border-color:var(--gold);box-shadow:0 0 20px rgba(251,191,36,.2)}
@@ -274,10 +310,10 @@ abbr.pdeue-term:hover::after,abbr.pdeue-term:focus::after,abbr.pdeue-term:focus-
 .theater-step-dot.active{background:#38BDF8;color:#0B132B;border-color:#7DD3FC}
 .theater-step-dot.done{border-color:var(--green);color:#A7F3D0}
 .theater-speed-btn.active{background:#38BDF8;color:#0B132B;border-color:#7DD3FC;font-weight:800}
-@keyframes theaterPulse{0%,100%{box-shadow:0 0 0 9999px rgba(4,10,22,.46),0 0 18px rgba(251,191,36,.45)}50%{box-shadow:0 0 0 9999px rgba(4,10,22,.46),0 0 32px rgba(251,191,36,.85)}}
+@keyframes theaterPulse{0%,100%{border-color:#FCD978;box-shadow:0 0 0 9999px rgba(4,10,22,.46),0 0 20px rgba(252,217,120,.65)}50%{border-color:#38BDF8;box-shadow:0 0 0 9999px rgba(4,10,22,.46),0 0 36px rgba(56,189,248,.92)}}
 
 @media(max-width:1080px){.simulator-layout{grid-template-columns:minmax(0,1fr)}.orientation-card{position:static}.orientation-grid{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}.ch1-visual-split{grid-template-columns:minmax(0,1fr)}.theater-body{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:650px){.toolbar{position:static}.portal-title-block{flex:1 1 100%}.seals{grid-template-columns:repeat(4,1fr)}.ch1-outputs-grid{grid-template-columns:minmax(0,1fr)}.playbook-cards-grid,.walkthrough-cards-grid{grid-template-columns:minmax(0,1fr)}.brand-lockup{gap:8px}.brand-title{font-size:.72rem}.brand-motto{font-size:.66rem}.walkthrough-cta-btn{margin-left:0}.campus-voice-switcher{width:100%;justify-content:flex-start;border-radius:.75rem;padding:6px 8px}.studio-mentor-control{width:100%;justify-content:flex-start;padding:.28rem .44rem}.studio-mentor-control .voice-select{width:100%;flex:1 1 100%;min-width:0;max-width:100%}.theater-topbar,.theater-controls-bar{padding:8px 12px}.theater-body{padding:10px 12px}.theater-hotspot-btn{left:50%!important;top:76%!important;font-size:.72rem;padding:.28rem .58rem}}
+@media(max-width:650px){.toolbar{position:static}.portal-title-block{flex:1 1 100%}.seals{grid-template-columns:repeat(4,1fr)}.ch1-outputs-grid{grid-template-columns:minmax(0,1fr)}.playbook-cards-grid,.walkthrough-cards-grid{grid-template-columns:minmax(0,1fr)}.brand-lockup{gap:8px}.brand-title{font-size:.72rem}.brand-motto{font-size:.66rem}.walkthrough-cta-btn{margin-left:0}.campus-voice-switcher{width:100%;justify-content:flex-start;border-radius:.75rem;padding:6px 8px}.studio-mentor-control{width:100%;justify-content:flex-start;padding:.28rem .44rem}.studio-mentor-control .voice-select{width:100%;flex:1 1 100%;min-width:0;max-width:100%}.theater-topbar,.theater-controls-bar{padding:8px 12px}.theater-body{padding:10px 12px}.theater-hotspot-btn{left:50%!important;top:76%!important;font-size:.72rem;padding:.28rem .58rem}.onboarding-jumpoff-actions button,.comprehension-pause-actions button,.return-onboarding-banner button{width:100%}}
 @media print{body{background:#fff;color:#111}.portal-header-shell,.tabs,.toolbar,#simulator,.manual-tools,.manual-cards-grid,.manual-reader-bar,.pdeue-colophon,.theater-modal{display:none!important}.page-shell{max-width:none;padding:0}.hidden{display:block!important}#colleges,#manual-reader-panel{display:block!important}.manual-reader-panel{border:0;box-shadow:none}.manual-reader{border:0;background:#fff;color:#111;padding:0}.manual-reader details{break-inside:avoid;border-color:#bbb}.manual-reader details>*{display:block!important}.manual-reader summary{color:#111}.manual-reader pre{color:#111;font-size:10pt}}
 </style>
 </head>
@@ -336,7 +372,8 @@ abbr.pdeue-term:hover::after,abbr.pdeue-term:focus::after,abbr.pdeue-term:focus-
   <button id="tabSimulatorBtn" class="tab" type="button" role="tab" aria-selected="true" data-panel="simulator">Campus Simulator (6 Chapters)</button>
   <button id="tabCollegesBtn" class="tab" type="button" role="tab" aria-selected="false" data-panel="colleges">Degree Colleges (Syllabi &amp; Manuals)</button>
   <button id="tabLibraryBtn" class="tab" type="button" role="tab" aria-selected="false" data-panel="library">Deep-Dive Lesson Library (Audio &amp; Video)</button>
-  <button id="openWalkthroughsTabBtn" class="tab walkthrough-cta-btn" type="button">🎬 Interactive Portal Walkthroughs (12 Portals)</button>
+  <button id="startUnifiedOnboardingBtn" class="tab onboarding-cta-btn" type="button">▶ Start Guided Onboarding</button>
+  <button id="openWalkthroughsTabBtn" class="tab walkthrough-cta-btn" type="button">🎬 Portal Walkthroughs (12)</button>
 </div>
 
 <section id="simulator" role="tabpanel">
@@ -347,11 +384,11 @@ abbr.pdeue-term:hover::after,abbr.pdeue-term:focus::after,abbr.pdeue-term:focus-
       <span class="phase-pill">● PHASE I PAPER MODE</span>
     </div>
     <h2 class="orientation-title">Welcome to PDEUE University: You Never Need to Day-Trade</h2>
-    <p class="orientation-intro">Think of PDEUE like a quiet family orchard tended by disciplined rules. You do not stare at screens or chase fast trades—your job is simply to understand how your account is protected, how your safety dial works, and how family oversight keeps everyone safe.</p>
+    <p class="orientation-intro">Advanced Artificial Intelligence governed software monitors the markets and public events/news 24/7 up to the second, handles the math, and makes decisions—so you never have to trade or watch charts. Your role is simply to understand your safeguards and control your pace.</p>
     <div class="orientation-grid">
-      <div class="orientation-pillar"><strong>What PDEUE Does</strong>Monitors disciplined, rule-bound opportunities inside strict mathematical safety rails—never touching your bank logins.</div>
+      <div class="orientation-pillar"><strong>What PDEUE Does</strong>AI-governed software watches markets &amp; public events 24/7 inside strict mathematical safety rails—never touching your bank logins.</div>
       <div class="orientation-pillar"><strong>What You Control</strong>Your personal downward-only safety dial, your pause button, your withdrawal requests, and your own pace of learning.</div>
-      <div class="orientation-pillar"><strong>Phase I vs. Phase II</strong>Today is <abbr class="pdeue-term" tabindex="0" data-term="gate-g1-qualification" data-tooltip="Phase I is our live-data proving ground. Zero bank accounts are connected and zero real family dollars are at risk while we verify discipline.">Phase I Paper Mode ⓘ</abbr>. Real bank custody and <abbr class="pdeue-term" tabindex="0" data-term="pay-it-forward-lccf" data-tooltip="Familial Stability Advance Pool (Pay-it-Forward): launches in Phase II inside our separate IFAS bookkeeping system to help relatives pay off high-interest debt.">Pay-it-Forward (FSAP) ⓘ</abbr> begin only in Phase II.</div>
+      <div class="orientation-pillar"><strong>Phase I vs. Phase II</strong>Today is <abbr class="pdeue-term" tabindex="0" data-term="gate-g1-qualification" data-tooltip="Phase I is our live-data proving ground. Zero bank accounts are connected and zero real family dollars are at risk while we verify discipline.">Phase I Paper Mode ⓘ</abbr>. Real bank custody and <abbr class="pdeue-term" tabindex="0" data-term="pay-it-forward-lccf" data-tooltip="Familial Stability Advance Pool (Pay-it-Forward): launches in Phase II inside our separate IFAS bookkeeping system to help relatives pay off high-interest debt while paying Patrons 100% Principal + Variable Realized Pool Participation.">Pay-it-Forward (FSAP) ⓘ</abbr> begin only in Phase II.</div>
     </div>
     <div class="orientation-actions">
       <button id="playOrientationBtn" type="button" style="background:#0284C7;border-color:#38BDF8;color:#FFFFFF;font-weight:800;">▶ Listen to 30-Second Welcome</button>
@@ -388,7 +425,8 @@ abbr.pdeue-term:hover::after,abbr.pdeue-term:focus::after,abbr.pdeue-term:focus-
         <button id="playPause" type="button">▶ Play</button>
         <button id="prevBeatBtn" type="button" aria-label="Previous narration beat">⏮ Prev Beat</button>
         <button id="nextBeatBtn" type="button" aria-label="Next narration beat">Next Beat ⏭</button>
-        <button id="rewind" type="button" aria-label="Rewind 10 seconds">↶ 10s</button>
+        <button id="rewind" type="button" aria-label="Replay 10 seconds">↺ -10s</button>
+        <button id="campusRestartBeatBtn" type="button" aria-label="Restart current beat">⟳ Restart</button>
         <button id="forward" type="button" aria-label="Forward 10 seconds">10s ↷</button>
         <button type="button" class="speed active" data-speed="1">1.0x</button>
         <button type="button" class="speed" data-speed="1.25">1.25x</button>
@@ -422,8 +460,20 @@ abbr.pdeue-term:hover::after,abbr.pdeue-term:focus::after,abbr.pdeue-term:focus-
       <div id="captions" class="captions" role="status"></div>
         <div id="beatChoreoRow" class="beat-choreo-row">
           <span id="beatDemoHint">Guided Spotlight: Follow the highlighted control below as you listen.</span>
-          <button id="beatDemoBtn" type="button" class="beat-demo-btn">✨ Show Me Live</button>
+          <div style="display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;">
+            <label class="wait-for-me-label" for="campusWaitForMeToggle"><input id="campusWaitForMeToggle" type="checkbox" aria-label="Wait for Me Manual Next in Campus Simulator"> Wait for Me (Manual Next)</label>
+            <button id="beatDemoBtn" type="button" class="beat-demo-btn">✨ Show Me Live</button>
+          </div>
         </div>
+      <div id="campusPauseBar" class="comprehension-pause-bar hidden" role="status" aria-live="polite">
+        <div class="comprehension-pause-head">
+          <span id="campusPauseLabel">Comprehension Pause · Next beat in 3.0s…</span>
+          <button id="campusContinueNowBtn" type="button" class="continue-now-btn">Continue Now ➔</button>
+        </div>
+        <div id="campusPauseTrack" class="pause-progress-track" role="progressbar" aria-label="Comprehension pause countdown" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div id="campusPauseFill" class="pause-progress-fill"></div>
+        </div>
+      </div>
       <div class="beat-progress-track" aria-hidden="true"><div id="beatProgressFill" class="beat-progress-fill"></div></div>
     </div>
     <audio id="companionAudioPlayer" preload="none"><source src="/static/media/companion/pdeue-university.mp3" type="audio/mpeg"></audio>
@@ -486,12 +536,15 @@ abbr.pdeue-term:hover::after,abbr.pdeue-term:focus::after,abbr.pdeue-term:focus-
     <h2>$25k Active Float Ceiling, IFAS Custody &amp; Dynamic Outbox</h2>
     <div class="plain-english-box">
       <strong>What This Means in Plain English</strong>
-      <p>The trading software only ever keeps up to $25,000 working on a venue so orders stay nimble. Everything you earn above $25,000 automatically sweeps out to safe bank custody managed by our separate bookkeeping system (IFAS). Crucially, this trading app never sees or stores your bank routing numbers or bank logins.</p>
+      <p>The software keeps up to $25,000 working on an active venue so orders stay nimble. Above $25,000, surplus profits automatically sweep into a <strong>separate bank account owned for the member's benefit</strong> (FBO custody overseen by IFAS), re-deployable across prediction markets or broader financial markets with continuous tracking and automatic downside exit protection before thresholds are breached. Crucially, this trading app never sees or stores your bank routing numbers or bank logins.</p>
     </div>
-    <p>Under the <strong>ADR-011 Air-Gap</strong>, PDEUE never stores bank credentials; all real bank custody, tax records, and sweep settlements live in <abbr class="pdeue-term" tabindex="0" data-term="ifas" data-tooltip="Independent Financial Accounting System: our physically separate bookkeeping and bank-custody system so trading software never touches bank logins."><strong>IFAS (Independent Financial Accounting System)</strong> ⓘ</abbr> at <code>accounting.narratix.io</code>, supporting <abbr class="pdeue-term" tabindex="0" data-term="pay-it-forward-lccf" data-tooltip="Familial Stability Advance Pool (Pay-it-Forward): launches in Phase II inside IFAS to help relatives replace high-interest debt with low-interest family advances."><strong>Pay-it-Forward (FSAP — Phase II)</strong> ⓘ</abbr> stewardship.</p>
+    <div id="vestingPolicyPlaceholderCard" class="vesting-placeholder-box">
+      <strong>Vesting Release Schedule Notice (Seeded Accounts):</strong> Specific <strong>vesting release schedules for seeded accounts</strong> are governed by the family's ratified vesting policy and recorded separately inside IFAS governance schedules.
+    </div>
+    <p>Under the <strong>ADR-011 Air-Gap</strong>, PDEUE never stores bank credentials; all real bank custody, tax records, and sweep settlements live in <abbr class="pdeue-term" tabindex="0" data-term="ifas" data-tooltip="Independent Financial Accounting System: our physically separate bookkeeping and bank-custody system so trading software never touches bank logins."><strong>IFAS (Independent Financial Accounting System)</strong> ⓘ</abbr> at <code>accounting.narratix.io</code>, supporting <abbr class="pdeue-term" tabindex="0" data-term="pay-it-forward-lccf" data-tooltip="Familial Stability Advance Pool (Pay-it-Forward): launches in Phase II inside IFAS to help relatives replace high-interest debt with low-interest family advances while returning 100% Principal + Variable Realized Pool Participation to Patrons."><strong>Pay-it-Forward (FSAP — Phase II)</strong> ⓘ</abbr> stewardship.</p>
     <label class="field">Custodial balance (integer cents)<input id="floatCents" type="number" min="0" step="1" value="2750001"></label>
     <div class="meter"><span id="floatMeter"></span></div>
-    <div class="grid"><div class="card"><abbr class="pdeue-term" tabindex="0" data-term="concentric-asset-rings" data-tooltip="The working portion of your account capped at $25,000 on an exchange so orders stay nimble; everything above $25,000 sweeps out to safe custody.">Active float ⓘ</abbr><div id="activeFloat" class="money"></div></div><div class="card">Surplus sweep<div id="surplusSweep" class="money"></div></div></div>
+    <div class="grid"><div class="card"><abbr class="pdeue-term" tabindex="0" data-term="concentric-asset-rings" data-tooltip="The working portion of your account capped at $25,000 on an exchange so orders stay nimble; everything above $25,000 sweeps out to a separate bank account owned for your benefit.">Active float ⓘ</abbr><div id="activeFloat" class="money"></div></div><div class="card">Surplus sweep<div id="surplusSweep" class="money"></div></div></div>
     <details open><summary>Signed outbox preview</summary><pre id="dynamic-outbox-container" class="card json" aria-live="polite"></pre></details>
     <div id="outboxToast" class="toast">Signed ADR-011 Outbox Envelope Ready for Delaware FBO Sweep</div>
     <div class="chapter-footer-nav"><button type="button" onclick="window.PDEUECompanion && window.PDEUECompanion.goChapter(2)">← Back to Chapter 3</button><button type="button" onclick="window.PDEUECompanion && window.PDEUECompanion.goChapter(4)">Continue to Chapter 5: Withdrawals →</button></div>
@@ -503,6 +556,9 @@ abbr.pdeue-term:hover::after,abbr.pdeue-term:focus::after,abbr.pdeue-term:focus-
     <div class="plain-english-box">
       <strong>What This Means in Plain English</strong>
       <p>Small everyday withdrawals (Green) go through smoothly right away. Medium withdrawals (Yellow) pause briefly to show how much long-term compounding you would give up so you can decide with clarity. Large withdrawals (Red) include a 24-hour cooling-off pause and two family co-signers to guard against scams or rushed decisions.</p>
+    </div>
+    <div id="fsapSponsorIncentiveBox" class="fsap-sponsor-box">
+      <strong>Pay-It-Forward (FSAP) Sponsor Return:</strong> Family Patrons who sponsor relatives through the Phase II Pay-It-Forward pool earn the ratified <strong>100% Principal + Variable Realized Pool Participation</strong> financial return—receiving all contributed principal back plus a yield-bearing share of actual realized pool earnings above returned principal, with zero shared trading risk.
     </div>
     <label class="field">Distribution amount (integer cents)<input id="distributionCents" type="number" min="0" step="1" value="10000"></label>
     <div class="quick-select"><button type="button" data-amount="10000">$100.00 Green</button><button type="button" data-amount="25000">$250.00 Yellow</button><button type="button" data-amount="65000">$650.00 Red</button></div>
@@ -693,6 +749,13 @@ abbr.pdeue-term:hover::after,abbr.pdeue-term:focus::after,abbr.pdeue-term:focus-
   </div>
   <div id="deepDiveGrid" class="library-grid"></div>
   <div id="deepDiveStage" class="library-stage hidden" aria-live="polite">
+    <div id="returnToOnboardingBanner" class="return-onboarding-banner hidden" role="region" aria-label="Return to Guided Onboarding">
+      <div>
+        <strong style="color:#FEF08A;display:block;font-size:.82rem;">GUIDED ONBOARDING PAUSED AT YOUR EXACT STEP</strong>
+        <span id="returnToOnboardingHint" style="color:#E0F2FE;font-size:.82rem;">Your onboarding progress is saved—return anytime without losing your place.</span>
+      </div>
+      <button id="returnToOnboardingBtn" type="button" class="return-onboarding-btn">← Return to Onboarding</button>
+    </div>
     <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
       <div>
         <span id="deepDiveTag" class="orientation-eyebrow">DEEP-DIVE MODULE</span>
@@ -785,6 +848,7 @@ abbr.pdeue-term:hover::after,abbr.pdeue-term:focus::after,abbr.pdeue-term:focus-
       <div id="theaterViewport" class="theater-viewport">
         <img id="theaterStageImg" class="theater-stage-img" src="/static/media/playbooks/screenshots/member_orientation_engine.png" alt="Portal walkthrough stage preview">
         <div id="theaterSpotlightRing" class="theater-spotlight-ring" aria-hidden="true">
+          <span id="theaterLookHereBadge" class="spotlight-look-here-badge">👀 Look Here</span>
           <span id="theaterSpotlightLabel" class="theater-spotlight-label">Highlighted Control</span>
         </div>
         <svg id="theaterPointerCue" class="theater-pointer-cue" viewBox="0 0 32 32" aria-hidden="true">
@@ -832,6 +896,16 @@ abbr.pdeue-term:hover::after,abbr.pdeue-term:focus::after,abbr.pdeue-term:focus-
         </div>
         <p id="theaterTranscript" class="theater-transcript" role="status" aria-live="polite"></p>
       </div>
+
+      <div id="theaterPauseBar" class="comprehension-pause-bar hidden" role="status" aria-live="polite">
+        <div class="comprehension-pause-head">
+          <span id="theaterPauseLabel">Comprehension Pause · Next step in 3.0s…</span>
+          <button id="theaterContinueNowBtn" type="button" class="continue-now-btn">Continue Now ➔</button>
+        </div>
+        <div id="theaterPauseTrack" class="pause-progress-track" role="progressbar" aria-label="Walkthrough comprehension pause countdown" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div id="theaterPauseFill" class="pause-progress-fill"></div>
+        </div>
+      </div>
       <audio id="theaterAudioPlayer" preload="none"></audio>
     </aside>
   </div>
@@ -839,8 +913,11 @@ abbr.pdeue-term:hover::after,abbr.pdeue-term:focus::after,abbr.pdeue-term:focus-
   <div id="theaterControlsBar" class="theater-controls-bar" role="toolbar" aria-label="Walkthrough Theater playback controls">
     <div class="toolbar-row-group">
       <button id="theaterPlayPauseBtn" type="button" style="background:#0284C7;border-color:#38BDF8;color:#FFFFFF;font-weight:800;">▶ Play</button>
+      <button id="theaterRewind10Btn" type="button" aria-label="Replay last 10 seconds in walkthrough">↺ Replay (-10s)</button>
+      <button id="theaterRestartStepBtn" type="button" aria-label="Restart current walkthrough step">⟳ Restart Step</button>
       <button id="theaterPrevStepBtn" type="button">← Prev Step</button>
       <button id="theaterNextStepBtn" type="button">Next Step →</button>
+      <label class="wait-for-me-label" for="theaterWaitForMeToggle"><input id="theaterWaitForMeToggle" type="checkbox" aria-label="Wait for Me Manual Next in Walkthrough Theater"> Wait for Me (Manual Next)</label>
     </div>
     <div id="theaterStepDots" class="theater-step-dots" role="group" aria-label="Jump to walkthrough step"></div>
     <div class="toolbar-row-group">
@@ -848,6 +925,147 @@ abbr.pdeue-term:hover::after,abbr.pdeue-term:focus::after,abbr.pdeue-term:focus-
       <button id="theaterSpeed125Btn" type="button" class="theater-speed-btn" data-theater-speed="1.25">1.25x</button>
       <button id="theaterSpeed15Btn" type="button" class="theater-speed-btn" data-theater-speed="1.5">1.5x</button>
       <button id="theaterMuteBtn" type="button" aria-pressed="false">🔊 Mute</button>
+    </div>
+  </div>
+</div>
+
+<div id="unifiedOnboardingModal" class="theater-modal hidden" role="dialog" aria-modal="true" aria-labelledby="onboardingTitle" aria-hidden="true">
+  <div class="theater-topbar">
+    <div class="theater-title-wrap">
+      <div class="theater-badges">
+        <span id="onboardingStageBadge" class="pb-pill pb-pill-routine">Stage 1 of 3 · Step 1 of 12</span>
+        <span id="onboardingLessonBadge" class="pb-pill">Lesson 1: Family Portals Tour</span>
+        <span id="onboardingPortalBadge" class="pb-pill pb-pill-route">/community/heritage/tree</span>
+      </div>
+      <h2 id="onboardingTitle" class="theater-title">Guided Family Onboarding Theater</h2>
+      <div class="onboarding-stage-progress-wrap">
+        <div id="onboardingStageProgressTrack" class="onboarding-stage-progress-track" role="progressbar" aria-label="Unified Onboarding overall progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="8">
+          <div id="onboardingStageProgressFill" class="onboarding-stage-progress-fill" style="width:8%;"></div>
+        </div>
+      </div>
+    </div>
+    <div class="theater-topbar-actions">
+      <div id="onboardingVoiceSwitcher" class="campus-voice-switcher" role="group" aria-label="Onboarding Studio Mentor voice selector" data-active-voice="studio:mentor_m_aa">
+        <span class="voice-switcher-label">Studio Mentor:</span>
+        <button id="onboardingVoicePillMarcus" type="button" class="voice-pill active" data-voice="studio:mentor_m_aa" aria-pressed="true">Marcus</button>
+        <button id="onboardingVoicePillMaya" type="button" class="voice-pill" data-voice="studio:mentor_f_aa" aria-pressed="false">Maya</button>
+        <span id="onboardingHeaderActiveVoicePill" class="active-voice-pill" role="status" aria-live="polite">Active: Marcus</span>
+      </div>
+      <button id="onboardingSaveExitBtn" type="button" class="theater-close-btn" aria-label="Save onboarding progress and exit">✕ Save &amp; Exit</button>
+    </div>
+  </div>
+
+  <div id="onboardingBody" class="theater-body">
+    <div id="onboardingStage" class="theater-stage" aria-label="Unified Onboarding Visual Stage">
+      <div id="onboardingViewport" class="theater-viewport">
+        <img id="onboardingStageImg" class="theater-stage-img" src="/static/media/playbooks/screenshots/heritage_tree_botanical.png" alt="Unified Onboarding visual stage">
+        <div id="onboardingSpotlightRing" class="theater-spotlight-ring" aria-hidden="true">
+          <span id="onboardingLookHereBadge" class="spotlight-look-here-badge">👀 Look Here</span>
+          <span id="onboardingSpotlightLabel" class="theater-spotlight-label">Illustrated 5-Generation Botanical Family Tree</span>
+        </div>
+        <svg id="onboardingPointerCue" class="theater-pointer-cue" viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M5 3 L26 15 L16 18 L12 28 Z" fill="#FCD978" stroke="#06101E" stroke-width="2.2" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div id="onboardingLiveBanner" class="theater-live-state" role="status" aria-live="polite">
+        <span id="onboardingFocusBadge" class="theater-state-badge">Lesson 1 · Family Tree</span>
+        <span id="onboardingFocusDetail" class="theater-state-detail">Explore our 12-House lineage roots and illustrated botanical tree.</span>
+      </div>
+
+      <div id="onboardingJumpOffPanel" class="onboarding-jumpoff-panel hidden" role="region" aria-label="Lesson 1 Complete Deep-Dive Jump-Off Choice">
+        <h3>Lesson 1 Complete — Ready for a Deep Dive or Lesson 2?</h3>
+        <p id="onboardingJumpOffPrompt">You have toured the Family Tree (<code>/community/heritage/tree</code>), Family Hearth (<code>/community</code>), and Personal Account (<code>/member</code>). Choose whether to explore a related Deep-Dive lesson now (with a one-click <strong>← Return to Onboarding</strong> button) or continue directly into Lesson 2: Plain-English Financial Safeguards &amp; Core Mechanics.</p>
+        <div class="onboarding-jumpoff-actions">
+          <button id="onboardingExploreDeepDiveBtn" type="button" class="onboarding-jumpoff-deepdive-btn">Explore Deep Dive ➔</button>
+          <button id="onboardingContinueToLesson2Btn" type="button" class="onboarding-jumpoff-continue-btn">Continue Onboarding ➔</button>
+        </div>
+      </div>
+
+      <div id="onboardingQuizPanel" class="onboarding-quiz-panel hidden" role="region" aria-label="Lesson 3 Plain-English Comprehension Check">
+        <div>
+          <span class="orientation-eyebrow">LESSON 3 · PLAIN-ENGLISH COMPREHENSION CHECK</span>
+          <h3 style="margin:.18rem 0 .28rem;color:#F8FAFC;">Unlock Stewardship L1 Certification</h3>
+          <p id="onboardingQuizStatus" style="margin:0;color:#BAE6FD;font-size:.84rem;">Answer all 3 plain-English questions below to unlock your Stewardship L1 Certification Gate.</p>
+        </div>
+        <div id="onboardingQuizList" style="display:grid;gap:8px;"></div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+          <button id="onboardingOpenCertGateBtn" type="button" class="onboarding-jumpoff-continue-btn">Open Stewardship L1 Certification Gate ➔</button>
+        </div>
+      </div>
+    </div>
+
+    <aside id="onboardingSidePanel" class="theater-side-panel" aria-label="Unified Onboarding guidance and transcript">
+      <div class="theater-step-meta">
+        <span id="onboardingStepCounter" class="theater-step-counter">Stage 1 of 3 · Step 1 of 12</span>
+        <span id="onboardingTargetChip" class="theater-control-chip">/community/heritage/tree</span>
+      </div>
+      <h3 id="onboardingStepTitle" style="margin:0;color:#F8FAFC;font-size:1.04rem;">Lesson 1 · Step 1: Your Illustrated Family Tree</h3>
+
+      <div id="onboardingLaymanNote" class="onboarding-layman-note">
+        <strong>Plain-English Key Takeaway</strong>
+        <span id="onboardingLaymanText">Explore our 12-House lineage roots across 919 reconciled family members with zero financial data shown here.</span>
+      </div>
+
+      <div id="onboardingTranscriptBox" class="theater-transcript-box">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:.74rem;">
+          <strong id="onboardingActiveVoiceLabel" style="color:#7DD3FC;">Studio Mentor: Marcus</strong>
+          <span id="onboardingAudioStatus" style="color:#94A3B8;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;">Self-Paced · Ready</span>
+        </div>
+        <div id="onboardingAudioModeBadge" class="theater-mode-badge" role="status" aria-live="polite">Studio Audio Ready · Marcus (.mp3 + WebVTT)</div>
+        <div class="theater-progress-wrap">
+          <div id="onboardingProgressTrack" class="theater-progress-track" role="progressbar" aria-label="Onboarding step audio progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div id="onboardingProgressFill" class="theater-progress-fill" style="width:0%;"></div>
+          </div>
+          <div class="theater-progress-meta">
+            <span id="onboardingElapsedLabel">0:00</span>
+            <span id="onboardingDurationLabel">0:15</span>
+          </div>
+        </div>
+        <p id="onboardingTranscript" class="theater-transcript" role="status" aria-live="polite"></p>
+      </div>
+
+      <div id="onboardingPauseBar" class="comprehension-pause-bar hidden" role="status" aria-live="polite">
+        <div class="comprehension-pause-head">
+          <span id="onboardingPauseLabel">Comprehension Pause · Next step in 3.0s…</span>
+          <button id="onboardingContinueNowBtn" type="button" class="continue-now-btn">Continue Now ➔</button>
+        </div>
+        <div id="onboardingPauseTrack" class="pause-progress-track" role="progressbar" aria-label="Onboarding comprehension pause countdown" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div id="onboardingPauseFill" class="pause-progress-fill"></div>
+        </div>
+        <div class="comprehension-pause-actions">
+          <label class="wait-for-me-label" for="onboardingWaitForMeToggle"><input id="onboardingWaitForMeToggle" type="checkbox" aria-label="Wait for Me Manual Next in Onboarding Pause Bar"> Wait for Me (Manual Next)</label>
+        </div>
+      </div>
+
+      <div id="onboardingRelatedDeepDiveWrap" class="hidden" style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 10px;border-radius:9px;background:#0D1F36;border:1px solid rgba(252,217,120,.38);">
+        <span style="font-size:.78rem;color:#FDE68A;font-weight:700;">Want to study this topic deeper?</span>
+        <button id="onboardingStepDeepDiveBtn" type="button" style="padding:.26rem .62rem;font-size:.76rem;border-color:var(--gold);color:#FEF08A;font-weight:800;">Explore Deep Dive ➔</button>
+      </div>
+
+      <audio id="onboardingAudioPlayer" preload="none"></audio>
+    </aside>
+  </div>
+
+  <div id="onboardingControlsBar" class="theater-controls-bar" role="toolbar" aria-label="Unified Onboarding single-purpose transport controls">
+    <div class="toolbar-row-group">
+      <button id="onboardingPlayPauseBtn" type="button" style="background:#0284C7;border-color:#38BDF8;color:#FFFFFF;font-weight:800;">▶ Play</button>
+      <button id="onboardingRewind10Btn" type="button" aria-label="Replay last 10 seconds">↺ Replay (-10s)</button>
+      <button id="onboardingRestartStepBtn" type="button" aria-label="Restart current onboarding step">⟳ Restart Step</button>
+      <button id="onboardingPrevStepBtn" type="button">← Prev Step</button>
+      <button id="onboardingNextStepBtn" type="button">Next Step →</button>
+      <label class="wait-for-me-label" for="onboardingWaitForMeBarToggle"><input id="onboardingWaitForMeBarToggle" type="checkbox" aria-label="Wait for Me Manual Next in Onboarding"> Wait for Me (Manual Next)</label>
+    </div>
+    <div class="toolbar-row-group">
+      <button id="onboardingRestartFullBtn" type="button" style="border-color:#F87171;color:#FECACA;">Restart Full Onboarding</button>
+      <span id="onboardingRestartConfirmWrap" class="onboarding-restart-confirm hidden" role="alert">
+        <span>Reset to Lesson 1, Step 1?</span>
+        <button id="onboardingRestartConfirmYesBtn" type="button" style="background:#DC2626;border-color:#FCA5A5;color:#FFFFFF;font-weight:800;padding:.18rem .5rem;font-size:.73rem;">Confirm Restart</button>
+        <button id="onboardingRestartConfirmCancelBtn" type="button" style="padding:.18rem .5rem;font-size:.73rem;">Cancel</button>
+      </span>
+      <button id="onboardingSpeed1Btn" type="button" class="onboarding-speed-btn active" data-onboarding-speed="1">1.0x</button>
+      <button id="onboardingSpeed125Btn" type="button" class="onboarding-speed-btn" data-onboarding-speed="1.25">1.25x</button>
+      <button id="onboardingSpeed15Btn" type="button" class="onboarding-speed-btn" data-onboarding-speed="1.5">1.5x</button>
+      <button id="onboardingMuteBtn" type="button" aria-pressed="false">🔊 Mute</button>
     </div>
   </div>
 </div>
@@ -1105,11 +1323,11 @@ const DEEP_DIVE_MODULES=[
     badgeClass:'lib-badge-core',
     duration:'4 min',
     title:'Phase I vs. Phase II & The Pay-it-Forward (FSAP) Pool',
-    summary:'How today’s zero-risk paper proving ground transitions into Phase II bank custody and debt-relief advances.',
+    summary:'How today’s zero-risk paper proving ground transitions into Phase II bank custody, vesting-policy seeded accounts, and Patrons earning 100% Principal + Variable Realized Pool Participation.',
     beats:[
-      {heading:'1. The Human Question',body:'Is real family money moving through banks right now, and when does Pay-it-Forward start? Today is Phase I Paper Mode—zero live bank money is connected.'},
-      {heading:'2. The Mental Model',body:'Phase I is flight simulator training on live weather data. Only after discipline is proven does Phase II turn on separate IFAS bank custody and the Familial Stability Advance Pool (FSAP), where stable relatives help clear high-interest family debt.'},
-      {heading:'3. The Misconception Check',body:'Pay-it-Forward advances are revolving family stewardship agreements tracked in separate accounting—never automatic deductions from another relative’s personal trading account.'}
+      {heading:'1. The Human Question',body:'Is real family money moving through banks right now, and how do family sponsors benefit when Pay-it-Forward starts? Today is Phase I Paper Mode—zero live bank money is connected. In Phase II, Patrons earn the ratified 100% Principal + Variable Realized Pool Participation financial return above returned principal.'},
+      {heading:'2. The Mental Model',body:'Phase I is flight simulator training on live market data. Only after discipline is proven does Phase II turn on separate IFAS bank custody (where surplus above $25,000 sweeps to a separate bank account owned for the member’s benefit) and the Familial Stability Advance Pool (FSAP), where stable relatives help clear high-interest debt and seed accounts governed by the family’s ratified vesting policy.'},
+      {heading:'3. The Misconception Check',body:'Pay-it-Forward advances are revolving family stewardship agreements tracked in separate IFAS accounting—never automatic deductions from another relative’s personal account, with zero shared trading risk.'}
     ]
   },
   {
@@ -1176,6 +1394,9 @@ fetch('/api/v1/portal/companion/state')
       }
       if(typeof refreshTheaterAudioBadge==='function'&&theaterOpen){
         refreshTheaterAudioBadge();
+      }
+      if(typeof refreshOnboardingAudioBadge==='function'&&onboardingOpen){
+        refreshOnboardingAudioBadge();
       }
     }
   })
@@ -1263,15 +1484,228 @@ function formatClockSeconds(totalSec){
   return Math.floor(safe/60)+':'+String(safe%60).padStart(2,'0');
 }
 
+let lastAutoCenterTarget='';
+function scrollTargetToCenter(el,label){
+  if(!el||typeof el.scrollIntoView!=='function')return;
+  lastAutoCenterTarget=label||el.id||el.tagName||'target';
+  try{
+    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }catch(_e){
+    try{el.scrollIntoView();}catch(_e2){}
+  }
+}
+
+function syncVttCaptionAtCurrentTime(audioEl,captionEl,fallbackText){
+  if(!captionEl)return;
+  try{
+    const tracks=audioEl&&audioEl.textTracks;
+    const track=tracks&&tracks.length?tracks[0]:null;
+    const now=audioEl?Number(audioEl.currentTime)||0:0;
+    if(track&&track.cues&&track.cues.length){
+      let matched=null;
+      for(let i=0;i<track.cues.length;i++){
+        const cue=track.cues[i];
+        if(now>=cue.startTime-0.05&&now<=cue.endTime+0.05){
+          matched=cue;
+          break;
+        }
+        if(cue.startTime<=now){
+          matched=cue;
+        }
+      }
+      if(matched&&matched.text){
+        captionEl.textContent=matched.text;
+        return;
+      }
+    }
+  }catch(_e){}
+  if(fallbackText){
+    captionEl.textContent=fallbackText;
+  }
+}
+
+const COMPREHENSION_PAUSE_MS=3000;
+function createComprehensionPauseController(cfg){
+  let state='idle';
+  let remainingMs=0;
+  let rafId=0;
+  let lastTick=0;
+  let onCompleteCb=null;
+
+  function renderBar(){
+    const bar=$(cfg.barId);
+    const label=$(cfg.labelId);
+    const fill=$(cfg.fillId);
+    const track=$(cfg.trackId);
+    if(!bar)return;
+    if(state==='idle'){
+      bar.classList.add('hidden');
+      if(fill)fill.style.width='0%';
+      if(track)track.setAttribute('aria-valuenow','0');
+      return;
+    }
+    bar.classList.remove('hidden');
+    if(state==='waiting_manual'){
+      if(label)label.textContent='Wait for Me Active — Click Continue Now ➔ when ready';
+      if(fill)fill.style.width='100%';
+      if(track)track.setAttribute('aria-valuenow','100');
+      return;
+    }
+    const clampedRem=Math.max(0,remainingMs);
+    const elapsedPct=Math.max(0,Math.min(100,Math.round(((COMPREHENSION_PAUSE_MS-clampedRem)/COMPREHENSION_PAUSE_MS)*100)));
+    if(fill)fill.style.width=elapsedPct+'%';
+    if(track)track.setAttribute('aria-valuenow',String(elapsedPct));
+    if(label){
+      const secText=(clampedRem/1000).toFixed(1)+'s';
+      label.textContent=state==='paused'
+        ?`Comprehension Pause · Paused (${secText} left)`
+        :`Comprehension Pause · Next in ${secText}…`;
+    }
+  }
+
+  function tick(ts){
+    if(state!=='counting')return;
+    if(!lastTick)lastTick=ts;
+    const dt=Math.max(0,ts-lastTick);
+    lastTick=ts;
+    remainingMs=Math.max(0,remainingMs-dt);
+    renderBar();
+    if(remainingMs<=0){
+      const cb=onCompleteCb;
+      cancel();
+      if(typeof cb==='function')cb();
+      return;
+    }
+    rafId=requestAnimationFrame(tick);
+  }
+
+  function cancel(){
+    cancelAnimationFrame(rafId);
+    rafId=0;
+    lastTick=0;
+    remainingMs=0;
+    onCompleteCb=null;
+    state='idle';
+    renderBar();
+  }
+
+  function start(onComplete){
+    cancel();
+    onCompleteCb=onComplete;
+    if(cfg.isWaitForMe()){
+      state='waiting_manual';
+      remainingMs=COMPREHENSION_PAUSE_MS;
+      renderBar();
+      return;
+    }
+    state='counting';
+    remainingMs=COMPREHENSION_PAUSE_MS;
+    lastTick=0;
+    renderBar();
+    rafId=requestAnimationFrame(tick);
+  }
+
+  function freeze(){
+    if(state!=='counting')return false;
+    cancelAnimationFrame(rafId);
+    rafId=0;
+    lastTick=0;
+    state='paused';
+    renderBar();
+    return true;
+  }
+
+  function resume(){
+    if(state!=='paused')return false;
+    if(cfg.isWaitForMe()){
+      state='waiting_manual';
+      renderBar();
+      return true;
+    }
+    state='counting';
+    lastTick=0;
+    renderBar();
+    rafId=requestAnimationFrame(tick);
+    return true;
+  }
+
+  function continueNow(){
+    const cb=onCompleteCb;
+    cancel();
+    if(typeof cb==='function')cb();
+  }
+
+  function onWaitForMeChanged(checked){
+    if(checked&&(state==='counting'||state==='paused')){
+      cancelAnimationFrame(rafId);
+      rafId=0;
+      lastTick=0;
+      state='waiting_manual';
+      renderBar();
+    }else if(!checked&&state==='waiting_manual'&&typeof onCompleteCb==='function'){
+      state='counting';
+      remainingMs=COMPREHENSION_PAUSE_MS;
+      lastTick=0;
+      renderBar();
+      rafId=requestAnimationFrame(tick);
+    }
+  }
+
+  return {
+    start,
+    freeze,
+    resume,
+    continueNow,
+    cancel,
+    onWaitForMeChanged,
+    getState:()=>({state,remainingMs:Math.round(remainingMs),durationMs:COMPREHENSION_PAUSE_MS,waitForMe:Boolean(cfg.isWaitForMe())})
+  };
+}
+
+let activeLookHereEl=null;
 function clearSpotlight(){
   if(activeSpotlightEl){activeSpotlightEl.classList.remove('beat-spotlight');activeSpotlightEl=null;}
+  if(activeLookHereEl&&activeLookHereEl.parentNode){activeLookHereEl.parentNode.removeChild(activeLookHereEl);}
+  activeLookHereEl=null;
 }
-function applySpotlight(selector){
+function applySpotlight(selector,shouldCenter=false){
   clearSpotlight();
   if(!selector)return;
   const el=document.querySelector(selector);
-  if(el){el.classList.add('beat-spotlight');activeSpotlightEl=el;}
+  if(el){
+    el.classList.add('beat-spotlight');
+    activeSpotlightEl=el;
+    const tag=(el.tagName||'').toUpperCase();
+    const host=(tag==='SVG'||tag==='INPUT'||tag==='SELECT'||tag==='BUTTON')?el.parentElement:el;
+    if(host){
+      if(getComputedStyle(host).position==='static'){host.style.position='relative';}
+      const badge=document.createElement('span');
+      badge.id='activeLookHereBadge';
+      badge.className='look-here-badge';
+      badge.style.position='absolute';
+      badge.style.top='-11px';
+      badge.style.right='10px';
+      badge.style.zIndex='25';
+      badge.style.pointerEvents='none';
+      badge.textContent='👀 Look Here';
+      host.appendChild(badge);
+      activeLookHereEl=badge;
+    }
+    if(shouldCenter){
+      scrollTargetToCenter(el,selector);
+    }
+  }
 }
+
+const campusPauseCtrl=createComprehensionPauseController({
+  barId:'campusPauseBar',
+  labelId:'campusPauseLabel',
+  fillId:'campusPauseFill',
+  trackId:'campusPauseTrack',
+  isWaitForMe:()=>Boolean($('campusWaitForMeToggle')&&$('campusWaitForMeToggle').checked)
+});
+if($('campusContinueNowBtn'))$('campusContinueNowBtn').onclick=()=>campusPauseCtrl.continueNow();
+if($('campusWaitForMeToggle'))$('campusWaitForMeToggle').onchange=()=>campusPauseCtrl.onWaitForMeChanged($('campusWaitForMeToggle').checked);
 
 function speakBeat(beat){
   if(!beat)return;
@@ -1367,9 +1801,9 @@ function updateChapterVisibility(){
 }
 
 function activateBeat(beatIdx,autoScroll=false){
+  campusPauseCtrl.cancel();
   const clamped=Math.max(0,Math.min(beats.length-1,beatIdx));
   const beat=beats[clamped];
-  const chapterChanged=beat.ch!==activeIndex;
   const beatChanged=clamped!==activeBeatIndex;
   activeIndex=beat.ch;
   activeBeatIndex=clamped;
@@ -1380,10 +1814,11 @@ function activateBeat(beatIdx,autoScroll=false){
   $('beatProgressFill').style.width=Math.round(((clamped+1)/beats.length)*100)+'%';
   $('beatDemoHint').textContent=beat.demoHint||'Follow the highlighted control below.';
   $('beatDemoBtn').classList.toggle('hidden',typeof beat.demoAction!=='function');
-  applySpotlight(beat.spotlight);
-  if(autoScroll&&chapterChanged){
+  const shouldCenter=Boolean(autoScroll||playing);
+  applySpotlight(beat.spotlight,shouldCenter);
+  if(shouldCenter&&!activeSpotlightEl){
     const target=document.getElementById(chapterIds[activeIndex]);
-    if(target)target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    if(target)scrollTargetToCenter(target,chapterIds[activeIndex]);
   }
   if(playing&&beatChanged){
     speakBeat(beat);
@@ -1394,7 +1829,7 @@ $('beatDemoBtn').onclick=()=>{
   const beat=beats[Math.max(0,activeBeatIndex)];
   if(beat&&typeof beat.demoAction==='function'){
     beat.demoAction();
-    applySpotlight(beat.spotlight);
+    applySpotlight(beat.spotlight,true);
     $('beatDemoHint').textContent='✓ Live demo applied — look at the highlighted control below!';
   }
 };
@@ -1426,7 +1861,7 @@ $('toggleOrientationBtn').onclick=()=>{
   setOrientationCollapsed(!currentlyCollapsed);
 };
 
-/* Top-level Studio Mentor (Marcus | Maya) switcher synced with #voiceSelect & Theater */
+/* Top-level Studio Mentor (Marcus | Maya) switcher synced with #voiceSelect, Walkthrough Theater & Unified Onboarding Theater */
 function getVoiceDisplayName(val){
   if(val==='studio:mentor_m_aa')return 'Marcus';
   if(val==='studio:mentor_f_aa')return 'Maya';
@@ -1446,22 +1881,27 @@ function syncVoiceUI(val){
     [$('voicePillMaya'),isMaya],
     [$('voicePillMarcus'),isMarcus],
     [$('theaterVoicePillMaya'),isMaya],
-    [$('theaterVoicePillMarcus'),isMarcus]
+    [$('theaterVoicePillMarcus'),isMarcus],
+    [$('onboardingVoicePillMaya'),isMaya],
+    [$('onboardingVoicePillMarcus'),isMarcus]
   ].forEach(([btn,active])=>{
     if(!btn)return;
     btn.classList.toggle('active',active);
     btn.setAttribute('aria-pressed',String(active));
   });
-  ['activeVoicePill','campusActiveVoicePill','theaterHeaderActiveVoicePill'].forEach(id=>{
+  ['activeVoicePill','campusActiveVoicePill','theaterHeaderActiveVoicePill','onboardingHeaderActiveVoicePill'].forEach(id=>{
     const pill=$(id);
     if(pill)pill.textContent='Active: '+displayName;
   });
-  ['studioMentorSelector','campusVoiceSwitcher','theaterVoiceSwitcher'].forEach(id=>{
+  ['studioMentorSelector','campusVoiceSwitcher','theaterVoiceSwitcher','onboardingVoiceSwitcher'].forEach(id=>{
     const wrap=$(id);
     if(wrap)wrap.setAttribute('data-active-voice',activeVal);
   });
   if($('theaterActiveVoiceBadge')){
     $('theaterActiveVoiceBadge').textContent='Studio Mentor: '+displayName;
+  }
+  if($('onboardingActiveVoiceLabel')){
+    $('onboardingActiveVoiceLabel').textContent='Studio Mentor: '+displayName;
   }
 }
 function setGuideVoice(val,opts){
@@ -1484,6 +1924,12 @@ function setGuideVoice(val,opts){
       playTheaterStepAudio();
     }
   }
+  if(typeof onboardingOpen!=='undefined'&&onboardingOpen){
+    if(typeof refreshOnboardingAudioBadge==='function')refreshOnboardingAudioBadge();
+    if(typeof onboardingPlaying!=='undefined'&&onboardingPlaying&&typeof playOnboardingStepAudio==='function'){
+      playOnboardingStepAudio();
+    }
+  }
 }
 voiceSelect.addEventListener('change',()=>{
   pendingStoredVoice='';
@@ -1494,8 +1940,14 @@ voiceSelect.addEventListener('change',()=>{
     refreshTheaterAudioBadge();
     if(theaterPlaying)playTheaterStepAudio();
   }
+  if(typeof onboardingOpen!=='undefined'&&onboardingOpen){
+    if(typeof refreshOnboardingAudioBadge==='function')refreshOnboardingAudioBadge();
+    if(typeof onboardingPlaying!=='undefined'&&onboardingPlaying&&typeof playOnboardingStepAudio==='function'){
+      playOnboardingStepAudio();
+    }
+  }
 });
-['voicePillMarcus','voicePillMaya','theaterVoicePillMarcus','theaterVoicePillMaya'].forEach(id=>{
+['voicePillMarcus','voicePillMaya','theaterVoicePillMarcus','theaterVoicePillMaya','onboardingVoicePillMarcus','onboardingVoicePillMaya'].forEach(id=>{
   const el=$(id);
   if(el)el.onclick=()=>setGuideVoice(el.dataset.voice,{persist:true});
 });
@@ -1503,6 +1955,20 @@ syncVoiceUI(voiceSelect.value);
 
 /* Deep-Dive Lesson Library rendering & controls */
 let activeDeepDive=null;
+let pendingOnboardingReturn=null;
+function syncReturnToOnboardingBanner(){
+  const banner=$('returnToOnboardingBanner');
+  const hint=$('returnToOnboardingHint');
+  if(!banner)return;
+  if(pendingOnboardingReturn&&Number.isFinite(pendingOnboardingReturn.stepIndex)){
+    banner.classList.remove('hidden');
+    if(hint){
+      hint.textContent=`Saved at Stage ${pendingOnboardingReturn.stageNumber} of 3 · Step ${pendingOnboardingReturn.stepIndex+1} of ${pendingOnboardingReturn.totalSteps} — click below to return right where you paused.`;
+    }
+  }else{
+    banner.classList.add('hidden');
+  }
+}
 function openDeepDive(mod){
   activeDeepDive=mod;
   document.querySelectorAll('.library-card').forEach(c=>c.classList.toggle('active-lesson',c.dataset.lessonId===mod.id));
@@ -1512,6 +1978,7 @@ function openDeepDive(mod){
   $('deepDiveBeats').innerHTML=mod.beats.map(b=>`<div class="library-beat-item"><strong>${b.heading}</strong>${b.body}</div>`).join('');
   $('deepDiveStatus').textContent='Ready — read at your own pace or click Listen with Studio Mentor.';
   $('deepDiveStage').classList.remove('hidden');
+  syncReturnToOnboardingBanner();
 }
 (function initDeepDiveGrid(){
   const grid=$('deepDiveGrid');
@@ -1543,6 +2010,7 @@ function updateTimelineDisplay(v){
 }
 
 function seek(value,autoScroll=false){
+  campusPauseCtrl.cancel();
   const v=Math.max(0,Math.min(270,Number(value)||0));
   updateTimelineDisplay(v);
   const beatIdx=Math.min(beats.length-1,Math.floor(v/15));
@@ -1573,12 +2041,17 @@ function advanceToNextBeatOrComplete(){
     pause('Beat complete · Auto-Advance Off');
     return;
   }
-  if(activeBeatIndex<beats.length-1){
-    seek((activeBeatIndex+1)*15,true);
-  }else{
+  if(activeBeatIndex>=beats.length-1){
     updateTimelineDisplay(270);
     pause('Guided Tour Complete (All 6 Chapters)');
+    return;
   }
+  const nextIdx=activeBeatIndex+1;
+  campusPauseCtrl.start(()=>{
+    if(activeBeatIndex===nextIdx-1){
+      seek(nextIdx*15,true);
+    }
+  });
 }
 
 function frame(ts){
@@ -1586,6 +2059,11 @@ function frame(ts){
   if(!lastTs)lastTs=ts;
   const dt=((ts-lastTs)/1000)*speed;
   lastTs=ts;
+  const pauseState=campusPauseCtrl.getState().state;
+  if(pauseState==='counting'||pauseState==='waiting_manual'||pauseState==='paused'){
+    raf=requestAnimationFrame(frame);
+    return;
+  }
   const studioLive=!muted&&audio.dataset.studioActive==='true'&&!audioFailed&&!audio.paused&&!audio.ended&&Number.isFinite(audio.duration)&&audio.duration>0;
   if(studioLive){
     const frac=Math.max(0,Math.min(0.995,audio.currentTime/audio.duration));
@@ -1605,7 +2083,8 @@ function frame(ts){
         pause('Guided Tour Complete (All 6 Chapters)');
         return;
       }
-      seek((beatIdx+1)*15,true);
+      updateTimelineDisplay(Math.min(270,beatEnd-0.05));
+      advanceToNextBeatOrComplete();
     }else{
       updateTimelineDisplay(next);
     }
@@ -1624,14 +2103,35 @@ function play(){
   lastTs=0;
   $('playPause').textContent='❚❚ Pause';
   $('audioBadge').classList.add('active');
-  audio.playbackRate=speed;
-  speakBeat(beats[Math.max(0,activeBeatIndex)]);
+  if(campusPauseCtrl.getState().state==='paused'){
+    campusPauseCtrl.resume();
+    raf=requestAnimationFrame(frame);
+    return;
+  }
+  const curBeat=beats[Math.max(0,activeBeatIndex)];
+  if(curBeat){
+    applySpotlight(curBeat.spotlight,true);
+  }
+  if(audio.dataset.studioActive==='true'&&curBeat&&audio.dataset.studioTrack===curBeat.id&&audio.currentTime>0&&!audio.ended&&audio.paused&&!muted){
+    audio.playbackRate=speed;
+    const rp=audio.play();
+    if(rp&&typeof rp.catch==='function')rp.catch(()=>{speakBeat(curBeat);});
+    $('audioBadge').textContent='Studio Mentor Audio + Synced Captions';
+  }else{
+    audio.playbackRate=speed;
+    speakBeat(curBeat);
+  }
   raf=requestAnimationFrame(frame);
 }
 
 function pause(badgeLabel='Paced Narration: Paused'){
   playing=false;
   cancelAnimationFrame(raf);
+  if(campusPauseCtrl.getState().state==='counting'){
+    campusPauseCtrl.freeze();
+  }else if(badgeLabel.includes('Complete')||badgeLabel.includes('Auto-Advance Off')){
+    campusPauseCtrl.cancel();
+  }
   try{audio.pause()}catch(_e){}
   if('speechSynthesis' in window)window.speechSynthesis.cancel();
   $('playPause').textContent='▶ Play';
@@ -1643,7 +2143,34 @@ $('playPause').onclick=()=>playing?pause():play();
 $('autoAdvanceToggle').onclick=()=>setAutoAdvance(!autoAdvance);
 $('prevBeatBtn').onclick=()=>seek(Math.max(0,(Math.max(0,activeBeatIndex)-1)*15),true);
 $('nextBeatBtn').onclick=()=>seek(Math.min(255,(Math.max(0,activeBeatIndex)+1)*15),true);
-$('rewind').onclick=()=>seek(timelineSec-10,true);
+$('rewind').onclick=()=>{
+  campusPauseCtrl.cancel();
+  const curBeat=beats[Math.max(0,activeBeatIndex)];
+  if(audio.dataset.studioActive==='true'&&curBeat&&audio.dataset.studioTrack===curBeat.id){
+    try{
+      audio.currentTime=Math.max(0,(audio.currentTime||0)-10);
+      syncVttCaptionAtCurrentTime(audio,$('captions'),curBeat.text);
+      if(playing&&audio.paused){
+        const rp=audio.play();
+        if(rp&&typeof rp.catch==='function')rp.catch(()=>{});
+      }
+      return;
+    }catch(_e){}
+  }
+  seek(timelineSec-10,true);
+};
+if($('campusRestartBeatBtn'))$('campusRestartBeatBtn').onclick=()=>{
+  campusPauseCtrl.cancel();
+  const idx=Math.max(0,activeBeatIndex);
+  updateTimelineDisplay(idx*15);
+  const curBeat=beats[idx];
+  if(curBeat){
+    $('captions').textContent=curBeat.text;
+    applySpotlight(curBeat.spotlight,true);
+    try{audio.currentTime=0;}catch(_e){}
+    if(playing)speakBeat(curBeat);
+  }
+};
 $('forward').onclick=()=>seek(timelineSec+10,true);
 timeline.oninput=()=>seek(timeline.value,true);
 $('prevChapterBtn').onclick=()=>goChapter(activeIndex-1,true);
@@ -1838,6 +2365,17 @@ let theaterReadingStartTs=0;
 let theaterReadingElapsedSec=0;
 let theaterActiveClipId='';
 let theaterActiveAudioSrc='';
+let theaterPausedMidStep=false;
+
+const theaterPauseCtrl=createComprehensionPauseController({
+  barId:'theaterPauseBar',
+  labelId:'theaterPauseLabel',
+  fillId:'theaterPauseFill',
+  trackId:'theaterPauseTrack',
+  isWaitForMe:()=>Boolean($('theaterWaitForMeToggle')&&$('theaterWaitForMeToggle').checked)
+});
+if($('theaterContinueNowBtn'))$('theaterContinueNowBtn').onclick=()=>theaterPauseCtrl.continueNow();
+if($('theaterWaitForMeToggle'))$('theaterWaitForMeToggle').onchange=()=>theaterPauseCtrl.onWaitForMeChanged($('theaterWaitForMeToggle').checked);
 
 function updateTheaterProgressUI(elapsedSec,durationSec){
   const dur=Math.max(0.5,Number(durationSec)||6);
@@ -1876,6 +2414,7 @@ function refreshTheaterAudioBadge(){
 }
 
 function clearTheaterMediaAndTimers(){
+  theaterPauseCtrl.cancel();
   clearTimeout(theaterTimer);
   theaterTimer=0;
   cancelAnimationFrame(theaterRaf);
@@ -1883,6 +2422,7 @@ function clearTheaterMediaAndTimers(){
   theaterReadingStartTs=0;
   theaterReadingElapsedSec=0;
   theaterActiveAudioSrc='';
+  theaterPausedMidStep=false;
   try{
     if(theaterAudio){
       theaterAudio.onended=null;
@@ -1904,6 +2444,72 @@ function stopTheaterPlayback(statusLabel='Self-Paced · Paused'){
   refreshTheaterAudioBadge();
 }
 
+function pauseTheaterPlayback(){
+  if(!theaterPlaying)return;
+  theaterPlaying=false;
+  theaterPausedMidStep=true;
+  cancelAnimationFrame(theaterRaf);
+  theaterRaf=0;
+  if(theaterPauseCtrl.getState().state==='counting'){
+    theaterPauseCtrl.freeze();
+  }else if(theaterMode==='studio_audio'&&theaterAudio){
+    try{theaterAudio.pause();}catch(_e){}
+  }
+  if($('theaterPlayPauseBtn'))$('theaterPlayPauseBtn').textContent='▶ Resume';
+  if($('theaterAudioStatus'))$('theaterAudioStatus').textContent='Self-Paced · Paused';
+}
+
+function resumeTheaterPlayback(){
+  if(!theaterOpen||!theaterWalkthrough)return;
+  theaterPlaying=true;
+  if($('theaterPlayPauseBtn'))$('theaterPlayPauseBtn').textContent='⏸ Pause';
+  if(theaterPauseCtrl.getState().state==='paused'){
+    theaterPausedMidStep=false;
+    theaterPauseCtrl.resume();
+    if($('theaterAudioStatus'))$('theaterAudioStatus').textContent='Comprehension Pause · Resumed';
+    return;
+  }
+  if(theaterPausedMidStep&&theaterMode==='studio_audio'&&theaterAudio&&theaterActiveAudioSrc&&!theaterAudio.ended){
+    theaterPausedMidStep=false;
+    const sessionId=theaterPlaySessionId;
+    theaterAudio.playbackRate=theaterSpeed;
+    theaterAudio.muted=theaterMuted;
+    const rp=theaterAudio.play();
+    if(rp&&typeof rp.catch==='function')rp.catch(()=>{});
+    if($('theaterAudioStatus'))$('theaterAudioStatus').textContent=`Studio Audio (${getVoiceDisplayName(voiceSelect.value)} · ${theaterSpeed}x)`;
+    function tickResumed(){
+      if(sessionId!==theaterPlaySessionId||!theaterPlaying||!theaterOpen)return;
+      const dur=Number.isFinite(theaterAudio.duration)&&theaterAudio.duration>0?theaterAudio.duration:theaterStepDurationSec;
+      theaterStepDurationSec=dur;
+      updateTheaterProgressUI(theaterAudio.currentTime||0,dur);
+      if(!theaterAudio.ended)theaterRaf=requestAnimationFrame(tickResumed);
+    }
+    theaterRaf=requestAnimationFrame(tickResumed);
+    return;
+  }
+  if(theaterPausedMidStep&&theaterMode==='reading_pace'){
+    theaterPausedMidStep=false;
+    const sessionId=theaterPlaySessionId;
+    theaterReadingStartTs=performance.now()-(theaterReadingElapsedSec*1000);
+    if($('theaterAudioStatus'))$('theaterAudioStatus').textContent=`Reading Pace (${theaterStepDurationSec}s · ${theaterSpeed}x)`;
+    function tickRP(now){
+      if(sessionId!==theaterPlaySessionId||!theaterPlaying||!theaterOpen)return;
+      const elapsedSec=(now-theaterReadingStartTs)/1000;
+      theaterReadingElapsedSec=elapsedSec;
+      updateTheaterProgressUI(elapsedSec,theaterStepDurationSec);
+      if(elapsedSec>=theaterStepDurationSec){
+        updateTheaterProgressUI(theaterStepDurationSec,theaterStepDurationSec);
+        advanceTheaterStepAfterCompletion(sessionId);
+        return;
+      }
+      theaterRaf=requestAnimationFrame(tickRP);
+    }
+    theaterRaf=requestAnimationFrame(tickRP);
+    return;
+  }
+  playTheaterStepAudio();
+}
+
 function advanceTheaterStepAfterCompletion(sessionId){
   if(sessionId!==theaterPlaySessionId||!theaterPlaying||!theaterOpen||!theaterWalkthrough)return;
   const steps=theaterWalkthrough.steps||[];
@@ -1913,8 +2519,12 @@ function advanceTheaterStepAfterCompletion(sessionId){
     return;
   }
   if(theaterStepIdx<steps.length-1){
-    renderTheaterStep(theaterStepIdx+1);
-    if(theaterPlaying)playTheaterStepAudio();
+    const nextIdx=theaterStepIdx+1;
+    theaterPauseCtrl.start(()=>{
+      if(!theaterOpen||!theaterWalkthrough)return;
+      renderTheaterStep(nextIdx);
+      if(theaterPlaying)playTheaterStepAudio();
+    });
   }else{
     updateTheaterProgressUI(theaterStepDurationSec,theaterStepDurationSec);
     stopTheaterPlayback('Walkthrough Complete ✓');
@@ -1967,8 +2577,6 @@ function playTheaterStepAudio(){
 
   const mappedTrack=(!theaterMuted&&clipId)?getWalkthroughStepTrack(clipId):null;
 
-  // On an uncompleted "Your Turn" checkpoint with no baked audio, pause immediately so learner can interact.
-  // When dedicated step audio IS baked, play the guide's spoken instruction and pause strictly on `ended`.
   if(step.interactive&&!theaterCompletedSteps.has(theaterStepIdx)&&!(mappedTrack&&mappedTrack.mp3)){
     const estSec=computeReadingPaceSeconds(getTheaterStepScript(step),theaterSpeed);
     theaterStepDurationSec=estSec;
@@ -2093,6 +2701,8 @@ function renderTheaterStep(idx){
   if(!theaterWalkthrough)return;
   const steps=theaterWalkthrough.steps||[];
   if(!steps.length)return;
+  theaterPauseCtrl.cancel();
+  theaterPausedMidStep=false;
   theaterStepIdx=Math.max(0,Math.min(steps.length-1,idx));
   const step=steps[theaterStepIdx];
   const isInteractive=step.interactive===true;
@@ -2125,6 +2735,7 @@ function renderTheaterStep(idx){
   ring.style.height=spot.h_pct+'%';
   ring.classList.toggle('completed',isInteractive&&isDone);
   $('theaterSpotlightLabel').textContent=spot.label||step.title;
+  scrollTargetToCenter(ring,'theaterSpotlightRing');
 
   const cue=$('theaterPointerCue');
   cue.style.left=Math.min(92,spot.x_pct+spot.w_pct*0.72)+'%';
@@ -2178,6 +2789,7 @@ function completeInteractiveCheckpoint(){
 
 async function openWalkthroughTheater(walkthroughId){
   if(playing)pause();
+  if(onboardingOpen)closeUnifiedOnboarding(false);
   if(!walkthroughCatalogById.has(walkthroughId)){
     try{
       const resp=await fetch('/api/v1/portal/companion/walkthroughs');
@@ -2252,12 +2864,39 @@ if($('theaterNextStepBtn'))$('theaterNextStepBtn').onclick=()=>{
 };
 if($('theaterPlayPauseBtn'))$('theaterPlayPauseBtn').onclick=()=>{
   if(theaterPlaying){
-    stopTheaterPlayback('Self-Paced · Paused');
+    pauseTheaterPlayback();
   }else{
-    theaterPlaying=true;
-    $('theaterPlayPauseBtn').textContent='❚❚ Pause';
-    playTheaterStepAudio();
+    resumeTheaterPlayback();
   }
+};
+if($('theaterRewind10Btn'))$('theaterRewind10Btn').onclick=()=>{
+  if(!theaterOpen||!theaterWalkthrough)return;
+  theaterPauseCtrl.cancel();
+  const step=(theaterWalkthrough.steps||[])[theaterStepIdx];
+  const fallbackTxt=step?String(step.caption_text||step.narration_script||step.narration||''):'';
+  if(theaterMode==='studio_audio'&&theaterAudio&&theaterActiveAudioSrc){
+    try{
+      theaterAudio.currentTime=Math.max(0,(theaterAudio.currentTime||0)-10);
+      syncVttCaptionAtCurrentTime(theaterAudio,$('theaterTranscript'),fallbackTxt);
+      updateTheaterProgressUI(theaterAudio.currentTime,theaterStepDurationSec);
+      if(theaterPlaying&&theaterAudio.paused){
+        const rp=theaterAudio.play();
+        if(rp&&typeof rp.catch==='function')rp.catch(()=>{});
+      }
+      return;
+    }catch(_e){}
+  }
+  if(theaterMode==='reading_pace'){
+    theaterReadingElapsedSec=Math.max(0,theaterReadingElapsedSec-10);
+    theaterReadingStartTs=performance.now()-(theaterReadingElapsedSec*1000);
+    updateTheaterProgressUI(theaterReadingElapsedSec,theaterStepDurationSec);
+  }
+};
+if($('theaterRestartStepBtn'))$('theaterRestartStepBtn').onclick=()=>{
+  if(!theaterOpen||!theaterWalkthrough)return;
+  theaterPauseCtrl.cancel();
+  renderTheaterStep(theaterStepIdx);
+  if(theaterPlaying)playTheaterStepAudio();
 };
 document.querySelectorAll('.theater-speed-btn').forEach(btn=>{
   btn.onclick=()=>{
@@ -2302,7 +2941,863 @@ if($('theaterMuteBtn'))$('theaterMuteBtn').onclick=()=>{
     playTheaterStepAudio();
   }
 };
+
+/* ============================================================================
+ * UNIFIED INTERACTIVE ONBOARDING THEATER (PR #108)
+ * Chains existing baked audio tracks (zero new TTS) across 3 Stages / 12 Steps:
+ *  - Stage 1 · Lesson 1 (First): Family Tree -> Family Hearth -> Personal Account -> Deep-Dive Jump-Off
+ *  - Stage 2 · Lesson 2: Plain-English Financial Safeguards & Core Mechanics (Chapters 0–6 + Deep-Dives)
+ *  - Stage 3 · Lesson 3: Plain-English Comprehension Check & Stewardship L1 Certification Unlock
+ * ============================================================================ */
+const ONBOARDING_STORAGE_KEY='pdeue_unified_onboarding_state';
+const UNIFIED_ONBOARDING_STEPS=[
+  {
+    id:'ob_l1_tree',
+    stage:1,
+    stageLabel:'Lesson 1: Family Portals Tour',
+    portalRoute:'/community/heritage/tree',
+    title:'Lesson 1 · Step 1: Tour Your Illustrated Family Tree',
+    focusBadge:'Lesson 1 · Family Tree (/community/heritage/tree)',
+    focusDetail:'Zero financial data — explore our 12 Houses, 919 reconciled relatives, and 5-generation botanical tree.',
+    laymanNote:'Start with family roots first. The Family Tree Studio lives on our isolated social plane with zero financial balances, letting every relative explore our 12 Houses, calculate relationships, and print clean lineage charts.',
+    stageImage:'/static/media/playbooks/screenshots/heritage_tree_botanical.png',
+    stageAlt:'Illustrated 5-Generation Botanical Family Tree showing branches and canopy plaques',
+    spotlight:{x_pct:8,y_pct:20,w_pct:84,h_pct:60,label:'Illustrated 5-Generation Botanical Tree'},
+    audioKind:'walkthrough',
+    clipId:'wt_heritage_tree_studio_s1',
+    transcript:'Welcome to Lesson 1 of your Guided Family Onboarding. We start with your roots in the Interactive Family Tree Studio (/community/heritage/tree), where 919 reconciled Carmichael and McCormick relatives are organized across 12 Houses with zero financial data.',
+    relatedDeepDive:'dd_ai_tutor'
+  },
+  {
+    id:'ob_l1_hearth',
+    stage:1,
+    stageLabel:'Lesson 1: Family Portals Tour',
+    portalRoute:'/community',
+    title:'Lesson 1 · Step 2: Visit the Family Hearth & Pay-It-Forward Charter',
+    focusBadge:'Lesson 1 · Family Hearth (/community)',
+    focusDetail:'Family news, Sunday video rooms, AI Literacy Tutor, and the Pay-It-Forward (FSAP) Sponsorship Charter.',
+    laymanNote:'The Family Hearth (/community) is our private family living room. Its Pay-It-Forward (FSAP) Charter explains how Patrons help relatives clear high-interest debt while earning the ratified 100% Principal + Variable Realized Pool Participation financial return above returned principal.',
+    stageImage:'/static/media/playbooks/screenshots/community_hearth.png',
+    stageAlt:'Family Hearth portal showing announcements, video room presets, and Pay-it-Forward charter',
+    spotlight:{x_pct:5,y_pct:26,w_pct:90,h_pct:44,label:'Family Hearth & FSAP Charter'},
+    audioKind:'walkthrough',
+    clipId:'wt_community_hearth_s1',
+    transcript:'Next in Lesson 1 is the Family Hearth (/community)—our private living room for announcements, video calls, and the Pay-It-Forward (FSAP) Sponsorship Charter, where Patrons earn 100% Principal + Variable Realized Pool Participation with zero shared trading risk.',
+    relatedDeepDive:'dd_phase_fsap'
+  },
+  {
+    id:'ob_l1_account',
+    stage:1,
+    stageLabel:'Lesson 1: Family Portals Tour',
+    portalRoute:'/member',
+    title:'Lesson 1 · Step 3: Inside Your Personal Wealth Account',
+    focusBadge:'Lesson 1 · Personal Account (/member)',
+    focusDetail:'Your private, walled-off personal account—you never have to trade or watch charts.',
+    laymanNote:'Advanced Artificial Intelligence governed software monitors the markets and public events/news 24/7 up to the second, handles the math, and makes decisions—so you never have to trade or watch charts. You simply check your balance, adjust your downward-only safety dial, or ask your AI Tutor anytime.',
+    stageImage:'/static/media/playbooks/screenshots/member_orientation_engine.png',
+    stageAlt:'Personal Account Vault showing Concentric Asset Engine Rings and downward-only safety dial',
+    spotlight:{x_pct:5,y_pct:22,w_pct:90,h_pct:44,label:'Personal Account Vault & Safety Rings'},
+    audioKind:'walkthrough',
+    clipId:'wt_member_vault_s1',
+    transcript:'Here is your Personal Account (/member). Advanced Artificial Intelligence governed software monitors the markets and public events/news 24/7 up to the second, handles the math, and makes decisions—so you never have to trade or watch charts.',
+    relatedDeepDive:'dd_compounding'
+  },
+  {
+    id:'ob_l1_jumpoff',
+    stage:1,
+    stageLabel:'Lesson 1 Complete · Deep-Dive Jump-Off',
+    portalRoute:'/companion',
+    title:'Natural Deep-Dive Jump-Off — Choose Your Next Step',
+    focusBadge:'Lesson 1 Complete · Branch Point',
+    focusDetail:'Explore an optional Deep-Dive lesson with a one-click Return button, or continue straight into Lesson 2.',
+    laymanNote:'You finished Lesson 1 (Family Tree, Family Hearth, and Personal Account)! Explore a focused Deep-Dive right now—with a persistent ← Return to Onboarding button that brings you back to this exact step—or continue directly into Lesson 2.',
+    stageImage:'/static/media/playbooks/screenshots/companion_university.png',
+    stageAlt:'PDEUE University Campus overview with Deep-Dive Lesson Library and Chapters 0 through 6',
+    spotlight:{x_pct:6,y_pct:20,w_pct:88,h_pct:52,label:'Choose: Explore Deep Dive or Continue to Lesson 2'},
+    audioKind:'campus',
+    clipId:'ch0_orientation',
+    transcript:'Great work completing Lesson 1. Right below the stage, choose Explore Deep Dive to study a topic in depth with a one-click Return to Onboarding button, or click Continue Onboarding to move directly into Lesson 2: Plain-English Financial Safeguards.',
+    isJumpOff:true,
+    relatedDeepDive:'dd_phase_fsap'
+  },
+  {
+    id:'ob_l2_ch0',
+    stage:2,
+    stageLabel:'Lesson 2: Financial Safeguards & Core Mechanics',
+    portalRoute:'/companion',
+    title:'Lesson 2 · Chapter 0: AI-Governed Stewardship & Phase I Paper Mode',
+    focusBadge:'Lesson 2 · Chapter 0 Orientation',
+    focusDetail:'Phase I Paper Mode proves discipline on real market data with zero bank credentials stored.',
+    laymanNote:'Advanced Artificial Intelligence governed software monitors the markets and public events/news 24/7 up to the second, handles the math, and makes decisions inside strict safety rails—while Phase I Paper Mode keeps zero real family dollars at risk until every gate is verified.',
+    stageImage:'/static/media/playbooks/screenshots/companion_university.png',
+    stageAlt:'PDEUE University Chapter 0 Orientation panel',
+    spotlight:{x_pct:3,y_pct:26,w_pct:32,h_pct:58,label:'Chapter 0 · Phase I Paper Mode'},
+    audioKind:'campus',
+    clipId:'ch0_orientation',
+    transcript:'Welcome to Lesson 2. Today we operate in Phase I Paper Mode—zero bank accounts are connected and zero real family dollars are at risk while our AI-governed software proves discipline on live public market data.',
+    relatedDeepDive:'dd_prediction_odds'
+  },
+  {
+    id:'ob_l2_ch1',
+    stage:2,
+    stageLabel:'Lesson 2: Financial Safeguards & Core Mechanics',
+    portalRoute:'/companion',
+    title:'Lesson 2 · Chapter 1: 87/10/3 Waterfall & High-Water Mark',
+    focusBadge:'Lesson 2 · Chapter 1 (ADR-008 & ADR-012)',
+    focusDetail:'You keep 100% of every recovery dollar; 87/10/3 sharing applies strictly to net new profit above your High-Water Mark.',
+    laymanNote:'On brand-new profit above your personal record peak (High-Water Mark), 87% stays in your personal account (SCMA), 10% builds the shared family shield (CFCP), and 3% sustains platform upkeep (FAEP). Recovery below your peak has 0% skim—eliminating any volatility tax.',
+    stageImage:'/static/media/playbooks/screenshots/companion_university.png',
+    stageAlt:'Chapter 1 87/10/3 Transaction Profit Waterfall illustration',
+    spotlight:{x_pct:36,y_pct:46,w_pct:58,h_pct:44,label:'87/10/3 Waterfall & High-Water Mark'},
+    audioKind:'campus',
+    clipId:'ch1_b1',
+    transcript:'When your account earns net new profits above its personal High-Water Mark, 87 cents of every dollar stays in your account, 10 cents strengthens the shared family safety net, and 3 cents keeps the platform running—counted in exact integer cents.',
+    relatedDeepDive:'dd_hwm_deep'
+  },
+  {
+    id:'ob_l2_ch2',
+    stage:2,
+    stageLabel:'Lesson 2: Financial Safeguards & Core Mechanics',
+    portalRoute:'/member',
+    title:'Lesson 2 · Chapter 2: Downward-Only Safety Dial & 40% Cash Cushion',
+    focusBadge:'Lesson 2 · Chapter 2 (Risk Governor)',
+    focusDetail:'You can always slow down or freeze instantly; at least 40% stays parked in uncommitted cash.',
+    laymanNote:'You control the brake pedal anytime—lowering your risk ceiling or freezing your account takes effect immediately, while turning risk back up requires Head of Household approval. Quarter-Kelly sizing and the 40% Dry-Powder Cash Floor keep every position conservative.',
+    stageImage:'/static/media/playbooks/screenshots/member_orientation_engine.png',
+    stageAlt:'Member downward-only safety dial and 40% cash floor',
+    spotlight:{x_pct:5,y_pct:56,w_pct:46,h_pct:30,label:'Downward-Only Safety Dial & 40% Floor'},
+    audioKind:'campus',
+    clipId:'ch2_b1',
+    transcript:'You are always in charge of the brake pedal. Lower your safety dial or press Freeze anytime without asking permission, while at least 40% of your account remains parked in uncommitted cash.',
+    relatedDeepDive:'dd_compounding'
+  },
+  {
+    id:'ob_l2_ch3',
+    stage:2,
+    stageLabel:'Lesson 2: Financial Safeguards & Core Mechanics',
+    portalRoute:'/companion',
+    title:'Lesson 2 · Chapter 3: 100% SCMA Loss Isolation Firewall',
+    focusBadge:'Lesson 2 · Chapter 3 (Rule A14)',
+    focusDetail:'Every family member account is a watertight compartment—losses never bleed across relatives.',
+    laymanNote:'Rule A14 guarantees 100% SCMA loss isolation. If one relative experiences a trading loss, that loss stays strictly inside their own walled-off account—it can never drain a sibling account, grandparent account, or the shared CFCP reserve.',
+    stageImage:'/static/media/playbooks/screenshots/companion_university.png',
+    stageAlt:'100% SCMA loss isolation firewall',
+    spotlight:{x_pct:36,y_pct:32,w_pct:58,h_pct:46,label:'Rule A14 · 100% SCMA Loss Isolation'},
+    audioKind:'campus',
+    clipId:'ch3_b1',
+    transcript:'Can a cousin or sibling loss ever drain your savings? Never. Every personal account is its own watertight compartment so losses remain 100% isolated.',
+    relatedDeepDive:'dd_hwm_deep'
+  },
+  {
+    id:'ob_l2_ch4',
+    stage:2,
+    stageLabel:'Lesson 2: Financial Safeguards & Core Mechanics',
+    portalRoute:'/companion',
+    title:'Lesson 2 · Chapter 4: $25,000 Sweep, FBO Bank Account & Vesting Policy',
+    focusBadge:'Lesson 2 · Chapter 4 (ADR-011 & IFAS)',
+    focusDetail:'Above $25,000, surplus profits sweep into a separate FBO bank account owned for your benefit; seeded accounts follow the ratified vesting policy.',
+    laymanNote:'Above $25,000, surplus profits automatically sweep into a separate bank account owned for the member\'s benefit (FBO custody overseen by IFAS), re-deployable across prediction markets or broader financial markets with continuous tracking and automatic downside exit protection before thresholds are breached. Specific vesting release schedules for seeded accounts are governed by the family\'s ratified vesting policy.',
+    stageImage:'/static/media/playbooks/screenshots/companion_university.png',
+    stageAlt:'Chapter 4 $25,000 Active Float Sweep and ADR-011 IFAS outbox wall',
+    spotlight:{x_pct:36,y_pct:36,w_pct:58,h_pct:48,label:'$25k Sweep to Separate FBO Bank Account & Vesting Policy'},
+    audioKind:'campus',
+    clipId:'ch4_b1',
+    transcript:'Working capital stays capped at $25,000 on an active venue. Above $25,000, surplus profits sweep into a separate bank account owned for the member\'s benefit (FBO custody overseen by IFAS), re-deployable across prediction markets or broader financial markets with continuous tracking and automatic downside exit protection before thresholds are breached. Specific vesting release schedules for seeded accounts are governed by the family\'s ratified vesting policy.',
+    relatedDeepDive:'dd_phase_fsap'
+  },
+  {
+    id:'ob_l2_ch5',
+    stage:2,
+    stageLabel:'Lesson 2: Financial Safeguards & Core Mechanics',
+    portalRoute:'/community',
+    title:'Lesson 2 · Chapter 5: Three-Tier Withdrawals & FSAP Sponsor Return',
+    focusBadge:'Lesson 2 · Chapter 5 (Directive R-15 & FSAP)',
+    focusDetail:'Green/Yellow/Red withdrawal protection plus Pay-It-Forward (FSAP) 100% Principal + Variable Realized Pool Participation.',
+    laymanNote:'Withdrawals run through three protective lanes (Green express, Yellow compounding reflection, Red 24-hour scam shield + dual co-sign). In Phase II, Pay-It-Forward (FSAP) Patrons earn the ratified 100% Principal + Variable Realized Pool Participation financial return—receiving returned principal plus a yield-bearing share of actual realized pool earnings.',
+    stageImage:'/static/media/playbooks/screenshots/community_hearth.png',
+    stageAlt:'Pay-it-Forward FSAP Sponsor Return and three-tier withdrawal protection',
+    spotlight:{x_pct:8,y_pct:30,w_pct:84,h_pct:44,label:'Three-Tier Withdrawals & FSAP Sponsor Return'},
+    audioKind:'campus',
+    clipId:'ch5_b1',
+    transcript:'Everyday withdrawals clear smoothly through the Green lane, medium withdrawals show a Yellow compounding preview, and large Red withdrawals include a 24-hour cooling-off shield. And through Phase II Pay-It-Forward (FSAP), Patrons earn 100% Principal + Variable Realized Pool Participation.',
+    relatedDeepDive:'dd_phase_fsap'
+  },
+  {
+    id:'ob_l2_ch6',
+    stage:2,
+    stageLabel:'Lesson 2: Financial Safeguards & Core Mechanics',
+    portalRoute:'/companion',
+    title:'Lesson 2 · Chapter 6: Active-Hat Separation & Two-Key Governance',
+    focusBadge:'Lesson 2 · Chapter 6 (R-06, R-12 & Dual Control)',
+    focusDetail:'One role hat per session, masked star balances ($****.**) for tech helpers, and zero solo money moves.',
+    laymanNote:'Leaders switch hats explicitly (Directive R-06), technical staff see star-masked balances ($****.** under Directive R-12), and neither a family vote nor an AI assistant can ever move money unilaterally (unilateral_execution = False).',
+    stageImage:'/static/media/playbooks/screenshots/companion_university.png',
+    stageAlt:'Chapter 6 Governance and Active-Hat separation',
+    spotlight:{x_pct:36,y_pct:34,w_pct:58,h_pct:46,label:'Active-Hat Separation & Two-Key Governance'},
+    audioKind:'campus',
+    clipId:'ch6_b1',
+    transcript:'Every leader wears one clear role hat at a time, technical helpers see star-masked balances so your private numbers stay private, and no AI or vote can move family money on its own.',
+    relatedDeepDive:'dd_ai_tutor'
+  },
+  {
+    id:'ob_l3_cert',
+    stage:3,
+    stageLabel:'Lesson 3: Comprehension Check & Stewardship L1',
+    portalRoute:'/companion',
+    title:'Lesson 3 · Plain-English Comprehension Check & Certification Unlock',
+    focusBadge:'Lesson 3 · Stewardship L1 Certification',
+    focusDetail:'Confirm your 3 plain-English answers below to unlock your Stewardship L1 Certification badge.',
+    laymanNote:'You have completed Lessons 1 and 2! Answer the 3 short plain-English questions below to unlock your Stewardship L1 Certification Gate—zero jargon, zero surprises.',
+    stageImage:'/static/media/playbooks/screenshots/companion_university.png',
+    stageAlt:'Stewardship L1 Certification Gate inside PDEUE University',
+    spotlight:{x_pct:36,y_pct:42,w_pct:58,h_pct:46,label:'Plain-English Comprehension Check & Certification'},
+    audioKind:'campus',
+    clipId:'ch6_b3',
+    transcript:'You have walked through every core safeguard. Answer the three short plain-English questions below to confirm your understanding and unlock your Stewardship Level One Certification.',
+    isCertCheck:true
+  }
+];
+
+let onboardingOpen=false;
+let onboardingStepIdx=0;
+let onboardingPlaying=false;
+let onboardingPausedMidStep=false;
+let onboardingSpeed=1;
+let onboardingMuted=false;
+let onboardingMode='idle';
+let onboardingStepDurationSec=12;
+let onboardingReadingStartTs=0;
+let onboardingReadingElapsedSec=0;
+let onboardingRaf=0;
+let onboardingPlaySessionId=0;
+let onboardingActiveAudioSrc='';
+let onboardingActiveClipId='';
+const onboardingAudio=$('onboardingAudioPlayer');
+
+function readSavedOnboardingState(){
+  try{
+    const raw=localStorage.getItem(ONBOARDING_STORAGE_KEY);
+    if(!raw)return null;
+    const parsed=JSON.parse(raw);
+    if(!parsed||typeof parsed!=='object')return null;
+    const idx=Number(parsed.stepIndex);
+    if(!Number.isFinite(idx)||idx<0||idx>=UNIFIED_ONBOARDING_STEPS.length)return null;
+    return parsed;
+  }catch(_e){
+    return null;
+  }
+}
+
+function writeSavedOnboardingState(stepIdx,completed=false){
+  const safeIdx=Math.max(0,Math.min(UNIFIED_ONBOARDING_STEPS.length-1,Number(stepIdx)||0));
+  const step=UNIFIED_ONBOARDING_STEPS[safeIdx];
+  const payload={
+    stepIndex:safeIdx,
+    totalSteps:UNIFIED_ONBOARDING_STEPS.length,
+    stageNumber:step?step.stage:1,
+    completed:Boolean(completed),
+    updatedAt:new Date().toISOString()
+  };
+  try{localStorage.setItem(ONBOARDING_STORAGE_KEY,JSON.stringify(payload));}catch(_e){}
+  refreshOnboardingEntryCTA();
+  return payload;
+}
+
+function clearSavedOnboardingState(){
+  try{localStorage.removeItem(ONBOARDING_STORAGE_KEY);}catch(_e){}
+  refreshOnboardingEntryCTA();
+}
+
+function refreshOnboardingEntryCTA(){
+  const btn=$('startUnifiedOnboardingBtn');
+  if(!btn)return;
+  const saved=readSavedOnboardingState();
+  if(saved&&!saved.completed){
+    btn.textContent=`▶ Resume Onboarding (Step ${saved.stepIndex+1} of ${saved.totalSteps||UNIFIED_ONBOARDING_STEPS.length})`;
+  }else{
+    btn.textContent='▶ Start Guided Onboarding';
+  }
+}
+
+function syncOnboardingWaitForMe(checked){
+  if($('onboardingWaitForMeToggle'))$('onboardingWaitForMeToggle').checked=Boolean(checked);
+  if($('onboardingWaitForMeBarToggle'))$('onboardingWaitForMeBarToggle').checked=Boolean(checked);
+  onboardingPauseCtrl.onWaitForMeChanged(Boolean(checked));
+}
+
+const onboardingPauseCtrl=createComprehensionPauseController({
+  barId:'onboardingPauseBar',
+  labelId:'onboardingPauseLabel',
+  fillId:'onboardingPauseFill',
+  trackId:'onboardingPauseTrack',
+  isWaitForMe:()=>Boolean(($('onboardingWaitForMeToggle')&&$('onboardingWaitForMeToggle').checked)||($('onboardingWaitForMeBarToggle')&&$('onboardingWaitForMeBarToggle').checked))
+});
+if($('onboardingContinueNowBtn'))$('onboardingContinueNowBtn').onclick=()=>onboardingPauseCtrl.continueNow();
+if($('onboardingWaitForMeToggle'))$('onboardingWaitForMeToggle').onchange=()=>syncOnboardingWaitForMe($('onboardingWaitForMeToggle').checked);
+if($('onboardingWaitForMeBarToggle'))$('onboardingWaitForMeBarToggle').onchange=()=>syncOnboardingWaitForMe($('onboardingWaitForMeBarToggle').checked);
+
+function getOnboardingStepTrack(step){
+  if(!step||!step.clipId)return null;
+  if(step.audioKind==='walkthrough')return getWalkthroughStepTrack(step.clipId);
+  return getStudioTrack(step.clipId);
+}
+
+function updateOnboardingProgressUI(elapsedSec,durationSec){
+  const dur=Math.max(0.5,Number(durationSec)||10);
+  const el=Math.max(0,Math.min(dur,Number(elapsedSec)||0));
+  const pct=Math.max(0,Math.min(100,Math.round((el/dur)*100)));
+  if($('onboardingProgressFill'))$('onboardingProgressFill').style.width=pct+'%';
+  if($('onboardingProgressTrack'))$('onboardingProgressTrack').setAttribute('aria-valuenow',String(pct));
+  if($('onboardingElapsedLabel'))$('onboardingElapsedLabel').textContent=formatClockSeconds(el);
+  if($('onboardingDurationLabel'))$('onboardingDurationLabel').textContent=formatClockSeconds(dur);
+}
+
+function refreshOnboardingAudioBadge(){
+  if(!onboardingOpen)return;
+  const step=UNIFIED_ONBOARDING_STEPS[onboardingStepIdx];
+  if(!step)return;
+  const track=getOnboardingStepTrack(step);
+  const voiceName=getVoiceDisplayName(voiceSelect.value);
+  const badge=$('onboardingAudioModeBadge');
+  if(!badge)return;
+  if(track&&track.mp3&&!onboardingMuted){
+    badge.textContent=`Studio Audio · ${voiceName} (.mp3 + WebVTT)`;
+    badge.classList.add('audio-live');
+  }else if(track&&track.mp3&&onboardingMuted){
+    badge.textContent='Reading Pace Mode (Muted) — Studio Audio Muted';
+    badge.classList.remove('audio-live');
+  }else{
+    badge.textContent='Reading Pace Mode — Self-Paced Offline Captions';
+    badge.classList.remove('audio-live');
+  }
+}
+
+function clearOnboardingMediaAndTimers(){
+  onboardingPauseCtrl.cancel();
+  cancelAnimationFrame(onboardingRaf);
+  onboardingRaf=0;
+  onboardingReadingStartTs=0;
+  onboardingReadingElapsedSec=0;
+  onboardingActiveAudioSrc='';
+  onboardingPausedMidStep=false;
+  try{
+    if(onboardingAudio){
+      onboardingAudio.onended=null;
+      onboardingAudio.onerror=null;
+      onboardingAudio.pause();
+      onboardingAudio.removeAttribute('src');
+      onboardingAudio.innerHTML='';
+    }
+  }catch(_e){}
+}
+
+function stopOnboardingPlayback(statusLabel='Self-Paced · Ready'){
+  onboardingPlaySessionId++;
+  onboardingPlaying=false;
+  onboardingMode='idle';
+  clearOnboardingMediaAndTimers();
+  if($('onboardingPlayPauseBtn'))$('onboardingPlayPauseBtn').textContent='▶ Play';
+  if($('onboardingAudioStatus'))$('onboardingAudioStatus').textContent=statusLabel;
+  refreshOnboardingAudioBadge();
+}
+
+function pauseOnboardingPlayback(){
+  if(!onboardingPlaying)return;
+  onboardingPlaying=false;
+  onboardingPausedMidStep=true;
+  cancelAnimationFrame(onboardingRaf);
+  onboardingRaf=0;
+  if(onboardingPauseCtrl.getState().state==='counting'){
+    onboardingPauseCtrl.freeze();
+  }else if(onboardingMode==='studio_audio'&&onboardingAudio){
+    try{onboardingAudio.pause();}catch(_e){}
+  }
+  if($('onboardingPlayPauseBtn'))$('onboardingPlayPauseBtn').textContent='▶ Resume';
+  if($('onboardingAudioStatus'))$('onboardingAudioStatus').textContent='Paused';
+}
+
+function resumeOnboardingPlayback(){
+  if(!onboardingOpen)return;
+  onboardingPlaying=true;
+  if($('onboardingPlayPauseBtn'))$('onboardingPlayPauseBtn').textContent='⏸ Pause';
+  if(onboardingPauseCtrl.getState().state==='paused'){
+    onboardingPausedMidStep=false;
+    onboardingPauseCtrl.resume();
+    if($('onboardingAudioStatus'))$('onboardingAudioStatus').textContent='Comprehension Pause · Resumed';
+    return;
+  }
+  if(onboardingPausedMidStep&&onboardingMode==='studio_audio'&&onboardingAudio&&onboardingActiveAudioSrc&&!onboardingAudio.ended){
+    onboardingPausedMidStep=false;
+    const sessionId=onboardingPlaySessionId;
+    onboardingAudio.playbackRate=onboardingSpeed;
+    onboardingAudio.muted=onboardingMuted;
+    const rp=onboardingAudio.play();
+    if(rp&&typeof rp.catch==='function')rp.catch(()=>{});
+    if($('onboardingAudioStatus'))$('onboardingAudioStatus').textContent=`Studio Audio (${getVoiceDisplayName(voiceSelect.value)} · ${onboardingSpeed}x)`;
+    function tickResumed(){
+      if(sessionId!==onboardingPlaySessionId||!onboardingPlaying||!onboardingOpen)return;
+      const dur=Number.isFinite(onboardingAudio.duration)&&onboardingAudio.duration>0?onboardingAudio.duration:onboardingStepDurationSec;
+      onboardingStepDurationSec=dur;
+      updateOnboardingProgressUI(onboardingAudio.currentTime||0,dur);
+      if(!onboardingAudio.ended)onboardingRaf=requestAnimationFrame(tickResumed);
+    }
+    onboardingRaf=requestAnimationFrame(tickResumed);
+    return;
+  }
+  if(onboardingPausedMidStep&&onboardingMode==='reading_pace'){
+    onboardingPausedMidStep=false;
+    const sessionId=onboardingPlaySessionId;
+    onboardingReadingStartTs=performance.now()-(onboardingReadingElapsedSec*1000);
+    if($('onboardingAudioStatus'))$('onboardingAudioStatus').textContent=`Reading Pace (${onboardingStepDurationSec}s · ${onboardingSpeed}x)`;
+    function tickRP(now){
+      if(sessionId!==onboardingPlaySessionId||!onboardingPlaying||!onboardingOpen)return;
+      const elapsedSec=(now-onboardingReadingStartTs)/1000;
+      onboardingReadingElapsedSec=elapsedSec;
+      updateOnboardingProgressUI(elapsedSec,onboardingStepDurationSec);
+      if(elapsedSec>=onboardingStepDurationSec){
+        updateOnboardingProgressUI(onboardingStepDurationSec,onboardingStepDurationSec);
+        advanceOnboardingAfterStepAudio(sessionId);
+        return;
+      }
+      onboardingRaf=requestAnimationFrame(tickRP);
+    }
+    onboardingRaf=requestAnimationFrame(tickRP);
+    return;
+  }
+  playOnboardingStepAudio();
+}
+
+function advanceOnboardingAfterStepAudio(sessionId){
+  if(sessionId!==onboardingPlaySessionId||!onboardingPlaying||!onboardingOpen)return;
+  const step=UNIFIED_ONBOARDING_STEPS[onboardingStepIdx];
+  if(step&&(step.isJumpOff||step.isCertCheck)){
+    stopOnboardingPlayback(step.isJumpOff?'Paused · Choose Deep Dive or Continue':'Lesson 3 · Complete Self-Check Below');
+    return;
+  }
+  if(onboardingStepIdx<UNIFIED_ONBOARDING_STEPS.length-1){
+    const nextIdx=onboardingStepIdx+1;
+    onboardingPauseCtrl.start(()=>{
+      if(!onboardingOpen)return;
+      renderOnboardingStep(nextIdx);
+      if(onboardingPlaying&&!UNIFIED_ONBOARDING_STEPS[nextIdx].isJumpOff){
+        playOnboardingStepAudio();
+      }else if(UNIFIED_ONBOARDING_STEPS[nextIdx].isJumpOff){
+        stopOnboardingPlayback('Lesson 1 Complete · Choose Your Path');
+      }
+    });
+  }else{
+    updateOnboardingProgressUI(onboardingStepDurationSec,onboardingStepDurationSec);
+    stopOnboardingPlayback('Onboarding Complete ✓');
+  }
+}
+
+function startOnboardingReadingPace(step,sessionId){
+  const readingDurSec=computeReadingPaceSeconds(step.transcript||step.laymanNote||step.title,onboardingSpeed);
+  onboardingMode='reading_pace';
+  onboardingStepDurationSec=readingDurSec;
+  onboardingReadingElapsedSec=0;
+  onboardingReadingStartTs=performance.now();
+  onboardingActiveAudioSrc='';
+  updateOnboardingProgressUI(0,readingDurSec);
+  refreshOnboardingAudioBadge();
+  const voiceName=getVoiceDisplayName(voiceSelect.value);
+  if($('onboardingAudioStatus')){
+    $('onboardingAudioStatus').textContent=onboardingMuted
+      ?`Reading Pace (${readingDurSec}s · ${onboardingSpeed}x · Muted)`
+      :`Reading Pace (${readingDurSec}s · ${voiceName} · ${onboardingSpeed}x)`;
+  }
+  function tick(now){
+    if(sessionId!==onboardingPlaySessionId||!onboardingPlaying||!onboardingOpen)return;
+    const elapsedSec=(now-onboardingReadingStartTs)/1000;
+    onboardingReadingElapsedSec=elapsedSec;
+    updateOnboardingProgressUI(elapsedSec,onboardingStepDurationSec);
+    if(elapsedSec>=onboardingStepDurationSec){
+      updateOnboardingProgressUI(onboardingStepDurationSec,onboardingStepDurationSec);
+      advanceOnboardingAfterStepAudio(sessionId);
+      return;
+    }
+    onboardingRaf=requestAnimationFrame(tick);
+  }
+  onboardingRaf=requestAnimationFrame(tick);
+}
+
+function playOnboardingStepAudio(){
+  if(!onboardingOpen)return;
+  const sessionId=++onboardingPlaySessionId;
+  clearOnboardingMediaAndTimers();
+  const step=UNIFIED_ONBOARDING_STEPS[onboardingStepIdx];
+  if(!step)return;
+  onboardingActiveClipId=step.clipId||'';
+  if($('onboardingTranscript'))$('onboardingTranscript').textContent=step.transcript||step.laymanNote||'';
+  const track=(!onboardingMuted)?getOnboardingStepTrack(step):null;
+  if(track&&track.mp3&&onboardingAudio){
+    try{
+      onboardingMode='studio_audio';
+      onboardingActiveAudioSrc=track.mp3;
+      const fallbackDur=Number(track.duration_seconds)||computeReadingPaceSeconds(step.transcript||'',onboardingSpeed);
+      onboardingStepDurationSec=fallbackDur;
+      updateOnboardingProgressUI(0,fallbackDur);
+
+      const srcEl=document.createElement('source');
+      srcEl.src=track.mp3;
+      srcEl.type='audio/mpeg';
+      onboardingAudio.appendChild(srcEl);
+
+      if(track.vtt){
+        const tr=document.createElement('track');
+        tr.kind='captions';tr.srclang='en';tr.label='English';tr.default=true;tr.src=track.vtt;
+        tr.addEventListener('load',()=>{try{if(tr.track)tr.track.mode='hidden';}catch(_e){}});
+        onboardingAudio.appendChild(tr);
+        if(tr.track){
+          tr.track.mode='hidden';
+          tr.track.addEventListener('cuechange',()=>{
+            if(sessionId!==onboardingPlaySessionId||!onboardingOpen)return;
+            const active=tr.track.activeCues;
+            if(active&&active.length&&active[0].text&&$('onboardingTranscript')){
+              $('onboardingTranscript').textContent=active[0].text;
+            }
+          });
+        }
+      }
+
+      onboardingAudio.onended=()=>{
+        if(sessionId!==onboardingPlaySessionId)return;
+        cancelAnimationFrame(onboardingRaf);
+        const finalDur=Number.isFinite(onboardingAudio.duration)&&onboardingAudio.duration>0?onboardingAudio.duration:onboardingStepDurationSec;
+        updateOnboardingProgressUI(finalDur,finalDur);
+        advanceOnboardingAfterStepAudio(sessionId);
+      };
+      onboardingAudio.onerror=()=>{
+        if(sessionId!==onboardingPlaySessionId||!onboardingPlaying)return;
+        clearOnboardingMediaAndTimers();
+        startOnboardingReadingPace(step,sessionId);
+      };
+
+      onboardingAudio.load();
+      onboardingAudio.playbackRate=onboardingSpeed;
+      onboardingAudio.muted=onboardingMuted;
+      refreshOnboardingAudioBadge();
+      if($('onboardingAudioStatus'))$('onboardingAudioStatus').textContent=`Studio Audio (${getVoiceDisplayName(voiceSelect.value)} · ${onboardingSpeed}x)`;
+      const pp=onboardingAudio.play();
+      if(pp&&typeof pp.catch==='function'){
+        pp.catch(()=>{
+          if(sessionId!==onboardingPlaySessionId||!onboardingPlaying)return;
+          clearOnboardingMediaAndTimers();
+          startOnboardingReadingPace(step,sessionId);
+        });
+      }
+      function tickAudio(){
+        if(sessionId!==onboardingPlaySessionId||!onboardingPlaying||!onboardingOpen)return;
+        const dur=Number.isFinite(onboardingAudio.duration)&&onboardingAudio.duration>0?onboardingAudio.duration:onboardingStepDurationSec;
+        onboardingStepDurationSec=dur;
+        updateOnboardingProgressUI(onboardingAudio.currentTime||0,dur);
+        if(!onboardingAudio.ended)onboardingRaf=requestAnimationFrame(tickAudio);
+      }
+      onboardingRaf=requestAnimationFrame(tickAudio);
+      return;
+    }catch(_e){
+      clearOnboardingMediaAndTimers();
+    }
+  }
+  startOnboardingReadingPace(step,sessionId);
+}
+
+function renderOnboardingQuiz(){
+  const list=$('onboardingQuizList');
+  if(!list)return;
+  list.innerHTML='';
+  questions.forEach((q,i)=>{
+    const fs=document.createElement('fieldset');
+    fs.className='card';
+    fs.style.padding='.55rem .72rem';
+    fs.innerHTML=`<legend style="font-size:.84rem;font-weight:800;color:#F8FAFC;">${i+1}. ${q[0]}</legend>${q[1].map(a=>`<button type="button" class="quiz-option" data-ob-q="${i}" data-ob-a="${a}">${a}</button>`).join('')}<div class="answer-feedback" style="font-size:.78rem;margin-top:4px;" aria-live="polite"></div>`;
+    fs.querySelectorAll('button').forEach(btn=>{
+      btn.onclick=()=>{
+        fs.querySelectorAll('button').forEach(x=>x.classList.remove('correct','incorrect'));
+        const ok=btn.dataset.obA===q[2];
+        quizScore.set(i,ok);
+        btn.classList.add(ok?'correct':'incorrect');
+        fs.querySelector('.answer-feedback').textContent=(ok?'✓ Correct. ':'✗ Not quite. ')+q[3];
+        // Mirror answer into Chapter 6 quiz buttons cleanly
+        const ch6Btn=document.querySelector(`#quiz button[data-question="${i}"][data-answer="${q[2]}"]`);
+        if(ok&&ch6Btn){ch6Btn.classList.add('correct');}
+        updateQuizProgress();
+        const correct=[...quizScore.values()].filter(Boolean).length;
+        if($('onboardingQuizStatus')){
+          $('onboardingQuizStatus').textContent=correct===questions.length
+            ?`✓ ${correct} / ${questions.length} correct! Stewardship L1 Certification Gate is unlocked — click below to record your certification.`
+            :`Progress: ${correct} / ${questions.length} correct — answer all ${questions.length} plain-English questions to unlock Stewardship L1 Certification.`;
+        }
+      };
+    });
+    list.appendChild(fs);
+  });
+}
+
+function renderOnboardingStep(idx){
+  onboardingPauseCtrl.cancel();
+  onboardingPausedMidStep=false;
+  const total=UNIFIED_ONBOARDING_STEPS.length;
+  onboardingStepIdx=Math.max(0,Math.min(total-1,Number(idx)||0));
+  const step=UNIFIED_ONBOARDING_STEPS[onboardingStepIdx];
+  const progressPct=Math.round(((onboardingStepIdx+1)/total)*100);
+  const stageBadgeText=`Stage ${step.stage} of 3 · Step ${onboardingStepIdx+1} of ${total}`;
+
+  if($('onboardingStageBadge'))$('onboardingStageBadge').textContent=stageBadgeText;
+  if($('onboardingStepCounter'))$('onboardingStepCounter').textContent=stageBadgeText;
+  if($('onboardingLessonBadge'))$('onboardingLessonBadge').textContent=step.stageLabel;
+  if($('onboardingPortalBadge'))$('onboardingPortalBadge').textContent=step.portalRoute;
+  if($('onboardingTargetChip'))$('onboardingTargetChip').textContent=step.portalRoute;
+  if($('onboardingStepTitle'))$('onboardingStepTitle').textContent=step.title;
+  if($('onboardingFocusBadge'))$('onboardingFocusBadge').textContent=step.focusBadge;
+  if($('onboardingFocusDetail'))$('onboardingFocusDetail').textContent=step.focusDetail;
+  if($('onboardingLaymanText'))$('onboardingLaymanText').textContent=step.laymanNote;
+  if($('onboardingTranscript'))$('onboardingTranscript').textContent=step.transcript;
+  if($('onboardingStageProgressFill'))$('onboardingStageProgressFill').style.width=progressPct+'%';
+  if($('onboardingStageProgressTrack'))$('onboardingStageProgressTrack').setAttribute('aria-valuenow',String(progressPct));
+
+  if($('onboardingStageImg')){
+    $('onboardingStageImg').src=step.stageImage;
+    $('onboardingStageImg').alt=step.stageAlt;
+  }
+
+  const spot=step.spotlight||{x_pct:8,y_pct:20,w_pct:84,h_pct:55,label:step.title};
+  const ring=$('onboardingSpotlightRing');
+  if(ring){
+    ring.style.left=spot.x_pct+'%';
+    ring.style.top=spot.y_pct+'%';
+    ring.style.width=spot.w_pct+'%';
+    ring.style.height=spot.h_pct+'%';
+    scrollTargetToCenter(ring,'onboardingSpotlightRing');
+  }
+  if($('onboardingSpotlightLabel'))$('onboardingSpotlightLabel').textContent=spot.label;
+  const cue=$('onboardingPointerCue');
+  if(cue){
+    cue.style.left=Math.min(92,spot.x_pct+spot.w_pct*0.72)+'%';
+    cue.style.top=Math.min(88,spot.y_pct+spot.h_pct*0.65)+'%';
+  }
+
+  if($('onboardingJumpOffPanel'))$('onboardingJumpOffPanel').classList.toggle('hidden',!step.isJumpOff);
+  if($('onboardingQuizPanel'))$('onboardingQuizPanel').classList.toggle('hidden',!step.isCertCheck);
+  if(step.isCertCheck)renderOnboardingQuiz();
+
+  const relWrap=$('onboardingRelatedDeepDiveWrap');
+  if(relWrap){
+    relWrap.classList.toggle('hidden',Boolean(step.isJumpOff||!step.relatedDeepDive));
+  }
+
+  if($('onboardingRestartConfirmWrap'))$('onboardingRestartConfirmWrap').classList.add('hidden');
+  if($('onboardingPrevStepBtn'))$('onboardingPrevStepBtn').disabled=onboardingStepIdx<=0;
+  if($('onboardingNextStepBtn'))$('onboardingNextStepBtn').textContent=onboardingStepIdx>=total-1?'Finish & Certify ✓':'Next Step →';
+
+  onboardingActiveClipId=step.clipId||'';
+  const tr=getOnboardingStepTrack(step);
+  const estDur=(tr&&Number(tr.duration_seconds))||computeReadingPaceSeconds(step.transcript||'',onboardingSpeed);
+  onboardingStepDurationSec=estDur;
+  if(!onboardingPlaying)updateOnboardingProgressUI(0,estDur);
+  syncVoiceUI(voiceSelect.value);
+  refreshOnboardingAudioBadge();
+}
+
+function openUnifiedOnboarding(startIndex){
+  if(playing)pause();
+  if(theaterOpen)closeWalkthroughTheater();
+  let targetIdx=0;
+  if(typeof startIndex==='number'&&Number.isFinite(startIndex)){
+    targetIdx=startIndex;
+  }else{
+    const saved=readSavedOnboardingState();
+    if(saved&&!saved.completed){
+      targetIdx=saved.stepIndex;
+    }
+  }
+  onboardingOpen=true;
+  pendingOnboardingReturn=null;
+  syncReturnToOnboardingBanner();
+  stopOnboardingPlayback('Self-Paced · Ready');
+  const modal=$('unifiedOnboardingModal');
+  if(modal){
+    modal.classList.remove('hidden');
+    modal.setAttribute('aria-hidden','false');
+  }
+  document.body.style.overflow='hidden';
+  renderOnboardingStep(targetIdx);
+  if($('onboardingSaveExitBtn'))$('onboardingSaveExitBtn').focus();
+}
+
+function closeUnifiedOnboarding(shouldSave=true){
+  if(!onboardingOpen)return;
+  stopOnboardingPlayback('Saved · Ready to Resume');
+  if(shouldSave){
+    writeSavedOnboardingState(onboardingStepIdx,false);
+  }
+  onboardingOpen=false;
+  const modal=$('unifiedOnboardingModal');
+  if(modal){
+    modal.classList.add('hidden');
+    modal.setAttribute('aria-hidden','true');
+  }
+  document.body.style.overflow='';
+}
+
+function saveAndExitOnboarding(){
+  closeUnifiedOnboarding(true);
+}
+
+function jumpToDeepDiveFromOnboarding(deepDiveId){
+  const step=UNIFIED_ONBOARDING_STEPS[onboardingStepIdx];
+  const savedIdx=onboardingStepIdx;
+  writeSavedOnboardingState(savedIdx,false);
+  pendingOnboardingReturn={
+    stepIndex:savedIdx,
+    totalSteps:UNIFIED_ONBOARDING_STEPS.length,
+    stageNumber:step?step.stage:1
+  };
+  closeUnifiedOnboarding(false);
+  switchCampusTab('library');
+  const mod=DEEP_DIVE_MODULES.find(m=>m.id===(deepDiveId||(step&&step.relatedDeepDive)||'dd_phase_fsap'))||DEEP_DIVE_MODULES[0];
+  if(mod){
+    openDeepDive(mod);
+    const stage=$('deepDiveStage');
+    if(stage)scrollTargetToCenter(stage,'deepDiveStage');
+  }
+}
+
+function returnToOnboardingFromDeepDive(){
+  const targetIdx=(pendingOnboardingReturn&&Number.isFinite(pendingOnboardingReturn.stepIndex))
+    ?pendingOnboardingReturn.stepIndex
+    :((readSavedOnboardingState()||{}).stepIndex||0);
+  pendingOnboardingReturn=null;
+  syncReturnToOnboardingBanner();
+  if('speechSynthesis' in window)window.speechSynthesis.cancel();
+  openUnifiedOnboarding(targetIdx);
+}
+
+function restartFullOnboarding(){
+  clearSavedOnboardingState();
+  pendingOnboardingReturn=null;
+  syncReturnToOnboardingBanner();
+  stopOnboardingPlayback('Restarted at Lesson 1 · Step 1');
+  renderOnboardingStep(0);
+}
+
+if($('startUnifiedOnboardingBtn'))$('startUnifiedOnboardingBtn').onclick=()=>openUnifiedOnboarding();
+if($('onboardingSaveExitBtn'))$('onboardingSaveExitBtn').onclick=saveAndExitOnboarding;
+if($('returnToOnboardingBtn'))$('returnToOnboardingBtn').onclick=returnToOnboardingFromDeepDive;
+if($('onboardingExploreDeepDiveBtn'))$('onboardingExploreDeepDiveBtn').onclick=()=>{
+  const step=UNIFIED_ONBOARDING_STEPS[onboardingStepIdx];
+  jumpToDeepDiveFromOnboarding(step&&step.relatedDeepDive||'dd_phase_fsap');
+};
+if($('onboardingStepDeepDiveBtn'))$('onboardingStepDeepDiveBtn').onclick=()=>{
+  const step=UNIFIED_ONBOARDING_STEPS[onboardingStepIdx];
+  jumpToDeepDiveFromOnboarding(step&&step.relatedDeepDive||'dd_phase_fsap');
+};
+if($('onboardingContinueToLesson2Btn'))$('onboardingContinueToLesson2Btn').onclick=()=>{
+  const l2Idx=UNIFIED_ONBOARDING_STEPS.findIndex(s=>s.stage===2);
+  renderOnboardingStep(l2Idx>=0?l2Idx:4);
+  writeSavedOnboardingState(onboardingStepIdx,false);
+  if(onboardingPlaying)playOnboardingStepAudio();
+};
+if($('onboardingOpenCertGateBtn'))$('onboardingOpenCertGateBtn').onclick=()=>{
+  writeSavedOnboardingState(onboardingStepIdx,true);
+  closeUnifiedOnboarding(false);
+  switchCampusTab('simulator');
+  goChapter(5,true);
+  const gate=$('certificationGateCard');
+  if(gate)scrollTargetToCenter(gate,'certificationGateCard');
+};
+if($('onboardingPlayPauseBtn'))$('onboardingPlayPauseBtn').onclick=()=>{
+  if(onboardingPlaying){
+    pauseOnboardingPlayback();
+  }else{
+    resumeOnboardingPlayback();
+  }
+};
+if($('onboardingRewind10Btn'))$('onboardingRewind10Btn').onclick=()=>{
+  if(!onboardingOpen)return;
+  onboardingPauseCtrl.cancel();
+  const step=UNIFIED_ONBOARDING_STEPS[onboardingStepIdx];
+  const fallbackTxt=step?(step.transcript||step.laymanNote||''):'';
+  if(onboardingMode==='studio_audio'&&onboardingAudio&&onboardingActiveAudioSrc){
+    try{
+      onboardingAudio.currentTime=Math.max(0,(onboardingAudio.currentTime||0)-10);
+      syncVttCaptionAtCurrentTime(onboardingAudio,$('onboardingTranscript'),fallbackTxt);
+      updateOnboardingProgressUI(onboardingAudio.currentTime,onboardingStepDurationSec);
+      if(onboardingPlaying&&onboardingAudio.paused){
+        const rp=onboardingAudio.play();
+        if(rp&&typeof rp.catch==='function')rp.catch(()=>{});
+      }
+      return;
+    }catch(_e){}
+  }
+  if(onboardingMode==='reading_pace'){
+    onboardingReadingElapsedSec=Math.max(0,onboardingReadingElapsedSec-10);
+    onboardingReadingStartTs=performance.now()-(onboardingReadingElapsedSec*1000);
+    updateOnboardingProgressUI(onboardingReadingElapsedSec,onboardingStepDurationSec);
+  }
+};
+if($('onboardingRestartStepBtn'))$('onboardingRestartStepBtn').onclick=()=>{
+  if(!onboardingOpen)return;
+  onboardingPauseCtrl.cancel();
+  renderOnboardingStep(onboardingStepIdx);
+  if(onboardingPlaying)playOnboardingStepAudio();
+};
+if($('onboardingPrevStepBtn'))$('onboardingPrevStepBtn').onclick=()=>{
+  if(onboardingStepIdx>0){
+    renderOnboardingStep(onboardingStepIdx-1);
+    writeSavedOnboardingState(onboardingStepIdx,false);
+    if(onboardingPlaying)playOnboardingStepAudio();
+  }
+};
+if($('onboardingNextStepBtn'))$('onboardingNextStepBtn').onclick=()=>{
+  if(onboardingStepIdx<UNIFIED_ONBOARDING_STEPS.length-1){
+    renderOnboardingStep(onboardingStepIdx+1);
+    writeSavedOnboardingState(onboardingStepIdx,false);
+    if(onboardingPlaying&&!UNIFIED_ONBOARDING_STEPS[onboardingStepIdx].isJumpOff){
+      playOnboardingStepAudio();
+    }
+  }else{
+    writeSavedOnboardingState(onboardingStepIdx,true);
+    closeUnifiedOnboarding(false);
+    switchCampusTab('simulator');
+    goChapter(5,true);
+  }
+};
+if($('onboardingRestartFullBtn'))$('onboardingRestartFullBtn').onclick=()=>{
+  if($('onboardingRestartConfirmWrap'))$('onboardingRestartConfirmWrap').classList.remove('hidden');
+};
+if($('onboardingRestartConfirmCancelBtn'))$('onboardingRestartConfirmCancelBtn').onclick=()=>{
+  if($('onboardingRestartConfirmWrap'))$('onboardingRestartConfirmWrap').classList.add('hidden');
+};
+if($('onboardingRestartConfirmYesBtn'))$('onboardingRestartConfirmYesBtn').onclick=()=>{
+  if($('onboardingRestartConfirmWrap'))$('onboardingRestartConfirmWrap').classList.add('hidden');
+  restartFullOnboarding();
+};
+document.querySelectorAll('.onboarding-speed-btn').forEach(btn=>{
+  btn.onclick=()=>{
+    onboardingSpeed=Number(btn.dataset.onboardingSpeed)||1;
+    document.querySelectorAll('.onboarding-speed-btn').forEach(x=>x.classList.toggle('active',x===btn));
+    if(onboardingPlaying&&onboardingMode==='studio_audio'&&onboardingAudio){
+      onboardingAudio.playbackRate=onboardingSpeed;
+      if($('onboardingAudioStatus'))$('onboardingAudioStatus').textContent=`Studio Audio (${getVoiceDisplayName(voiceSelect.value)} · ${onboardingSpeed}x)`;
+    }
+  };
+});
+if($('onboardingMuteBtn'))$('onboardingMuteBtn').onclick=()=>{
+  onboardingMuted=!onboardingMuted;
+  $('onboardingMuteBtn').setAttribute('aria-pressed',String(onboardingMuted));
+  $('onboardingMuteBtn').textContent=onboardingMuted?'🔇 Unmute':'🔊 Mute';
+  if(onboardingAudio)onboardingAudio.muted=onboardingMuted;
+  refreshOnboardingAudioBadge();
+  if(onboardingOpen&&onboardingPlaying)playOnboardingStepAudio();
+};
+
 document.addEventListener('keydown',ev=>{
+  if(ev.key==='Escape'&&onboardingOpen){
+    ev.preventDefault();
+    saveAndExitOnboarding();
+    return;
+  }
   if(ev.key==='Escape'&&theaterOpen){
     ev.preventDefault();
     closeWalkthroughTheater();
@@ -2408,18 +3903,47 @@ window.PDEUECompanion={
   loadWalkthroughs,
   openWalkthroughTheater,
   closeWalkthroughTheater,
+  openUnifiedOnboarding,
+  closeUnifiedOnboarding,
+  saveAndExitOnboarding,
+  jumpToDeepDiveFromOnboarding,
+  returnToOnboardingFromDeepDive,
+  restartFullOnboarding,
   setGuideVoice,
   setOrientationCollapsed,
   seek,
   play,
   pause,
   setAutoAdvance,
+  getOnboardingState:()=>({
+    open:onboardingOpen,
+    stepIndex:onboardingStepIdx,
+    totalSteps:UNIFIED_ONBOARDING_STEPS.length,
+    stageNumber:(UNIFIED_ONBOARDING_STEPS[onboardingStepIdx]||{}).stage||1,
+    stepId:(UNIFIED_ONBOARDING_STEPS[onboardingStepIdx]||{}).id||'',
+    playing:onboardingPlaying,
+    pausedMidStep:onboardingPausedMidStep,
+    mode:onboardingMode,
+    speed:onboardingSpeed,
+    muted:onboardingMuted,
+    audioClipId:onboardingActiveClipId,
+    audioSrc:onboardingActiveAudioSrc,
+    pauseState:onboardingPauseCtrl.getState(),
+    saved:readSavedOnboardingState(),
+    pendingReturn:pendingOnboardingReturn
+  }),
+  getComprehensionPauseState:()=>({
+    campus:campusPauseCtrl.getState(),
+    theater:theaterPauseCtrl.getState(),
+    onboarding:onboardingPauseCtrl.getState()
+  }),
   getState:()=>({
     guided,
     playing,
     autoAdvance,
     activeIndex,
     activeBeatIndex,
+    lastAutoCenterTarget,
     voice:voiceSelect.value,
     voiceDisplayName:getVoiceDisplayName(voiceSelect.value),
     hasManualVoicePreference:Boolean(readStoredGuideVoice()),
@@ -2431,16 +3955,25 @@ window.PDEUECompanion={
     theaterMode,
     theaterStepDurationSec,
     theaterAudioClipId:theaterActiveClipId,
-    theaterAudioSrc:theaterActiveAudioSrc
+    theaterAudioSrc:theaterActiveAudioSrc,
+    onboardingOpen,
+    onboardingStepIdx,
+    onboardingPlaying,
+    onboardingTotalSteps:UNIFIED_ONBOARDING_STEPS.length
   })
 };
 
-/* Always start cleanly at Chapter 1 unless explicitly deep-linked to Chapter 6 certification gate or a Walkthrough */
+refreshOnboardingEntryCTA();
+
+/* Always start cleanly at Chapter 1 unless explicitly deep-linked to Chapter 6 certification gate, Onboarding, or a Walkthrough */
 const startAtCertGate=urlParams.get('chapter')==='6'||urlParams.get('certify')==='1';
 seek(startAtCertGate?225:0,false);
 
+const deepLinkOnboarding=(urlParams.get('onboarding')||'').trim();
 const deepLinkWalkthrough=(urlParams.get('walkthrough')||'').trim();
-if(deepLinkWalkthrough){
+if(deepLinkOnboarding==='1'||deepLinkOnboarding==='true'){
+  openUnifiedOnboarding();
+}else if(deepLinkWalkthrough){
   switchCampusTab('library');
   openWalkthroughTheater(deepLinkWalkthrough);
 }
