@@ -50,11 +50,11 @@ narratixai.org {
 	import security_headers_social_jitsi
 
 	@social_blocked {
-		path /member /member/* /advisor /advisor/* /dashboard /dashboard/* /admin /admin/* /lineage /lineage/* /companion /companion/* /api/v1/ledger /api/v1/ledger/* /api/v1/governance /api/v1/governance/* /api/v1/operator /api/v1/operator/* /api/v1/accounting /api/v1/accounting/* /api/v1/workspace /api/v1/workspace/* /api/v1/copilot /api/v1/copilot/* /api/v1/paper /api/v1/paper/* /api/v1/hunch /api/v1/hunch/* /api/v1/member /api/v1/member/* /api/v1/advisor /api/v1/advisor/* /api/v1/lineage /api/v1/lineage/* /api/v1/onboarding /api/v1/onboarding/* /api/v1/portal/member* /api/v1/portal/advisor* /api/v1/portal/custodial* /api/v1/portal/lineage* /api/v1/portal/telemetry* /api/v1/portal/read-model* /api/v1/portal/active-hat*
+		path /member /member/* /advisor /advisor/* /dashboard /dashboard/* /admin /admin/* /lineage /lineage/* /companion /companion/* /api/v1/dashboard /api/v1/dashboard/* /api/v1/admin /api/v1/admin/* /api/v1/ledger /api/v1/ledger/* /api/v1/governance /api/v1/governance/* /api/v1/operator /api/v1/operator/* /api/v1/accounting /api/v1/accounting/* /api/v1/workspace /api/v1/workspace/* /api/v1/copilot /api/v1/copilot/* /api/v1/paper /api/v1/paper/* /api/v1/hunch /api/v1/hunch/* /api/v1/member /api/v1/member/* /api/v1/advisor /api/v1/advisor/* /api/v1/lineage /api/v1/lineage/* /api/v1/onboarding /api/v1/onboarding/* /api/v1/portal/member* /api/v1/portal/advisor* /api/v1/portal/custodial* /api/v1/portal/lineage* /api/v1/portal/telemetry* /api/v1/portal/read-model* /api/v1/portal/active-hat*
 	}
 
 	@social_allowed {
-		path / /home /community /community/* /static/* /api/v1/portal/planes /api/v1/portal/community/* /api/v1/community/heritage/tree* /health
+		path / /home /community /community/* /static/* /api/v1/portal/planes /api/v1/portal/community/* /api/v1/community/heritage/tree* /api/v1/community/heritage/tree/* /health
 	}
 
 	route {
@@ -190,9 +190,18 @@ narratixai.net {
 		path / /index.html
 	}
 
+	@ifas_static_crests {
+		path /crests/carmichael_crest.jpg /crests/mccormick_crest.jpg
+	}
+
 	route {
 		handle @ifas_blocked_pdeue {
 			respond "Forbidden: narratixai.net is an ADR-011 air-gapped IFAS enclave. No PDEUE trading or API routes are served here." 403
+		}
+
+		handle @ifas_static_crests {
+			root * /srv/ifas
+			file_server
 		}
 
 		handle @ifas_static_landing {

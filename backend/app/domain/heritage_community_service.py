@@ -93,6 +93,20 @@ def resolve_heraldic_asset_path(
     return f"{HERALDIC_ASSET_URL_PREFIX}/{clean_stem}{fallback_ext}"
 
 
+def _prefer_raster_crest_path(
+    asset_path: str,
+    *,
+    crests_dir: Optional[Path] = None,
+) -> str:
+    """Upgrade a local `.svg` crest URL to its high-resolution raster asset (`.png`/`.jpg`/`.jpeg`) when present."""
+    clean = str(asset_path or "").strip()
+    if not clean.startswith(f"{HERALDIC_ASSET_URL_PREFIX}/"):
+        return clean
+    if clean.lower().endswith(".svg"):
+        return resolve_heraldic_asset_path(Path(clean).stem, crests_dir=crests_dir, fallback_ext=".svg")
+    return clean
+
+
 def sanitize_social_text(value: str, *, field: str, maximum: int, allow_newlines: bool = False) -> str:
     """Normalize whitespace, enforce bounds, and HTML-escape so markup/XSS renders strictly as inert text."""
     raw = str(value or "")
@@ -677,10 +691,15 @@ class HeritageCommunityService:
                 elif existing.updated_by == "SYSTEM_SEED" and existing.crest_asset_path in {
                     "/static/assets/crests/house_crest_frame.svg",
                     "/static/assets/crests/mccormick_crest.jpg",
+                    "/static/assets/crests/mccormick_crest.svg",
                 }:
                     existing.crest_asset_path = h["crest_asset_path"]
                     existing.founding_branch = h["founding_branch"]
                     existing.history_body = h["history_body"]
+                elif existing.crest_asset_path and existing.crest_asset_path.lower().endswith(".svg"):
+                    upgraded_crest = _prefer_raster_crest_path(existing.crest_asset_path)
+                    if upgraded_crest != existing.crest_asset_path:
+                        existing.crest_asset_path = upgraded_crest
 
         db.flush()
 
@@ -708,10 +727,15 @@ class HeritageCommunityService:
                         updated_at_utc=now,
                     )
                 )
-            elif slug == "carmichael" and existing_s.updated_by == "SYSTEM_SEED":
-                if HOUSE_01_OFFICIAL_MOTTO not in (existing_s.origin_summary or ""):
-                    existing_s.origin_summary = origin_summary
-                    existing_s.history_body = history_body
+            else:
+                if existing_s.crest_asset_path and existing_s.crest_asset_path.lower().endswith(".svg"):
+                    upgraded_s_crest = _prefer_raster_crest_path(existing_s.crest_asset_path)
+                    if upgraded_s_crest != existing_s.crest_asset_path:
+                        existing_s.crest_asset_path = upgraded_s_crest
+                if slug == "carmichael" and existing_s.updated_by == "SYSTEM_SEED":
+                    if HOUSE_01_OFFICIAL_MOTTO not in (existing_s.origin_summary or ""):
+                        existing_s.origin_summary = origin_summary
+                        existing_s.history_body = history_body
 
         # Idempotently seed baseline safe family notifications
         if db.query(CommunityNotificationModel).count() == 0:
@@ -822,18 +846,20 @@ class HeritageCommunityService:
             milestones = []
         hid = int(row.house_id)
         heraldry = HOUSE_HERALDRY_META.get(hid, {})
+        resolved_crest = _prefer_raster_crest_path(row.crest_asset_path)
+        resolved_emblem = _prefer_raster_crest_path(heraldry.get("emblem_asset_path", resolved_crest))
         achievement_stem = heraldry.get("achievement_stem")
         if achievement_stem:
             achievement_path = resolve_heraldic_asset_path(achievement_stem)
         else:
-            achievement_path = heraldry.get("achievement_asset_path", row.crest_asset_path)
+            achievement_path = _prefer_raster_crest_path(heraldry.get("achievement_asset_path", resolved_crest))
         item: Dict[str, Any] = {
             "house_id": hid,
             "lineage_code": row.lineage_code,
             "house_name": row.house_name,
             "motto": row.motto,
-            "crest_asset_path": row.crest_asset_path,
-            "emblem_asset_path": heraldry.get("emblem_asset_path", row.crest_asset_path),
+            "crest_asset_path": resolved_crest,
+            "emblem_asset_path": resolved_emblem,
             "achievement_asset_path": achievement_path,
             "founding_branch": row.founding_branch,
             "lineage_descent": heraldry.get("lineage_descent", row.founding_branch),
@@ -857,7 +883,8 @@ class HeritageCommunityService:
 
     @staticmethod
     def _serialize_surname(row: HeritageSurnameRecordModel) -> Dict[str, Any]:
-        achievement_path = row.crest_asset_path
+        resolved_crest = _prefer_raster_crest_path(row.crest_asset_path)
+        achievement_path = resolved_crest
         if row.slug == "carmichael":
             achievement_path = resolve_heraldic_asset_path("carmichael_achievement")
         elif row.slug == "mccormick":
@@ -868,8 +895,8 @@ class HeritageCommunityService:
             "is_founding": bool(row.is_founding),
             "house_id": int(row.house_id),
             "lineage_code": f"HOUSE-{int(row.house_id):02d}",
-            "crest_asset_path": row.crest_asset_path,
-            "emblem_asset_path": row.crest_asset_path,
+            "crest_asset_path": resolved_crest,
+            "emblem_asset_path": resolved_crest,
             "achievement_asset_path": achievement_path,
             "origin_summary": row.origin_summary,
             "history_body": row.history_body,
