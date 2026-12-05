@@ -15625,6 +15625,23 @@
       "source_tag": "FR_2026_FAMILY_TREE",
       "review_flag": "Recorded as raised by sisters Lula and Jane McCormick; guardianship/biological parentage note preserved for Genealogist verification.",
       "is_reference_branch": true
+    },
+    {
+      "person_id": "P0920",
+      "full_name": "William F. \"Willie\" Carmichael",
+      "given_name": "William F.",
+      "surname": "Carmichael",
+      "suffix": "",
+      "nickname": "Willie",
+      "house_id": "HOUSE-01",
+      "generation": 1,
+      "is_deceased": true,
+      "birth_year": 1894,
+      "death_year": 1941,
+      "bio_notes": "Secondary Founder of the Carmichael Clan (1894–1941). Married Bertha \"Bert\" McCormick (eldest daughter of Founding Patriarch William Fletcher McCormick & Founding Matriarch Mary Viola \"Ola\" McCormick), co-leading House 01 (House of Carmichael Prime) and fathering the seven House 01 Carmichael children.",
+      "source_tag": "FR_2026_FAMILY_TREE_PR110",
+      "review_flag": "",
+      "is_reference_branch": false
     }
   ],
   "relationships": [
@@ -27075,6 +27092,70 @@
       "person_b_id": "P0919",
       "notes": "Raised by sisters Lula and Jane McCormick",
       "source_tag": "FR_2026_FAMILY_TREE"
+    },
+    {
+      "rel_id": "R01432",
+      "rel_type": "spouse",
+      "person_a_id": "P0920",
+      "person_b_id": "P0006",
+      "notes": "Secondary Founder of the Carmichael Clan & House 01 Bloodline Bridge (William F. \"Willie\" Carmichael & Bertha \"Bert\" McCormick)",
+      "source_tag": "FR_2026_FAMILY_TREE_PR110"
+    },
+    {
+      "rel_id": "R01433",
+      "rel_type": "parent",
+      "person_a_id": "P0920",
+      "person_b_id": "P0018",
+      "notes": "Child of William F. \"Willie\" Carmichael & Bertha \"Bert\" McCormick",
+      "source_tag": "FR_2026_FAMILY_TREE_PR110"
+    },
+    {
+      "rel_id": "R01434",
+      "rel_type": "parent",
+      "person_a_id": "P0920",
+      "person_b_id": "P0087",
+      "notes": "Child of William F. \"Willie\" Carmichael & Bertha \"Bert\" McCormick",
+      "source_tag": "FR_2026_FAMILY_TREE_PR110"
+    },
+    {
+      "rel_id": "R01435",
+      "rel_type": "parent",
+      "person_a_id": "P0920",
+      "person_b_id": "P0123",
+      "notes": "Child of William F. \"Willie\" Carmichael & Bertha \"Bert\" McCormick",
+      "source_tag": "FR_2026_FAMILY_TREE_PR110"
+    },
+    {
+      "rel_id": "R01436",
+      "rel_type": "parent",
+      "person_a_id": "P0920",
+      "person_b_id": "P0143",
+      "notes": "Child of William F. \"Willie\" Carmichael & Bertha \"Bert\" McCormick",
+      "source_tag": "FR_2026_FAMILY_TREE_PR110"
+    },
+    {
+      "rel_id": "R01437",
+      "rel_type": "parent",
+      "person_a_id": "P0920",
+      "person_b_id": "P0155",
+      "notes": "Child of William F. \"Willie\" Carmichael & Bertha \"Bert\" McCormick",
+      "source_tag": "FR_2026_FAMILY_TREE_PR110"
+    },
+    {
+      "rel_id": "R01438",
+      "rel_type": "parent",
+      "person_a_id": "P0920",
+      "person_b_id": "P0158",
+      "notes": "Child of William F. \"Willie\" Carmichael & Bertha \"Bert\" McCormick",
+      "source_tag": "FR_2026_FAMILY_TREE_PR110"
+    },
+    {
+      "rel_id": "R01439",
+      "rel_type": "parent",
+      "person_a_id": "P0920",
+      "person_b_id": "P0175",
+      "notes": "Child of William F. \"Willie\" Carmichael & Bertha \"Bert\" McCormick",
+      "source_tag": "FR_2026_FAMILY_TREE_PR110"
     }
   ]
 }
