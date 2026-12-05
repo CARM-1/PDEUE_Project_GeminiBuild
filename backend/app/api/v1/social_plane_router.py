@@ -509,9 +509,9 @@ def _render_detail_page(
   <div class="top-bar">
     <a href="{heritage_url}" class="brand-lockup" data-plane-doorway="heritage" data-heritage-target="/community/heritage" aria-label="FUTURE Carmichael-McCormick Hall of Arms">
       <span class="brand-crests">
-        <img class="brand-crest" src="/static/assets/crests/carmichael_crest.svg" alt="Carmichael Family Crest" width="40" height="46" loading="eager">
+        <img class="brand-crest" src="/static/assets/crests/carmichael_crest.jpg" alt="Carmichael Family Crest" width="40" height="46" loading="eager">
         <span class="brand-crest-divider" aria-hidden="true"></span>
-        <img class="brand-crest" src="/static/assets/crests/mccormick_crest.svg" alt="McCormick Family Crest" width="40" height="46" loading="eager">
+        <img class="brand-crest" src="/static/assets/crests/mccormick_crest.jpg" alt="McCormick Family Crest" width="40" height="46" loading="eager">
       </span>
       <span class="brand-stack">
         <span class="brand-title">FUTURE · CARMICHAEL — McCORMICK</span>

@@ -30,9 +30,9 @@ h3{font-size:.94rem;line-height:1.28;font-weight:700;margin:.45rem 0 .28rem}
 h4{font-size:.88rem;line-height:1.3;font-weight:700}
 .eyebrow,.tag{color:var(--gold);font-size:.69rem;font-weight:800;letter-spacing:.09em}
 .workspace{padding-top:0}
-.tabs{display:flex;gap:.38rem;flex-wrap:wrap;align-items:center;margin-bottom:.3rem}
+.tabs{display:flex;gap:.32rem;flex-wrap:wrap;align-items:center;margin-bottom:.28rem}
 .mode,.transport,.quick-select,.chapter-pills{display:flex;gap:.26rem;flex-wrap:wrap;align-items:center;min-width:0;max-width:100%}
-.tab{padding:.25rem .54rem;font-size:.77rem;font-weight:700}
+.tab{padding:.22rem .46rem;font-size:.74rem;font-weight:700}
 .tab[aria-selected=true],.mode .active,.speed.active,.chapter-pill-btn.active,.auto-advance-btn.active{background:#38bdf8;color:#0f172a;font-weight:800;border-color:#7dd3fc}
 .auto-advance-btn{font-size:.72rem;padding:.2rem .46rem;border-radius:999px;font-weight:800}
 .auto-advance-btn[aria-pressed="false"]{background:#172d49;color:#cbd5e1;border-color:var(--line)}
@@ -166,6 +166,7 @@ abbr.pdeue-term:hover::after,abbr.pdeue-term:focus::after,abbr.pdeue-term:focus-
 .beat-demo-btn{padding:.16rem .48rem!important;font-size:.72rem!important;background:rgba(2,132,199,.28);border-color:var(--cyan);color:#E0F2FE;font-weight:800}
 .beat-spotlight{position:relative;outline:3px solid var(--gold)!important;outline-offset:4px;border-radius:.65rem;animation:spotlightBeaconPulse 1.35s ease-in-out infinite;scroll-margin-top:88px;transition:box-shadow .25s ease,outline .25s ease}
 .beat-spotlight::before{content:"👀 Look Here";position:absolute;top:-13px;right:10px;z-index:25;padding:2px 9px;border-radius:999px;background:linear-gradient(90deg,#F59E0B,#38BDF8);color:#06101E;font-size:.68rem;font-weight:900;letter-spacing:.03em;box-shadow:0 4px 14px rgba(56,189,248,.55);pointer-events:none;white-space:nowrap}
+.beat-spotlight.has-external-badge::before{display:none!important}
 .look-here-badge{display:inline-flex;align-items:center;gap:4px;padding:2px 9px;border-radius:999px;background:linear-gradient(90deg,#F59E0B,#38BDF8);color:#06101E;font-size:.69rem;font-weight:900;letter-spacing:.03em;box-shadow:0 4px 14px rgba(56,189,248,.55);white-space:nowrap;animation:lookHereBlink 1.35s ease-in-out infinite}
 .spotlight-look-here-badge{position:absolute;left:8px;top:-14px;z-index:8;display:inline-flex;align-items:center;gap:4px;padding:2px 9px;border-radius:999px;background:linear-gradient(90deg,#F59E0B,#38BDF8);color:#06101E;font-size:.69rem;font-weight:900;letter-spacing:.03em;box-shadow:0 4px 14px rgba(56,189,248,.6);white-space:nowrap;pointer-events:none;animation:lookHereBlink 1.35s ease-in-out infinite}
 @keyframes spotlightBeaconPulse{0%,100%{outline-color:#FCD978;box-shadow:0 0 0 4px rgba(252,217,120,.38),0 0 22px rgba(56,189,248,.55)}50%{outline-color:#38BDF8;box-shadow:0 0 0 10px rgba(56,189,248,.34),0 0 34px rgba(252,217,120,.85)}}
@@ -235,8 +236,23 @@ abbr.pdeue-term:hover::after,abbr.pdeue-term:focus::after,abbr.pdeue-term:focus-
 .playbook-steps strong{color:#7DD3FC}
 .playbook-footer{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding-top:8px;border-top:1px solid var(--line);font-size:.76rem;color:var(--muted)}
 
-.portal-header-row3{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.portal-title-block{flex:1 1 560px;min-width:0}
+.interactive-hold-wrap{position:absolute;left:8px;bottom:calc(100% + 6px);z-index:35;display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;max-width:min(420px,88vw);padding:6px 10px;border-radius:10px;background:linear-gradient(135deg,#0B132B,#1E293B);border:2px solid var(--gold);box-shadow:0 8px 24px rgba(0,0,0,.62),0 0 18px rgba(252,217,120,.42);color:#FEF08A;font-size:.76rem;font-weight:900;line-height:1.25}
+.interactive-hold-text{color:#FEF08A;font-weight:900}
+.interactive-hold-skip-btn{padding:.18rem .52rem!important;font-size:.71rem!important;border-radius:999px!important;background:#0F2544!important;border:1px solid #38BDF8!important;color:#E0F2FE!important;font-weight:800!important;white-space:nowrap}
+.interactive-hold-skip-btn:hover,.interactive-hold-skip-btn:focus-visible{background:#0284C7!important;color:#FFFFFF!important}
+.comprehension-pause-bar.interactive-hold{background:linear-gradient(135deg,rgba(217,119,6,.26),rgba(56,189,248,.22));border-color:#FCD34D}
+.portal-header-compact{padding:6px 10px!important;margin-bottom:6px!important}
+.portal-header-compact .portal-header-row1{padding-bottom:4px!important;margin-bottom:4px!important}
+.portal-header-compact .portal-header-row2{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:2px 0!important;margin-bottom:4px!important}
+.campus-info-drawer{position:relative;display:inline-block;margin-left:auto}
+.campus-info-drawer summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:999px;background:#0F2544;border:1px solid var(--line);color:#BAE6FD;font-size:.72rem;font-weight:800;white-space:nowrap}
+.campus-info-drawer summary::-webkit-details-marker{display:none}
+.campus-info-drawer summary:hover,.campus-info-drawer summary:focus-visible{border-color:var(--cyan);color:#F8FAFC}
+.campus-info-drawer-body{margin-top:6px;padding:8px 12px;border-radius:10px;background:#091729;border:1px solid var(--line);display:grid;gap:6px;max-width:680px}
+.campus-info-pills{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.campus-info-desc{margin:0;color:var(--muted);font-size:.76rem;line-height:1.38}
+.portal-header-row3{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:2px 0!important}
+.portal-title-block{flex:1 1 380px;min-width:0}
 .campus-voice-switcher{display:inline-flex;align-items:center;gap:4px;flex-wrap:wrap;min-width:0;max-width:100%;padding:3px 6px;border-radius:999px;background:linear-gradient(135deg,#0f2544,#091729);border:1.5px solid var(--gold);box-shadow:0 0 0 2px rgba(56,189,248,.18),0 0 16px rgba(252,217,120,.24);flex-shrink:0}
 .voice-switcher-label{font-size:.68rem;font-weight:800;color:#FEF08A;padding:0 4px;letter-spacing:.03em;text-transform:uppercase;white-space:nowrap}
 .voice-pill{padding:.2rem .55rem;border-radius:999px;border:1px solid rgba(56,189,248,.28);background:rgba(15,37,68,.55);color:#CBD5E1;font-size:.72rem;font-weight:800;line-height:1.2;transition:background .15s,color .15s,border-color .15s,box-shadow .15s}
@@ -274,6 +290,9 @@ abbr.pdeue-term:hover::after,abbr.pdeue-term:focus::after,abbr.pdeue-term:focus-
 .theater-body{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(320px,.75fr);gap:14px;padding:14px 18px;overflow:auto}
 .theater-stage{display:flex;flex-direction:column;gap:10px;min-width:0;background:#081526;border:1.5px solid var(--line);border-radius:14px;padding:12px}
 .theater-viewport{position:relative;width:100%;aspect-ratio:16/9;max-height:58vh;background:#030B17;border:1px solid var(--line);border-radius:10px;overflow:hidden;display:grid;place-items:center}
+.theater-viewport.onboarding-exact-viewport{aspect-ratio:auto;min-height:240px;max-height:58vh;display:flex;align-items:center;justify-content:center}
+.theater-img-frame{position:relative;display:inline-block;max-width:100%;max-height:58vh;line-height:0}
+.theater-img-frame .theater-stage-img{width:auto;height:auto;max-width:100%;max-height:58vh;object-fit:contain;display:block;user-select:none}
 .theater-stage-img{width:100%;height:100%;object-fit:contain;display:block;user-select:none}
 .theater-spotlight-ring{position:absolute;border:3px solid var(--gold);border-radius:10px;background:rgba(251,191,36,.12);box-shadow:0 0 0 9999px rgba(4,10,22,.46),0 0 26px rgba(251,191,36,.55);transition:left .4s ease,top .4s ease,width .4s ease,height .4s ease;pointer-events:none;animation:theaterPulse 2s ease-in-out infinite}
 .theater-spotlight-ring.completed{border-color:var(--green);background:rgba(52,211,153,.16);box-shadow:0 0 0 9999px rgba(4,10,22,.35),0 0 26px rgba(52,211,153,.6)}
@@ -313,7 +332,7 @@ abbr.pdeue-term:hover::after,abbr.pdeue-term:focus::after,abbr.pdeue-term:focus-
 @keyframes theaterPulse{0%,100%{border-color:#FCD978;box-shadow:0 0 0 9999px rgba(4,10,22,.46),0 0 20px rgba(252,217,120,.65)}50%{border-color:#38BDF8;box-shadow:0 0 0 9999px rgba(4,10,22,.46),0 0 36px rgba(56,189,248,.92)}}
 
 @media(max-width:1080px){.simulator-layout{grid-template-columns:minmax(0,1fr)}.orientation-card{position:static}.orientation-grid{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}.ch1-visual-split{grid-template-columns:minmax(0,1fr)}.theater-body{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:650px){.toolbar{position:static}.portal-title-block{flex:1 1 100%}.seals{grid-template-columns:repeat(4,1fr)}.ch1-outputs-grid{grid-template-columns:minmax(0,1fr)}.playbook-cards-grid,.walkthrough-cards-grid{grid-template-columns:minmax(0,1fr)}.brand-lockup{gap:8px}.brand-title{font-size:.72rem}.brand-motto{font-size:.66rem}.walkthrough-cta-btn{margin-left:0}.campus-voice-switcher{width:100%;justify-content:flex-start;border-radius:.75rem;padding:6px 8px}.studio-mentor-control{width:100%;justify-content:flex-start;padding:.28rem .44rem}.studio-mentor-control .voice-select{width:100%;flex:1 1 100%;min-width:0;max-width:100%}.theater-topbar,.theater-controls-bar{padding:8px 12px}.theater-body{padding:10px 12px}.theater-hotspot-btn{left:50%!important;top:76%!important;font-size:.72rem;padding:.28rem .58rem}.onboarding-jumpoff-actions button,.comprehension-pause-actions button,.return-onboarding-banner button{width:100%}}
+@media(max-width:650px){.page-shell{padding:4px 10px 1.2rem}.portal-header-compact{padding:4px 8px!important;margin-bottom:4px!important}.portal-header-compact .portal-header-row1{gap:4px!important;padding-bottom:2px!important;margin-bottom:2px!important}.portal-header-compact .portal-header-row2{gap:3px!important;padding:1px 0!important;margin-bottom:2px!important}.portal-header-compact .portal-header-row3{gap:3px!important}.portal-header-compact .portal-hub-pills{gap:3px!important}.portal-header-compact .portal-hub-pill,.portal-header-compact .nav-link.campus-link{padding:2px 7px!important;font-size:.69rem!important;min-height:26px!important}.portal-header-compact .back-home-btn,.portal-header-compact .text-scale-btn{padding:2px 7px!important;font-size:.7rem!important;min-height:26px!important}.campus-info-drawer summary{padding:2px 7px;font-size:.67rem}.tabs{gap:.2rem;margin-bottom:.2rem}.tab{padding:.16rem .36rem;font-size:.67rem}.toolbar{position:static}.portal-title-block{flex:1 1 100%}.portal-title-block h1{margin:0;line-height:1.14}.seals{grid-template-columns:repeat(4,1fr)}.ch1-outputs-grid{grid-template-columns:minmax(0,1fr)}.playbook-cards-grid,.walkthrough-cards-grid{grid-template-columns:minmax(0,1fr)}.brand-lockup{gap:6px}.brand-crest{width:30px;height:36px}.brand-crest-divider{height:24px}.brand-title{font-size:.68rem}.brand-motto{font-size:.6rem;line-height:1.12}.walkthrough-cta-btn{margin-left:0}.campus-voice-switcher{width:100%;justify-content:flex-start;border-radius:.65rem;padding:2px 6px}.studio-mentor-control{width:100%;justify-content:flex-start;padding:.28rem .44rem}.studio-mentor-control .voice-select{width:100%;flex:1 1 100%;min-width:0;max-width:100%}.theater-topbar,.theater-controls-bar{padding:8px 12px}.theater-body{padding:10px 12px}.theater-hotspot-btn{left:50%!important;top:76%!important;font-size:.72rem;padding:.28rem .58rem}.onboarding-jumpoff-actions button,.comprehension-pause-actions button,.return-onboarding-banner button{width:100%}}
 @media print{body{background:#fff;color:#111}.portal-header-shell,.tabs,.toolbar,#simulator,.manual-tools,.manual-cards-grid,.manual-reader-bar,.pdeue-colophon,.theater-modal{display:none!important}.page-shell{max-width:none;padding:0}.hidden{display:block!important}#colleges,#manual-reader-panel{display:block!important}.manual-reader-panel{border:0;box-shadow:none}.manual-reader{border:0;background:#fff;color:#111;padding:0}.manual-reader details{break-inside:avoid;border-color:#bbb}.manual-reader details>*{display:block!important}.manual-reader summary{color:#111}.manual-reader pre{color:#111;font-size:10pt}}
 </style>
 </head>
@@ -350,13 +369,22 @@ abbr.pdeue-term:hover::after,abbr.pdeue-term:focus::after,abbr.pdeue-term:focus-
           <a href="/member" class="portal-hub-pill" data-plane-doorway="member">Member</a>
           <a href="/companion" class="nav-link campus-link" id="navCompanionLink" data-plane-doorway="companion" aria-current="page">🎓 PDEUE University</a>
         </div>
+        <details id="campusInfoDrawer" class="campus-info-drawer" aria-label="Campus status badges and overview">
+          <summary>ⓘ Campus Info &amp; Status</summary>
+          <div class="campus-info-drawer-body">
+            <div class="campus-info-pills">
+              <span class="pb-pill pb-pill-route">CANONICAL LEXICON v0.5 · PLAIN-ENGLISH v0.6</span>
+              <span class="pb-pill pb-pill-routine">ZERO-CDN OFFLINE CAMPUS</span>
+              <span class="pb-pill">PHASE I PAPER MODE</span>
+            </div>
+            <p class="campus-info-desc">Plain-English lessons and interactive simulators teach exact-cent stewardship, isolated accounts, human approval, and safe banking walls.</p>
+          </div>
+        </details>
       </div>
     </nav>
     <header class="portal-header-row3">
       <div class="portal-title-block">
-        <div class="eyebrow">CANONICAL LEXICON v0.5 · PLAIN-ENGLISH v0.6 · ZERO-CDN CAMPUS</div>
-        <h1>PDEUE University: Sovereign Academy of Lineage Capital &amp; Systems Engineering</h1>
-        <p>Plain-English lessons and interactive simulators teach exact-cent stewardship, isolated accounts, human approval, and safe banking walls.</p>
+        <h1>PDEUE University: Sovereign Academy</h1>
       </div>
       <div id="campusVoiceSwitcher" class="campus-voice-switcher" role="group" aria-label="Studio Mentor voice selector" data-active-voice="studio:mentor_m_aa">
         <span class="voice-switcher-label">Studio Mentor:</span>
@@ -957,15 +985,17 @@ abbr.pdeue-term:hover::after,abbr.pdeue-term:focus::after,abbr.pdeue-term:focus-
 
   <div id="onboardingBody" class="theater-body">
     <div id="onboardingStage" class="theater-stage" aria-label="Unified Onboarding Visual Stage">
-      <div id="onboardingViewport" class="theater-viewport">
-        <img id="onboardingStageImg" class="theater-stage-img" src="/static/media/playbooks/screenshots/heritage_tree_botanical.png" alt="Unified Onboarding visual stage">
-        <div id="onboardingSpotlightRing" class="theater-spotlight-ring" aria-hidden="true">
-          <span id="onboardingLookHereBadge" class="spotlight-look-here-badge">👀 Look Here</span>
-          <span id="onboardingSpotlightLabel" class="theater-spotlight-label">Illustrated 5-Generation Botanical Family Tree</span>
+      <div id="onboardingViewport" class="theater-viewport onboarding-exact-viewport">
+        <div class="theater-img-frame">
+          <img id="onboardingStageImg" class="theater-stage-img" src="/static/media/playbooks/screenshots/heritage_tree_botanical.png" alt="Unified Onboarding visual stage">
+          <div id="onboardingSpotlightRing" class="theater-spotlight-ring" aria-hidden="true">
+            <span id="onboardingLookHereBadge" class="spotlight-look-here-badge">👀 Look Here</span>
+            <span id="onboardingSpotlightLabel" class="theater-spotlight-label">Open Full-Screen Tree Studio</span>
+          </div>
+          <svg id="onboardingPointerCue" class="theater-pointer-cue" viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M5 3 L26 15 L16 18 L12 28 Z" fill="#FCD978" stroke="#06101E" stroke-width="2.2" stroke-linejoin="round"/>
+          </svg>
         </div>
-        <svg id="onboardingPointerCue" class="theater-pointer-cue" viewBox="0 0 32 32" aria-hidden="true">
-          <path d="M5 3 L26 15 L16 18 L12 28 Z" fill="#FCD978" stroke="#06101E" stroke-width="2.2" stroke-linejoin="round"/>
-        </svg>
       </div>
       <div id="onboardingLiveBanner" class="theater-live-state" role="status" aria-live="polite">
         <span id="onboardingFocusBadge" class="theater-state-badge">Lesson 1 · Family Tree</span>
@@ -1253,27 +1283,27 @@ const ORIENTATION_BEAT={
 
 const beats=[
   {id:'ch1_b1',t:0,  ch:0,spotlight:'#chapter-waterfall .waterfall',demoHint:'Watch the 87 / 10 / 3 split flow across the three buckets below.',demoAction:()=>{$('profitCents').value='10001';$('drawdownCents').value='0';$('profitCents').dispatchEvent(new Event('input'))},title:'Chapter 1 · Beat 1: Who Keeps New Profits?',text:'Before we look at any numbers, here is the only question that matters first: when your account earns money, who actually keeps it? Almost all of it stays right in your own account—87 cents of every brand-new profit dollar—while 10 cents strengthens the shared family safety net and 3 cents keeps the platform running.'},
-  {id:'ch1_b2',t:15, ch:0,spotlight:'#drawdownCents',demoHint:'Try typing 5000 ($50.00) into Prior Drawdown—watch the 10% and 3% shares drop to $0.00 on recovery dollars.',demoAction:()=>{$('profitCents').value='5000';$('drawdownCents').value='5000';$('drawdownCents').dispatchEvent(new Event('input'))},title:'Chapter 1 · Beat 2: The Doorframe Pencil Line (High-Water Mark)',text:'Now suppose your account has a dip before climbing back up—do you share profits while you are just getting back to even? Never. Think of your High-Water Mark like a pencil line on a doorframe marking your tallest height. Try entering a prior drawdown right now and watch the shared buckets drop to zero until you pass your old peak.'},
+  {id:'ch1_b2',t:15, ch:0,spotlight:'#drawdownCents',waitForInteraction:true,interactionTarget:'#drawdownCents',interactionEvents:['input','change'],interactionPrompt:'👆 Enter a Prior Drawdown amount to continue',demoHint:'Try typing 5000 ($50.00) into Prior Drawdown—watch the 10% and 3% shares drop to $0.00 on recovery dollars.',demoAction:()=>{$('profitCents').value='5000';$('drawdownCents').value='5000';$('drawdownCents').dispatchEvent(new Event('input'))},title:'Chapter 1 · Beat 2: The Doorframe Pencil Line (High-Water Mark)',text:'Now suppose your account has a dip before climbing back up—do you share profits while you are just getting back to even? Never. Think of your High-Water Mark like a pencil line on a doorframe marking your tallest height. Try entering a prior drawdown right now and watch the shared buckets drop to zero until you pass your old peak.'},
   {id:'ch1_b3',t:30, ch:0,spotlight:'#scmaValue',demoHint:'Every exact whole cent is accounted for—try 10001 cents ($100.01) with 0 drawdown to see the single rounding penny.',demoAction:()=>{$('profitCents').value='10001';$('drawdownCents').value='0';$('profitCents').dispatchEvent(new Event('input'))},title:'Chapter 1 · Beat 3: Fairness Without Guarantees',text:'One common misunderstanding: this rule does not promise that every trade wins or prevent normal ups and downs. What it guarantees is fairness—you never pay a penny on recovery dollars, and every exact whole cent is accounted for with nothing lost to rounding.'},
 
-  {id:'ch2_b1',t:45, ch:1,spotlight:'#riskSlider',demoHint:'Drag the safety dial to the left—easing off the gas is always instant.',demoAction:()=>{$('riskSlider').value='125';$('riskSlider').dispatchEvent(new Event('input'))},title:'Chapter 2 · Beat 1: Slowing Down Anytime You Want',text:'What if you feel uneasy and want to slow down, or pause completely? You are always in charge of the brake pedal. Drag your safety dial down or press Freeze anytime you want extra caution—it takes effect immediately without asking permission.'},
-  {id:'ch2_b2',t:60, ch:1,spotlight:'#freezeRisk',demoHint:'Try sliding the dial back up after lowering it—the upward lock protects against rushed decisions.',demoAction:()=>{$('riskSlider').value='100';$('riskSlider').dispatchEvent(new Event('input'));$('riskSlider').value='200';$('riskSlider').dispatchEvent(new Event('input'))},title:'Chapter 2 · Beat 2: Why Turning Back Up Takes a Partner',text:'Think of the dial like a gas pedal with a family safety latch. You can ease off anytime, but to guard against heat-of-the-moment choices, turning risk back upward requires a quick approval from your Head of Household.'},
+  {id:'ch2_b1',t:45, ch:1,spotlight:'#riskSlider',waitForInteraction:true,interactionTarget:'#riskSlider',interactionEvents:['input','change'],interactionPrompt:'👆 Adjust the Risk Dial to continue',demoHint:'Drag the safety dial to the left—easing off the gas is always instant.',demoAction:()=>{$('riskSlider').value='125';$('riskSlider').dispatchEvent(new Event('input'))},title:'Chapter 2 · Beat 1: Slowing Down Anytime You Want',text:'What if you feel uneasy and want to slow down, or pause completely? You are always in charge of the brake pedal. Drag your safety dial down or press Freeze anytime you want extra caution—it takes effect immediately without asking permission.'},
+  {id:'ch2_b2',t:60, ch:1,spotlight:'#freezeRisk',waitForInteraction:true,interactionTarget:'#freezeRisk',interactionEvents:['click'],interactionPrompt:'👆 Click Freeze / Quarantine to continue',demoHint:'Try clicking Freeze / Quarantine or testing the upward lock—easing off is always instant.',demoAction:()=>{$('freezeRisk').click()},title:'Chapter 2 · Beat 2: Why Turning Back Up Takes a Partner',text:'Think of the dial like a gas pedal with a family safety latch. You can ease off anytime, but to guard against heat-of-the-moment choices, turning risk back upward requires a quick approval from your Head of Household.'},
   {id:'ch2_b3',t:75, ch:1,spotlight:'#floorValue',demoHint:'Notice how at least 40% of your account stays untouched in uncommitted cash.',demoAction:()=>{$('equityCents').value='100000';$('equityCents').dispatchEvent(new Event('input'))},title:'Chapter 2 · Beat 3: What the 40% Cash Cushion Does (and Does Not Do)',text:'At least 40% of your account always stays parked in uncommitted cash, and conservative Quarter-Kelly sizing keeps every single position modest. Remember: that 40% cushion keeps you from ever being all-in, though the active 60% working in markets can still move up and down.'},
 
   {id:'ch3_b1',t:90, ch:2,spotlight:'#acctAda',demoHint:'Look at the four separate household cards—each relative has their own walled-off room.',demoAction:null,title:'Chapter 3 · Beat 1: Can a Relative’s Loss Drain Your Savings?',text:'Here is a question almost every family member asks quietly: if a cousin or sibling takes a losing trade, can it drain my account? The answer is an absolute no. Every family member has their own completely walled-off personal account.'},
-  {id:'ch3_b2',t:105,ch:2,spotlight:'#lossEvent',demoHint:'Click "Simulate Loss in SCMA-Bo" below and watch the green protection shields light up across every sibling.',demoAction:()=>{$('lossEvent').click()},title:'Chapter 3 · Beat 2: Watertight Rooms on a Ship',text:'Picture your family accounts like watertight compartments on a ship. Click the Simulate Loss button below and watch what happens: even when one room takes on water, every sibling account and the shared family pool stay 100% dry.'},
+  {id:'ch3_b2',t:105,ch:2,spotlight:'#lossEvent',waitForInteraction:true,interactionTarget:'#lossEvent',interactionEvents:['click'],interactionPrompt:'👆 Click Simulate Loss in SCMA-Bo to continue',demoHint:'Click "Simulate Loss in SCMA-Bo" below and watch the green protection shields light up across every sibling.',demoAction:()=>{$('lossEvent').click()},title:'Chapter 3 · Beat 2: Watertight Rooms on a Ship',text:'Picture your family accounts like watertight compartments on a ship. Click the Simulate Loss button below and watch what happens: even when one room takes on water, every sibling account and the shared family pool stay 100% dry.'},
   {id:'ch3_b3',t:120,ch:2,spotlight:'#chapter-segregation .household',demoHint:'Sharing a family safety net never means sharing trading losses.',demoAction:null,title:'Chapter 3 · Beat 3: Shared Shield, Never Shared Losses',text:'Do not confuse the shared family pool with joint liability. The family safety net grows from brand-new profits above each person’s peak, and it never reaches into your pocket to cover someone else’s trading loss.'},
 
-  {id:'ch4_b1',t:135,ch:3,spotlight:'#floatCents',demoHint:'Watch what happens when a balance rises above $25,000.00—the excess sweeps out automatically.',demoAction:()=>{$('floatCents').value='2750001';$('floatCents').dispatchEvent(new Event('input'))},title:'Chapter 4 · Beat 1: Why Cap Working Capital at $25,000?',text:'Does the trading software keep piling all of your savings onto an exchange forever? No. Think of it like a cash register that keeps only up to $25,000 working in the drawer so orders stay nimble and never crowd smaller markets.'},
+  {id:'ch4_b1',t:135,ch:3,spotlight:'#floatCents',waitForInteraction:true,interactionTarget:'#floatCents',interactionEvents:['input','change'],interactionPrompt:'👆 Adjust Custodial Balance to continue',demoHint:'Watch what happens when a balance rises above $25,000.00—the excess sweeps out automatically.',demoAction:()=>{$('floatCents').value='2750001';$('floatCents').dispatchEvent(new Event('input'))},title:'Chapter 4 · Beat 1: Why Cap Working Capital at $25,000?',text:'Does the trading software keep piling all of your savings onto an exchange forever? No. Think of it like a cash register that keeps only up to $25,000 working in the drawer so orders stay nimble and never crowd smaller markets.'},
   {id:'ch4_b2',t:150,ch:3,spotlight:'#surplusSweep',demoHint:'See the Surplus Sweep box and signed notice envelope below—excess profits move off-venue.',demoAction:()=>{$('floatCents').value='3000000';$('floatCents').dispatchEvent(new Event('input'))},title:'Chapter 4 · Beat 2: Automatic Sweeps to Protected Custody',text:'Whenever profits climb above $25,000, the surplus sweeps automatically off the trading venue into protected bank custody overseen by our separate family bookkeeping system.'},
   {id:'ch4_b3',t:165,ch:3,spotlight:'#dynamic-outbox-container',demoHint:'Inspect the signed notice below—zero bank passwords or routing numbers ever exist here.',demoAction:null,title:'Chapter 4 · Beat 3: The Banking Safety Wall',text:'One vital safeguard to remember: this trading platform never asks for or stores your bank passwords, routing numbers, or account numbers. Only a tamper-evident signed notice crosses the wall to our separate accounting system.'},
 
-  {id:'ch5_b1',t:180,ch:4,spotlight:'#tierGreen',demoHint:'Click "$100.00 Green" below to see an everyday withdrawal pass smoothly.',demoAction:()=>{document.querySelector('[data-amount="10000"]').click()},title:'Chapter 5 · Beat 1: Taking Money Out Without Red Tape',text:'When you want to withdraw money, how does it work? Picture three clear checkout lanes. Small everyday withdrawals take the Green express lane and clear smoothly right away.'},
-  {id:'ch5_b2',t:195,ch:4,spotlight:'#tierYellow',demoHint:'Click "$250.00 Yellow" to preview the clear compounding reflection card.',demoAction:()=>{document.querySelector('[data-amount="25000"]').click()},title:'Chapter 5 · Beat 2: The Yellow Reflection Pause',text:'Medium Yellow withdrawals pause for a moment to show a plain-English preview of the long-term compounding you would trade away—not to block you, just to make sure the choice feels right.'},
-  {id:'ch5_b3',t:210,ch:4,spotlight:'#tierRed',demoHint:'Click "$650.00 Red" to see the 24-hour family scam shield and dual co-sign check.',demoAction:()=>{document.querySelector('[data-amount="65000"]').click()},title:'Chapter 5 · Beat 3: Your 24-Hour Scam Shield & Pay-it-Forward',text:'Large Red withdrawals include a 24-hour cooling-off timer and two Head of Household co-signers—designed to protect your family from pressured scams. And in Phase Two, our Pay-it-Forward pool inside separate accounting will also help relatives clear high-interest debt.'},
+  {id:'ch5_b1',t:180,ch:4,spotlight:'[data-amount="10000"]',waitForInteraction:true,interactionTarget:'[data-amount="10000"]',interactionEvents:['click'],interactionPrompt:'👆 Click $100.00 Green to continue',demoHint:'Click "$100.00 Green" below to see an everyday withdrawal pass smoothly.',demoAction:()=>{document.querySelector('[data-amount="10000"]').click()},title:'Chapter 5 · Beat 1: Taking Money Out Without Red Tape',text:'When you want to withdraw money, how does it work? Picture three clear checkout lanes. Small everyday withdrawals take the Green express lane and clear smoothly right away.'},
+  {id:'ch5_b2',t:195,ch:4,spotlight:'[data-amount="25000"]',waitForInteraction:true,interactionTarget:'[data-amount="25000"]',interactionEvents:['click'],interactionPrompt:'👆 Click $250.00 Yellow to continue',demoHint:'Click "$250.00 Yellow" to preview the clear compounding reflection card.',demoAction:()=>{document.querySelector('[data-amount="25000"]').click()},title:'Chapter 5 · Beat 2: The Yellow Reflection Pause',text:'Medium Yellow withdrawals pause for a moment to show a plain-English preview of the long-term compounding you would trade away—not to block you, just to make sure the choice feels right.'},
+  {id:'ch5_b3',t:210,ch:4,spotlight:'[data-amount="65000"]',waitForInteraction:true,interactionTarget:'[data-amount="65000"]',interactionEvents:['click'],interactionPrompt:'👆 Click $650.00 Red to continue',demoHint:'Click "$650.00 Red" to see the 24-hour family scam shield and dual co-sign check.',demoAction:()=>{document.querySelector('[data-amount="65000"]').click()},title:'Chapter 5 · Beat 3: Your 24-Hour Scam Shield & Pay-it-Forward',text:'Large Red withdrawals include a 24-hour cooling-off timer and two Head of Household co-signers—designed to protect your family from pressured scams. And in Phase Two, our Pay-it-Forward pool inside separate accounting will also help relatives clear high-interest debt.'},
 
   {id:'ch6_b1',t:225,ch:5,spotlight:'#chapter-governance .plain-english-box',demoHint:'One clear role hat at a time, and star-masked balances ($****.**) for technical helpers.',demoAction:null,title:'Chapter 6 · Beat 1: Who Watches the Watchers?',text:'Who makes sure no single helper or computer can overstep? Every leader wears one clear role hat at a time, and technical staff see masked star balances so your family’s private numbers stay private.'},
-  {id:'ch6_b2',t:240,ch:5,spotlight:'#senateVote',demoHint:'Click "Cast 9 Aye Votes" below—notice that ratification only stages a petition and moves zero money.',demoAction:()=>{$('senateVote').click()},title:'Chapter 6 · Beat 2: Two-Key Governance (No Solo Moves)',text:'Try casting nine votes below. Even a ratified family vote only stages a respectful petition for dual-control review—neither a vote nor an AI assistant can ever move a single dollar on its own.'},
+  {id:'ch6_b2',t:240,ch:5,spotlight:'#senateVote',waitForInteraction:true,interactionTarget:'#senateVote',interactionEvents:['click'],interactionPrompt:'👆 Click Cast 9 Aye Votes to continue',demoHint:'Click "Cast 9 Aye Votes" below—notice that ratification only stages a petition and moves zero money.',demoAction:()=>{$('senateVote').click()},title:'Chapter 6 · Beat 2: Two-Key Governance (No Solo Moves)',text:'Try casting nine votes below. Even a ratified family vote only stages a respectful petition for dual-control review—neither a vote nor an AI assistant can ever move a single dollar on its own.'},
   {id:'ch6_b3',t:255,ch:5,spotlight:'#quiz',demoHint:'Answer the 3 plain-English questions below to unlock your Stewardship L1 Certification.',demoAction:null,title:'Chapter 6 · Beat 3: Confirm Your Understanding',text:'You have walked through every core safeguard. Answer the three short plain-English questions below to verify your understanding and earn your Stewardship Level One badge.'}
 ];
 
@@ -1377,8 +1407,29 @@ audio.addEventListener('ended',()=>{
   }
 });
 
+function resetAudioElement(audioEl){
+  if(!audioEl)return;
+  try{
+    audioEl.onended=null;
+    audioEl.onerror=null;
+    audioEl.onloadedmetadata=null;
+    audioEl.oncanplay=null;
+    audioEl.onplaying=null;
+    audioEl.pause();
+    if(audioEl.textTracks){
+      for(let i=0;i<audioEl.textTracks.length;i++){
+        try{audioEl.textTracks[i].mode='disabled';}catch(_e){}
+      }
+    }
+    try{audioEl.currentTime=0;}catch(_e){}
+    audioEl.removeAttribute('src');
+    while(audioEl.firstChild){audioEl.removeChild(audioEl.firstChild);}
+    audioEl.load();
+  }catch(_e){}
+}
+
 /* Load zero-404 studio manifest so Batch 4 .mp3/.vtt and Walkthrough step tracks auto-activate when dropped in */
-fetch('/api/v1/portal/companion/state')
+const studioManifestReady=fetch('/api/v1/portal/companion/state')
   .then(r=>r.ok?r.json():null)
   .then(s=>{
     if(s&&s.media_manifest){
@@ -1399,8 +1450,9 @@ fetch('/api/v1/portal/companion/state')
         refreshOnboardingAudioBadge();
       }
     }
+    return studioManifest;
   })
-  .catch(()=>{});
+  .catch(()=>null);
 
 const DEFAULT_GUIDE_VOICE='studio:mentor_m_aa';
 const GUIDE_VOICE_STORAGE_KEY='pdeue_guide_voice';
@@ -1531,13 +1583,35 @@ function createComprehensionPauseController(cfg){
   let rafId=0;
   let lastTick=0;
   let onCompleteCb=null;
+  let interactionTargetSelector='';
+  let interactionPromptText='';
+  let interactionCleanups=[];
+  let interactionPromptEl=null;
+
+  function cleanupInteractiveHold(){
+    while(interactionCleanups.length){
+      const fn=interactionCleanups.pop();
+      try{if(typeof fn==='function')fn();}catch(_e){}
+    }
+    if(interactionPromptEl&&interactionPromptEl.parentNode){
+      interactionPromptEl.parentNode.removeChild(interactionPromptEl);
+    }
+    interactionPromptEl=null;
+    interactionTargetSelector='';
+    interactionPromptText='';
+  }
 
   function renderBar(){
     const bar=$(cfg.barId);
     const label=$(cfg.labelId);
     const fill=$(cfg.fillId);
     const track=$(cfg.trackId);
+    const contBtn=cfg.continueBtnId?$(cfg.continueBtnId):null;
     if(!bar)return;
+    bar.classList.toggle('interactive-hold',state==='waiting_interaction');
+    if(contBtn){
+      contBtn.textContent=state==='waiting_interaction'?'Skip / Continue ➔':'Continue Now ➔';
+    }
     if(state==='idle'){
       bar.classList.add('hidden');
       if(fill)fill.style.width='0%';
@@ -1545,6 +1619,12 @@ function createComprehensionPauseController(cfg){
       return;
     }
     bar.classList.remove('hidden');
+    if(state==='waiting_interaction'){
+      if(label)label.textContent=interactionPromptText||'👆 Interact with the highlighted control to continue';
+      if(fill)fill.style.width='100%';
+      if(track)track.setAttribute('aria-valuenow','100');
+      return;
+    }
     if(state==='waiting_manual'){
       if(label)label.textContent='Wait for Me Active — Click Continue Now ➔ when ready';
       if(fill)fill.style.width='100%';
@@ -1573,7 +1653,7 @@ function createComprehensionPauseController(cfg){
     if(remainingMs<=0){
       const cb=onCompleteCb;
       cancel();
-      if(typeof cb==='function')cb();
+      if(typeof cb==='function')cb('timeout');
       return;
     }
     rafId=requestAnimationFrame(tick);
@@ -1585,6 +1665,7 @@ function createComprehensionPauseController(cfg){
     lastTick=0;
     remainingMs=0;
     onCompleteCb=null;
+    cleanupInteractiveHold();
     state='idle';
     renderBar();
   }
@@ -1603,6 +1684,64 @@ function createComprehensionPauseController(cfg){
     lastTick=0;
     renderBar();
     rafId=requestAnimationFrame(tick);
+  }
+
+  function startInteractiveHold(opts){
+    cancel();
+    const targetSelector=(opts&&opts.targetSelector)||'';
+    const events=(opts&&Array.isArray(opts.events)&&opts.events.length)?opts.events:['input','change','click'];
+    const promptText=(opts&&opts.promptText)||'👆 Interact with the highlighted control to continue';
+    onCompleteCb=(opts&&opts.onComplete)||null;
+    interactionTargetSelector=targetSelector;
+    interactionPromptText=promptText;
+    state='waiting_interaction';
+    remainingMs=0;
+    renderBar();
+
+    const targetEl=targetSelector?document.querySelector(targetSelector):null;
+    if(targetEl){
+      const tag=(targetEl.tagName||'').toUpperCase();
+      const host=(tag==='SVG'||tag==='INPUT'||tag==='SELECT'||tag==='BUTTON')?(targetEl.parentElement||targetEl):targetEl;
+      if(host){
+        if(getComputedStyle(host).position==='static'){host.style.position='relative';}
+        const wrap=document.createElement('div');
+        wrap.id='interactiveHoldPromptWrap';
+        wrap.className='interactive-hold-wrap';
+        wrap.setAttribute('role','status');
+        wrap.setAttribute('aria-live','polite');
+        const txt=document.createElement('span');
+        txt.id='interactiveHoldPromptText';
+        txt.className='interactive-hold-text';
+        txt.textContent=promptText;
+        const skipBtn=document.createElement('button');
+        skipBtn.id='interactiveHoldSkipBtn';
+        skipBtn.type='button';
+        skipBtn.className='interactive-hold-skip-btn';
+        skipBtn.textContent='Skip / Continue ➔';
+        skipBtn.onclick=(ev)=>{
+          ev.preventDefault();
+          ev.stopPropagation();
+          continueNow('skip');
+        };
+        wrap.appendChild(txt);
+        wrap.appendChild(skipBtn);
+        host.appendChild(wrap);
+        interactionPromptEl=wrap;
+      }
+
+      let fired=false;
+      const onInteract=()=>{
+        if(fired||state!=='waiting_interaction')return;
+        fired=true;
+        const cb=onCompleteCb;
+        cancel();
+        if(typeof cb==='function')cb('interaction');
+      };
+      events.forEach(evName=>{
+        targetEl.addEventListener(evName,onInteract,{once:true});
+        interactionCleanups.push(()=>targetEl.removeEventListener(evName,onInteract));
+      });
+    }
   }
 
   function freeze(){
@@ -1629,13 +1768,14 @@ function createComprehensionPauseController(cfg){
     return true;
   }
 
-  function continueNow(){
+  function continueNow(source='manual'){
     const cb=onCompleteCb;
     cancel();
-    if(typeof cb==='function')cb();
+    if(typeof cb==='function')cb(source);
   }
 
   function onWaitForMeChanged(checked){
+    if(state==='waiting_interaction')return;
     if(checked&&(state==='counting'||state==='paused')){
       cancelAnimationFrame(rafId);
       rafId=0;
@@ -1653,18 +1793,27 @@ function createComprehensionPauseController(cfg){
 
   return {
     start,
+    startInteractiveHold,
     freeze,
     resume,
     continueNow,
     cancel,
     onWaitForMeChanged,
-    getState:()=>({state,remainingMs:Math.round(remainingMs),durationMs:COMPREHENSION_PAUSE_MS,waitForMe:Boolean(cfg.isWaitForMe())})
+    getState:()=>({
+      state,
+      remainingMs:Math.round(remainingMs),
+      durationMs:COMPREHENSION_PAUSE_MS,
+      waitForMe:Boolean(cfg.isWaitForMe()),
+      waitForInteraction:state==='waiting_interaction',
+      interactionTarget:interactionTargetSelector,
+      interactionPrompt:interactionPromptText
+    })
   };
 }
 
 let activeLookHereEl=null;
 function clearSpotlight(){
-  if(activeSpotlightEl){activeSpotlightEl.classList.remove('beat-spotlight');activeSpotlightEl=null;}
+  if(activeSpotlightEl){activeSpotlightEl.classList.remove('beat-spotlight','has-external-badge');activeSpotlightEl=null;}
   if(activeLookHereEl&&activeLookHereEl.parentNode){activeLookHereEl.parentNode.removeChild(activeLookHereEl);}
   activeLookHereEl=null;
 }
@@ -1678,6 +1827,7 @@ function applySpotlight(selector,shouldCenter=false){
     const tag=(el.tagName||'').toUpperCase();
     const host=(tag==='SVG'||tag==='INPUT'||tag==='SELECT'||tag==='BUTTON')?el.parentElement:el;
     if(host){
+      el.classList.add('has-external-badge');
       if(getComputedStyle(host).position==='static'){host.style.position='relative';}
       const badge=document.createElement('span');
       badge.id='activeLookHereBadge';
@@ -1702,15 +1852,19 @@ const campusPauseCtrl=createComprehensionPauseController({
   labelId:'campusPauseLabel',
   fillId:'campusPauseFill',
   trackId:'campusPauseTrack',
+  continueBtnId:'campusContinueNowBtn',
   isWaitForMe:()=>Boolean($('campusWaitForMeToggle')&&$('campusWaitForMeToggle').checked)
 });
-if($('campusContinueNowBtn'))$('campusContinueNowBtn').onclick=()=>campusPauseCtrl.continueNow();
+if($('campusContinueNowBtn'))$('campusContinueNowBtn').onclick=()=>campusPauseCtrl.continueNow('skip');
 if($('campusWaitForMeToggle'))$('campusWaitForMeToggle').onchange=()=>campusPauseCtrl.onWaitForMeChanged($('campusWaitForMeToggle').checked);
 
+let campusAudioSessionId=0;
 function speakBeat(beat){
   if(!beat)return;
+  const mySession=++campusAudioSessionId;
   audioFailed=false;
   if(muted){
+    resetAudioElement(audio);
     $('audioBadge').textContent='Paced Narration: Muted (Visual Timer)';
     $('audioBadge').classList.toggle('active',playing);
     return;
@@ -1719,8 +1873,8 @@ function speakBeat(beat){
   if(studioTrack&&studioTrack.mp3){
     try{
       if('speechSynthesis' in window)window.speechSynthesis.cancel();
-      audio.pause();
-      audio.innerHTML='';
+      resetAudioElement(audio);
+      if(beat.text)$('captions').textContent=beat.text;
       audio.dataset.studioActive='true';
       audio.dataset.studioTrack=beat.id;
       const srcEl=document.createElement('source');
@@ -1737,6 +1891,7 @@ function speakBeat(beat){
         if(tr.track){
           tr.track.mode='hidden';
           tr.track.addEventListener('cuechange',()=>{
+            if(mySession!==campusAudioSessionId)return;
             const active=tr.track.activeCues;
             if(active&&active.length&&active[0].text){
               $('captions').textContent=active[0].text;
@@ -1745,6 +1900,7 @@ function speakBeat(beat){
         }
       }
       audio.load();
+      try{audio.currentTime=0;}catch(_e){}
       audio.playbackRate=speed;
       const p=audio.play();
       if(p&&typeof p.catch==='function')p.catch(()=>{audioFailed=true;});
@@ -2046,7 +2202,28 @@ function advanceToNextBeatOrComplete(){
     pause('Guided Tour Complete (All 6 Chapters)');
     return;
   }
+  const curBeat=beats[activeBeatIndex];
   const nextIdx=activeBeatIndex+1;
+  if(curBeat&&curBeat.waitForInteraction&&curBeat.interactionTarget){
+    $('beatDemoHint').textContent=curBeat.interactionPrompt||'👆 Interact with the highlighted control below to continue.';
+    applySpotlight(curBeat.interactionTarget,true);
+    campusPauseCtrl.startInteractiveHold({
+      targetSelector:curBeat.interactionTarget,
+      events:curBeat.interactionEvents||['input','change','click'],
+      promptText:curBeat.interactionPrompt||'👆 Interact with the highlighted control to continue',
+      onComplete:(source)=>{
+        if(activeBeatIndex===nextIdx-1){
+          $('beatDemoHint').textContent=source==='interaction'
+            ?'✓ Great job! Automatically resuming the next beat…'
+            :'Continuing to the next beat…';
+          playing=true;
+          lastTs=0;
+          seek(nextIdx*15,true);
+        }
+      }
+    });
+    return;
+  }
   campusPauseCtrl.start(()=>{
     if(activeBeatIndex===nextIdx-1){
       seek(nextIdx*15,true);
@@ -2060,7 +2237,7 @@ function frame(ts){
   const dt=((ts-lastTs)/1000)*speed;
   lastTs=ts;
   const pauseState=campusPauseCtrl.getState().state;
-  if(pauseState==='counting'||pauseState==='waiting_manual'||pauseState==='paused'){
+  if(pauseState==='counting'||pauseState==='waiting_manual'||pauseState==='paused'||pauseState==='waiting_interaction'){
     raf=requestAnimationFrame(frame);
     return;
   }
@@ -2423,15 +2600,7 @@ function clearTheaterMediaAndTimers(){
   theaterReadingElapsedSec=0;
   theaterActiveAudioSrc='';
   theaterPausedMidStep=false;
-  try{
-    if(theaterAudio){
-      theaterAudio.onended=null;
-      theaterAudio.onerror=null;
-      theaterAudio.pause();
-      theaterAudio.removeAttribute('src');
-      theaterAudio.innerHTML='';
-    }
-  }catch(_e){}
+  resetAudioElement(theaterAudio);
 }
 
 function stopTheaterPlayback(statusLabel='Self-Paced · Paused'){
@@ -2639,6 +2808,7 @@ function playTheaterStepAudio(){
       };
 
       theaterAudio.load();
+      try{theaterAudio.currentTime=0;}catch(_e){}
       theaterAudio.playbackRate=theaterSpeed;
       theaterAudio.muted=theaterMuted;
       refreshTheaterAudioBadge();
@@ -2956,16 +3126,20 @@ const UNIFIED_ONBOARDING_STEPS=[
     stage:1,
     stageLabel:'Lesson 1: Family Portals Tour',
     portalRoute:'/community/heritage/tree',
+    activeTabLabel:'Full-Screen Tree Studio · Botanical Lineage Tree',
     title:'Lesson 1 · Step 1: Tour Your Illustrated Family Tree',
-    focusBadge:'Lesson 1 · Family Tree (/community/heritage/tree)',
+    focusBadge:'Lesson 1 · Family Tree (/community/heritage/tree) · Full-Screen Tree Studio',
     focusDetail:'Zero financial data — explore our 12 Houses, 919 reconciled relatives, and 5-generation botanical tree.',
     laymanNote:'Start with family roots first. The Family Tree Studio lives on our isolated social plane with zero financial balances, letting every relative explore our 12 Houses, calculate relationships, and print clean lineage charts.',
+    imageSrc:'/static/media/playbooks/screenshots/heritage_tree_botanical.png',
     stageImage:'/static/media/playbooks/screenshots/heritage_tree_botanical.png',
-    stageAlt:'Illustrated 5-Generation Botanical Family Tree showing branches and canopy plaques',
-    spotlight:{x_pct:8,y_pct:20,w_pct:84,h_pct:60,label:'Illustrated 5-Generation Botanical Tree'},
+    stageAlt:'Illustrated 5-Generation Botanical Family Tree showing Open Full-Screen Tree Studio button and canopy plaques',
+    spotlight:{x_pct:1.5,y_pct:8.5,w_pct:22.5,h_pct:6.5,label:'Open Full-Screen Tree Studio'},
     audioKind:'walkthrough',
     clipId:'wt_heritage_tree_studio_s1',
-    transcript:'Welcome to Lesson 1 of your Guided Family Onboarding. We start with your roots in the Interactive Family Tree Studio (/community/heritage/tree), where 919 reconciled Carmichael and McCormick relatives are organized across 12 Houses with zero financial data.',
+    audioClipId:'wt_heritage_tree_studio_s1',
+    narrationScript:'Click Open Full-Screen Tree Studio at the top left to expand all 919 reconciled relatives onto a full-screen workspace. Inside the studio you get smooth zoom from fifty to two hundred percent, Fit to Screen, click-and-drag panning, and clean Escape dismissal back to where you left off.',
+    transcript:'Click Open Full-Screen Tree Studio at the top left to expand all 919 reconciled relatives onto a full-screen workspace. Inside the studio you get smooth zoom from fifty to two hundred percent, Fit to Screen, click-and-drag panning, and clean Escape dismissal back to where you left off.',
     relatedDeepDive:'dd_ai_tutor'
   },
   {
@@ -2973,16 +3147,20 @@ const UNIFIED_ONBOARDING_STEPS=[
     stage:1,
     stageLabel:'Lesson 1: Family Portals Tour',
     portalRoute:'/community',
+    activeTabLabel:"Benefactor's Welcome & Family News",
     title:'Lesson 1 · Step 2: Visit the Family Hearth & Pay-It-Forward Charter',
-    focusBadge:'Lesson 1 · Family Hearth (/community)',
+    focusBadge:"Lesson 1 · Family Hearth (/community) · Benefactor's Welcome",
     focusDetail:'Family news, Sunday video rooms, AI Literacy Tutor, and the Pay-It-Forward (FSAP) Sponsorship Charter.',
     laymanNote:'The Family Hearth (/community) is our private family living room. Its Pay-It-Forward (FSAP) Charter explains how Patrons help relatives clear high-interest debt while earning the ratified 100% Principal + Variable Realized Pool Participation financial return above returned principal.',
+    imageSrc:'/static/media/playbooks/screenshots/community_hearth.png',
     stageImage:'/static/media/playbooks/screenshots/community_hearth.png',
-    stageAlt:'Family Hearth portal showing announcements, video room presets, and Pay-it-Forward charter',
-    spotlight:{x_pct:5,y_pct:26,w_pct:90,h_pct:44,label:'Family Hearth & FSAP Charter'},
+    stageAlt:"Family Hearth portal showing Benefactor's Welcome banner, Heritage shortcuts, and Pay-it-Forward charter tab",
+    spotlight:{x_pct:2,y_pct:1.5,w_pct:96,h_pct:18,label:"Benefactor's Welcome & Heritage Shortcuts"},
     audioKind:'walkthrough',
     clipId:'wt_community_hearth_s1',
-    transcript:'Next in Lesson 1 is the Family Hearth (/community)—our private living room for announcements, video calls, and the Pay-It-Forward (FSAP) Sponsorship Charter, where Patrons earn 100% Principal + Variable Realized Pool Participation with zero shared trading risk.',
+    audioClipId:'wt_community_hearth_s1',
+    narrationScript:"At the top of Family Hearth stands the Benefactor's Welcome banner, with one-click doorways straight to our Interactive Family Tree and Hall of Arms. Everything on this page is completely separated from account balances and trading tools, so relatives of every age can gather, read reunion news, and celebrate milestones freely.",
+    transcript:"At the top of Family Hearth stands the Benefactor's Welcome banner, with one-click doorways straight to our Interactive Family Tree and Hall of Arms. Everything on this page is completely separated from account balances and trading tools, so relatives of every age can gather, read reunion news, and celebrate milestones freely.",
     relatedDeepDive:'dd_phase_fsap'
   },
   {
@@ -2990,16 +3168,20 @@ const UNIFIED_ONBOARDING_STEPS=[
     stage:1,
     stageLabel:'Lesson 1: Family Portals Tour',
     portalRoute:'/member',
+    activeTabLabel:'Funding Instructions & Walled-Off SCMA (ADR-011)',
     title:'Lesson 1 · Step 3: Inside Your Personal Wealth Account',
-    focusBadge:'Lesson 1 · Personal Account (/member)',
+    focusBadge:'Lesson 1 · Personal Account (/member) · Funding Instructions & SCMA',
     focusDetail:'Your private, walled-off personal account—you never have to trade or watch charts.',
     laymanNote:'Advanced Artificial Intelligence governed software monitors the markets and public events/news 24/7 up to the second, handles the math, and makes decisions—so you never have to trade or watch charts. You simply check your balance, adjust your downward-only safety dial, or ask your AI Tutor anytime.',
+    imageSrc:'/static/media/playbooks/screenshots/member_orientation_engine.png',
     stageImage:'/static/media/playbooks/screenshots/member_orientation_engine.png',
-    stageAlt:'Personal Account Vault showing Concentric Asset Engine Rings and downward-only safety dial',
-    spotlight:{x_pct:5,y_pct:22,w_pct:90,h_pct:44,label:'Personal Account Vault & Safety Rings'},
+    stageAlt:'Personal Account Vault showing Funding Instructions, opaque deposit reference token, High-Water Mark, and ADR-011 air-gap notice',
+    spotlight:{x_pct:1.2,y_pct:73,w_pct:97.5,h_pct:26,label:'Personal Account & Funding Instructions (ADR-011)'},
     audioKind:'walkthrough',
     clipId:'wt_member_vault_s1',
-    transcript:'Here is your Personal Account (/member). Advanced Artificial Intelligence governed software monitors the markets and public events/news 24/7 up to the second, handles the math, and makes decisions—so you never have to trade or watch charts.',
+    audioClipId:'wt_member_vault_s1',
+    narrationScript:'Start by looking at the bottom panel labeled Funding Instructions. Right here you can verify your personal walled-off account label, your High-Water Mark peak, and your anonymous deposit reference token. Every dollar is counted to the exact whole cent, and your bank routing or account numbers never appear anywhere in this system.',
+    transcript:'Start by looking at the bottom panel labeled Funding Instructions. Right here you can verify your personal walled-off account label, your High-Water Mark peak, and your anonymous deposit reference token. Every dollar is counted to the exact whole cent, and your bank routing or account numbers never appear anywhere in this system.',
     relatedDeepDive:'dd_compounding'
   },
   {
@@ -3007,16 +3189,20 @@ const UNIFIED_ONBOARDING_STEPS=[
     stage:1,
     stageLabel:'Lesson 1 Complete · Deep-Dive Jump-Off',
     portalRoute:'/companion',
+    activeTabLabel:'Deep-Dive Lesson Library & Interactive Walkthroughs',
     title:'Natural Deep-Dive Jump-Off — Choose Your Next Step',
-    focusBadge:'Lesson 1 Complete · Branch Point',
+    focusBadge:'Lesson 1 Complete · Branch Point · Deep-Dive Library',
     focusDetail:'Explore an optional Deep-Dive lesson with a one-click Return button, or continue straight into Lesson 2.',
     laymanNote:'You finished Lesson 1 (Family Tree, Family Hearth, and Personal Account)! Explore a focused Deep-Dive right now—with a persistent ← Return to Onboarding button that brings you back to this exact step—or continue directly into Lesson 2.',
+    imageSrc:'/static/media/playbooks/screenshots/companion_university.png',
     stageImage:'/static/media/playbooks/screenshots/companion_university.png',
-    stageAlt:'PDEUE University Campus overview with Deep-Dive Lesson Library and Chapters 0 through 6',
-    spotlight:{x_pct:6,y_pct:20,w_pct:88,h_pct:52,label:'Choose: Explore Deep Dive or Continue to Lesson 2'},
-    audioKind:'campus',
-    clipId:'ch0_orientation',
-    transcript:'Great work completing Lesson 1. Right below the stage, choose Explore Deep Dive to study a topic in depth with a one-click Return to Onboarding button, or click Continue Onboarding to move directly into Lesson 2: Plain-English Financial Safeguards.',
+    stageAlt:'PDEUE University Campus overview highlighting Deep-Dive Lesson Library and Portal Walkthroughs',
+    spotlight:{x_pct:45.5,y_pct:23,w_pct:52,h_pct:10.5,label:'Deep-Dive Lesson Library & Portal Walkthroughs'},
+    audioKind:'walkthrough',
+    clipId:'wt_companion_university_s4',
+    audioClipId:'wt_companion_university_s4',
+    narrationScript:'Use the hands-on simulators in Chapters 1 through 6 to test the 87-10-3 profit split and complete the short three-question Stewardship check in Chapter 6. Whenever you want guided screen tours like this one, click Deep-Dive Lesson Library or the blue Interactive Portal Walkthroughs button on the right.',
+    transcript:'Use the hands-on simulators in Chapters 1 through 6 to test the 87-10-3 profit split and complete the short three-question Stewardship check in Chapter 6. Whenever you want guided screen tours like this one, click Deep-Dive Lesson Library or the blue Interactive Portal Walkthroughs button on the right.',
     isJumpOff:true,
     relatedDeepDive:'dd_phase_fsap'
   },
@@ -3025,16 +3211,20 @@ const UNIFIED_ONBOARDING_STEPS=[
     stage:2,
     stageLabel:'Lesson 2: Financial Safeguards & Core Mechanics',
     portalRoute:'/companion',
+    activeTabLabel:'Chapter 0 · 30-Second Orientation',
     title:'Lesson 2 · Chapter 0: AI-Governed Stewardship & Phase I Paper Mode',
-    focusBadge:'Lesson 2 · Chapter 0 Orientation',
+    focusBadge:'Lesson 2 · Chapter 0 Orientation (/companion)',
     focusDetail:'Phase I Paper Mode proves discipline on real market data with zero bank credentials stored.',
     laymanNote:'Advanced Artificial Intelligence governed software monitors the markets and public events/news 24/7 up to the second, handles the math, and makes decisions inside strict safety rails—while Phase I Paper Mode keeps zero real family dollars at risk until every gate is verified.',
+    imageSrc:'/static/media/playbooks/screenshots/companion_university.png',
     stageImage:'/static/media/playbooks/screenshots/companion_university.png',
-    stageAlt:'PDEUE University Chapter 0 Orientation panel',
-    spotlight:{x_pct:3,y_pct:26,w_pct:32,h_pct:58,label:'Chapter 0 · Phase I Paper Mode'},
+    stageAlt:'PDEUE University Chapter 0 Orientation panel showing Phase I Paper Mode',
+    spotlight:{x_pct:2.5,y_pct:33,w_pct:24,h_pct:65,label:'Chapter 0 · 30-Second Orientation & Phase I Paper Mode'},
     audioKind:'campus',
     clipId:'ch0_orientation',
-    transcript:'Welcome to Lesson 2. Today we operate in Phase I Paper Mode—zero bank accounts are connected and zero real family dollars are at risk while our AI-governed software proves discipline on live public market data.',
+    audioClipId:'ch0_orientation',
+    narrationScript:'Welcome to PDEUE University. First, take a breath—you never need to become a day-trader or stare at market charts. Think of this system like a quiet family orchard tended by disciplined rules. Right now we are in Phase One paper mode, which means zero bank accounts are connected and zero real family dollars are at risk. Take your time, touch the practice controls below, and learn how every safeguard protects you.',
+    transcript:'Welcome to PDEUE University. First, take a breath—you never need to become a day-trader or stare at market charts. Think of this system like a quiet family orchard tended by disciplined rules. Right now we are in Phase One paper mode, which means zero bank accounts are connected and zero real family dollars are at risk. Take your time, touch the practice controls below, and learn how every safeguard protects you.',
     relatedDeepDive:'dd_prediction_odds'
   },
   {
@@ -3042,16 +3232,20 @@ const UNIFIED_ONBOARDING_STEPS=[
     stage:2,
     stageLabel:'Lesson 2: Financial Safeguards & Core Mechanics',
     portalRoute:'/companion',
+    activeTabLabel:'Chapter 1 · 87/10/3 Waterfall & High-Water Mark',
     title:'Lesson 2 · Chapter 1: 87/10/3 Waterfall & High-Water Mark',
     focusBadge:'Lesson 2 · Chapter 1 (ADR-008 & ADR-012)',
     focusDetail:'You keep 100% of every recovery dollar; 87/10/3 sharing applies strictly to net new profit above your High-Water Mark.',
     laymanNote:'On brand-new profit above your personal record peak (High-Water Mark), 87% stays in your personal account (SCMA), 10% builds the shared family shield (CFCP), and 3% sustains platform upkeep (FAEP). Recovery below your peak has 0% skim—eliminating any volatility tax.',
+    imageSrc:'/static/media/playbooks/screenshots/companion_university.png',
     stageImage:'/static/media/playbooks/screenshots/companion_university.png',
-    stageAlt:'Chapter 1 87/10/3 Transaction Profit Waterfall illustration',
-    spotlight:{x_pct:36,y_pct:46,w_pct:58,h_pct:44,label:'87/10/3 Waterfall & High-Water Mark'},
+    stageAlt:'Chapter 1 87/10/3 Transaction Profit Waterfall illustration inside PDEUE University',
+    spotlight:{x_pct:28,y_pct:72,w_pct:70,h_pct:27,label:'Chapter 1 · 87/10/3 Waterfall & High-Water Mark'},
     audioKind:'campus',
     clipId:'ch1_b1',
-    transcript:'When your account earns net new profits above its personal High-Water Mark, 87 cents of every dollar stays in your account, 10 cents strengthens the shared family safety net, and 3 cents keeps the platform running—counted in exact integer cents.',
+    audioClipId:'ch1_b1',
+    narrationScript:'Before we look at any numbers, here is the only question that matters first: when your account earns money, who actually keeps it? Almost all of it stays right in your own account—87 cents of every brand-new profit dollar—while 10 cents strengthens the shared family safety net and 3 cents keeps the platform running.',
+    transcript:'Before we look at any numbers, here is the only question that matters first: when your account earns money, who actually keeps it? Almost all of it stays right in your own account—87 cents of every brand-new profit dollar—while 10 cents strengthens the shared family safety net and 3 cents keeps the platform running.',
     relatedDeepDive:'dd_hwm_deep'
   },
   {
@@ -3059,16 +3253,20 @@ const UNIFIED_ONBOARDING_STEPS=[
     stage:2,
     stageLabel:'Lesson 2: Financial Safeguards & Core Mechanics',
     portalRoute:'/member',
+    activeTabLabel:'Chapter 2 · Your Brake Pedal & Downward-Only Risk Dial',
     title:'Lesson 2 · Chapter 2: Downward-Only Safety Dial & 40% Cash Cushion',
     focusBadge:'Lesson 2 · Chapter 2 (Risk Governor)',
     focusDetail:'You can always slow down or freeze instantly; at least 40% stays parked in uncommitted cash.',
     laymanNote:'You control the brake pedal anytime—lowering your risk ceiling or freezing your account takes effect immediately, while turning risk back up requires Head of Household approval. Quarter-Kelly sizing and the 40% Dry-Powder Cash Floor keep every position conservative.',
+    imageSrc:'/static/media/playbooks/screenshots/member_orientation_engine.png',
     stageImage:'/static/media/playbooks/screenshots/member_orientation_engine.png',
-    stageAlt:'Member downward-only safety dial and 40% cash floor',
-    spotlight:{x_pct:5,y_pct:56,w_pct:46,h_pct:30,label:'Downward-Only Safety Dial & 40% Floor'},
+    stageAlt:'Member downward-only Risk Governor brake pedal card at top left of Personal Account Vault',
+    spotlight:{x_pct:1.5,y_pct:6,w_pct:48,h_pct:21.5,label:'Your Brake Pedal · Downward-Only Risk Dial'},
     audioKind:'campus',
     clipId:'ch2_b1',
-    transcript:'You are always in charge of the brake pedal. Lower your safety dial or press Freeze anytime without asking permission, while at least 40% of your account remains parked in uncommitted cash.',
+    audioClipId:'ch2_b1',
+    narrationScript:'What if you feel uneasy and want to slow down, or pause completely? You are always in charge of the brake pedal. Drag your safety dial down or press Freeze anytime you want extra caution—it takes effect immediately without asking permission.',
+    transcript:'What if you feel uneasy and want to slow down, or pause completely? You are always in charge of the brake pedal. Drag your safety dial down or press Freeze anytime you want extra caution—it takes effect immediately without asking permission.',
     relatedDeepDive:'dd_compounding'
   },
   {
@@ -3076,50 +3274,62 @@ const UNIFIED_ONBOARDING_STEPS=[
     stage:2,
     stageLabel:'Lesson 2: Financial Safeguards & Core Mechanics',
     portalRoute:'/companion',
+    activeTabLabel:'Chapter 3 · Rule A14 Loss Isolation Firewall',
     title:'Lesson 2 · Chapter 3: 100% SCMA Loss Isolation Firewall',
     focusBadge:'Lesson 2 · Chapter 3 (Rule A14)',
     focusDetail:'Every family member account is a watertight compartment—losses never bleed across relatives.',
     laymanNote:'Rule A14 guarantees 100% SCMA loss isolation. If one relative experiences a trading loss, that loss stays strictly inside their own walled-off account—it can never drain a sibling account, grandparent account, or the shared CFCP reserve.',
+    imageSrc:'/static/media/playbooks/screenshots/companion_university.png',
     stageImage:'/static/media/playbooks/screenshots/companion_university.png',
-    stageAlt:'100% SCMA loss isolation firewall',
-    spotlight:{x_pct:36,y_pct:32,w_pct:58,h_pct:46,label:'Rule A14 · 100% SCMA Loss Isolation'},
+    stageAlt:'PDEUE University Campus Simulator highlighting Chapter 3 Loss Isolation Firewall',
+    spotlight:{x_pct:28,y_pct:33,w_pct:70,h_pct:38,label:'Chapter 3 · Rule A14 100% SCMA Loss Isolation'},
     audioKind:'campus',
     clipId:'ch3_b1',
-    transcript:'Can a cousin or sibling loss ever drain your savings? Never. Every personal account is its own watertight compartment so losses remain 100% isolated.',
+    audioClipId:'ch3_b1',
+    narrationScript:'Here is a question almost every family member asks quietly: if a cousin or sibling takes a losing trade, can it drain my account? The answer is an absolute no. Every family member has their own completely walled-off personal account.',
+    transcript:'Here is a question almost every family member asks quietly: if a cousin or sibling takes a losing trade, can it drain my account? The answer is an absolute no. Every family member has their own completely walled-off personal account.',
     relatedDeepDive:'dd_hwm_deep'
   },
   {
     id:'ob_l2_ch4',
     stage:2,
     stageLabel:'Lesson 2: Financial Safeguards & Core Mechanics',
-    portalRoute:'/companion',
+    portalRoute:'/member',
+    activeTabLabel:'Chapter 4 · $25k Sweep, FBO Custody & ADR-011 Air-Gap',
     title:'Lesson 2 · Chapter 4: $25,000 Sweep, FBO Bank Account & Vesting Policy',
     focusBadge:'Lesson 2 · Chapter 4 (ADR-011 & IFAS)',
     focusDetail:'Above $25,000, surplus profits sweep into a separate FBO bank account owned for your benefit; seeded accounts follow the ratified vesting policy.',
     laymanNote:'Above $25,000, surplus profits automatically sweep into a separate bank account owned for the member\'s benefit (FBO custody overseen by IFAS), re-deployable across prediction markets or broader financial markets with continuous tracking and automatic downside exit protection before thresholds are breached. Specific vesting release schedules for seeded accounts are governed by the family\'s ratified vesting policy.',
-    stageImage:'/static/media/playbooks/screenshots/companion_university.png',
-    stageAlt:'Chapter 4 $25,000 Active Float Sweep and ADR-011 IFAS outbox wall',
-    spotlight:{x_pct:36,y_pct:36,w_pct:58,h_pct:48,label:'$25k Sweep to Separate FBO Bank Account & Vesting Policy'},
+    imageSrc:'/static/media/playbooks/screenshots/member_orientation_engine.png',
+    stageImage:'/static/media/playbooks/screenshots/member_orientation_engine.png',
+    stageAlt:'Personal Account ADR-011 zero-credential banking isolation and IFAS FBO custody panel',
+    spotlight:{x_pct:1.2,y_pct:73,w_pct:97.5,h_pct:26,label:'$25k Sweep to Separate FBO Bank Account & ADR-011 Air-Gap'},
     audioKind:'campus',
     clipId:'ch4_b1',
-    transcript:'Working capital stays capped at $25,000 on an active venue. Above $25,000, surplus profits sweep into a separate bank account owned for the member\'s benefit (FBO custody overseen by IFAS), re-deployable across prediction markets or broader financial markets with continuous tracking and automatic downside exit protection before thresholds are breached. Specific vesting release schedules for seeded accounts are governed by the family\'s ratified vesting policy.',
+    audioClipId:'ch4_b1',
+    narrationScript:'Does the trading software keep piling all of your savings onto an exchange forever? No. Think of it like a cash register that keeps only up to $25,000 working in the drawer so orders stay nimble and never crowd smaller markets.',
+    transcript:'Does the trading software keep piling all of your savings onto an exchange forever? No. Think of it like a cash register that keeps only up to $25,000 working in the drawer so orders stay nimble and never crowd smaller markets.',
     relatedDeepDive:'dd_phase_fsap'
   },
   {
     id:'ob_l2_ch5',
     stage:2,
     stageLabel:'Lesson 2: Financial Safeguards & Core Mechanics',
-    portalRoute:'/community',
+    portalRoute:'/member',
+    activeTabLabel:'Chapter 5 · Three-Lane Withdrawals & FSAP Sponsor Return',
     title:'Lesson 2 · Chapter 5: Three-Tier Withdrawals & FSAP Sponsor Return',
     focusBadge:'Lesson 2 · Chapter 5 (Directive R-15 & FSAP)',
     focusDetail:'Green/Yellow/Red withdrawal protection plus Pay-It-Forward (FSAP) 100% Principal + Variable Realized Pool Participation.',
     laymanNote:'Withdrawals run through three protective lanes (Green express, Yellow compounding reflection, Red 24-hour scam shield + dual co-sign). In Phase II, Pay-It-Forward (FSAP) Patrons earn the ratified 100% Principal + Variable Realized Pool Participation financial return—receiving returned principal plus a yield-bearing share of actual realized pool earnings.',
-    stageImage:'/static/media/playbooks/screenshots/community_hearth.png',
-    stageAlt:'Pay-it-Forward FSAP Sponsor Return and three-tier withdrawal protection',
-    spotlight:{x_pct:8,y_pct:30,w_pct:84,h_pct:44,label:'Three-Tier Withdrawals & FSAP Sponsor Return'},
+    imageSrc:'/static/media/playbooks/screenshots/member_orientation_engine.png',
+    stageImage:'/static/media/playbooks/screenshots/member_orientation_engine.png',
+    stageAlt:'Three-Lane Withdrawals card showing Green Express, Yellow Reflection, and Red 24h Scam Shield',
+    spotlight:{x_pct:50.5,y_pct:6,w_pct:48,h_pct:21.5,label:'Three-Lane Withdrawals (Green / Yellow / Red)'},
     audioKind:'campus',
     clipId:'ch5_b1',
-    transcript:'Everyday withdrawals clear smoothly through the Green lane, medium withdrawals show a Yellow compounding preview, and large Red withdrawals include a 24-hour cooling-off shield. And through Phase II Pay-It-Forward (FSAP), Patrons earn 100% Principal + Variable Realized Pool Participation.',
+    audioClipId:'ch5_b1',
+    narrationScript:'When you want to withdraw money, how does it work? Picture three clear checkout lanes. Small everyday withdrawals take the Green express lane and clear smoothly right away.',
+    transcript:'When you want to withdraw money, how does it work? Picture three clear checkout lanes. Small everyday withdrawals take the Green express lane and clear smoothly right away.',
     relatedDeepDive:'dd_phase_fsap'
   },
   {
@@ -3127,16 +3337,20 @@ const UNIFIED_ONBOARDING_STEPS=[
     stage:2,
     stageLabel:'Lesson 2: Financial Safeguards & Core Mechanics',
     portalRoute:'/companion',
+    activeTabLabel:'Chapter 6 · Active-Hat Separation & R-12 Masking',
     title:'Lesson 2 · Chapter 6: Active-Hat Separation & Two-Key Governance',
     focusBadge:'Lesson 2 · Chapter 6 (R-06, R-12 & Dual Control)',
     focusDetail:'One role hat per session, masked star balances ($****.**) for tech helpers, and zero solo money moves.',
     laymanNote:'Leaders switch hats explicitly (Directive R-06), technical staff see star-masked balances ($****.** under Directive R-12), and neither a family vote nor an AI assistant can ever move money unilaterally (unilateral_execution = False).',
+    imageSrc:'/static/media/playbooks/screenshots/companion_university.png',
     stageImage:'/static/media/playbooks/screenshots/companion_university.png',
-    stageAlt:'Chapter 6 Governance and Active-Hat separation',
-    spotlight:{x_pct:36,y_pct:34,w_pct:58,h_pct:46,label:'Active-Hat Separation & Two-Key Governance'},
+    stageAlt:'PDEUE University Chapter 6 Active-Hat separation and governance simulator',
+    spotlight:{x_pct:28,y_pct:33,w_pct:70,h_pct:38,label:'Chapter 6 · Active-Hat Separation & R-12 Masking'},
     audioKind:'campus',
     clipId:'ch6_b1',
-    transcript:'Every leader wears one clear role hat at a time, technical helpers see star-masked balances so your private numbers stay private, and no AI or vote can move family money on its own.',
+    audioClipId:'ch6_b1',
+    narrationScript:'Who makes sure no single helper or computer can overstep? Every leader wears one clear role hat at a time, and technical staff see masked star balances so your family’s private numbers stay private.',
+    transcript:'Who makes sure no single helper or computer can overstep? Every leader wears one clear role hat at a time, and technical staff see masked star balances so your family’s private numbers stay private.',
     relatedDeepDive:'dd_ai_tutor'
   },
   {
@@ -3144,16 +3358,20 @@ const UNIFIED_ONBOARDING_STEPS=[
     stage:3,
     stageLabel:'Lesson 3: Comprehension Check & Stewardship L1',
     portalRoute:'/companion',
+    activeTabLabel:'Lesson 3 · Stewardship L1 Comprehension Check',
     title:'Lesson 3 · Plain-English Comprehension Check & Certification Unlock',
     focusBadge:'Lesson 3 · Stewardship L1 Certification',
     focusDetail:'Confirm your 3 plain-English answers below to unlock your Stewardship L1 Certification badge.',
     laymanNote:'You have completed Lessons 1 and 2! Answer the 3 short plain-English questions below to unlock your Stewardship L1 Certification Gate—zero jargon, zero surprises.',
+    imageSrc:'/static/media/playbooks/screenshots/companion_university.png',
     stageImage:'/static/media/playbooks/screenshots/companion_university.png',
     stageAlt:'Stewardship L1 Certification Gate inside PDEUE University',
-    spotlight:{x_pct:36,y_pct:42,w_pct:58,h_pct:46,label:'Plain-English Comprehension Check & Certification'},
+    spotlight:{x_pct:28,y_pct:33,w_pct:70,h_pct:38,label:'Plain-English Comprehension Check & Certification'},
     audioKind:'campus',
     clipId:'ch6_b3',
-    transcript:'You have walked through every core safeguard. Answer the three short plain-English questions below to confirm your understanding and unlock your Stewardship Level One Certification.',
+    audioClipId:'ch6_b3',
+    narrationScript:'You have walked through every core safeguard. Answer the three short plain-English questions below to verify your understanding and earn your Stewardship Level One badge.',
+    transcript:'You have walked through every core safeguard. Answer the three short plain-English questions below to verify your understanding and earn your Stewardship Level One badge.',
     isCertCheck:true
   }
 ];
@@ -3172,6 +3390,8 @@ let onboardingRaf=0;
 let onboardingPlaySessionId=0;
 let onboardingActiveAudioSrc='';
 let onboardingActiveClipId='';
+let onboardingLastTelemetry=null;
+const onboardingTelemetryLog=[];
 const onboardingAudio=$('onboardingAudioPlayer');
 
 function readSavedOnboardingState(){
@@ -3272,6 +3492,30 @@ function refreshOnboardingAudioBadge(){
   }
 }
 
+function buildOnboardingStepTelemetry(step,audioSrc,initialCurrentTime){
+  const ring=$('onboardingSpotlightRing');
+  const img=$('onboardingStageImg');
+  const cap=$('onboardingTranscript');
+  const ringRect=ring?ring.getBoundingClientRect():null;
+  const spotlightVisible=Boolean(ring&&ringRect&&ringRect.width>0&&ringRect.height>0&&getComputedStyle(ring).visibility!=='hidden'&&getComputedStyle(ring).display!=='none');
+  const entry={
+    step_index:onboardingStepIdx,
+    step_id:step?step.id:'',
+    portal_route:step?step.portalRoute:'',
+    active_tab_label:step?(step.activeTabLabel||step.focusBadge||''):'',
+    audio_clip_id:step?(step.audioClipId||step.clipId||''):'',
+    audio_src:audioSrc||'',
+    initial_current_time:Number.isFinite(Number(initialCurrentTime))?Number(initialCurrentTime):0,
+    image_src:img?(img.getAttribute('src')||''):(step?(step.imageSrc||step.stageImage||''):''),
+    spotlight_visible:spotlightVisible,
+    spotlight_box:step&&step.spotlight?{x:step.spotlight.x_pct,y:step.spotlight.y_pct,w:step.spotlight.w_pct,h:step.spotlight.h_pct,label:step.spotlight.label||''}:null,
+    caption_text:cap?cap.textContent.trim():(step?(step.narrationScript||step.transcript||''):''),
+    recorded_at_utc:new Date().toISOString()
+  };
+  onboardingLastTelemetry=entry;
+  return entry;
+}
+
 function clearOnboardingMediaAndTimers(){
   onboardingPauseCtrl.cancel();
   cancelAnimationFrame(onboardingRaf);
@@ -3280,15 +3524,7 @@ function clearOnboardingMediaAndTimers(){
   onboardingReadingElapsedSec=0;
   onboardingActiveAudioSrc='';
   onboardingPausedMidStep=false;
-  try{
-    if(onboardingAudio){
-      onboardingAudio.onended=null;
-      onboardingAudio.onerror=null;
-      onboardingAudio.pause();
-      onboardingAudio.removeAttribute('src');
-      onboardingAudio.innerHTML='';
-    }
-  }catch(_e){}
+  resetAudioElement(onboardingAudio);
 }
 
 function stopOnboardingPlayback(statusLabel='Self-Paced · Ready'){
@@ -3392,7 +3628,7 @@ function advanceOnboardingAfterStepAudio(sessionId){
 }
 
 function startOnboardingReadingPace(step,sessionId){
-  const readingDurSec=computeReadingPaceSeconds(step.transcript||step.laymanNote||step.title,onboardingSpeed);
+  const readingDurSec=computeReadingPaceSeconds(step.narrationScript||step.transcript||step.laymanNote||step.title,onboardingSpeed);
   onboardingMode='reading_pace';
   onboardingStepDurationSec=readingDurSec;
   onboardingReadingElapsedSec=0;
@@ -3400,6 +3636,8 @@ function startOnboardingReadingPace(step,sessionId){
   onboardingActiveAudioSrc='';
   updateOnboardingProgressUI(0,readingDurSec);
   refreshOnboardingAudioBadge();
+  const entry=buildOnboardingStepTelemetry(step,'',0);
+  onboardingTelemetryLog.push(entry);
   const voiceName=getVoiceDisplayName(voiceSelect.value);
   if($('onboardingAudioStatus')){
     $('onboardingAudioStatus').textContent=onboardingMuted
@@ -3421,20 +3659,25 @@ function startOnboardingReadingPace(step,sessionId){
   onboardingRaf=requestAnimationFrame(tick);
 }
 
-function playOnboardingStepAudio(){
+async function playOnboardingStepAudio(){
   if(!onboardingOpen)return;
   const sessionId=++onboardingPlaySessionId;
   clearOnboardingMediaAndTimers();
   const step=UNIFIED_ONBOARDING_STEPS[onboardingStepIdx];
   if(!step)return;
-  onboardingActiveClipId=step.clipId||'';
-  if($('onboardingTranscript'))$('onboardingTranscript').textContent=step.transcript||step.laymanNote||'';
+  const baseScript=step.narrationScript||step.transcript||step.laymanNote||'';
+  onboardingActiveClipId=step.audioClipId||step.clipId||'';
+  if($('onboardingTranscript'))$('onboardingTranscript').textContent=baseScript;
+  if(!studioManifest&&!onboardingMuted){
+    await Promise.race([studioManifestReady,new Promise(resolve=>setTimeout(resolve,2000))]);
+    if(sessionId!==onboardingPlaySessionId||!onboardingOpen)return;
+  }
   const track=(!onboardingMuted)?getOnboardingStepTrack(step):null;
   if(track&&track.mp3&&onboardingAudio){
     try{
       onboardingMode='studio_audio';
       onboardingActiveAudioSrc=track.mp3;
-      const fallbackDur=Number(track.duration_seconds)||computeReadingPaceSeconds(step.transcript||'',onboardingSpeed);
+      const fallbackDur=Number(track.duration_seconds)||computeReadingPaceSeconds(baseScript,onboardingSpeed);
       onboardingStepDurationSec=fallbackDur;
       updateOnboardingProgressUI(0,fallbackDur);
 
@@ -3446,7 +3689,10 @@ function playOnboardingStepAudio(){
       if(track.vtt){
         const tr=document.createElement('track');
         tr.kind='captions';tr.srclang='en';tr.label='English';tr.default=true;tr.src=track.vtt;
-        tr.addEventListener('load',()=>{try{if(tr.track)tr.track.mode='hidden';}catch(_e){}});
+        tr.addEventListener('load',()=>{
+          if(sessionId!==onboardingPlaySessionId)return;
+          try{if(tr.track)tr.track.mode='hidden';}catch(_e){}
+        });
         onboardingAudio.appendChild(tr);
         if(tr.track){
           tr.track.mode='hidden';
@@ -3474,8 +3720,39 @@ function playOnboardingStepAudio(){
       };
 
       onboardingAudio.load();
+      if(onboardingAudio.readyState<1){
+        await new Promise(resolve=>{
+          let settled=false;
+          const finish=()=>{
+            if(settled)return;
+            settled=true;
+            onboardingAudio.removeEventListener('loadedmetadata',finish);
+            onboardingAudio.removeEventListener('canplay',finish);
+            resolve();
+          };
+          onboardingAudio.addEventListener('loadedmetadata',finish,{once:true});
+          onboardingAudio.addEventListener('canplay',finish,{once:true});
+          setTimeout(finish,1200);
+        });
+        if(sessionId!==onboardingPlaySessionId||!onboardingOpen)return;
+      }
+
+      try{onboardingAudio.currentTime=0;}catch(_e){}
       onboardingAudio.playbackRate=onboardingSpeed;
       onboardingAudio.muted=onboardingMuted;
+      const initialTime=Number(onboardingAudio.currentTime)||0;
+      const telemetryEntry=buildOnboardingStepTelemetry(step,track.mp3,initialTime);
+      onboardingTelemetryLog.push(telemetryEntry);
+
+      let enforcedStartReset=false;
+      onboardingAudio.onplaying=()=>{
+        if(sessionId!==onboardingPlaySessionId||enforcedStartReset)return;
+        enforcedStartReset=true;
+        if((onboardingAudio.currentTime||0)>0.25){
+          try{onboardingAudio.currentTime=0;}catch(_e){}
+        }
+      };
+
       refreshOnboardingAudioBadge();
       if($('onboardingAudioStatus'))$('onboardingAudioStatus').textContent=`Studio Audio (${getVoiceDisplayName(voiceSelect.value)} · ${onboardingSpeed}x)`;
       const pp=onboardingAudio.play();
@@ -3535,13 +3812,15 @@ function renderOnboardingQuiz(){
 }
 
 function renderOnboardingStep(idx){
-  onboardingPauseCtrl.cancel();
-  onboardingPausedMidStep=false;
+  clearOnboardingMediaAndTimers();
   const total=UNIFIED_ONBOARDING_STEPS.length;
   onboardingStepIdx=Math.max(0,Math.min(total-1,Number(idx)||0));
   const step=UNIFIED_ONBOARDING_STEPS[onboardingStepIdx];
   const progressPct=Math.round(((onboardingStepIdx+1)/total)*100);
   const stageBadgeText=`Stage ${step.stage} of 3 · Step ${onboardingStepIdx+1} of ${total}`;
+  const boundImageSrc=step.imageSrc||step.stageImage||'';
+  const boundScript=step.narrationScript||step.transcript||step.laymanNote||'';
+  const boundTabLabel=step.activeTabLabel||step.focusBadge||'';
 
   if($('onboardingStageBadge'))$('onboardingStageBadge').textContent=stageBadgeText;
   if($('onboardingStepCounter'))$('onboardingStepCounter').textContent=stageBadgeText;
@@ -3549,16 +3828,18 @@ function renderOnboardingStep(idx){
   if($('onboardingPortalBadge'))$('onboardingPortalBadge').textContent=step.portalRoute;
   if($('onboardingTargetChip'))$('onboardingTargetChip').textContent=step.portalRoute;
   if($('onboardingStepTitle'))$('onboardingStepTitle').textContent=step.title;
-  if($('onboardingFocusBadge'))$('onboardingFocusBadge').textContent=step.focusBadge;
+  if($('onboardingFocusBadge'))$('onboardingFocusBadge').textContent=step.focusBadge||boundTabLabel;
   if($('onboardingFocusDetail'))$('onboardingFocusDetail').textContent=step.focusDetail;
   if($('onboardingLaymanText'))$('onboardingLaymanText').textContent=step.laymanNote;
-  if($('onboardingTranscript'))$('onboardingTranscript').textContent=step.transcript;
+  if($('onboardingTranscript'))$('onboardingTranscript').textContent=boundScript;
   if($('onboardingStageProgressFill'))$('onboardingStageProgressFill').style.width=progressPct+'%';
   if($('onboardingStageProgressTrack'))$('onboardingStageProgressTrack').setAttribute('aria-valuenow',String(progressPct));
 
   if($('onboardingStageImg')){
-    $('onboardingStageImg').src=step.stageImage;
+    $('onboardingStageImg').src=boundImageSrc;
     $('onboardingStageImg').alt=step.stageAlt;
+    $('onboardingStageImg').dataset.boundStepId=step.id||'';
+    $('onboardingStageImg').dataset.boundClipId=step.audioClipId||step.clipId||'';
   }
 
   const spot=step.spotlight||{x_pct:8,y_pct:20,w_pct:84,h_pct:55,label:step.title};
@@ -3568,6 +3849,7 @@ function renderOnboardingStep(idx){
     ring.style.top=spot.y_pct+'%';
     ring.style.width=spot.w_pct+'%';
     ring.style.height=spot.h_pct+'%';
+    ring.dataset.boundStepId=step.id||'';
     scrollTargetToCenter(ring,'onboardingSpotlightRing');
   }
   if($('onboardingSpotlightLabel'))$('onboardingSpotlightLabel').textContent=spot.label;
@@ -3590,11 +3872,12 @@ function renderOnboardingStep(idx){
   if($('onboardingPrevStepBtn'))$('onboardingPrevStepBtn').disabled=onboardingStepIdx<=0;
   if($('onboardingNextStepBtn'))$('onboardingNextStepBtn').textContent=onboardingStepIdx>=total-1?'Finish & Certify ✓':'Next Step →';
 
-  onboardingActiveClipId=step.clipId||'';
+  onboardingActiveClipId=step.audioClipId||step.clipId||'';
   const tr=getOnboardingStepTrack(step);
-  const estDur=(tr&&Number(tr.duration_seconds))||computeReadingPaceSeconds(step.transcript||'',onboardingSpeed);
+  const estDur=(tr&&Number(tr.duration_seconds))||computeReadingPaceSeconds(boundScript,onboardingSpeed);
   onboardingStepDurationSec=estDur;
-  if(!onboardingPlaying)updateOnboardingProgressUI(0,estDur);
+  updateOnboardingProgressUI(0,estDur);
+  buildOnboardingStepTelemetry(step,tr&&tr.mp3?tr.mp3:'',0);
   syncVoiceUI(voiceSelect.value);
   refreshOnboardingAudioBadge();
 }
@@ -3915,6 +4198,20 @@ window.PDEUECompanion={
   play,
   pause,
   setAutoAdvance,
+  getOnboardingTelemetry:()=>({
+    current:onboardingLastTelemetry,
+    log:onboardingTelemetryLog.slice(),
+    steps:UNIFIED_ONBOARDING_STEPS.map((s,i)=>({
+      step_index:i,
+      step_id:s.id,
+      portal_route:s.portalRoute,
+      active_tab_label:s.activeTabLabel||s.focusBadge,
+      audio_clip_id:s.audioClipId||s.clipId,
+      image_src:s.imageSrc||s.stageImage,
+      spotlight:s.spotlight,
+      narration_script:s.narrationScript||s.transcript
+    }))
+  }),
   getOnboardingState:()=>({
     open:onboardingOpen,
     stepIndex:onboardingStepIdx,
@@ -3928,6 +4225,7 @@ window.PDEUECompanion={
     muted:onboardingMuted,
     audioClipId:onboardingActiveClipId,
     audioSrc:onboardingActiveAudioSrc,
+    telemetry:onboardingLastTelemetry,
     pauseState:onboardingPauseCtrl.getState(),
     saved:readSavedOnboardingState(),
     pendingReturn:pendingOnboardingReturn
@@ -3944,6 +4242,7 @@ window.PDEUECompanion={
     activeIndex,
     activeBeatIndex,
     lastAutoCenterTarget,
+    interactiveHold:campusPauseCtrl.getState(),
     voice:voiceSelect.value,
     voiceDisplayName:getVoiceDisplayName(voiceSelect.value),
     hasManualVoicePreference:Boolean(readStoredGuideVoice()),
