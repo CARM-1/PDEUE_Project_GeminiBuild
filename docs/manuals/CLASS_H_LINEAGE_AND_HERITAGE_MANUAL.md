@@ -126,6 +126,12 @@ Your House desk adapts dynamically to the platform's live constitutional stage s
 - **Genealogical Admissions Board & Final Ratification:** A `HOUSE_GENEALOGIST` never activates a trading account or moves funds unilaterally. Final admission requires Genealogical Ratification / Chief Administrator sign-off, which emits a signed HMAC-SHA256 `MEMBER_ADMISSION_RATIFIED` `ADR-011` outbox event to IFAS containing zero bank credentials.
 - **Anti-Tribalism Custody (`INTRA_HOUSE` vs. `CROSS_HOUSE_ANTI_TRIBAL`):** To strengthen unity across all 12 Houses and prevent cliques, the Chief Administrator can toggle custody mode to `CROSS_HOUSE_ANTI_TRIBAL`, pairing mentors and stewards across different Houses while preserving strict server-side House data boundaries.
 
+### 5.5 Single-Trunk Biblical Patrilineal Family Tree (`/community/heritage/tree`)
+The interactive Family Tree operates on the zero-financial social plane alongside the Hall of Arms and follows the ratified **Single-Trunk Biblical Patrilineal Standard** across all **920 independent SQLite records** (`P0001`–`P0920`), protected by the server-enforced **Living-Member Privacy Guard** (living birth years and private contact metadata are stripped server-side before rendering):
+- **Unified Founding Household Root Card:** Centered gold-bordered single-trunk root led by **William Fletcher McCormick** (`P0005`, `Founding Patriarch · Primary Paternal Root`) beside independently clickable **Mary Viola "Ola" McCormick** (`P0004`, `Founding Matriarch & Maternal Bloodline Bridge` linking upward to **Roderick McCormick** `P0001` & **Dillie Gaddy McCormick** `P0002`), dropping one single vertical trunk line into the 12 Houses.
+- **Unified House 01 · Carmichael Clan Card:** Gold-and-emerald household card led by **William F. "Willie" Carmichael** (`P0920`, `1894–1941`, `Secondary Founder · Carmichael Clan`) via independently clickable **Bertha "Bert" McCormick** (`P0006`, `1895–1943`), alongside **Arvell "Son" McCormick** (`P0007`) in House 02 and single-card paternal households across Houses 02–12.
+- **1-Tier Zero-Crossing Tidy-Tree & Multi-View Suite:** Bottom-up Reingold-Tilford tidy-tree Classic Diagram with 90-degree orthogonal bus connectors, **1-tier House chip & `+ Expand (N)` expansion** with smooth viewport auto-centering, `0.65` dimmed sibling contrast with Gold Lineage Track Highlight, Full-Screen Tree Studio (`100vw × 100vh`) & 1-click Branch Spin-Offs, Illustrated 5-Generation Botanical Tree, Easy-Read Directory, Structured Family Table (`Bloodline & Founders Only` vs. `All 920 Records (incl. Spouses)`), `@media print` Print/PDF export, plain-English Relationship Finder (maternal bridge hops & spousal-affinity narratives), and server-scoped `HOUSE_GENEALOGIST` branch editing (`HTTP 403` cross-House isolation).
+
 ---
 
 ## 6. Routine Operational Workflows (Weekly & Daily Cadence)
@@ -147,6 +153,13 @@ Your House desk adapts dynamically to the platform's live constitutional stage s
 1. Open `/community/heritage` and review your assigned House card and linked allied surnames via `#heritageHouseFilter`.
 2. Confirm every allied surname story is accurate, respectful, and completely free of financial balances, bank details, or private PII (such as Social Security numbers or street addresses).
 3. Open `#genealogistDeskDrawer`, update `#houseHistoryForm` or `#surnameBioForm` with verified family chronicles, click Save, and confirm the live card refreshes cleanly in `#housesGalleryGrid` or `#alliedSurnamesGrid`.
+
+### 6.4 Steward Class & Genealogist Routine Interactive Walkthrough Drills (`/companion`)
+Every Class H officer and House Genealogist can rehearse routine operational workflows in PDEUE University's **Steward Class Interactive Walkthrough Theater** (DOM-measured spotlights, baked **Marcus** default voice with **Maya** toggle, flashing green Play -> amber-gold Pause cues, and interactive `"Your Turn"` checkpoints):
+- **Class H (`H1` / `H2`) Routine — Lineage Desk Watch, R-12 Privacy & Bicameral Chamber:** `/companion?walkthrough=wt-steward-h-routine-lineage-desk-watch`
+- **Class H & Genealogist Routine — Hall of Arms Chronicles & Allied Surname Curation:** `/companion?walkthrough=wt-steward-h-routine-heritage-curation`
+- **House Genealogist Routine — Interactive Family Tree, LCA Calculator & Scoped Branch Editor:** `/companion?walkthrough=wt-steward-genealogist-tree-curation`
+- **Portal Overview Tours:** `/companion?walkthrough=wt-lineage-house`, `/companion?walkthrough=wt-heritage-hall`, and `/companion?walkthrough=wt-heritage-tree-studio`
 
 ---
 
@@ -187,6 +200,10 @@ Your House desk adapts dynamically to the platform's live constitutional stage s
   1. Confirm server-side containment: unauthorized users or cross-House genealogists are blocked automatically (`HTTP 403`) with zero database mutation.
   2. Never engage in rapid edit-wars inside `#houseHistoryForm` or `#surnameBioForm`. Pause edits and gather primary family documentation (lineage records, elder attestations).
   3. Escalate cross-House surname link changes or disputed founding-House (`HOUSE-01`) revisions to the Chief Administrator, who holds audited cross-House curatorial oversight and can verify Governance Audit Ledger timestamps before ratifying the canonical text.
+
+### 7.1 Class H Emergency Interactive Walkthrough Drill (`/companion`)
+Rehearse the full 5-beat Class H Outlier / Emergency containment sequence—surgical `Freeze Dial (0%)` and `Cancel Orders` on an errant subordinate while preserving Founder Sovereign Immunity, handling mid-deliberation `SHTF` Snap-Back to `EXECUTIVE_COMMAND`, and respecting cross-House `HTTP 403` isolation at interactive `"Your Turn"` checkpoints (`waitForInteraction: true`)—inside PDEUE University's Walkthrough Theater:
+- **Class H (`H2` / `H1` / Genealogist) Emergency Drill:** `/companion?walkthrough=wt-emergency-h-surgical-freeze-and-snapback`
 
 ---
 

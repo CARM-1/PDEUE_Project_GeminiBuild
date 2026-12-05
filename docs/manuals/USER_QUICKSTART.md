@@ -8,7 +8,7 @@
 
 The Public Data Event Underwriting Engine (PDEUE) monitors regulated event-contract opportunities and accounts for family capital under explicit governance rules. Today the platform operates in **Phase I Paper Mode**—a structured, zero-risk flight-simulator proving ground using real market prices with zero live bank money connected. The member workspace is the narrowest and safest view of that system. It explains one member's Separate Capital Management Account (SCMA), the protections around it, and settled results. It is not a trading terminal. Viewing a candidate, asking the AI Tutor a question, testing a Shadow Paper hunch, or lowering the risk governor does not grant authority to approve a live order, move pooled capital, alter a model, or operate a service.
 
-Use only your assigned identity and the link supplied by an administrator. Open `/member`; when the account selector is present, confirm that the displayed name and SCMA identifier are yours before relying on any value. A family observer may explain what is visible but must not impersonate the member or treat the screen as authority to act. Sign out, close a shared browser, and report an unexpected identity or account immediately. Never paste credentials, override tokens, private financial details, or banking data into the tutor.
+Use only your own approved family email on `/login` (using a one-time 6-digit email code or one-tap Magic Link—never a shared password). Once signed in, `/member` is locked server-side to your own personal SCMA account (`server-side tenant jailing`); confirm that the displayed name and SCMA identifier are yours before relying on any value. A family observer may explain what is visible beside you but must not impersonate the member, edit URL parameters (`?scma_id=` tampering fails closed with `HTTP 403`), or treat the screen as authority to act. Sign out, close a shared browser, and report an unexpected identity or account immediately. Never paste credentials, override tokens, private financial details, or banking data into the tutor.
 
 Values may be marked unavailable, stale, pending, or redacted. Those labels are safety states, not zeros. Do not infer that unavailable capital has disappeared or that an empty positions list proves settlement. Refresh once, record the displayed timestamp and identifier, then ask the appropriate administrator to reconcile the authoritative ledger. Screens are explanatory projections; signed ledger events and settled records are authoritative.
 
@@ -99,6 +99,8 @@ Follow these **four simple steps**:
    * **(b) Active Risk Dial:** Your member risk governor is active and non-frozen.
    * **(c) Two-Step Human Review:** Your petition enters **Step 1 (`PENDING_F2H_CLEARANCE`)**, where your **F2-H Head of Household** reviews domestic suitability and your Shadow Hit-Rate to either endorse (*Advance to F3 Review*) or deny it. Endorsed petitions advance to **Step 2 (`PENDING_F3_CLEARANCE`)**, where the **F3 Chief Risk Officer** or **Chief Administrator** checks platform-wide risk limits and issues a final **`ALLOWED`**, **`DENIED`**, or post-clearance **`RESCINDED`** determination. F1 Peer Guides and F2-A Lineage Advisors remain strictly read-only throughout.
 
+*Interactive Practice:* Want a guided click-by-click rehearsal before typing your first economic (BLS CPI) or weather (NOAA) hypothesis—or seeing how sports, war, and casino/gaming ideas are quarantined automatically? Launch the Shadow Paper Hunch Studio Walkthrough directly in PDEUE University at `/companion?walkthrough=wt-member-shadow-hunch` (and review your personal wealth vault tour at `/companion?walkthrough=wt-member-vault`).
+
 ## 7. Family Observer Boundaries
 
 An observer may help a member read labels, understand educational material, and identify an escalation route. Observation creates no co-signature authority. Domestic disbursement co-signature belongs to the authorized F2-H Head of Household; advisory staging, CRO adjudication, technical operations, and Chief Administrator powers remain in their own workspaces. An observer must not borrow a higher-role session or ask a higher-role user to leave one open.
@@ -141,15 +143,26 @@ These constraints make the member portal intentionally straightforward and limit
 
 ## PDEUE University Curriculum Alignment
 
-This manual is the plain-English field guide for the **College of Foundations (Class M — Member Users)** and aligns with **Canonical Lexicon v0.5 / v0.6**. Open the self-contained campus at `/companion` and walk through **Chapter 0** (Phase I Paper Mode Orientation) plus **Chapters 1–6** before treating the member workspace as familiar:
+This manual is the plain-English field guide for the **College of Foundations (Class M — Member Users)** and aligns with **Canonical Lexicon v0.5 / v0.6**. Open the self-contained campus at `/companion` (or click **Start / Resume Onboarding** on `/home`) and launch the **Unified Onboarding Theater**—or step through **Chapter 0** (Phase I Paper Mode Orientation) plus **Chapters 1–6**—before treating the member workspace as familiar:
 
+* **Unified Onboarding Theater & Studio Mentor Voice:** New members default automatically to **Marcus** (`studio:mentor_m_aa`, Deepgram Aura-2 studio voice baked locally with zero runtime external API calls), and you can switch smoothly between **Marcus** and **Maya** anytime using the highlighted Studio Mentor selector.
+* **Interactive Hold-and-Resume Checkpoints & Transport Cues:** During hands-on simulator controls (drawdown, risk dial, float cap, withdrawal lanes, and governance preview), playback holds cleanly beside the control until you try it yourself—with a discreet `[Skip / Continue ➔]` fallback whenever you prefer to move ahead. Watch the unmistakable **flashing green Play** button when ready to start and **flashing amber-gold Pause** button while narration is speaking, plus single-purpose `Replay (-10s)`, `Restart Step`, and `Save & Exit` controls that remember your exact step across `/companion` and `/home`.
 * **Chapter 1** demonstrates the **87/10/3 Transaction Profit Waterfall (TPW)** *(ADR-008 & ADR-012)* in integer cents: drawdown recovery below each SCMA's prior High-Water Mark stays 100% in the SCMA (`0¢` CFCP/FAEP skim, eliminating the volatility tax), while net new profit above HWM allocates floor-truncated 87% SCMA and 3% FAEP shares with CFCP receiving 10% plus every residual cent.
 * **Chapter 2** rehearses your **Brake Pedal (Downward-Only Risk Governor)**: reduce the dial anytime within 0.50%–2.00%, while any upward turn requires F2-H approval and quarantine sets it to 0.00%.
 * **Chapter 3** demonstrates **Watertight Rooms (Rule A14 — 100% SCMA Loss Isolation)**: realized losses remain 100% inside the executing SCMA with zero bleed to sibling SCMAs, CFCP, or FAEP.
 * **Chapter 4** explains the **$25,000 Cash-Register Float Cap & Banking Safety Wall (ADR-011)**.
 * **Chapter 5** teaches **Three-Lane Withdrawals (Directive R-15 Three-Tier Distribution Gateway)**: Green Express is autonomous, Yellow Reflection adds AI educational previews, and Red adds a 24-hour scam shield and dual F2-H co-signing—alongside Phase II **Pay-It-Forward & FSAP** stewardship.
 * **Chapter 6** covers **One Hat at a Time & Two-Key Governance**, plus the 3-question Stewardship L1 self-check.
-* **Deep-Dive Library (Live Today):** Includes dedicated operational walkthroughs for **Using the Dual-Lane AI Tutor Safely** and the **5-Beat Shadow Paper Hunch Studio Walkthrough**.
+* **Interactive Walkthrough Theater Drills (Live Today on `/companion`):**
+  * Home Hub & Senior Accessibility (`A | A+ | A++`): `/companion?walkthrough=wt-home-hub`
+  * Private Family Sign-In (6-Digit Code & Magic Link): `/companion?walkthrough=wt-login-signin`
+  * Activating Your 48-Hour Family Invite: `/companion?walkthrough=wt-activate-invite`
+  * Member Wealth Vault & Downward Risk Dial: `/companion?walkthrough=wt-member-vault`
+  * Shadow Paper Hunch Studio (3-Point Check & Virtual Bids): `/companion?walkthrough=wt-member-shadow-hunch`
+  * Family Hearth, Jitsi Rooms & Dual-Lane Tutor: `/companion?walkthrough=wt-community-hearth`
+  * Hall of Arms & Family Tree Studio: `/companion?walkthrough=wt-heritage-hall` and `/companion?walkthrough=wt-heritage-tree-studio`
+  * PDEUE University Tour & Certification: `/companion?walkthrough=wt-companion-university`
+  * Member Emergency Drill (Market Stress Brake, Directive R-04 Halt Banner & Red-Tier Scam Shield): `/companion?walkthrough=wt-emergency-m-halt-and-red-tier-lock`
 
 The University is educational, not an authority surface. Simulator outcomes never mutate a ledger, approve a distribution, or restore risk. Complete its self-check, then follow the authenticated workflows in this manual.
 
@@ -213,4 +226,20 @@ Every new family member joins the Carmichael & McCormick platform through a welc
 * **Admin-Toggleable Two-Party Co-Sign (`TWO_PARTY_COSIGN`):** Whenever leadership switches **Admission Authority Mode** to `TWO_PARTY_COSIGN` on `/dashboard` Tab 4, Chief Administrator solo ratification is blocked fail-closed (`HTTP 409`, `TWO_PARTY_COSIGN_REQUIRED`) until an authorized **`F2-H` Head of Household** for the applicant's exact House co-signs the pending admission dossier from their **Pending Member Admission Co-Signs** desk on `/advisor` (`POST /api/v1/onboarding/dossiers/{dossier_id}/cosign`).
 * **Strict House Boundaries & Air-Gapped Accounting:** Cross-house `H2` / `HOUSE_GENEALOGIST` intake or cross-house `F2-H` co-sign attempts are blocked server-side (`HTTP 403`). Once ratified, the engine atomically provisions the member's SCMA, enrolls their `CLASS_M` allowlist login, and emits a signed HMAC-SHA256 `MEMBER_ADMISSION_RATIFIED` JSON-LD event to the `ADR-011` IFAS outbox with zero bank credentials or SSNs.
 
+## 14. Exploring the Carmichael–McCormick Family Tree & Hall of Arms (`/community/heritage/tree`)
 
+Our family's heritage workspace lives completely separate from all financial accounts (`ZERO FINANCIAL DATA`) and runs locally with zero external trackers. Every living relative is protected automatically by our **Living-Member Privacy Guard**, which strips living birth years and private contact details on the server before any page loads.
+
+### Single-Trunk Biblical Patrilineal Family Tree (920 Records Across 12 Houses)
+* **One Centered Founding Household Root:** At the top of `/community/heritage/tree`, one unified gold-bordered **Founding Household** card is led by **William Fletcher McCormick** (`Founding Patriarch · Primary Paternal Root`) beside independently clickable **Mary Viola "Ola" McCormick** (`Founding Matriarch & Maternal Bloodline Bridge` connecting upward to **Roderick McCormick** & **Dillie Gaddy McCormick**). One single vertical trunk line drops cleanly from the Founding Household into the 12 Houses.
+* **House 01 · Carmichael Clan:** Led by **William F. "Willie" Carmichael** (`1894–1941`, `Secondary Founder · Carmichael Clan`) via independently clickable **Bertha "Bert" McCormick** (`1895–1943`), alongside **Arvell "Son" McCormick** in House 02 and all 12 Houses totaling **920 independent SQLite records** (`P0001`–`P0920`).
+* **1-Tier House Expansion & Zero-Crossing Tidy-Tree:** Clicking any House chip or `+ Expand (N)` toggle opens strictly **one tier of immediate children** along crisp 90-degree orthogonal connectors with zero crossing lines and smooth viewport auto-centering. Hovering or clicking any relative highlights their **Gold Lineage Track** back to the founders while keeping sibling branches readable (`0.65` contrast). Click **Expand All** or open **Full-Screen Tree Studio** (`100vw × 100vh`) with **1-Click Branch Spin-Offs** whenever you want to focus on a single branch.
+
+### Five Ways to Explore & Print Your Lineage
+1. **Classic Diagram (Tidy-Tree & Full-Screen Studio):** Zero-crossing hierarchical map with zoom (`50%`–`200%`), drag-pan, Fit to Screen, and clickable spouse pills.
+2. **Illustrated 5-Generation Botanical Tree:** An artistic forest-green heirloom tree with roots, trunk, branching boughs, and 1-click `Continue Branch →` drill-downs with clickable Breadcrumb Trails.
+3. **Easy-Read Directory:** Senior-friendly card directory grouped cleanly by House and generation-from-founders labels.
+4. **Structured Family Table:** Sortable, filterable 7-column family table (`Bloodline & Founders Only` vs. `All 920 Records (incl. Spouses)`) scaling natively with the `A | A+ | A++` accessibility bar.
+5. **Print / Save PDF & Plain-English Relationship Finder:** Click **Print / Save PDF** for high-contrast US Letter / A4 handouts with automatic privacy headers, or select any two relatives in the **Relationship Finder** to see an instant plain-English explanation of how they are related—including maternal bloodline bridge hops and spousal-affinity ties.
+
+*Guided Tour:* Launch `/companion?walkthrough=wt-heritage-tree-studio` to walk through every tree view step by step, or `/companion?walkthrough=wt-heritage-hall` to explore the 12-House Hall of Arms (`/community/heritage`).
