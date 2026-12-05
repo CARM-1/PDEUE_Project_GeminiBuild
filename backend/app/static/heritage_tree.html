@@ -246,7 +246,7 @@
       z-index: 5;
     }
 
-    /* PR #112: Classic Diagram Zero-Crossing Tidy-Tree, Orthogonal Bus Connectors & Gold Lineage Track Highlight */
+    /* PR #112 + PR #113: Classic Diagram Zero-Crossing Tidy-Tree, Orthogonal Bus Connectors & Readable Gold Lineage Track Highlight */
     #familyTreeSvg .classic-tree-node,
     #familyTreeSvg .classic-house-header,
     #familyTreeSvg .classic-connector {
@@ -254,10 +254,10 @@
     }
     #familyTreeSvg.lineage-highlight-mode .classic-tree-node:not(.lineage-track-active),
     #familyTreeSvg.lineage-highlight-mode .classic-house-header:not(.lineage-track-active) {
-      opacity: 0.35;
+      opacity: 0.65;
     }
     #familyTreeSvg.lineage-highlight-mode .classic-connector:not(.lineage-track-active) {
-      opacity: 0.35;
+      opacity: 0.65;
     }
     #familyTreeSvg .classic-tree-node.lineage-track-active {
       opacity: 1;
@@ -1886,11 +1886,23 @@ const TREE_STATE = {
   hasActiveFilter: false,
   classicExpandedNodes: new Set(),
   classicCollapsedOverrides: new Set(),
+  fullTreeExpandAll: false,
   subtreeExpandAll: false,
   subtreeDefaultDepth: 1,
   hoveredLineageCardId: null,
   pinnedLineageCardId: null,
-  classicLayout: { parentByCardId: {}, houseByCardId: {}, edgeGeomByChildId: {}, positions: {} },
+  lastPointerClientX: -9999,
+  lastPointerClientY: -9999,
+  highlightClearedAtPointer: { x: -9999, y: -9999, ts: 0 },
+  classicLayout: {
+    parentByCardId: {},
+    houseByCardId: {},
+    houseHeaderByCardId: {},
+    houseRootCardByCode: {},
+    edgeGeomByChildId: {},
+    activeRootCardIds: [],
+    positions: {}
+  },
   zoom: 1.0,
   boundsW: 1320,
   boundsH: 680,
@@ -1979,6 +1991,7 @@ async function focusMaternalBridgeBranch() {
   TREE_STATE.subtreeRootId = null;
   TREE_STATE.subtreeData = null;
   TREE_STATE.referenceExpanded = true;
+  clearLineageTrackHighlight();
   const needsReload = toggle && !toggle.checked;
   if (toggle) toggle.checked = true;
   if (needsReload) {
@@ -2010,6 +2023,7 @@ async function focusMaternalBridgeBranch() {
 }
 
 function focusFoundingHousehold() {
+  clearLineageTrackHighlight();
   if (TREE_STATE.subtreeRootId) {
     resetSubtreeRoot();
   }
@@ -2232,6 +2246,7 @@ function applyBotanicalZoomDimensions(anchorCenter) {
 }
 
 function fitTreeToViewport(forceFullFit) {
+  clearLineageTrackHighlight();
   const vp = $('treeViewport');
   const contentW = Math.max(360, TREE_STATE.boundsW || 1320);
   const contentH = Math.max(320, TREE_STATE.boundsH || 680);
@@ -2246,6 +2261,70 @@ function fitTreeToViewport(forceFullFit) {
   if (vp) {
     vp.scrollLeft = Math.max(0, Math.round((vp.scrollWidth - vp.clientWidth) / 2));
     vp.scrollTop = 0;
+  }
+}
+
+/* PR #113: Smoothly pan & center the Classic Diagram SVG viewport onto a focused parent card + its immediate children */
+function centerViewportOnBranch(cardId, opts) {
+  const vp = $('treeViewport');
+  const svg = $('familyTreeSvg');
+  const layout = TREE_STATE.classicLayout || {};
+  const pos = (layout.positions || {})[cardId];
+  if (!vp || !svg || !pos) return;
+  const options = opts || {};
+
+  let minX = pos.x;
+  let maxX = pos.x + pos.w;
+  const hdr = (layout.houseHeaderByCardId || {})[cardId];
+  let minY = hdr ? Math.min(hdr.y, pos.y) : pos.y;
+  let maxY = pos.y + pos.h;
+  const visKids = (pos.node && pos.node.visibleChildren) ? pos.node.visibleChildren : [];
+  visKids.forEach(c => {
+    minX = Math.min(minX, c.x);
+    maxX = Math.max(maxX, c.x + c.w);
+    minY = Math.min(minY, c.y);
+    maxY = Math.max(maxY, c.y + c.h);
+  });
+
+  if (options.adjustZoom && visKids.length) {
+    const availW = Math.max(320, vp.clientWidth - 28);
+    const availH = Math.max(360, vp.clientHeight - 28);
+    const branchW = Math.max(320, (maxX - minX) + 32);
+    const branchH = Math.max(240, (maxY - minY) + 36);
+    const idealScale = Math.min(1.0, availW / branchW, availH / branchH);
+    const nextZoom = Math.max(0.56, Math.min(1.0, idealScale));
+    TREE_STATE.zoom = nextZoom;
+    applySvgZoomDimensions(false);
+  }
+
+  const vpRect = vp.getBoundingClientRect();
+  const svgRect = svg.getBoundingClientRect();
+  const bw = Math.max(1, TREE_STATE.boundsW || 1320);
+  const bh = Math.max(1, TREE_STATE.boundsH || 680);
+  const scaleX = svgRect.width / bw;
+  const scaleY = svgRect.height / bh;
+  const svgOriginX = (svgRect.left - vpRect.left) + vp.scrollLeft;
+  const svgOriginY = (svgRect.top - vpRect.top) + vp.scrollTop;
+
+  const focusCenterX = (minX + maxX) / 2;
+  const focusCenterY = (minY + maxY) / 2;
+  const maxScrollLeft = Math.max(0, vp.scrollWidth - vp.clientWidth);
+  const maxScrollTop = Math.max(0, vp.scrollHeight - vp.clientHeight);
+  const targetLeft = Math.max(
+    0,
+    Math.min(maxScrollLeft, Math.round(svgOriginX + focusCenterX * scaleX - vp.clientWidth / 2))
+  );
+  const targetTop = Math.max(
+    0,
+    Math.min(maxScrollTop, Math.round(svgOriginY + focusCenterY * scaleY - vp.clientHeight / 2))
+  );
+
+  const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (options.smooth && !prefersReduced && typeof vp.scrollTo === 'function') {
+    vp.scrollTo({ left: targetLeft, top: targetTop, behavior: 'smooth' });
+  } else {
+    vp.scrollLeft = targetLeft;
+    vp.scrollTop = targetTop;
   }
 }
 
@@ -2287,6 +2366,7 @@ function zoomActiveSvg(factor) {
 }
 
 function fitActiveSvgToViewport(forceFullFit) {
+  clearLineageTrackHighlight();
   if (TREE_STATE.viewMode === 'botanical') {
     fitBotanicalToViewport(Boolean(forceFullFit));
   } else if (TREE_STATE.viewMode === 'tree') {
@@ -2295,6 +2375,7 @@ function fitActiveSvgToViewport(forceFullFit) {
 }
 
 function resetActiveSvgViewTo100() {
+  clearLineageTrackHighlight();
   if (TREE_STATE.viewMode === 'botanical') {
     TREE_STATE.botanicalZoom = 1.0;
     applyBotanicalZoomDimensions(false);
@@ -2315,6 +2396,7 @@ function resetActiveSvgViewTo100() {
 }
 
 function resetTreeView() {
+  clearLineageTrackHighlight();
   fitTreeToViewport();
 }
 
@@ -2322,6 +2404,7 @@ function toggleFullscreenTree() {
   const card = $('treeWorkspaceCard');
   const btn = $('toggleFullscreenTreeBtn');
   if (!card) return;
+  clearLineageTrackHighlight();
   if (TREE_STATE.studioOpen) closeTreeStudio();
   TREE_STATE.fullscreen = !TREE_STATE.fullscreen;
   card.classList.toggle('tree-fullscreen-mode', TREE_STATE.fullscreen);
@@ -2340,6 +2423,7 @@ function openTreeStudio() {
   const stageHost = $('studioStageHost');
   const mount = $('activeTreeStageMount');
   if (!modal || !stageHost || !mount) return;
+  clearLineageTrackHighlight();
   if (TREE_STATE.fullscreen) toggleFullscreenTree();
   TREE_STATE.studioOpen = true;
   if (mount.parentNode !== stageHost) {
@@ -2361,6 +2445,7 @@ function closeTreeStudio() {
   const hostAnchor = $('hostStageAnchor');
   const mount = $('activeTreeStageMount');
   if (!modal || !hostAnchor || !mount) return;
+  clearLineageTrackHighlight();
   TREE_STATE.studioOpen = false;
   modal.classList.remove('open');
   modal.setAttribute('aria-hidden', 'true');
@@ -2570,10 +2655,10 @@ async function spinOffBranch(personId, autoOpenStudio) {
   /* Large / House-level spin-offs start cleanly at root + immediate children (depth 1); smaller sub-branches open 2 tiers */
   TREE_STATE.subtreeDefaultDepth = (isHouseLevelRoot || subCount > 75) ? 1 : 2;
   TREE_STATE.subtreeExpandAll = false;
+  TREE_STATE.fullTreeExpandAll = false;
   TREE_STATE.classicExpandedNodes = new Set();
   TREE_STATE.classicCollapsedOverrides = new Set();
-  TREE_STATE.hoveredLineageCardId = null;
-  TREE_STATE.pinnedLineageCardId = null;
+  clearLineageTrackHighlight();
   closePersonDrawer();
 
   if (autoOpenStudio !== false && !TREE_STATE.studioOpen) {
@@ -2594,11 +2679,11 @@ function resetSubtreeRoot() {
   TREE_STATE.subtreeRootId = null;
   TREE_STATE.subtreeData = null;
   TREE_STATE.subtreeExpandAll = false;
+  TREE_STATE.fullTreeExpandAll = false;
   TREE_STATE.subtreeDefaultDepth = 1;
   TREE_STATE.classicExpandedNodes = new Set();
   TREE_STATE.classicCollapsedOverrides = new Set();
-  TREE_STATE.hoveredLineageCardId = null;
-  TREE_STATE.pinnedLineageCardId = null;
+  clearLineageTrackHighlight();
   renderActiveView(true);
   requestAnimationFrame(() => fitActiveSvgToViewport());
 }
@@ -2720,7 +2805,7 @@ function printCurrentFamilyTree() {
 
 function setAllHousesExpanded(expand) {
   const ds = getActiveDataset();
-  TREE_STATE.hoveredLineageCardId = null;
+  clearLineageTrackHighlight();
   TREE_STATE.classicExpandedNodes = new Set();
   TREE_STATE.classicCollapsedOverrides = new Set();
   if (ds.isSubtree) {
@@ -2732,6 +2817,7 @@ function setAllHousesExpanded(expand) {
     renderActiveView(true);
     return;
   }
+  TREE_STATE.fullTreeExpandAll = Boolean(expand);
   TREE_STATE.collapsedHouses.clear();
   if (!expand) {
     TREE_STATE.collapsedHouses = makeDefaultCollapsedHouses();
@@ -2744,25 +2830,44 @@ function setAllHousesExpanded(expand) {
 
 function toggleHouseBranch(houseId) {
   const byId = TREE_STATE.catalogById || {};
-  TREE_STATE.hoveredLineageCardId = null;
-  /* Clear any per-card overrides within this House so House chip expands/collapses the entire House cleanly */
+  clearLineageTrackHighlight();
+  /* Clear any per-card overrides within this House so House chip expands 1 tier cleanly or collapses the House */
   Array.from(TREE_STATE.classicExpandedNodes).forEach(cid => {
     if (byId[cid] && byId[cid].house_id === houseId) TREE_STATE.classicExpandedNodes.delete(cid);
   });
   Array.from(TREE_STATE.classicCollapsedOverrides).forEach(cid => {
     if (byId[cid] && byId[cid].house_id === houseId) TREE_STATE.classicCollapsedOverrides.delete(cid);
   });
-  if (TREE_STATE.collapsedHouses.has(houseId)) {
+  const wasCollapsed = TREE_STATE.collapsedHouses.has(houseId);
+  if (wasCollapsed) {
     TREE_STATE.collapsedHouses.delete(houseId);
   } else {
     TREE_STATE.collapsedHouses.add(houseId);
+    if (TREE_STATE.collapsedHouses.size >= 12) {
+      TREE_STATE.fullTreeExpandAll = false;
+    }
+  }
+
+  if (TREE_STATE.viewMode === 'tree' && !TREE_STATE.subtreeRootId) {
+    renderHouseBranchChips();
+    renderTreeSvg();
+    const layout = TREE_STATE.classicLayout || {};
+    const rootCardId = (layout.houseRootCardByCode || {})[houseId];
+    if (wasCollapsed && rootCardId) {
+      centerViewportOnBranch(rootCardId, { smooth: true, adjustZoom: true });
+    } else if (TREE_STATE.collapsedHouses.size >= 12 && !TREE_STATE.referenceExpanded) {
+      fitTreeToViewport(false);
+    } else if (rootCardId) {
+      centerViewportOnBranch(rootCardId, { smooth: true, adjustZoom: false });
+    }
+    return;
   }
   renderActiveView(true);
 }
 
 function toggleReferenceDescendants() {
   const byId = TREE_STATE.catalogById || {};
-  TREE_STATE.hoveredLineageCardId = null;
+  clearLineageTrackHighlight();
   Array.from(TREE_STATE.classicExpandedNodes).forEach(cid => {
     if (byId[cid] && byId[cid].is_reference_branch) TREE_STATE.classicExpandedNodes.delete(cid);
   });
@@ -2770,6 +2875,16 @@ function toggleReferenceDescendants() {
     if (byId[cid] && byId[cid].is_reference_branch) TREE_STATE.classicCollapsedOverrides.delete(cid);
   });
   TREE_STATE.referenceExpanded = !TREE_STATE.referenceExpanded;
+  if (TREE_STATE.viewMode === 'tree' && !TREE_STATE.subtreeRootId) {
+    renderHouseBranchChips();
+    renderTreeSvg();
+    if (TREE_STATE.referenceExpanded) {
+      centerViewportOnBranch('P0001', { smooth: true, adjustZoom: false });
+    } else if (TREE_STATE.collapsedHouses.size >= 12) {
+      fitTreeToViewport(false);
+    }
+    return;
+  }
   renderActiveView(true);
 }
 
@@ -3096,14 +3211,17 @@ function computeClassicCardGeometry(card, opts) {
   const options = opts || {};
   const isSubRoot = Boolean(options.isSubRoot);
   const hasToggle = Boolean(options.hasToggle);
-  const NODE_W = 324;
-  const SUBROOT_W = 356;
+  const isHouseHead = Boolean(options.isHouseHead);
+  const HOUSE01_W = 324;
+  const HOUSE_HEAD_W = 312;
+  const DESC_CARD_W = 296;
+  const SUBROOT_W = 344;
 
   if (card.cardKind === 'founding') {
     return { w: 442, h: 172, nameLines: [card.primary.full_name], afterNameY: 64, spouseY: 92, metaY: 0, toggleY: 0 };
   }
   if (card.cardKind === 'house01') {
-    const w = isSubRoot ? SUBROOT_W : NODE_W;
+    const w = isSubRoot ? SUBROOT_W : HOUSE01_W;
     const metaY = 79;
     const spouseY = 92;
     const toggleY = hasToggle ? 126 : 0;
@@ -3119,12 +3237,12 @@ function computeClassicCardGeometry(card, opts) {
     return { w: w, h: h, nameLines: [card.primary.full_name], afterNameY: 61, spouseY: spouseY, metaY: metaY, toggleY: toggleY };
   }
   if (card.cardKind === 'child_one_bridge') {
-    return { w: NODE_W, h: 148, nameLines: ['Mary Viola "Ola" McCormick'], afterNameY: 66, spouseY: 0, metaY: 136, toggleY: 0 };
+    return { w: HOUSE_HEAD_W, h: 148, nameLines: ['Mary Viola "Ola" McCormick'], afterNameY: 66, spouseY: 0, metaY: 136, toggleY: 0 };
   }
 
   /* Standard household card: upper half holds Name + Gen + House/Dates; lower half holds wrapped Spouse Pill(s) + Branch Toggle.
      Guarantee spouseY and toggleY sit strictly below h / 2 so card-center clicks always open the primary person. */
-  const w = isSubRoot ? SUBROOT_W : NODE_W;
+  const w = isSubRoot ? SUBROOT_W : (isHouseHead ? HOUSE_HEAD_W : DESC_CARD_W);
   const maxNameChars = Math.max(24, Math.floor((w - 28) / 9.0));
   const nameLines = wrapSvgLines(card.primary.full_name, maxNameChars, 2);
   const afterNameY = nameLines.length > 1 ? 58 : 44;
@@ -3162,6 +3280,11 @@ function computeClassicCardGeometry(card, opts) {
 function clearLineageTrackHighlight() {
   TREE_STATE.hoveredLineageCardId = null;
   TREE_STATE.pinnedLineageCardId = null;
+  TREE_STATE.highlightClearedAtPointer = {
+    x: TREE_STATE.lastPointerClientX,
+    y: TREE_STATE.lastPointerClientY,
+    ts: Date.now()
+  };
   applyClassicLineageTrackHighlight();
 }
 
@@ -3169,7 +3292,7 @@ function applyClassicLineageTrackHighlight() {
   const svg = $('familyTreeSvg');
   if (!svg) return;
   const highlightLayer = $('treeHighlightLayer');
-  const layout = TREE_STATE.classicLayout || { parentByCardId: {}, houseByCardId: {}, edgeGeomByChildId: {} };
+  const layout = TREE_STATE.classicLayout || { parentByCardId: {}, houseByCardId: {}, edgeGeomByChildId: {}, activeRootCardIds: [] };
   const targetCardId = TREE_STATE.hoveredLineageCardId || TREE_STATE.pinnedLineageCardId;
 
   /* Clear previous highlight state */
@@ -3182,6 +3305,18 @@ function applyClassicLineageTrackHighlight() {
     ? svg.querySelector('#treeNodesLayer > [data-card-id="' + targetCardId + '"]')
     : null;
   if (!targetCardId || !targetEl) {
+    svg.classList.remove('lineage-highlight-mode');
+    return;
+  }
+
+  /* PR #113: Hovering or clicking an active root card (Founding Household in Full Tree,
+     active House/Branch root in Sub-Tree Studio, or Extended Lineage root) must NEVER dim descendants */
+  const activeRoots = layout.activeRootCardIds || [];
+  const isActiveRootCard = !layout.parentByCardId[targetCardId] ||
+    targetEl.getAttribute('data-founding-household') === 'true' ||
+    targetEl.getAttribute('data-extended-root') === 'true' ||
+    activeRoots.includes(targetCardId);
+  if (isActiveRootCard) {
     svg.classList.remove('lineage-highlight-mode');
     return;
   }
@@ -3258,9 +3393,14 @@ function applyClassicLineageTrackHighlight() {
 
 function toggleClassicBranchNode(cardId) {
   if (!cardId) return;
-  TREE_STATE.hoveredLineageCardId = null;
+  clearLineageTrackHighlight();
   const layout = TREE_STATE.classicLayout || {};
   const currentlyExpanded = Boolean((layout.expandedStateByCardId || {})[cardId]);
+  const pos = (layout.positions || {})[cardId];
+  const node = pos && pos.node;
+  const ds = getActiveDataset();
+  const houseCode = (node && node.card && node.card.primary && node.card.primary.house_id) || '';
+  const isFullTreeHouseRoot = Boolean(!ds.isSubtree && node && !node.isRefTree && node.depth === 1 && houseCode.startsWith('HOUSE-'));
 
   if (currentlyExpanded) {
     /* Collapse this card and fold any open descendants inside its branch cleanly */
@@ -3270,25 +3410,36 @@ function toggleClassicBranchNode(cardId) {
     descendants.forEach(did => {
       TREE_STATE.classicExpandedNodes.delete(did);
     });
+    if (isFullTreeHouseRoot) {
+      TREE_STATE.collapsedHouses.add(houseCode);
+      if (TREE_STATE.collapsedHouses.size >= 12) {
+        TREE_STATE.fullTreeExpandAll = false;
+      }
+      renderHouseBranchChips();
+    }
   } else {
     TREE_STATE.classicCollapsedOverrides.delete(cardId);
     TREE_STATE.classicExpandedNodes.add(cardId);
+    if (isFullTreeHouseRoot) {
+      TREE_STATE.collapsedHouses.delete(houseCode);
+      renderHouseBranchChips();
+    }
   }
 
   renderTreeSvg();
 
-  /* Smoothly keep the toggled parent card centered horizontally in the viewport without jarring zoom jumps */
-  const vp = $('treeViewport');
-  const nextPos = ((TREE_STATE.classicLayout || {}).positions || {})[cardId];
-  if (vp && nextPos) {
-    const z = TREE_STATE.zoom || 1.0;
-    const targetCenterX = (nextPos.x + nextPos.w / 2) * z;
-    const nextScrollLeft = Math.max(0, Math.round(targetCenterX - vp.clientWidth / 2));
-    vp.scrollLeft = nextScrollLeft;
+  /* Smoothly pan & center the viewport onto the toggled parent card + its newly revealed 1-tier children */
+  if (isFullTreeHouseRoot && currentlyExpanded && TREE_STATE.collapsedHouses.size >= 12 && !TREE_STATE.referenceExpanded) {
+    fitTreeToViewport(false);
+  } else {
+    centerViewportOnBranch(cardId, {
+      smooth: true,
+      adjustZoom: Boolean(isFullTreeHouseRoot && !currentlyExpanded)
+    });
   }
 }
 
-/* PR #112: Zero-Crossing Reingold-Tilford Tidy-Tree + Crisp 90-Degree Orthogonal Bus Connectors */
+/* PR #112 + PR #113: Zero-Crossing Reingold-Tilford Tidy-Tree + Compact Spacing + Crisp 90-Degree Orthogonal Bus Connectors */
 function renderTreeSvg() {
   const g = $('treePanZoomGroup');
   if (!g) return;
@@ -3303,7 +3454,15 @@ function renderTreeSvg() {
     g.appendChild(t);
     TREE_STATE.boundsW = 900;
     TREE_STATE.boundsH = 260;
-    TREE_STATE.classicLayout = { parentByCardId: {}, houseByCardId: {}, edgeGeomByChildId: {}, positions: {} };
+    TREE_STATE.classicLayout = {
+      parentByCardId: {},
+      houseByCardId: {},
+      houseHeaderByCardId: {},
+      houseRootCardByCode: {},
+      edgeGeomByChildId: {},
+      activeRootCardIds: [],
+      positions: {}
+    };
     applySvgZoomDimensions(false);
     return;
   }
@@ -3311,9 +3470,9 @@ function renderTreeSvg() {
   const byId = {};
   people.forEach(p => { byId[p.person_id] = p; });
 
-  const SIBLING_GAP_X = 24;
-  const HOUSE_BAND_GAP_X = 34;
-  const TIER_GAP_Y = 64;
+  const SIBLING_GAP_X = 14;
+  const HOUSE_BAND_GAP_X = 16;
+  const TIER_GAP_Y = 56;
   const HOUSE_HEADER_H = 32;
   const HOUSE_HEADER_GAP = 8;
 
@@ -3322,6 +3481,8 @@ function renderTreeSvg() {
   const ownerCardByPersonId = {};
   const houseBandMeta = [];
   const houseHeaderByCardId = {};
+  const houseRootCardByCode = {};
+  const activeRootCardIds = [];
   const parentByCardId = {};
   const houseByCardId = {};
   const edgeGeomByChildId = {};
@@ -3503,14 +3664,21 @@ function renderTreeSvg() {
           isExpanded = TREE_STATE.classicExpandedNodes.has(cid);
         }
       } else if (isRef) {
-        if (TREE_STATE.referenceExpanded) {
+        if (TREE_STATE.fullTreeExpandAll) {
+          isExpanded = !TREE_STATE.classicCollapsedOverrides.has(cid);
+        } else if (TREE_STATE.referenceExpanded && node.depth === 1) {
           isExpanded = !TREE_STATE.classicCollapsedOverrides.has(cid);
         } else {
           isExpanded = TREE_STATE.classicExpandedNodes.has(cid);
         }
       } else {
-        const houseExpanded = houseCode.startsWith('HOUSE-') && !TREE_STATE.collapsedHouses.has(houseCode);
-        if (houseExpanded) {
+        if (TREE_STATE.fullTreeExpandAll) {
+          /* Full recursive multi-generation expansion strictly reserved for Expand All Houses */
+          const houseCollapsed = houseCode.startsWith('HOUSE-') && TREE_STATE.collapsedHouses.has(houseCode);
+          isExpanded = !houseCollapsed && !TREE_STATE.classicCollapsedOverrides.has(cid);
+        } else if (node.depth === 1 && houseCode.startsWith('HOUSE-') && !TREE_STATE.collapsedHouses.has(houseCode)) {
+          /* PR #113: Clicking a House chip opens ONLY that House's immediate children (1 tier down);
+             Gen-2+ children stay collapsed with + Expand (N) until explicitly expanded */
           isExpanded = !TREE_STATE.classicCollapsedOverrides.has(cid);
         } else {
           isExpanded = TREE_STATE.classicExpandedNodes.has(cid);
@@ -3522,9 +3690,11 @@ function renderTreeSvg() {
     node.hasToggle = showToggle;
     expandedStateByCardId[cid] = isExpanded;
 
+    const isHouseHead = Boolean(!isSub && !isRef && node.depth === 1 && houseCode.startsWith('HOUSE-'));
     node.geom = computeClassicCardGeometry(node.card, {
       isSubRoot: node.isSubRoot,
-      hasToggle: node.hasToggle
+      hasToggle: node.hasToggle,
+      isHouseHead: isHouseHead
     });
     node.w = node.geom.w;
     node.h = node.geom.h;
@@ -3537,7 +3707,7 @@ function renderTreeSvg() {
     }
   }
 
-  /* Reingold-Tilford Pass 1 (Bottom-Up): compute exact non-overlapping subtree widths */
+  /* Reingold-Tilford Pass 1 (Bottom-Up): compute exact non-overlapping compact subtree widths */
   function measureSubtreeWidth(node) {
     if (!node.visibleChildren.length) {
       node.subtreeW = node.w;
@@ -3587,6 +3757,7 @@ function renderTreeSvg() {
       };
       houseBandMeta.push(bandObj);
       houseHeaderByCardId[node.cardId] = bandObj;
+      houseRootCardByCode[hMeta.code] = node.cardId;
       houseByCardId[node.cardId] = hMeta.code;
     }
 
@@ -3638,6 +3809,7 @@ function renderTreeSvg() {
 
     const depthMaxH = {};
     forest.roots.forEach(r => {
+      activeRootCardIds.push(r.cardId);
       resolveVisibilityAndGeometry(r, { isSubtree: true, isRefTree: false });
       measureSubtreeWidth(r);
       collectDepthHeights(r, depthMaxH);
@@ -3646,7 +3818,7 @@ function renderTreeSvg() {
     const depths = Object.keys(depthMaxH).map(Number).sort((a, b) => a - b);
     const depthY = {};
     const depthMaxBottom = {};
-    let yCursor = 28;
+    let yCursor = 24;
     depths.forEach(d => {
       depthY[d] = yCursor;
       depthMaxBottom[d] = yCursor + depthMaxH[d];
@@ -3654,8 +3826,8 @@ function renderTreeSvg() {
     });
 
     const totalForestW = forest.roots.reduce((acc, r, i) => acc + r.subtreeW + (i > 0 ? HOUSE_BAND_GAP_X : 0), 0);
-    const canvasMinW = Math.max(820, totalForestW + 64);
-    let xCursor = Math.max(32, Math.round((canvasMinW - totalForestW) / 2));
+    const canvasMinW = Math.max(760, totalForestW + 48);
+    let xCursor = Math.max(24, Math.round((canvasMinW - totalForestW) / 2));
     forest.roots.forEach(r => {
       placeSubtree(r, xCursor, depthY, depthMaxBottom, { isSubtree: true, isRefTree: false });
       xCursor += r.subtreeW + HOUSE_BAND_GAP_X;
@@ -3722,19 +3894,22 @@ function renderTreeSvg() {
         });
       }
 
-      /* Hide orphan House-01 sidecards (e.g., Esau Monroe) while HOUSE-01 is collapsed */
+      /* Hide orphan House sidecards (e.g., Esau Monroe) unless fullTreeExpandAll or active filter is engaged */
       const visibleMainRoots = mainForest.roots.filter(r => {
         if (r.card.cardKind === 'founding') return true;
         if (!hasFoundingRoot) return true;
         const hc = r.card.primary && r.card.primary.house_id;
-        if (hc && hc.startsWith('HOUSE-') && !TREE_STATE.hasActiveFilter && TREE_STATE.collapsedHouses.has(hc)) {
-          return false;
+        if (hc && hc.startsWith('HOUSE-') && !TREE_STATE.hasActiveFilter) {
+          if (TREE_STATE.collapsedHouses.has(hc) || !TREE_STATE.fullTreeExpandAll) {
+            return false;
+          }
         }
         return true;
       });
 
       const depthMaxH = {};
       visibleMainRoots.forEach(r => {
+        activeRootCardIds.push(r.cardId);
         resolveVisibilityAndGeometry(r, { isSubtree: false, isRefTree: false });
         measureSubtreeWidth(r);
         collectDepthHeights(r, depthMaxH);
@@ -3755,8 +3930,8 @@ function renderTreeSvg() {
       });
 
       const totalMainW = visibleMainRoots.reduce((acc, r, i) => acc + r.subtreeW + (i > 0 ? HOUSE_BAND_GAP_X : 0), 0);
-      const minCanvasW = Math.max(960, totalMainW + 64);
-      let xCursor = Math.max(32, Math.round((minCanvasW - totalMainW) / 2));
+      const minCanvasW = Math.max(920, totalMainW + 48);
+      let xCursor = Math.max(24, Math.round((minCanvasW - totalMainW) / 2));
       visibleMainRoots.forEach(r => {
         placeSubtree(r, xCursor, depthY, depthMaxBottom, {
           isSubtree: false,
@@ -3772,7 +3947,7 @@ function renderTreeSvg() {
     if (refPeople.length) {
       const existingPos = Object.values(positions);
       const refBandY = existingPos.length
-        ? (Math.max(...existingPos.map(pos => pos.y + pos.h)) + 92)
+        ? (Math.max(...existingPos.map(pos => pos.y + pos.h)) + 84)
         : 60;
       const mainMaxX = existingPos.length
         ? Math.max(...existingPos.map(pos => pos.x + pos.w))
@@ -3828,9 +4003,9 @@ function renderTreeSvg() {
           isSubRoot: false,
           isRefTree: true,
           geom: null,
-          w: 324,
+          w: 312,
           h: 148,
-          subtreeW: 324,
+          subtreeW: 312,
           x: 0,
           y: 0
         };
@@ -3839,6 +4014,7 @@ function renderTreeSvg() {
 
       const refDepthMaxH = {};
       refForest.roots.forEach(r => {
+        activeRootCardIds.push(r.cardId);
         resolveVisibilityAndGeometry(r, { isSubtree: false, isRefTree: true });
         measureSubtreeWidth(r);
         collectDepthHeights(r, refDepthMaxH);
@@ -4157,7 +4333,14 @@ function renderTreeSvg() {
 
   /* Helper: wire Gold Lineage Track hover + pinned selection listeners on every household card */
   function attachLineageTrackInteractions(nodeG, cardId, personId) {
-    nodeG.addEventListener('mouseenter', () => {
+    nodeG.addEventListener('mouseenter', ev => {
+      if (ev && ev.isTrusted) {
+        const cleared = TREE_STATE.highlightClearedAtPointer || { x: -9999, y: -9999, ts: 0 };
+        const dist = Math.hypot((ev.clientX || 0) - cleared.x, (ev.clientY || 0) - cleared.y);
+        if ((Date.now() - cleared.ts) < 700 && dist < 8) {
+          return;
+        }
+      }
       TREE_STATE.hoveredLineageCardId = cardId;
       applyClassicLineageTrackHighlight();
     });
@@ -4169,13 +4352,19 @@ function renderTreeSvg() {
     });
     nodeG.addEventListener('click', ev => {
       ev.stopPropagation();
-      TREE_STATE.pinnedLineageCardId = cardId;
+      const layout = TREE_STATE.classicLayout || {};
+      const isRoot = !layout.parentByCardId[cardId] ||
+        (layout.activeRootCardIds || []).includes(cardId);
+      TREE_STATE.pinnedLineageCardId = isRoot ? null : cardId;
       selectPerson(personId, true);
     });
     nodeG.addEventListener('keydown', ev => {
       if (ev.key === 'Enter' || ev.key === ' ') {
         ev.preventDefault();
-        TREE_STATE.pinnedLineageCardId = cardId;
+        const layout = TREE_STATE.classicLayout || {};
+        const isRoot = !layout.parentByCardId[cardId] ||
+          (layout.activeRootCardIds || []).includes(cardId);
+        TREE_STATE.pinnedLineageCardId = isRoot ? null : cardId;
         selectPerson(personId, true);
       }
     });
@@ -4522,13 +4711,16 @@ function renderTreeSvg() {
   });
   g.appendChild(nodesLayer);
 
-  /* Store layout geometry for instant hover/pinned Gold Lineage Track Highlight & branch toggling */
+  /* Store layout geometry for instant hover/pinned Gold Lineage Track Highlight, branch toggling & viewport auto-center */
   TREE_STATE.classicLayout = {
     parentByCardId: parentByCardId,
     houseByCardId: houseByCardId,
+    houseHeaderByCardId: houseHeaderByCardId,
+    houseRootCardByCode: houseRootCardByCode,
     edgeGeomByChildId: edgeGeomByChildId,
     expandedStateByCardId: expandedStateByCardId,
     descendantsByCardId: descendantsByCardId,
+    activeRootCardIds: activeRootCardIds,
     positions: positions
   };
 
@@ -6501,11 +6693,11 @@ function resetTreeFilters() {
   TREE_STATE.subtreeRootId = null;
   TREE_STATE.subtreeData = null;
   TREE_STATE.subtreeExpandAll = false;
+  TREE_STATE.fullTreeExpandAll = false;
   TREE_STATE.subtreeDefaultDepth = 1;
   TREE_STATE.classicExpandedNodes = new Set();
   TREE_STATE.classicCollapsedOverrides = new Set();
-  TREE_STATE.hoveredLineageCardId = null;
-  TREE_STATE.pinnedLineageCardId = null;
+  clearLineageTrackHighlight();
   TREE_STATE.collapsedHouses = makeDefaultCollapsedHouses();
   TREE_STATE.referenceExpanded = false;
   loadFamilyTreeData();
@@ -6515,10 +6707,10 @@ function onTreeFilterChange() {
   TREE_STATE.subtreeRootId = null;
   TREE_STATE.subtreeData = null;
   TREE_STATE.subtreeExpandAll = false;
+  TREE_STATE.fullTreeExpandAll = false;
   TREE_STATE.classicExpandedNodes = new Set();
   TREE_STATE.classicCollapsedOverrides = new Set();
-  TREE_STATE.hoveredLineageCardId = null;
-  TREE_STATE.pinnedLineageCardId = null;
+  clearLineageTrackHighlight();
   loadFamilyTreeData();
 }
 
@@ -6634,7 +6826,13 @@ async function loadFamilyTreeData() {
       vp.classList.add('dragging');
     });
   });
+  window.addEventListener('pointerdown', ev => {
+    TREE_STATE.lastPointerClientX = ev.clientX;
+    TREE_STATE.lastPointerClientY = ev.clientY;
+  });
   window.addEventListener('pointermove', ev => {
+    TREE_STATE.lastPointerClientX = ev.clientX;
+    TREE_STATE.lastPointerClientY = ev.clientY;
     const vp = TREE_STATE.draggingViewport;
     if (!vp) return;
     const dx = ev.clientX - TREE_STATE.dragStartClientX;

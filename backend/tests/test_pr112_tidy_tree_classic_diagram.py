@@ -77,7 +77,7 @@ def test_pr112_tidy_tree_orthogonal_bus_highlight_and_wrapped_pills_markers() ->
         "lineage-track-active",
         "treeHighlightLayer",
         "data-lineage-track-path",
-        "opacity: 0.35;",
+        "opacity: 0.65;",
     ):
         assert token in tree_html, f"Missing PR #112 interactive expand/highlight token: {token}"
 
