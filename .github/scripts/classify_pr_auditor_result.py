@@ -22,6 +22,7 @@ from __future__ import annotations
 import argparse
 from dataclasses import dataclass
 import glob
+import json
 import os
 from pathlib import Path
 import re
@@ -29,6 +30,22 @@ import sys
 
 DEFAULT_ERROR_GLOB = "/tmp/gemini-client-error-*.json"
 MAX_ERROR_FILE_BYTES = 5 * 1024 * 1024  # 5 MiB safety cap per log file
+_ERROR_REPORT_ALLOWED_KEYS = frozenset(
+    {
+        "error",
+        "cause",
+        "code",
+        "status",
+        "statuscode",
+        "message",
+        "name",
+        "reason",
+        "details",
+        "type",
+        "stack",
+        "retrydelayms",
+    }
+)
 
 # Non-transient auth/config patterns checked FIRST so invalid credentials never
 # fail open even if a docs URL in the message mentions "quota".
@@ -154,6 +171,33 @@ def extract_final_verdict(summary_text: str) -> str | None:
     return None
 
 
+def _extract_error_text_from_payload(raw_text: str) -> str:
+    """Extract only error fields from Gemini CLI JSON dumps, excluding session context.
+
+    Gemini CLI `/tmp/gemini-client-error-*.json` files embed the full conversation
+    `context` (including `GEMINI.md` and PR diffs that legitimately mention strings
+    like `HTTP 403` or `API_KEY_INVALID`). Keeping only allowlisted error keys keeps
+    classification focused strictly on the actual API/client error object.
+    """
+    stripped = raw_text.lstrip()
+    if not stripped.startswith("{"):
+        return raw_text
+    try:
+        parsed = json.loads(raw_text)
+    except ValueError:
+        return raw_text
+    if not isinstance(parsed, dict):
+        return raw_text
+    pruned = {
+        k: v
+        for k, v in parsed.items()
+        if k.lower() in _ERROR_REPORT_ALLOWED_KEYS
+    }
+    if pruned:
+        return json.dumps(pruned, ensure_ascii=False)
+    return raw_text
+
+
 def collect_error_blob(
     *,
     error_text: str = "",
@@ -175,7 +219,8 @@ def collect_error_blob(
             try:
                 with path.open("rb") as handle:
                     raw = handle.read(max_file_bytes)
-                parts.append(raw.decode("utf-8", errors="replace"))
+                decoded = raw.decode("utf-8", errors="replace")
+                parts.append(_extract_error_text_from_payload(decoded))
             except OSError:
                 continue
     return "\n".join(parts)
@@ -472,7 +517,7 @@ def main(argv: list[str] | None = None) -> int:
     else:
         env_summary = os.environ.get("AUDIT_SUMMARY", "")
 
-    file_error = _read_optional_file(args.error_file)
+    file_error = _extract_error_text_from_payload(_read_optional_file(args.error_file))
     file_summary = _read_optional_file(args.summary_file)
 
     combined_summary = "\n".join(p for p in (env_summary, file_summary) if p)

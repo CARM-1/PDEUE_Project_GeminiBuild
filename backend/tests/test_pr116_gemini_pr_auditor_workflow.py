@@ -151,7 +151,9 @@ def test_pr116_case2_large_150kb_terminal_quota_429_zero_broken_pipe(tmp_path: P
     huge_error_json = tmp_path / "gemini-client-error-Turn.run-sendMessageStream-test.json"
 
     # Build a >150 KB realistic Gemini CLI error report that ALSO contains the
-    # auditor prompt (including literal `VERDICT: ESCALATE`) and repeated JSON padding.
+    # auditor prompt (`VERDICT: ESCALATE`), `GEMINI.md` (`HTTP 403`), and PR diff
+    # text mentioning `HTTP 401` / `API_KEY_INVALID` inside session `context` —
+    # reproducing the exact structure of `/tmp/gemini-client-error-*.json`.
     large_payload = {
         "error": {
             "name": "TerminalQuotaError",
@@ -161,10 +163,21 @@ def test_pr116_case2_large_150kb_terminal_quota_429_zero_broken_pipe(tmp_path: P
                 "HTTP 429 RESOURCE_EXHAUSTED: Generate content requests per day limit exceeded on Free Tier."
             ),
         },
-        "context": {
-            "promptEcho": "Final verdict must match VERDICT: PASS, VERDICT: RETRY, or VERDICT: ESCALATE",
-            "largeDiffPadding": "A" * 160_000,
-        },
+        "context": [
+            {
+                "role": "user",
+                "parts": [
+                    {
+                        "text": (
+                            "Final verdict must match VERDICT: PASS, VERDICT: RETRY, or VERDICT: ESCALATE. "
+                            "GEMINI.md excerpt: enforce server-side HTTP 403 isolation. "
+                            "PR diff excerpt: HTTP 401 API_KEY_INVALID PERMISSION_DENIED. "
+                            + ("A" * 160_000)
+                        )
+                    }
+                ],
+            }
+        ],
     }
     huge_error_json.write_text(json.dumps(large_payload), encoding="utf-8")
     assert huge_error_json.stat().st_size > 150_000
