@@ -373,7 +373,7 @@ def test_pr112_tidy_tree_orthogonal_connectors_expand_highlight_and_pills_e2e(
         assert hover_state["activeCards"] == ["P0018", "P0026", "P0028", "P0920"], f"Unexpected ancestor highlight track: {hover_state}"
         assert len(hover_state["overlayPaths"]) == 3, f"Expected 3 gold orthogonal overlay edges on P0920->P0018->P0026->P0028: {hover_state}"
         assert hover_state["davidActive"] is False
-        assert hover_state["davidOpacity"] is not None and hover_state["davidOpacity"] <= 0.45
+        assert hover_state["davidOpacity"] is not None and 0.60 <= hover_state["davidOpacity"] <= 0.72
 
         if vp_name == "desktop_1440x900":
             page.screenshot(path=str(SCREENSHOTS_DIR / f"pr112_gold_lineage_track_{vp_name}.png"), full_page=False)

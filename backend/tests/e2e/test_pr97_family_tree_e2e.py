@@ -254,8 +254,12 @@ def test_pr97_family_tree_portal_renders_filters_calculates_and_has_zero_overflo
         )
         assert cdn_tags == [], f"External CDN tags detected: {cdn_tags}"
 
-        # 1-click expand House 01 -> reveals living descendant P0058 (William Vincent Carmichael, deduplicated)
+        # 1-tier expand House 01 -> drill down P0018 -> P0056 -> reveals living descendant P0058 (William Vincent Carmichael, deduplicated)
         page.locator('[data-house-toggle="HOUSE-01"]').click()
+        page.wait_for_selector('[data-branch-toggle-id="P0018"]', timeout=6000)
+        page.locator('[data-branch-toggle-id="P0018"]').click(force=True)
+        page.wait_for_selector('[data-branch-toggle-id="P0056"]', timeout=6000)
+        page.locator('[data-branch-toggle-id="P0056"]').click(force=True)
         page.wait_for_selector('[data-person-id="P0058"]', timeout=6000)
         assert page.locator('[data-person-id="P0058"]').count() == 1
         page.locator('[data-person-id="P0058"]').click(force=True)
