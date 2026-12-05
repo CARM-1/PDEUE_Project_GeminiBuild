@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "status": "studio_audio_ready",
   "provider": "deepgram",
-  "generated_at_utc": "2026-12-05T19:52:12Z",
+  "generated_at_utc": "2026-12-05T20:35:27Z",
   "zero_runtime_tts_api": true,
   "track_count_per_voice": 25,
   "walkthrough_track_count_per_voice": 64,
