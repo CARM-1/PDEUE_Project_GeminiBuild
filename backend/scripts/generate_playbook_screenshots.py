@@ -21,7 +21,7 @@ import subprocess
 import sys
 import tempfile
 import time
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Tuple
 from urllib.parse import urlparse
 from urllib.request import urlopen
 
@@ -354,7 +354,333 @@ SHOT_LIST: List[Dict[str, Any]] = [
             {"badge": 5, "selector": "#botanicalViewport", "label": "Interactive 5-Gen Botanical Canopy & Trunk"},
         ],
     },
+    {
+        "id": "member_emergency_brake",
+        "filename": "member_emergency_brake.png",
+        "route": "/member",
+        "viewport": {"width": 1280, "height": 1380},
+        "full_page": False,
+        "actions": [
+            {"type": "click", "selector": "#tabBtnEngine"},
+            {"type": "wait", "ms": 300},
+            {"type": "show_r04_halt_preview"},
+            {"type": "wait", "ms": 150},
+            {"type": "scroll_to", "selector": "#readModelStatusBanner", "offset_y": -16},
+        ],
+        "callouts": [
+            {"badge": 1, "selector": "#readModelStatusBanner", "label": "Directive R-04 Trading Halted Banner"},
+            {"badge": 2, "selector": "#riskSlider", "label": "Downward-Only Emergency Brake (0.50%)"},
+            {"badge": 3, "selector": "#saveRiskBtn", "label": "Apply Instant Risk Reduction"},
+            {"badge": 4, "selector": "#distributionAmount", "label": "Directive R-15 Distribution Amount"},
+            {"badge": 5, "selector": "#distributionBtn", "label": "Red-Tier 24h Cooling Gateway"},
+        ],
+        "measure_selectors": [
+            "#readModelStatusBanner",
+            "#riskSlider",
+            "#saveRiskBtn",
+            "#distributionAmount",
+            "#distributionBtn",
+            "#fundingInstructionsCard",
+            "#clearTutorBtn",
+        ],
+    },
+    {
+        "id": "dashboard_deputy_shadow",
+        "filename": "dashboard_deputy_shadow.png",
+        "route": "/dashboard?role=CHIEF_ADMIN_DEPUTY",
+        "viewport": {"width": 1280, "height": 900},
+        "full_page": False,
+        "actions": [
+            {"type": "wait", "ms": 400},
+            {"type": "scroll_to", "selector": "#deputyObserverBanner", "offset_y": -12},
+        ],
+        "callouts": [
+            {"badge": 1, "selector": "#deputyObserverBanner", "label": "Deputy Observer Mode (Read-Only HTTP 403 Lock)"},
+            {"badge": 2, "selector": "#openHatSwitchBtn", "label": "Active-Hat Switcher (Directive R-06)"},
+            {"badge": 3, "selector": "#custodial-lookup-input", "label": "Read-Only Scoped Custodial Lookup"},
+            {"badge": 4, "selector": "#dashboard-asset-rings-card", "label": "Concentric Asset Engine Rings"},
+        ],
+        "measure_selectors": [
+            "#deputyObserverBanner",
+            "#openHatSwitchBtn",
+            "#emergencyKillSwitchBtn",
+            "#custodial-lookup-input",
+            "#dashboard-asset-rings-card",
+            "#tab-btn-1",
+            "#tab-btn-2",
+        ],
+    },
+    {
+        "id": "dashboard_tab3_shadow_hunch",
+        "filename": "dashboard_tab3_shadow_hunch.png",
+        "route": "/dashboard",
+        "viewport": {"width": 1280, "height": 940},
+        "full_page": False,
+        "actions": [
+            {"type": "click", "selector": "#tab-btn-3"},
+            {"type": "wait", "ms": 350},
+            {"type": "open_details", "selector": "#adminShadowHunchCard"},
+            {"type": "wait", "ms": 200},
+            {"type": "scroll_to", "selector": "#adminShadowHunchCard", "offset_y": -16},
+        ],
+        "callouts": [
+            {"badge": 1, "selector": "#adminHunchHypothesis", "label": "Admin Shadow Hunch Hypothesis"},
+            {"badge": 2, "selector": "#adminLoadExampleHunchBtn", "label": "Load Example Hunch"},
+            {"badge": 3, "selector": "#adminEvalHunchBtn", "label": "Run 3-Point Validation"},
+            {"badge": 4, "selector": "#adminShadowBidBtn", "label": "Stage Virtual Shadow Paper Bid"},
+        ],
+        "measure_selectors": [
+            "#adminHunchHypothesis",
+            "#adminLoadExampleHunchBtn",
+            "#adminEvalHunchBtn",
+            "#adminShadowBidBtn",
+        ],
+    },
+    {
+        "id": "dashboard_tab4_role_custody",
+        "filename": "dashboard_tab4_role_custody.png",
+        "route": "/dashboard",
+        "viewport": {"width": 1280, "height": 940},
+        "full_page": False,
+        "actions": [
+            {"type": "click", "selector": "#tab-btn-4"},
+            {"type": "wait", "ms": 400},
+            {"type": "scroll_to", "selector": "#role-custody-governance-card", "offset_y": -16},
+        ],
+        "callouts": [
+            {"badge": 1, "selector": "#role-custody-governance-card", "label": "Role Provisioning & Anti-Tribalism Custody Registry"},
+        ],
+        "measure_selectors": [
+            "#role-custody-governance-card",
+        ],
+    },
+    {
+        "id": "dashboard_tab4_sessions_custody",
+        "filename": "dashboard_tab4_sessions_custody.png",
+        "route": "/dashboard",
+        "viewport": {"width": 1280, "height": 900},
+        "full_page": False,
+        "actions": [
+            {"type": "click", "selector": "#tab-btn-4"},
+            {"type": "wait", "ms": 400},
+            {"type": "scroll_to", "selector": "#active-sessions-card", "offset_y": -120},
+        ],
+        "callouts": [
+            {"badge": 1, "selector": "#active-sessions-card", "label": "Active Family Sessions & 1-Click Revocation"},
+            {"badge": 2, "selector": "#btn-refresh-sessions", "label": "Refresh Active Family Sessions"},
+        ],
+        "measure_selectors": [
+            "#active-sessions-card",
+            "#btn-refresh-sessions",
+        ],
+    },
+    {
+        "id": "advisor_f1_mentor_desk",
+        "filename": "advisor_f1_mentor_desk.png",
+        "route": "/advisor?role=F1",
+        "viewport": {"width": 1280, "height": 880},
+        "full_page": False,
+        "actions": [
+            {"type": "wait", "ms": 350},
+            {"type": "scroll_to", "selector": "#role-banner", "offset_y": -12},
+        ],
+        "callouts": [
+            {"badge": 1, "selector": "#active-hat", "label": "F1 Peer Guide Active Hat (R-12 Masked)"},
+            {"badge": 2, "selector": "#role-alert", "label": "F1 Read-Only Scope & Privacy Guard"},
+            {"badge": 3, "selector": "#custodial-lookup-input", "label": "Scoped Fiduciary Lookup ($****.**)"},
+            {"badge": 4, "selector": "#advisorCopilotCard", "label": "Non-Executing Fiduciary Copilot"},
+        ],
+        "measure_selectors": [
+            "#active-hat",
+            "#role-alert",
+            "#custodial-lookup-input",
+            "#advisorCopilotCard",
+            "#advisor-query",
+            "#clearAdvisorCopilotBtn",
+        ],
+    },
+    {
+        "id": "advisor_f2h_household_desk",
+        "filename": "advisor_f2h_household_desk.png",
+        "route": "/advisor?role=F2-H",
+        "viewport": {"width": 1280, "height": 1020},
+        "full_page": False,
+        "actions": [
+            {"type": "wait", "ms": 350},
+            {"type": "scroll_to", "selector": "#shadowHunchClearanceSection", "offset_y": -320},
+        ],
+        "callouts": [
+            {"badge": 1, "selector": "#shadowHunchClearanceSection", "label": "Step 1 Shadow Hunch & Household Clearance"},
+            {"badge": 2, "selector": "#advisorCopilotCard", "label": "Class F Fiduciary Copilot"},
+        ],
+        "measure_selectors": [
+            "#active-hat",
+            "#custodial-lookup-input",
+            "#shadowHunchClearanceSection",
+            "#advisorCopilotCard",
+        ],
+    },
+    {
+        "id": "advisor_f2a_lineage_desk",
+        "filename": "advisor_f2a_lineage_desk.png",
+        "route": "/advisor?role=F2-A",
+        "viewport": {"width": 1280, "height": 920},
+        "full_page": False,
+        "actions": [
+            {"type": "wait", "ms": 350},
+            {"type": "scroll_to", "selector": "#role-banner", "offset_y": -12},
+        ],
+        "callouts": [
+            {"badge": 1, "selector": "#active-hat", "label": "F2-A Lineage Advisor Active Hat"},
+            {"badge": 2, "selector": "#role-alert", "label": "Multi-Branch Audit & Proposal Staging Notice"},
+            {"badge": 3, "selector": "#custodial-lookup-input", "label": "Lineage-Scoped Fiduciary Lookup"},
+            {"badge": 4, "selector": "#advisorCopilotCard", "label": "Read-Only What-If Risk Modeling Copilot"},
+        ],
+        "measure_selectors": [
+            "#active-hat",
+            "#role-alert",
+            "#custodial-lookup-input",
+            "#advisorCopilotCard",
+        ],
+    },
+    {
+        "id": "advisor_f3_proposal_queue",
+        "filename": "advisor_f3_proposal_queue.png",
+        "route": "/advisor?role=F3",
+        "viewport": {"width": 1280, "height": 980},
+        "full_page": False,
+        "actions": [
+            {"type": "wait", "ms": 350},
+            {"type": "scroll_to", "selector": "#macro-risk", "offset_y": -40},
+        ],
+        "callouts": [
+            {"badge": 1, "selector": "#macro-risk", "label": "12-House Macro-Risk & 99% VaR"},
+            {"badge": 2, "selector": "#proposal-queue", "label": "F3 CRO Proposal Adjudication Queue"},
+        ],
+        "measure_selectors": [
+            "#macro-risk",
+            "#proposal-queue",
+        ],
+    },
+    {
+        "id": "admin_tech_t1_monitor",
+        "filename": "admin_tech_t1_monitor.png",
+        "route": "/admin/tech?tier=T1",
+        "viewport": {"width": 1280, "height": 960},
+        "full_page": False,
+        "actions": [
+            {"type": "wait", "ms": 350},
+        ],
+        "callouts": [
+            {"badge": 1, "selector": "#tier-scope-banner", "label": "T1 Read-Only Technical Monitor Scope"},
+            {"badge": 2, "selector": "#daemon", "label": "AutonomousScanWorker Heartbeat"},
+            {"badge": 3, "selector": "#settlement", "label": "SettlementReconciler & 87/10/3 Queue"},
+            {"badge": 4, "selector": "#custodial-lookup-input", "label": "Directive R-12 Masked Lookup ($****.**)"},
+        ],
+        "measure_selectors": [
+            "#tier-scope-banner",
+            "#daemon",
+            "#settlement",
+            "#custodial-lookup-input",
+            "#techCopilotCard",
+        ],
+    },
+    {
+        "id": "admin_tech_t2_engineer",
+        "filename": "admin_tech_t2_engineer.png",
+        "route": "/admin/tech?tier=T2",
+        "viewport": {"width": 1280, "height": 1000},
+        "full_page": False,
+        "actions": [
+            {"type": "wait", "ms": 350},
+        ],
+        "callouts": [
+            {"badge": 1, "selector": "#tier-scope-banner", "label": "T2 Technical Engineer Scope"},
+            {"badge": 2, "selector": "#trigger-daemon", "label": "Bounded Scan Daemon Trigger"},
+            {"badge": 3, "selector": "#trigger-settlement", "label": "Bounded Settlement Reconciliation Pass"},
+            {"badge": 4, "selector": "#custodial-lookup-input", "label": "R-12 Masked Relay Lookup ($****.**)"},
+            {"badge": 5, "selector": "#techCopilotCard", "label": "Read-Only Tech Diagnostics Copilot"},
+        ],
+        "measure_selectors": [
+            "#tier-scope-banner",
+            "#daemon",
+            "#settlement",
+            "#trigger-daemon",
+            "#trigger-settlement",
+            "#custodial-lookup-input",
+            "#techCopilotCard",
+            "#tech-query",
+            "#run-diagnostic",
+        ],
+    },
+    {
+        "id": "admin_tech_t3_override_modal",
+        "filename": "admin_tech_t3_override_modal.png",
+        "route": "/admin/tech?tier=T3",
+        "viewport": {"width": 1280, "height": 900},
+        "full_page": False,
+        "actions": [
+            {"type": "wait", "ms": 350},
+            {"type": "click", "selector": "#grant"},
+            {"type": "wait", "ms": 250},
+        ],
+        "callouts": [
+            {"badge": 1, "selector": "#override-token", "label": "Chief Admin Authorization Token"},
+            {"badge": 2, "selector": "#override-reason", "label": "Mandatory Incident Audit Justification"},
+        ],
+        "measure_selectors": [
+            "#override-token",
+            "#override-reason",
+            "#grant",
+        ],
+    },
+    {
+        "id": "lineage_house1_h1_desk",
+        "filename": "lineage_house1_h1_desk.png",
+        "route": "/lineage/house/1?role=H1",
+        "viewport": {"width": 1280, "height": 940},
+        "full_page": False,
+        "actions": [
+            {"type": "wait", "ms": 350},
+            {"type": "scroll_to", "selector": "#custodial-lookup-bar", "offset_y": -110},
+        ],
+        "callouts": [
+            {"badge": 1, "selector": "#custodial-lookup-input", "label": "H1 Weekly Roll Call Lookup ($****.** Masked)"},
+            {"badge": 2, "selector": "#desk-governance-mode", "label": "Constitutional Governance Stage Indicator"},
+            {"badge": 3, "selector": "#lineageTutorPanel", "label": "Class H Instructional Aid"},
+        ],
+        "measure_selectors": [
+            "#custodial-lookup-input",
+            "#desk-governance-mode",
+            "#lineageTutorPanel",
+        ],
+    },
+    {
+        "id": "heritage_tree_genealogist",
+        "filename": "heritage_tree_genealogist.png",
+        "route": "/community/heritage/tree?role=HOUSE_GENEALOGIST&house_id=HOUSE-01",
+        "viewport": {"width": 1280, "height": 1120},
+        "full_page": False,
+        "actions": [
+            {"type": "wait", "ms": 450},
+            {"type": "open_details", "selector": "#genealogistTreeDrawer"},
+            {"type": "wait", "ms": 250},
+            {"type": "scroll_to", "selector": "#calcRelationshipBtn", "offset_y": -100},
+        ],
+        "callouts": [
+            {"badge": 1, "selector": "#calcPersonA", "label": "LCA Relationship Calculator — Person A"},
+            {"badge": 2, "selector": "#calcRelationshipBtn", "label": "Compute Bloodline & Affinity Kinship"},
+            {"badge": 3, "selector": "#genealogistTreeDrawer", "label": "Scoped House Genealogist Branch Editor"},
+        ],
+        "measure_selectors": [
+            "#calcPersonA",
+            "#calcPersonB",
+            "#calcRelationshipBtn",
+            "#genealogistTreeDrawer",
+        ],
+    },
 ]
+
 
 
 def _find_free_port() -> int:
@@ -522,6 +848,9 @@ def _provision_demo_invite_token(base_url: str) -> str:
     return token
 
 
+DEFAULT_WALKTHROUGHS_PATH = REPO_ROOT / "backend" / "app" / "static" / "media" / "playbooks" / "walkthroughs.json"
+
+
 def _apply_actions(page: Any, actions: List[Dict[str, Any]]) -> None:
     for act in actions:
         kind = act.get("type")
@@ -533,6 +862,22 @@ def _apply_actions(page: Any, actions: List[Dict[str, Any]]) -> None:
             page.evaluate(
                 "(sel) => { const d = document.querySelector(sel); if (d) d.open = true; }",
                 act["selector"],
+            )
+        elif kind == "show_r04_halt_preview":
+            page.evaluate(
+                """() => {
+                    const banner = document.getElementById('readModelStatusBanner');
+                    if (!banner) return;
+                    banner.hidden = false;
+                    banner.className = 'rm-banner rm-trading_halted';
+                    banner.setAttribute('data-rm-status', 'TRADING_HALTED');
+                    const code = document.getElementById('readModelStatusCode');
+                    const headline = document.getElementById('readModelBannerHeadline');
+                    const reason = document.getElementById('readModelBannerReason');
+                    if (code) code.textContent = 'TRADING_HALTED';
+                    if (headline) headline.textContent = 'TRADING HALTED: DIRECTIVE R-04 ENGAGED';
+                    if (reason) reason.textContent = 'All trading paused fail-closed while leadership verifies market conditions. Your personal savings stay isolated and protected.';
+                }"""
             )
         elif kind == "scroll_to":
             offset_y = int(act.get("offset_y", -24))
@@ -548,10 +893,144 @@ def _apply_actions(page: Any, actions: List[Dict[str, Any]]) -> None:
             page.wait_for_timeout(150)
 
 
+def _collect_walkthrough_selectors_by_filename(walkthroughs_path: Path) -> Dict[str, List[str]]:
+    if not walkthroughs_path.is_file():
+        return {}
+    try:
+        catalog = json.loads(walkthroughs_path.read_text(encoding="utf-8"))
+    except Exception:
+        return {}
+    by_file: Dict[str, List[str]] = {}
+    for wt in catalog.get("walkthroughs") or []:
+        if not isinstance(wt, dict):
+            continue
+        default_img = str(wt.get("stage_image") or "")
+        for step in wt.get("steps") or []:
+            if not isinstance(step, dict):
+                continue
+            img = str(step.get("image_src") or step.get("stage_image") or default_img).strip()
+            ctrl = str(step.get("target_control") or "").strip()
+            if not img or not ctrl:
+                continue
+            fname = img.split("/")[-1]
+            bucket = by_file.setdefault(fname, [])
+            if ctrl not in bucket:
+                bucket.append(ctrl)
+    return by_file
+
+
+def _measure_dom_selectors(page: Any, selectors: List[str]) -> Dict[str, Dict[str, Any]]:
+    """Measure live getBoundingClientRect() coordinates for every visible selector in the current viewport."""
+    unique_selectors: List[str] = []
+    seen: set[str] = set()
+    for sel in selectors:
+        cleaned = str(sel or "").strip()
+        if cleaned and cleaned not in seen:
+            seen.add(cleaned)
+            unique_selectors.append(cleaned)
+    if not unique_selectors:
+        return {}
+    return page.evaluate(
+        """(selectors) => {
+            const vw = window.innerWidth;
+            const vh = window.innerHeight;
+            const out = {};
+            for (const sel of selectors) {
+                let el = null;
+                try {
+                    el = document.querySelector(sel);
+                } catch (_e) {
+                    continue;
+                }
+                if (!el) continue;
+                const rect = el.getBoundingClientRect();
+                if (rect.width <= 0 || rect.height <= 0) continue;
+                // Only accept boxes intersecting the captured viewport
+                const left = Math.max(4, Math.min(vw - 20, rect.left - 3));
+                const top = Math.max(4, Math.min(vh - 20, rect.top - 3));
+                const right = Math.max(left + 16, Math.min(vw - 4, rect.right + 3));
+                const bottom = Math.max(top + 16, Math.min(vh - 4, rect.bottom + 3));
+                const w = Math.max(16, right - left);
+                const h = Math.max(16, bottom - top);
+                if (rect.bottom < 0 || rect.top > vh || rect.right < 0 || rect.left > vw) {
+                    continue;
+                }
+                const x_pct = Number(((left / vw) * 100).toFixed(1));
+                const y_pct = Number(((top / vh) * 100).toFixed(1));
+                const w_pct = Number(Math.min(100 - x_pct, (w / vw) * 100).toFixed(1));
+                const h_pct = Number(Math.min(100 - y_pct, (h / vh) * 100).toFixed(1));
+                out[sel] = {
+                    rect: { x: Math.round(left), y: Math.round(top), w: Math.round(w), h: Math.round(h) },
+                    pct: { x_pct, y_pct, w_pct: Math.max(1.5, w_pct), h_pct: Math.max(1.5, h_pct) },
+                    viewport: { width: vw, height: vh },
+                };
+            }
+            return out;
+        }""",
+        unique_selectors,
+    )
+
+
+def sync_walkthrough_spotlights(
+    report: Dict[str, Any],
+    walkthroughs_path: Path = DEFAULT_WALKTHROUGHS_PATH,
+    only_walkthrough_prefixes: Optional[Tuple[str, ...]] = ("wt-steward-", "wt-emergency-"),
+) -> Dict[str, int]:
+    """Write live Playwright DOM-measured spotlight boxes directly into walkthroughs.json."""
+    if not walkthroughs_path.is_file():
+        raise FileNotFoundError(f"Walkthrough catalog not found: {walkthroughs_path}")
+    catalog = json.loads(walkthroughs_path.read_text(encoding="utf-8"))
+    by_filename: Dict[str, Dict[str, Dict[str, Any]]] = {}
+    for shot in report.get("shots") or []:
+        fname = str(shot.get("filename") or "")
+        measured = shot.get("measured_boxes") or {}
+        if fname and isinstance(measured, dict):
+            by_filename[fname] = measured
+
+    updated_steps = 0
+    unmatched_steps = 0
+    for wt in catalog.get("walkthroughs") or []:
+        if not isinstance(wt, dict):
+            continue
+        wt_id = str(wt.get("walkthrough_id") or "")
+        if only_walkthrough_prefixes and not wt_id.startswith(only_walkthrough_prefixes):
+            continue
+        default_img = str(wt.get("stage_image") or "")
+        for step in wt.get("steps") or []:
+            if not isinstance(step, dict):
+                continue
+            img = str(step.get("image_src") or step.get("stage_image") or default_img).strip()
+            fname = img.split("/")[-1]
+            ctrl = str(step.get("target_control") or "").strip()
+            measured_for_img = by_filename.get(fname, {})
+            hit = measured_for_img.get(ctrl)
+            if not hit and "," in ctrl:
+                for candidate in (c.strip() for c in ctrl.split(",")):
+                    if candidate in measured_for_img:
+                        hit = measured_for_img[candidate]
+                        break
+            if not hit:
+                unmatched_steps += 1
+                continue
+            spot = step.setdefault("spotlight", {})
+            spot["x_pct"] = hit["pct"]["x_pct"]
+            spot["y_pct"] = hit["pct"]["y_pct"]
+            spot["w_pct"] = hit["pct"]["w_pct"]
+            spot["h_pct"] = hit["pct"]["h_pct"]
+            spot["rect"] = hit["rect"]
+            spot["viewport"] = hit["viewport"]
+            spot["dom_measured"] = True
+            updated_steps += 1
+
+    walkthroughs_path.write_text(json.dumps(catalog, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    return {"updated_steps": updated_steps, "unmatched_steps": unmatched_steps}
+
+
 def generate_playbook_screenshots(
     base_url: str,
     out_dir: Path = DEFAULT_OUT_DIR,
     only_ids: Optional[List[str]] = None,
+    walkthroughs_path: Optional[Path] = DEFAULT_WALKTHROUGHS_PATH,
 ) -> Dict[str, Any]:
     out_dir.mkdir(parents=True, exist_ok=True)
     base_host = urlparse(base_url).netloc
@@ -562,6 +1041,12 @@ def generate_playbook_screenshots(
     demo_invite_token: Optional[str] = None
     if any(s.get("requires_demo_invite") for s in shots):
         demo_invite_token = _provision_demo_invite_token(base_url)
+
+    wt_selectors_by_file = (
+        _collect_walkthrough_selectors_by_filename(walkthroughs_path)
+        if walkthroughs_path is not None
+        else {}
+    )
 
     report: Dict[str, Any] = {"base_url": base_url, "out_dir": str(out_dir), "shots": []}
 
@@ -605,6 +1090,13 @@ def generate_playbook_screenshots(
                 page.wait_for_timeout(350)
                 _apply_actions(page, shot.get("actions", []))
 
+                selectors_to_measure = (
+                    [c["selector"] for c in shot.get("callouts", []) if c.get("selector")]
+                    + list(shot.get("measure_selectors") or [])
+                    + list(wt_selectors_by_file.get(shot["filename"], []))
+                )
+                measured_boxes = _measure_dom_selectors(page, selectors_to_measure)
+
                 callout_res = _inject_svg_callouts(page, shot.get("callouts", []))
                 page.wait_for_timeout(120)
 
@@ -623,6 +1115,7 @@ def generate_playbook_screenshots(
                         "matched_callouts": len(callout_res["matched"]),
                         "callouts": callout_res["matched"],
                         "missing_callouts": callout_res["missing"],
+                        "measured_boxes": measured_boxes,
                         "console_errors": console_errors,
                         "page_errors": page_errors,
                         "external_requests": external_reqs,
@@ -641,13 +1134,29 @@ def main(argv: Optional[List[str]] = None) -> int:
     parser.add_argument("--out-dir", default=str(DEFAULT_OUT_DIR), help="Output directory for PNG screenshots")
     parser.add_argument("--only", default="", help="Optional comma-separated shot IDs to generate")
     parser.add_argument("--report-json", default="", help="Optional path to write detailed bounding-box report JSON")
+    parser.add_argument(
+        "--sync-walkthroughs",
+        action="store_true",
+        help="Write live Playwright DOM-measured spotlight boxes directly into walkthroughs.json",
+    )
+    parser.add_argument(
+        "--walkthroughs-json",
+        default=str(DEFAULT_WALKTHROUGHS_PATH),
+        help="Path to walkthroughs.json for spotlight sync",
+    )
     args = parser.parse_args(argv)
 
     out_dir = Path(args.out_dir).resolve()
     only_ids = [s.strip() for s in args.only.split(",") if s.strip()] or None
+    wt_path = Path(args.walkthroughs_json).resolve()
 
     if args.base_url:
-        report = generate_playbook_screenshots(args.base_url.rstrip("/"), out_dir=out_dir, only_ids=only_ids)
+        report = generate_playbook_screenshots(
+            args.base_url.rstrip("/"),
+            out_dir=out_dir,
+            only_ids=only_ids,
+            walkthroughs_path=wt_path,
+        )
     else:
         port = _find_free_port()
         base_url = f"http://127.0.0.1:{port}"
@@ -711,13 +1220,25 @@ def main(argv: Optional[List[str]] = None) -> int:
                     time.sleep(0.25)
                 if not booted:
                     raise RuntimeError("FastAPI server failed to boot within 25s")
-                report = generate_playbook_screenshots(base_url, out_dir=out_dir, only_ids=only_ids)
+                report = generate_playbook_screenshots(
+                    base_url,
+                    out_dir=out_dir,
+                    only_ids=only_ids,
+                    walkthroughs_path=wt_path,
+                )
             finally:
                 proc.terminate()
                 try:
                     proc.wait(timeout=8)
                 except subprocess.TimeoutExpired:
                     proc.kill()
+
+    if args.sync_walkthroughs:
+        sync_stats = sync_walkthrough_spotlights(report, walkthroughs_path=wt_path)
+        print(
+            f"[PDEUE Walkthrough Spotlights Sync] updated_steps={sync_stats['updated_steps']} "
+            f"unmatched_steps={sync_stats['unmatched_steps']} manifest={wt_path}"
+        )
 
     if args.report_json:
         Path(args.report_json).write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
@@ -727,7 +1248,8 @@ def main(argv: Optional[List[str]] = None) -> int:
     for s in report["shots"]:
         print(
             f"  - {s['filename']}: {s['bytes']/1024.0:.1f} KB | callouts={s['matched_callouts']} "
-            f"| missing={s['missing_callouts']} | errors={len(s['console_errors'])+len(s['page_errors'])+len(s['external_requests'])}"
+            f"| measured={len(s.get('measured_boxes') or {})} | missing={s['missing_callouts']} "
+            f"| errors={len(s['console_errors'])+len(s['page_errors'])+len(s['external_requests'])}"
         )
     missing_any = [s for s in report["shots"] if s["missing_callouts"] or s["console_errors"] or s["page_errors"] or s["external_requests"]]
     if missing_any:
@@ -738,3 +1260,4 @@ def main(argv: Optional[List[str]] = None) -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+

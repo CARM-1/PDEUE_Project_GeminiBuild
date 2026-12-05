@@ -99,7 +99,8 @@
             }
           ]
         }
-      ]
+      ],
+      "walkthrough_id": "wt-home-hub"
     },
     {
       "playbook_id": "pb-m-routine-member-engine-tutor",
@@ -191,7 +192,8 @@
             }
           ]
         }
-      ]
+      ],
+      "walkthrough_id": "wt-member-vault"
     },
     {
       "playbook_id": "pb-m-routine-shadow-hunch",
@@ -274,7 +276,8 @@
             }
           ]
         }
-      ]
+      ],
+      "walkthrough_id": "wt-member-shadow-hunch"
     },
     {
       "playbook_id": "pb-m-outlier-halt-or-red-withdrawal",
@@ -339,7 +342,8 @@
             }
           ]
         }
-      ]
+      ],
+      "walkthrough_id": "wt-emergency-m-halt-and-red-tier-lock"
     },
     {
       "playbook_id": "pb-f-routine-fiduciary-watch",
@@ -409,7 +413,8 @@
             }
           ]
         }
-      ]
+      ],
+      "walkthrough_id": "wt-steward-f-routine-fiduciary-watch"
     },
     {
       "playbook_id": "pb-f-outlier-cro-r04-halt",
@@ -474,7 +479,8 @@
             }
           ]
         }
-      ]
+      ],
+      "walkthrough_id": "wt-emergency-f-cro-r04-halt-and-override"
     },
     {
       "playbook_id": "pb-t-routine-telemetry-r12-watch",
@@ -550,7 +556,8 @@
             }
           ]
         }
-      ]
+      ],
+      "walkthrough_id": "wt-steward-t-routine-telemetry-r12-watch"
     },
     {
       "playbook_id": "pb-t-outlier-r12-override-and-daemon-recovery",
@@ -617,7 +624,8 @@
             }
           ]
         }
-      ]
+      ],
+      "walkthrough_id": "wt-emergency-t-r12-override-and-recovery"
     },
     {
       "playbook_id": "pb-h-routine-lineage-desk-watch",
@@ -689,7 +697,8 @@
             }
           ]
         }
-      ]
+      ],
+      "walkthrough_id": "wt-steward-h-routine-lineage-desk-watch"
     },
     {
       "playbook_id": "pb-h-routine-heritage-curation",
@@ -772,7 +781,8 @@
             }
           ]
         }
-      ]
+      ],
+      "walkthrough_id": "wt-steward-h-routine-heritage-curation"
     },
     {
       "playbook_id": "pb-h-outlier-surgical-freeze-and-snapback",
@@ -860,7 +870,8 @@
             }
           ]
         }
-      ]
+      ],
+      "walkthrough_id": "wt-emergency-h-surgical-freeze-and-snapback"
     },
     {
       "playbook_id": "pb-ca-routine-tab1-tab2-executive-onboarding",
@@ -982,7 +993,8 @@
             }
           ]
         }
-      ]
+      ],
+      "walkthrough_id": "wt-steward-ca-routine-executive-onboarding"
     },
     {
       "playbook_id": "pb-ca-routine-tab3-velocity-hunch",
@@ -1061,7 +1073,8 @@
             }
           ]
         }
-      ]
+      ],
+      "walkthrough_id": "wt-steward-ca-routine-velocity-hunch"
     },
     {
       "playbook_id": "pb-ca-outlier-r04-shtf-and-succession",
@@ -1141,7 +1154,8 @@
             }
           ]
         }
-      ]
+      ],
+      "walkthrough_id": "wt-emergency-ca-r04-shtf-and-role-revocation"
     },
     {
       "playbook_id": "pb-all-routine-community-hearth",
@@ -1222,7 +1236,8 @@
             }
           ]
         }
-      ]
+      ],
+      "walkthrough_id": "wt-community-hearth"
     },
     {
       "playbook_id": "pb-all-routine-companion-university",
@@ -1303,7 +1318,8 @@
             }
           ]
         }
-      ]
+      ],
+      "walkthrough_id": "wt-companion-university"
     },
     {
       "playbook_id": "pb-h-routine-family-tree-calculator",
@@ -1377,7 +1393,8 @@
             }
           ]
         }
-      ]
+      ],
+      "walkthrough_id": "wt-steward-genealogist-tree-curation"
     },
     {
       "playbook_id": "class_m_private_signin_and_sessions",
@@ -1462,7 +1479,8 @@
             }
           ]
         }
-      ]
+      ],
+      "walkthrough_id": "wt-login-signin"
     },
     {
       "playbook_id": "chief_admin_lost_device_session_revocation",
@@ -1522,7 +1540,8 @@
             }
           ]
         }
-      ]
+      ],
+      "walkthrough_id": "wt-emergency-ca-lost-device-session-revocation"
     },
     {
       "playbook_id": "onboarding_invite_and_admission_flow",
@@ -1598,8 +1617,8 @@
             }
           ]
         }
-      ]
+      ],
+      "walkthrough_id": "wt-activate-invite"
     }
   ]
 }
-

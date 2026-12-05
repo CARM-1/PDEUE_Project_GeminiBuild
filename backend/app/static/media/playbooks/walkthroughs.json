@@ -1825,6 +1825,2536 @@
           "interactive": false
         }
       ]
+    },
+    {
+      "walkthrough_id": "wt-steward-ca-routine-executive-onboarding",
+      "title": "Chief Admin & Deputy · Routine: Tab 1 Executive Watch, Deputy Shadow Mode & Tab 2 Onboarding",
+      "portal_route": "/dashboard",
+      "portal_name": "Chief Administrator Cockpit",
+      "scenario_type": "routine",
+      "sub_tabs": [
+        "Tab 1: Executive Watch",
+        "Deputy Observer Shadow Mode",
+        "Tab 2: 12-House Pools & Onboarding"
+      ],
+      "role_family": "CHIEF_ADMIN",
+      "role_classes": [
+        "CHIEF_ADMIN",
+        "CHIEF_ADMIN_DEPUTY"
+      ],
+      "duration_label": "3 min · 4 steps",
+      "summary": "Execute daily start-of-watch verification across Tab 1 Concentric Asset Rings, Deputy Read-Only Shadow Mode, Tab 2 CFCP and FAEP pools, and 5-Stage Member Onboarding.",
+      "stage_image": "/static/media/playbooks/screenshots/dashboard_tab1_executive.png",
+      "stage_alt": "Chief Administrator Cockpit Tab 1 showing Active-Hat switcher, Concentric Asset Engine Rings, and Scoped Custodial Lookup",
+      "related_playbook_ids": [
+        "pb-ca-routine-tab1-tab2-executive-onboarding"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "audio_clip_id": "wt_steward_ca_routine_exec_s1",
+          "title": "Start-of-Watch Verification on Tab 1 Concentric Asset Rings",
+          "sub_tab": "Tab 1: Executive Watch",
+          "target_control": "#dashboard-asset-rings-card",
+          "stage_image": "/static/media/playbooks/screenshots/dashboard_tab1_executive.png",
+          "image_src": "/static/media/playbooks/screenshots/dashboard_tab1_executive.png",
+          "narration": "Begin every executive watch on Tab 1 of the Chief Administrator Cockpit. Inspect the Concentric Asset Engine Rings (#dashboard-asset-rings-card) to verify exact-cent equity, the 40% dry-powder cash cushion, and Gate G1 paper mode before reviewing any household requests.",
+          "narration_script": "Begin every executive watch on Tab 1 of the Chief Administrator Cockpit. Inspect the Concentric Asset Engine Rings to verify exact-cent equity, the forty percent dry-powder cash cushion, and the active Gate G-one paper mode posture before reviewing any household requests.",
+          "caption_text": "Begin every executive watch on Tab 1 of the Chief Administrator Cockpit. Inspect the Concentric Asset Engine Rings (#dashboard-asset-rings-card) to verify exact-cent equity, the 40% dry-powder cash cushion, and Gate G1 paper mode before reviewing any household requests.",
+          "spotlight": {
+            "x_pct": 1.2,
+            "y_pct": 73.4,
+            "w_pct": 39,
+            "h_pct": 26.2,
+            "label": "Concentric Asset Engine Rings",
+            "rect": {
+              "x": 15,
+              "y": 631,
+              "w": 499,
+              "h": 225
+            },
+            "viewport": {
+              "width": 1280,
+              "height": 860
+            },
+            "dom_measured": true
+          },
+          "interactive": false,
+          "waitForInteraction": false,
+          "beat_phase": "daily_verification"
+        },
+        {
+          "step_number": 2,
+          "audio_clip_id": "wt_steward_ca_routine_exec_s2",
+          "title": "Deputy Successor Read-Only Shadow Mode Boundary",
+          "sub_tab": "Deputy Observer Shadow Mode",
+          "target_control": "#deputyObserverBanner",
+          "stage_image": "/static/media/playbooks/screenshots/dashboard_deputy_shadow.png",
+          "image_src": "/static/media/playbooks/screenshots/dashboard_deputy_shadow.png",
+          "narration": "When a Chief Administrator Deputy shadows operations on /dashboard?role=CHIEF_ADMIN_DEPUTY, the amber Deputy Observer Mode banner stays locked across the top. The Deputy can inspect every metric and run scoped lookups, while mutating controls remain locked (HTTP 403).",
+          "narration_script": "When a Chief Administrator Deputy shadows operations on the dashboard, the bright amber Deputy Observer Mode banner stays locked across the top. The Deputy can inspect every metric and run scoped lookups, while every destructive or mutating control stays blocked server-side.",
+          "caption_text": "When a Chief Administrator Deputy shadows operations on /dashboard?role=CHIEF_ADMIN_DEPUTY, the amber Deputy Observer Mode banner stays locked across the top. The Deputy can inspect every metric and run scoped lookups, while mutating controls remain locked (HTTP 403).",
+          "spotlight": {
+            "x_pct": 1.2,
+            "y_pct": 1,
+            "w_pct": 97.7,
+            "h_pct": 10.4,
+            "label": "Deputy Observer Read-Only Banner",
+            "rect": {
+              "x": 15,
+              "y": 9,
+              "w": 1250,
+              "h": 94
+            },
+            "viewport": {
+              "width": 1280,
+              "height": 900
+            },
+            "dom_measured": true
+          },
+          "interactive": false,
+          "waitForInteraction": false,
+          "beat_phase": "shadow_boundary"
+        },
+        {
+          "step_number": 3,
+          "audio_clip_id": "wt_steward_ca_routine_exec_s3",
+          "title": "Inspect CFCP 10% and FAEP 3% Shared Pools on Tab 2",
+          "sub_tab": "Tab 2: 12-House Pools & Onboarding",
+          "target_control": "#cfcp-balance",
+          "stage_image": "/static/media/playbooks/screenshots/dashboard_tab2_pools_onboarding.png",
+          "image_src": "/static/media/playbooks/screenshots/dashboard_tab2_pools_onboarding.png",
+          "narration": "Click Tab 2 (#tab-btn-2) to audit the 12-House capital pools. Check #cfcp-balance (10% CFCP) and #faep-balance (3% FAEP) side by side. Both pools grow strictly from net new realized profit above each SCMA's prior High-Water Mark (ADR-012).",
+          "narration_script": "Click Tab 2 to audit the twelve-House capital pools. Check the ten percent family safety pool and the three percent endowment pool side by side. Remember that both pools grow strictly from net new realized profit above each member account's prior High-Water Mark.",
+          "caption_text": "Click Tab 2 (#tab-btn-2) to audit the 12-House capital pools. Check #cfcp-balance (10% CFCP) and #faep-balance (3% FAEP) side by side. Both pools grow strictly from net new realized profit above each SCMA's prior High-Water Mark (ADR-012).",
+          "spotlight": {
+            "x_pct": 2.4,
+            "y_pct": 6.2,
+            "w_pct": 21.6,
+            "h_pct": 4.5,
+            "label": "CFCP 10% & FAEP 3% Pool Balances",
+            "rect": {
+              "x": 31,
+              "y": 53,
+              "w": 276,
+              "h": 39
+            },
+            "viewport": {
+              "width": 1280,
+              "height": 860
+            },
+            "dom_measured": true
+          },
+          "interactive": false,
+          "waitForInteraction": false,
+          "beat_phase": "pool_audit"
+        },
+        {
+          "step_number": 4,
+          "audio_clip_id": "wt_steward_ca_routine_exec_s4",
+          "title": "Stage a 48-Hour Family Invite with Zero Bank Credentials",
+          "sub_tab": "Tab 2: 12-House Pools & Onboarding",
+          "target_control": "#openOnboardModalBtn",
+          "stage_image": "/static/media/playbooks/screenshots/dashboard_tab2_pools_onboarding.png",
+          "image_src": "/static/media/playbooks/screenshots/dashboard_tab2_pools_onboarding.png",
+          "narration": "Your Turn — Click + Onboard Member (#openOnboardModalBtn) to issue a 48-hour single-use invite token paired with an opaque EXT-REF deposit reference—confirming zero banking credentials enter PDEUE (ADR-011).",
+          "narration_script": "Your turn to practice routine onboarding. Click the highlighted Onboard Member button to issue a forty-eight hour single-use invite token paired with an opaque external deposit reference—confirming zero bank routing numbers or credentials ever enter the system.",
+          "caption_text": "Your Turn — Click + Onboard Member (#openOnboardModalBtn) to issue a 48-hour single-use invite token paired with an opaque EXT-REF deposit reference—confirming zero banking credentials enter PDEUE (ADR-011).",
+          "spotlight": {
+            "x_pct": 70.3,
+            "y_pct": 17.4,
+            "w_pct": 11.2,
+            "h_pct": 4.2,
+            "label": "+ Onboard Member Modal",
+            "rect": {
+              "x": 899,
+              "y": 150,
+              "w": 144,
+              "h": 36
+            },
+            "viewport": {
+              "width": 1280,
+              "height": 860
+            },
+            "dom_measured": true
+          },
+          "interactive": true,
+          "waitForInteraction": true,
+          "beat_phase": "interactive_checkpoint",
+          "prompt": "Your Turn — Click the highlighted '+ Onboard Member' control to stage a zero-bank-credential 48-hour family invite.",
+          "action_label": "Launch + Onboard Member",
+          "before_state": {
+            "badge": "Tab 2 Onboarding Ready",
+            "detail": "Waiting to stage a 48-hour single-use invite token with opaque EXT-REF funding memo."
+          },
+          "after_state": {
+            "badge": "48h Invite Staged · Zero Bank PII ✓",
+            "detail": "Single-use /activate token generated with opaque EXT-REF deposit memo and immutable audit log."
+          }
+        }
+      ]
+    },
+    {
+      "walkthrough_id": "wt-steward-ca-routine-velocity-hunch",
+      "title": "Chief Admin & Deputy · Routine: Tab 3 Velocity Radar, Shadow Hunch Studio & Tab 4 Watch",
+      "portal_route": "/dashboard",
+      "portal_name": "Chief Administrator Cockpit",
+      "scenario_type": "routine",
+      "sub_tabs": [
+        "Tab 3: Velocity Radar",
+        "Admin Parallel Shadow Hunch",
+        "Tab 4: Governance Posture"
+      ],
+      "role_family": "CHIEF_ADMIN",
+      "role_classes": [
+        "CHIEF_ADMIN",
+        "CHIEF_ADMIN_DEPUTY"
+      ],
+      "duration_label": "3 min · 4 steps",
+      "summary": "Review walk-forward Strategy D equity under zero-synthetic provenance, run 3-Point Validation in the Admin Parallel Shadow Hunch Studio, and verify Stage 1–3 governance posture.",
+      "stage_image": "/static/media/playbooks/screenshots/dashboard_tab3_velocity_hunch.png",
+      "stage_alt": "Chief Administrator Cockpit Tab 3 showing Walk-Forward Strategy D Equity and Admin Parallel Shadow Paper Hunch Studio",
+      "related_playbook_ids": [
+        "pb-ca-routine-tab3-velocity-hunch"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "audio_clip_id": "wt_steward_ca_routine_vel_s1",
+          "title": "Audit Walk-Forward Strategy D Equity Under Zero-Synthetic Provenance",
+          "sub_tab": "Tab 3: Velocity Radar",
+          "target_control": "#wf-strat-d-equity",
+          "stage_image": "/static/media/playbooks/screenshots/dashboard_tab3_velocity_hunch.png",
+          "image_src": "/static/media/playbooks/screenshots/dashboard_tab3_velocity_hunch.png",
+          "narration": "Open Tab 3 (#tab-btn-3) on /dashboard to inspect the Velocity Radar. Review Walk-Forward Strategy D Equity (#wf-strat-d-equity) against Baselines A and C under strict zero-synthetic provenance.",
+          "narration_script": "Open Tab 3 on the Chief Administrator Cockpit to inspect the Velocity Radar. Review Walk-Forward Strategy D Equity against Baselines A and C, confirming every observation comes strictly from real observed market tape with zero synthetic fills.",
+          "caption_text": "Open Tab 3 (#tab-btn-3) on /dashboard to inspect the Velocity Radar. Review Walk-Forward Strategy D Equity (#wf-strat-d-equity) against Baselines A and C under strict zero-synthetic provenance.",
+          "spotlight": {
+            "x_pct": 75.2,
+            "y_pct": 41.8,
+            "w_pct": 21.4,
+            "h_pct": 3.7,
+            "label": "Walk-Forward Strategy D Equity",
+            "rect": {
+              "x": 962,
+              "y": 368,
+              "w": 274,
+              "h": 33
+            },
+            "viewport": {
+              "width": 1280,
+              "height": 880
+            },
+            "dom_measured": true
+          },
+          "interactive": false,
+          "waitForInteraction": false,
+          "beat_phase": "telemetry_review"
+        },
+        {
+          "step_number": 2,
+          "audio_clip_id": "wt_steward_ca_routine_vel_s2",
+          "title": "Load and Validate a Regulated Public-Data Hypothesis",
+          "sub_tab": "Admin Parallel Shadow Hunch",
+          "target_control": "#adminEvalHunchBtn",
+          "stage_image": "/static/media/playbooks/screenshots/dashboard_tab3_shadow_hunch.png",
+          "image_src": "/static/media/playbooks/screenshots/dashboard_tab3_shadow_hunch.png",
+          "narration": "Inside the Admin Parallel Shadow Hunch Studio, load a regulated example (#adminLoadExampleHunchBtn) and click Run 3-Point Validation (#adminEvalHunchBtn). Prohibited categories fail closed automatically before any shadow record is saved.",
+          "narration_script": "Inside the Admin Parallel Shadow Hunch Studio, load a regulated public-data example—such as weather or inflation data—and run the Three-Point Validation Audit. Prohibited categories like sports, gambling, or conflict markets fail closed automatically before any shadow record is saved.",
+          "caption_text": "Inside the Admin Parallel Shadow Hunch Studio, load a regulated example (#adminLoadExampleHunchBtn) and click Run 3-Point Validation (#adminEvalHunchBtn). Prohibited categories fail closed automatically before any shadow record is saved.",
+          "spotlight": {
+            "x_pct": 2.4,
+            "y_pct": 73.8,
+            "w_pct": 18.5,
+            "h_pct": 3.8,
+            "label": "Run 3-Point Validation Audit",
+            "rect": {
+              "x": 31,
+              "y": 694,
+              "w": 237,
+              "h": 36
+            },
+            "viewport": {
+              "width": 1280,
+              "height": 940
+            },
+            "dom_measured": true
+          },
+          "interactive": false,
+          "waitForInteraction": false,
+          "beat_phase": "hunch_validation"
+        },
+        {
+          "step_number": 3,
+          "audio_clip_id": "wt_steward_ca_routine_vel_s3",
+          "title": "Stage a Zero-Risk Shadow Paper Practice Bid",
+          "sub_tab": "Admin Parallel Shadow Hunch",
+          "target_control": "#adminShadowBidBtn",
+          "stage_image": "/static/media/playbooks/screenshots/dashboard_tab3_shadow_hunch.png",
+          "image_src": "/static/media/playbooks/screenshots/dashboard_tab3_shadow_hunch.png",
+          "narration": "Your Turn — Click Stage Virtual Shadow Bid (#adminShadowBidBtn) to log an isolated SHADOW_PAPER practice ticket without touching Gate G1 defaults or live family capital.",
+          "narration_script": "Your turn to verify paper isolation. Click the highlighted Stage Shadow Paper Bid button to log a pretend-dollar practice ticket in the isolated shadow database—proving you can test ideas without ever touching Gate G-one paper locks or family cash.",
+          "caption_text": "Your Turn — Click Stage Virtual Shadow Bid (#adminShadowBidBtn) to log an isolated SHADOW_PAPER practice ticket without touching Gate G1 defaults or live family capital.",
+          "spotlight": {
+            "x_pct": 33.4,
+            "y_pct": 73.8,
+            "w_pct": 18.3,
+            "h_pct": 3.8,
+            "label": "Stage Virtual Shadow Paper Bid",
+            "rect": {
+              "x": 428,
+              "y": 694,
+              "w": 234,
+              "h": 36
+            },
+            "viewport": {
+              "width": 1280,
+              "height": 940
+            },
+            "dom_measured": true
+          },
+          "interactive": true,
+          "waitForInteraction": true,
+          "beat_phase": "interactive_checkpoint",
+          "prompt": "Your Turn — Click 'Stage Shadow Paper Bid' to record a zero-risk practice bid in isolated shadow storage.",
+          "action_label": "Stage Shadow Paper Bid",
+          "before_state": {
+            "badge": "3-Point Validation: ELIGIBLE",
+            "detail": "Regulated public-data thesis passed exact-cent post-fee check; ready for isolated SHADOW_PAPER bid."
+          },
+          "after_state": {
+            "badge": "SHADOW_PAPER Bid Logged · Gate G1 Intact ✓",
+            "detail": "Practice bid recorded in pdeue_shadow_hunch.db with $0.00 live capital touched."
+          }
+        },
+        {
+          "step_number": 4,
+          "audio_clip_id": "wt_steward_ca_routine_vel_s4",
+          "title": "Confirm Constitutional Governance Stage on Tab 4",
+          "sub_tab": "Tab 4: Governance Posture",
+          "target_control": "#btn-mode-executive",
+          "stage_image": "/static/media/playbooks/screenshots/dashboard_tab4_governance.png",
+          "image_src": "/static/media/playbooks/screenshots/dashboard_tab4_governance.png",
+          "narration": "Close your routine review on Tab 4 (#tab-btn-4) to confirm the active constitutional posture. Stage 1 EXECUTIVE_COMMAND (#btn-mode-executive) remains the fail-closed default during Ring 1 Alpha.",
+          "narration_script": "Close your routine review by opening Tab 4 to confirm the active constitutional posture. Stage 1 Executive Command remains the fail-closed default during Ring 1 Alpha, while Stage 2 Advisory and Stage 3 Bicameral modes remain cleanly gated.",
+          "caption_text": "Close your routine review on Tab 4 (#tab-btn-4) to confirm the active constitutional posture. Stage 1 EXECUTIVE_COMMAND (#btn-mode-executive) remains the fail-closed default during Ring 1 Alpha.",
+          "spotlight": {
+            "x_pct": 35.9,
+            "y_pct": 28.4,
+            "w_pct": 15.5,
+            "h_pct": 4,
+            "label": "Stage 1: Executive Command Posture",
+            "rect": {
+              "x": 459,
+              "y": 256,
+              "w": 198,
+              "h": 36
+            },
+            "viewport": {
+              "width": 1280,
+              "height": 900
+            },
+            "dom_measured": true
+          },
+          "interactive": false,
+          "waitForInteraction": false,
+          "beat_phase": "posture_verification"
+        }
+      ]
+    },
+    {
+      "walkthrough_id": "wt-steward-f-routine-fiduciary-watch",
+      "title": "Class F (F1 / F2-H / F2-A / F3) · Routine: Four-Tier Fiduciary Watch, Lookups & Clearances",
+      "portal_route": "/advisor",
+      "portal_name": "Class F Advisory & CRO Desk",
+      "scenario_type": "routine",
+      "sub_tabs": [
+        "F1 Peer Guide (R-12 Masked)",
+        "F2-H Head of Household",
+        "F2-A Lineage Advisor",
+        "F3 CRO Macro-Risk & Queue"
+      ],
+      "role_family": "CLASS_F",
+      "role_classes": [
+        "F1",
+        "F2-H",
+        "F2-A",
+        "F3",
+        "CHIEF_ADMIN"
+      ],
+      "duration_label": "3.5 min · 5 steps",
+      "summary": "Step across all four Class F sub-tiers (/advisor?role=F1, F2-H, F2-A, F3): verify R-12 masking for F1 mentors, F2-H household co-signs, F2-A audit proposals, and F3 CRO adjudication.",
+      "stage_image": "/static/media/playbooks/screenshots/advisor_f1_mentor_desk.png",
+      "stage_alt": "Class F Advisory Desk across F1, F2-H, F2-A, and F3 role views with scoped lookup and macro-risk adjudication",
+      "related_playbook_ids": [
+        "pb-f-routine-fiduciary-watch"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "audio_clip_id": "wt_steward_f_routine_watch_s1",
+          "title": "F1 Peer Guide: Literacy Coaching Under Directive R-12 Masking",
+          "sub_tab": "F1 Peer Guide (R-12 Masked)",
+          "target_control": "#active-hat",
+          "stage_image": "/static/media/playbooks/screenshots/advisor_f1_mentor_desk.png",
+          "image_src": "/static/media/playbooks/screenshots/advisor_f1_mentor_desk.png",
+          "narration": "Verify your Active Hat badge (#active-hat). As F1 Peer Guide (/advisor?role=F1), your console stays read-only with Directive R-12 balance masking ($****.**) so you coach relatives without viewing private dollar amounts.",
+          "narration_script": "Every Class F watch starts by verifying your exact Active Hat badge. As an F-one Peer Guide, your workspace stays read-only and masks dollar balances under Directive R-twelve, so you can coach relatives through financial literacy without viewing private account amounts.",
+          "caption_text": "Verify your Active Hat badge (#active-hat). As F1 Peer Guide (/advisor?role=F1), your console stays read-only with Directive R-12 balance masking ($****.**) so you coach relatives without viewing private dollar amounts.",
+          "spotlight": {
+            "x_pct": 67.4,
+            "y_pct": 5.5,
+            "w_pct": 30.1,
+            "h_pct": 4.4,
+            "label": "F1 Active Hat & R-12 Privacy Scope",
+            "rect": {
+              "x": 862,
+              "y": 48,
+              "w": 386,
+              "h": 39
+            },
+            "viewport": {
+              "width": 1280,
+              "height": 880
+            },
+            "dom_measured": true
+          },
+          "interactive": false,
+          "waitForInteraction": false,
+          "beat_phase": "f1_tier"
+        },
+        {
+          "step_number": 2,
+          "audio_clip_id": "wt_steward_f_routine_watch_s2",
+          "title": "F2-H Head of Household: Domestic Co-Signs & Step 1 Shadow Clearances",
+          "sub_tab": "F2-H Head of Household",
+          "target_control": "#shadowHunchClearanceSection",
+          "stage_image": "/static/media/playbooks/screenshots/advisor_f2h_household_desk.png",
+          "image_src": "/static/media/playbooks/screenshots/advisor_f2h_household_desk.png",
+          "narration": "In the F2-H Head of Household desk (/advisor?role=F2-H), oversee strictly your assigned household, co-sign Red-tier withdrawals and upward risk restorations, and review Step 1 Shadow Hunch clearances (#shadowHunchClearanceSection).",
+          "narration_script": "Switch to the F-two-H Head of Household perspective. Here you oversee strictly your assigned household, co-sign Red-tier withdrawals and upward risk restorations, and endorse Step 1 Shadow Paper Hunch clearances while respecting custodial minor locks.",
+          "caption_text": "In the F2-H Head of Household desk (/advisor?role=F2-H), oversee strictly your assigned household, co-sign Red-tier withdrawals and upward risk restorations, and review Step 1 Shadow Hunch clearances (#shadowHunchClearanceSection).",
+          "spotlight": {
+            "x_pct": 1.2,
+            "y_pct": 38.8,
+            "w_pct": 97.7,
+            "h_pct": 30.9,
+            "label": "F2-H Shadow Hunch & Household Queue",
+            "rect": {
+              "x": 15,
+              "y": 395,
+              "w": 1250,
+              "h": 315
+            },
+            "viewport": {
+              "width": 1280,
+              "height": 1020
+            },
+            "dom_measured": true
+          },
+          "interactive": false,
+          "waitForInteraction": false,
+          "beat_phase": "f2h_tier"
+        },
+        {
+          "step_number": 3,
+          "audio_clip_id": "wt_steward_f_routine_watch_s3",
+          "title": "F2-A Lineage Advisor: Read-Only Multi-Branch Audit & Proposal Staging",
+          "sub_tab": "F2-A Lineage Advisor",
+          "target_control": "#role-alert",
+          "stage_image": "/static/media/playbooks/screenshots/advisor_f2a_lineage_desk.png",
+          "image_src": "/static/media/playbooks/screenshots/advisor_f2a_lineage_desk.png",
+          "narration": "In the F2-A Lineage Advisor desk (/advisor?role=F2-A), perform read-only multi-branch audits and stage structured proposals for F3 CRO adjudication—strictly separated from F2-H domestic co-signing.",
+          "narration_script": "Now inspect the F-two-A Lineage Advisor desk. F-two-A advisors conduct read-only multi-branch audits and stage structured risk proposals for Chief Risk Officer review, never overlapping with F-two-H domestic family co-signing authority.",
+          "caption_text": "In the F2-A Lineage Advisor desk (/advisor?role=F2-A), perform read-only multi-branch audits and stage structured proposals for F3 CRO adjudication—strictly separated from F2-H domestic co-signing.",
+          "spotlight": {
+            "x_pct": 1.2,
+            "y_pct": 25.8,
+            "w_pct": 97.7,
+            "h_pct": 5.1,
+            "label": "F2-A Multi-Branch Audit Scope",
+            "rect": {
+              "x": 15,
+              "y": 238,
+              "w": 1250,
+              "h": 47
+            },
+            "viewport": {
+              "width": 1280,
+              "height": 920
+            },
+            "dom_measured": true
+          },
+          "interactive": false,
+          "waitForInteraction": false,
+          "beat_phase": "f2a_tier"
+        },
+        {
+          "step_number": 4,
+          "audio_clip_id": "wt_steward_f_routine_watch_s4",
+          "title": "F3 Chief Risk Officer: Adjudicate F2-A Proposals in the Supervisory Queue",
+          "sub_tab": "F3 CRO Macro-Risk & Queue",
+          "target_control": "#proposal-queue",
+          "stage_image": "/static/media/playbooks/screenshots/advisor_f3_proposal_queue.png",
+          "image_src": "/static/media/playbooks/screenshots/advisor_f3_proposal_queue.png",
+          "narration": "Your Turn — Click the Proposal Adjudication Queue (#proposal-queue) on /advisor?role=F3 to record an independent ALLOWED or DENIED ruling on staged F2-A proposals (unilateral_execution = False).",
+          "narration_script": "Your turn at the F-three Chief Risk Officer desk. Click the highlighted Proposal Adjudication Queue to issue an independent Allowed or Denied ruling on a staged F-two-A proposal—knowing that neither the queue nor the Fiduciary Copilot ever executes a live trade unilaterally.",
+          "caption_text": "Your Turn — Click the Proposal Adjudication Queue (#proposal-queue) on /advisor?role=F3 to record an independent ALLOWED or DENIED ruling on staged F2-A proposals (unilateral_execution = False).",
+          "spotlight": {
+            "x_pct": 1.2,
+            "y_pct": 85.9,
+            "w_pct": 97.7,
+            "h_pct": 13.7,
+            "label": "F3 CRO Proposal Adjudication Queue",
+            "rect": {
+              "x": 15,
+              "y": 842,
+              "w": 1250,
+              "h": 134
+            },
+            "viewport": {
+              "width": 1280,
+              "height": 980
+            },
+            "dom_measured": true
+          },
+          "interactive": true,
+          "waitForInteraction": true,
+          "beat_phase": "interactive_checkpoint",
+          "prompt": "Your Turn — Click the highlighted F3 Proposal Adjudication Queue to review and record a non-executing ALLOWED/DENIED ruling.",
+          "action_label": "Review & Adjudicate Queue",
+          "before_state": {
+            "badge": "F3 Supervisory Queue: PENDING Review",
+            "detail": "F2-A staged proposal awaiting independent F3 Chief Risk Officer determination."
+          },
+          "after_state": {
+            "badge": "F3 Determination Logged · Zero Auto-Execution ✓",
+            "detail": "Proposal disposition written to GovernanceAuditLog; live trading remains untouched."
+          }
+        },
+        {
+          "step_number": 5,
+          "audio_clip_id": "wt_steward_f_routine_watch_s5",
+          "title": "Monitor 12-House Macro-Risk & Venue Concentration on F3",
+          "sub_tab": "F3 CRO Macro-Risk & Queue",
+          "target_control": "#macro-risk",
+          "stage_image": "/static/media/playbooks/screenshots/advisor_f2h_f3_desk.png",
+          "image_src": "/static/media/playbooks/screenshots/advisor_f2h_f3_desk.png",
+          "narration": "Complete your Class F watch by verifying #macro-risk on /advisor?role=F3: aggregate 12-House 99% VaR and Kalshi/Polymarket venue concentration remain cleanly inside policy bounds.",
+          "narration_script": "Complete your daily Class F watch by checking the twelve-House Macro-Risk panel. Confirm aggregate ninety-nine percent Value-at-Risk and venue concentration across Kalshi and Polymarket stay safely inside policy bounds.",
+          "caption_text": "Complete your Class F watch by verifying #macro-risk on /advisor?role=F3: aggregate 12-House 99% VaR and Kalshi/Polymarket venue concentration remain cleanly inside policy bounds.",
+          "spotlight": {
+            "x_pct": 1.2,
+            "y_pct": 37.1,
+            "w_pct": 97.7,
+            "h_pct": 19.8,
+            "label": "12-House Macro-Risk & 99% VaR",
+            "rect": {
+              "x": 15,
+              "y": 334,
+              "w": 1250,
+              "h": 179
+            },
+            "viewport": {
+              "width": 1280,
+              "height": 900
+            },
+            "dom_measured": true
+          },
+          "interactive": false,
+          "waitForInteraction": false,
+          "beat_phase": "macro_watch"
+        }
+      ]
+    },
+    {
+      "walkthrough_id": "wt-steward-t-routine-telemetry-r12-watch",
+      "title": "Class T (T1 / T2 / T3) · Routine: Tiered Telemetry Watch, R-12 Masking & Tech Copilot",
+      "portal_route": "/admin/tech",
+      "portal_name": "Class T Technical Console",
+      "scenario_type": "routine",
+      "sub_tabs": [
+        "T1 Read-Only Monitor",
+        "T2 Scoped Engineer",
+        "T3 CTO & Directive R-12"
+      ],
+      "role_family": "CLASS_T",
+      "role_classes": [
+        "T1",
+        "T2",
+        "T2-HOUSEHOLD",
+        "T3",
+        "CHIEF_ADMIN"
+      ],
+      "duration_label": "3 min · 4 steps",
+      "summary": "Operate across T1 Monitor, T2 Engineer, and T3 CTO views on /admin/tech while upholding Directive R-12 ($****.**) financial masking and read-only Tech Copilot hygiene.",
+      "stage_image": "/static/media/playbooks/screenshots/admin_tech_t1_monitor.png",
+      "stage_alt": "Class T Technical Console across T1, T2, and T3 views showing heartbeats, Directive R-12 masking, and Tech Copilot",
+      "related_playbook_ids": [
+        "pb-t-routine-telemetry-r12-watch"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "audio_clip_id": "wt_steward_t_routine_watch_s1",
+          "title": "T1 Monitor: Read-Only Heartbeat & Settlement Queue Watch",
+          "sub_tab": "T1 Read-Only Monitor",
+          "target_control": "#tier-scope-banner",
+          "stage_image": "/static/media/playbooks/screenshots/admin_tech_t1_monitor.png",
+          "image_src": "/static/media/playbooks/screenshots/admin_tech_t1_monitor.png",
+          "narration": "Check #tier-scope-banner on /admin/tech?tier=T1. T1 Monitors watch AutonomousScanWorker heartbeats (#daemon) and settlement queues (#settlement) read-only—daemon triggers and CA overrides are stripped from the DOM.",
+          "narration_script": "Start on the T-one Technical Monitor console and check the Tier Scope Banner at the top. T-one operators watch Autonomous Scan Worker heartbeats and settlement queues in strict read-only mode—daemon triggers and Chief Admin overrides are stripped completely from the page.",
+          "caption_text": "Check #tier-scope-banner on /admin/tech?tier=T1. T1 Monitors watch AutonomousScanWorker heartbeats (#daemon) and settlement queues (#settlement) read-only—daemon triggers and CA overrides are stripped from the DOM.",
+          "spotlight": {
+            "x_pct": 1.2,
+            "y_pct": 39.6,
+            "w_pct": 97.7,
+            "h_pct": 4.6,
+            "label": "T1 Read-Only Tier Scope Banner",
+            "rect": {
+              "x": 15,
+              "y": 380,
+              "w": 1250,
+              "h": 44
+            },
+            "viewport": {
+              "width": 1280,
+              "height": 960
+            },
+            "dom_measured": true
+          },
+          "interactive": false,
+          "waitForInteraction": false,
+          "beat_phase": "t1_monitor"
+        },
+        {
+          "step_number": 2,
+          "audio_clip_id": "wt_steward_t_routine_watch_s2",
+          "title": "T2 Engineer: Bounded Scan & Settlement Controls Without Financial Authority",
+          "sub_tab": "T2 Scoped Engineer",
+          "target_control": "#trigger-daemon",
+          "stage_image": "/static/media/playbooks/screenshots/admin_tech_t2_engineer.png",
+          "image_src": "/static/media/playbooks/screenshots/admin_tech_t2_engineer.png",
+          "narration": "On /admin/tech?tier=T2, T2 Engineers access bounded diagnostic triggers (#trigger-daemon, #trigger-settlement) while remaining walled off from financial balances and Gate G1 paper locks.",
+          "narration_script": "On the T-two Technical Engineer console, operators gain bounded diagnostic scan and settlement triggers while remaining completely walled off from dollar balances and distribution controls. Gate G-one paper defaults stay locked regardless of diagnostic scans.",
+          "caption_text": "On /admin/tech?tier=T2, T2 Engineers access bounded diagnostic triggers (#trigger-daemon, #trigger-settlement) while remaining walled off from financial balances and Gate G1 paper locks.",
+          "spotlight": {
+            "x_pct": 2.4,
+            "y_pct": 61,
+            "w_pct": 21.6,
+            "h_pct": 3.9,
+            "label": "T2 Bounded Scan Daemon Trigger",
+            "rect": {
+              "x": 31,
+              "y": 610,
+              "w": 277,
+              "h": 39
+            },
+            "viewport": {
+              "width": 1280,
+              "height": 1000
+            },
+            "dom_measured": true
+          },
+          "interactive": false,
+          "waitForInteraction": false,
+          "beat_phase": "t2_engineer"
+        },
+        {
+          "step_number": 3,
+          "audio_clip_id": "wt_steward_t_routine_watch_s3",
+          "title": "Verify Directive R-12 Masked Relay Lookup ($****.**)",
+          "sub_tab": "T3 CTO & Directive R-12",
+          "target_control": "#custodial-lookup-input",
+          "stage_image": "/static/media/playbooks/screenshots/admin_tech_t3_desk.png",
+          "image_src": "/static/media/playbooks/screenshots/admin_tech_t3_desk.png",
+          "narration": "Your Turn — Click R-12 Masked Lookup (#custodial-lookup-input) on /admin/tech?tier=T3 to query operational health while confirming balances stay masked ($****.**) and IDs render as SCMA-MEM-****.",
+          "narration_script": "Your turn to verify financial privacy hygiene. Click the highlighted Relay Lookup control to query operational health for a member account and confirm that dollar balances render strictly masked as stars and account identifiers stay redacted under Directive R-twelve.",
+          "caption_text": "Your Turn — Click R-12 Masked Lookup (#custodial-lookup-input) on /admin/tech?tier=T3 to query operational health while confirming balances stay masked ($****.**) and IDs render as SCMA-MEM-****.",
+          "spotlight": {
+            "x_pct": 2.6,
+            "y_pct": 43.4,
+            "w_pct": 80,
+            "h_pct": 3.2,
+            "label": "Directive R-12 Masked Lookup",
+            "rect": {
+              "x": 33,
+              "y": 495,
+              "w": 1024,
+              "h": 37
+            },
+            "viewport": {
+              "width": 1280,
+              "height": 1140
+            },
+            "dom_measured": true
+          },
+          "interactive": true,
+          "waitForInteraction": true,
+          "beat_phase": "interactive_checkpoint",
+          "prompt": "Your Turn — Click the highlighted R-12 Lookup bar to verify that Class T queries return operational health with $****.** masking.",
+          "action_label": "Verify R-12 Masked Lookup",
+          "before_state": {
+            "badge": "Directive R-12 Masking: ACTIVE",
+            "detail": "Ready to test operational relay lookup without revealing member dollar figures."
+          },
+          "after_state": {
+            "badge": "Lookup Verified · $****.** / SCMA-MEM-**** ✓",
+            "detail": "Operational health returned cleanly with zero unmasked balances or banking credentials."
+          }
+        },
+        {
+          "step_number": 4,
+          "audio_clip_id": "wt_steward_t_routine_watch_s4",
+          "title": "Consult the Read-Only Tech Copilot & Clear Client-Side",
+          "sub_tab": "T3 CTO & Directive R-12",
+          "target_control": "#techCopilotCard",
+          "stage_image": "/static/media/playbooks/screenshots/admin_tech_t3_desk.png",
+          "image_src": "/static/media/playbooks/screenshots/admin_tech_t3_desk.png",
+          "narration": "Use #techCopilotCard to analyze worker latency, eviction telemetry, and outbox ACKs (unilateral_execution = False). Click Clear (#clearTechCopilotBtn) to wipe the panel client-side with zero network calls.",
+          "narration_script": "Use the Read-Only Tech Copilot card to analyze worker latency, eviction telemetry, or outbox acknowledgments. When finished, press Clear Answer to reset the display cleanly on your own device with zero extra network calls.",
+          "caption_text": "Use #techCopilotCard to analyze worker latency, eviction telemetry, and outbox ACKs (unilateral_execution = False). Click Clear (#clearTechCopilotBtn) to wipe the panel client-side with zero network calls.",
+          "spotlight": {
+            "x_pct": 1.2,
+            "y_pct": 88.3,
+            "w_pct": 97.7,
+            "h_pct": 11.3,
+            "label": "Read-Only Tech Copilot",
+            "rect": {
+              "x": 15,
+              "y": 1007,
+              "w": 1250,
+              "h": 129
+            },
+            "viewport": {
+              "width": 1280,
+              "height": 1140
+            },
+            "dom_measured": true
+          },
+          "interactive": false,
+          "waitForInteraction": false,
+          "beat_phase": "copilot_hygiene"
+        }
+      ]
+    },
+    {
+      "walkthrough_id": "wt-steward-h-routine-lineage-desk-watch",
+      "title": "Class H (H1 / H2) · Routine: Weekly Roll Call, R-12 Privacy & Bicameral Chamber Watch",
+      "portal_route": "/lineage/house/{id}",
+      "portal_name": "12-House Lineage Governance Desk",
+      "scenario_type": "routine",
+      "sub_tabs": [
+        "H1 Weekly Roll Call (R-12)",
+        "H2 Sovereign House Desk",
+        "Bicameral CFCP Chamber"
+      ],
+      "role_family": "CLASS_H",
+      "role_classes": [
+        "H1",
+        "H2",
+        "CHIEF_ADMIN"
+      ],
+      "duration_label": "3 min · 4 steps",
+      "summary": "Conduct H1 House Secretary weekly roll calls under Directive R-12 masking, inspect H2 House capital rollups, and verify Stage 1–3 Bicameral CFCP chamber status.",
+      "stage_image": "/static/media/playbooks/screenshots/lineage_house1_h1_desk.png",
+      "stage_alt": "12-House Lineage Desk across H1 House Secretary and H2 Sovereign Head views with Bicameral Chamber",
+      "related_playbook_ids": [
+        "pb-h-routine-lineage-desk-watch"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "audio_clip_id": "wt_steward_h_routine_desk_s1",
+          "title": "H1 House Secretary: Weekly Roll Call Under Directive R-12 Privacy",
+          "sub_tab": "H1 Weekly Roll Call (R-12)",
+          "target_control": "#custodial-lookup-input",
+          "stage_image": "/static/media/playbooks/screenshots/lineage_house1_h1_desk.png",
+          "image_src": "/static/media/playbooks/screenshots/lineage_house1_h1_desk.png",
+          "narration": "As H1 House Secretary (/lineage/house/1?role=H1), run weekly roll call via #custodial-lookup-input. Balances remain masked ($****.**) under Directive R-12, and cross-House queries return HTTP 403.",
+          "narration_script": "Open your assigned House desk as H-one House Secretary for weekly roll call and literacy progress checks. Use the Scoped House Lookup to review relatives inside your House only—every balance stays masked under Directive R-twelve, and cross-House requests are blocked.",
+          "caption_text": "As H1 House Secretary (/lineage/house/1?role=H1), run weekly roll call via #custodial-lookup-input. Balances remain masked ($****.**) under Directive R-12, and cross-House queries return HTTP 403.",
+          "spotlight": {
+            "x_pct": 3.7,
+            "y_pct": 19.1,
+            "w_pct": 80.5,
+            "h_pct": 4.5,
+            "label": "H1 Scoped Roll Call Lookup ($****.**)",
+            "rect": {
+              "x": 47,
+              "y": 180,
+              "w": 1031,
+              "h": 42
+            },
+            "viewport": {
+              "width": 1280,
+              "height": 940
+            },
+            "dom_measured": true
+          },
+          "interactive": false,
+          "waitForInteraction": false,
+          "beat_phase": "h1_roll_call"
+        },
+        {
+          "step_number": 2,
+          "audio_clip_id": "wt_steward_h_routine_desk_s2",
+          "title": "H2 Sovereign Desk: Inspect House Rollup & Active Constitutional Stage",
+          "sub_tab": "H2 Sovereign House Desk",
+          "target_control": "#desk-governance-mode",
+          "stage_image": "/static/media/playbooks/screenshots/lineage_house1_h2_desk.png",
+          "image_src": "/static/media/playbooks/screenshots/lineage_house1_h2_desk.png",
+          "narration": "On the H2 Sovereign Desk (/lineage/house/1?role=H2), verify #desk-governance-mode to confirm whether the enclave is in Stage 1 EXECUTIVE_COMMAND, Stage 2 ADVISORY_PETITION_FILTER, or Stage 3 BICAMERAL_VETO_ACTIVE.",
+          "narration_script": "Now switch to the H-two House Head view. Check the Active Constitutional Stage indicator to confirm whether governance is in Stage 1 Executive Command, Stage 2 Advisory Petition, or Stage 3 Bicameral Veto before calling any House vote.",
+          "caption_text": "On the H2 Sovereign Desk (/lineage/house/1?role=H2), verify #desk-governance-mode to confirm whether the enclave is in Stage 1 EXECUTIVE_COMMAND, Stage 2 ADVISORY_PETITION_FILTER, or Stage 3 BICAMERAL_VETO_ACTIVE.",
+          "spotlight": {
+            "x_pct": 67.2,
+            "y_pct": 37.1,
+            "w_pct": 18.4,
+            "h_pct": 3.1,
+            "label": "Active Constitutional Stage Indicator",
+            "rect": {
+              "x": 860,
+              "y": 334,
+              "w": 235,
+              "h": 28
+            },
+            "viewport": {
+              "width": 1280,
+              "height": 900
+            },
+            "dom_measured": true
+          },
+          "interactive": false,
+          "waitForInteraction": false,
+          "beat_phase": "h2_stage_watch"
+        },
+        {
+          "step_number": 3,
+          "audio_clip_id": "wt_steward_h_routine_desk_s3",
+          "title": "Inspect the Bicameral CFCP Ratification Chamber",
+          "sub_tab": "Bicameral CFCP Chamber",
+          "target_control": "#bicameral",
+          "stage_image": "/static/media/playbooks/screenshots/lineage_house1_h2_desk.png",
+          "image_src": "/static/media/playbooks/screenshots/lineage_house1_h2_desk.png",
+          "narration": "Your Turn — Click the Bicameral Ratification Chamber (#bicameral) to confirm dormant Stage 1 defaults, 9/12 Stage 2 advisory petitions, and Immutable Core Guardrail protection.",
+          "narration_script": "Your turn to verify constitutional voting rules. Click the highlighted Bicameral Ratification Chamber to confirm how nine-of-twelve House petitions operate in Stage 2 advisory mode while preserving the Founder's absolute veto and Immutable Core safeguards.",
+          "caption_text": "Your Turn — Click the Bicameral Ratification Chamber (#bicameral) to confirm dormant Stage 1 defaults, 9/12 Stage 2 advisory petitions, and Immutable Core Guardrail protection.",
+          "spotlight": {
+            "x_pct": 2.1,
+            "y_pct": 82.6,
+            "w_pct": 95.8,
+            "h_pct": 17,
+            "label": "Bicameral CFCP Ratification Chamber",
+            "rect": {
+              "x": 27,
+              "y": 743,
+              "w": 1226,
+              "h": 153
+            },
+            "viewport": {
+              "width": 1280,
+              "height": 900
+            },
+            "dom_measured": true
+          },
+          "interactive": true,
+          "waitForInteraction": true,
+          "beat_phase": "interactive_checkpoint",
+          "prompt": "Your Turn — Click the highlighted Bicameral Chamber to verify Stage 1 dormant default vs. 9/12 advisory petition rules.",
+          "action_label": "Inspect Bicameral Chamber",
+          "before_state": {
+            "badge": "Stage 1: EXECUTIVE_COMMAND (Voting Dormant)",
+            "detail": "Chamber voting controls stay fail-closed until Chief Admin activates Stage 2 or Stage 3."
+          },
+          "after_state": {
+            "badge": "Bicameral Rules Verified · Core Immutable ✓",
+            "detail": "9/12 votes remain advisory petitions in Stage 2; Immutable Core invariants stay HTTP 403 unamendable."
+          }
+        },
+        {
+          "step_number": 4,
+          "audio_clip_id": "wt_steward_h_routine_desk_s4",
+          "title": "Verify Founder Sovereign Immunity Badge on the House Roster",
+          "sub_tab": "H2 Sovereign House Desk",
+          "target_control": ".immune-badge",
+          "stage_image": "/static/media/playbooks/screenshots/lineage_house1_h2_desk.png",
+          "image_src": "/static/media/playbooks/screenshots/lineage_house1_h2_desk.png",
+          "narration": "Confirm the Founder Sovereign Immunity badge (.immune-badge) on the House roster. Subordinate Freeze Dial and Cancel Orders actions are permanently blocked (HTTP 403) against the Founder root SCMA.",
+          "narration_script": "Finally, confirm the Founder Sovereign Immunity shield beside the Founding root account. Even during an emergency freeze drill, subordinate House controls can never quarantine or cancel orders on the Founder's root account.",
+          "caption_text": "Confirm the Founder Sovereign Immunity badge (.immune-badge) on the House roster. Subordinate Freeze Dial and Cancel Orders actions are permanently blocked (HTTP 403) against the Founder root SCMA.",
+          "spotlight": {
+            "x_pct": 72,
+            "y_pct": 55.7,
+            "w_pct": 12.4,
+            "h_pct": 3.9,
+            "label": "Founder Sovereign Immunity Shield",
+            "rect": {
+              "x": 922,
+              "y": 502,
+              "w": 159,
+              "h": 35
+            },
+            "viewport": {
+              "width": 1280,
+              "height": 900
+            },
+            "dom_measured": true
+          },
+          "interactive": false,
+          "waitForInteraction": false,
+          "beat_phase": "sovereign_boundary"
+        }
+      ]
+    },
+    {
+      "walkthrough_id": "wt-steward-h-routine-heritage-curation",
+      "title": "Class H & Genealogist · Routine: Hall of Arms Chronicles & Allied Surname Curation",
+      "portal_route": "/community/heritage",
+      "portal_name": "Hall of Arms & Heritage Curation",
+      "scenario_type": "routine",
+      "sub_tabs": [
+        "Hall of Arms Gallery",
+        "Genealogist Curation Desk",
+        "Allied Surname Biographies"
+      ],
+      "role_family": "CLASS_H",
+      "role_classes": [
+        "HOUSE_GENEALOGIST",
+        "H1",
+        "H2",
+        "CHIEF_ADMIN"
+      ],
+      "duration_label": "3 min · 4 steps",
+      "summary": "Curate assigned House chronicles, mottos, and allied surname biographies inside the zero-financial Hall of Arms while respecting House-scoped write isolation.",
+      "stage_image": "/static/media/playbooks/screenshots/heritage_hall_overview.png",
+      "stage_alt": "Hall of Arms overview and Genealogist Curation Desk on the zero-financial social plane",
+      "related_playbook_ids": [
+        "pb-h-routine-heritage-curation"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "audio_clip_id": "wt_steward_h_routine_herit_s1",
+          "title": "Confirm Zero-Financial Social Plane & Founding Heraldic Achievements",
+          "sub_tab": "Hall of Arms Gallery",
+          "target_control": "#foundingAchievementsShowcase",
+          "stage_image": "/static/media/playbooks/screenshots/heritage_hall_overview.png",
+          "image_src": "/static/media/playbooks/screenshots/heritage_hall_overview.png",
+          "narration": "The Hall of Arms (/community/heritage) sits on the zero-financial social plane, showcasing the Carmichael & McCormick heraldic achievements (#foundingAchievementsShowcase) and all 12 bordure-differenced Houses.",
+          "narration_script": "The Hall of Arms lives entirely on our zero-financial family heritage plane. Here you review the Founding Carmichael and McCormick heraldic achievements and all twelve Scottish bordure-differenced Houses without loading a single balance or account number.",
+          "caption_text": "The Hall of Arms (/community/heritage) sits on the zero-financial social plane, showcasing the Carmichael & McCormick heraldic achievements (#foundingAchievementsShowcase) and all 12 bordure-differenced Houses.",
+          "spotlight": {
+            "x_pct": 2.3,
+            "y_pct": 16.6,
+            "w_pct": 95.5,
+            "h_pct": 67.7,
+            "label": "Founding Heraldic Achievements",
+            "rect": {
+              "x": 29,
+              "y": 176,
+              "w": 1222,
+              "h": 718
+            },
+            "viewport": {
+              "width": 1280,
+              "height": 1060
+            },
+            "dom_measured": true
+          },
+          "interactive": false,
+          "waitForInteraction": false,
+          "beat_phase": "social_firewall"
+        },
+        {
+          "step_number": 2,
+          "audio_clip_id": "wt_steward_h_routine_herit_s2",
+          "title": "Select Your Assigned House in the Genealogist Curation Studio",
+          "sub_tab": "Genealogist Curation Desk",
+          "target_control": "#editHouseId",
+          "stage_image": "/static/media/playbooks/screenshots/heritage_hall_of_arms.png",
+          "image_src": "/static/media/playbooks/screenshots/heritage_hall_of_arms.png",
+          "narration": "Expand #genealogistDeskDrawer at /community/heritage#genealogist-desk and select your assigned House in #editHouseId. Cross-House or unauthorized edits fail closed with HTTP 403.",
+          "narration_script": "Scroll down to the Genealogist Curation Desk and open the drawer. Select strictly your assigned House number in the House selector before editing any motto or chronicle text. Cross-House edits are rejected automatically by the server.",
+          "caption_text": "Expand #genealogistDeskDrawer at /community/heritage#genealogist-desk and select your assigned House in #editHouseId. Cross-House or unauthorized edits fail closed with HTTP 403.",
+          "spotlight": {
+            "x_pct": 5.2,
+            "y_pct": 29.2,
+            "w_pct": 43.4,
+            "h_pct": 5.5,
+            "label": "Assigned House Selector (1–12)",
+            "rect": {
+              "x": 67,
+              "y": 263,
+              "w": 556,
+              "h": 49
+            },
+            "viewport": {
+              "width": 1280,
+              "height": 900
+            },
+            "dom_measured": true
+          },
+          "interactive": false,
+          "waitForInteraction": false,
+          "beat_phase": "scope_selection"
+        },
+        {
+          "step_number": 3,
+          "audio_clip_id": "wt_steward_h_routine_herit_s3",
+          "title": "Save Your Assigned House Chronicle & Motto",
+          "sub_tab": "Genealogist Curation Desk",
+          "target_control": "#saveHouseHistoryBtn",
+          "stage_image": "/static/media/playbooks/screenshots/heritage_hall_of_arms.png",
+          "image_src": "/static/media/playbooks/screenshots/heritage_hall_of_arms.png",
+          "narration": "Your Turn — Click Save House Chronicle (#saveHouseHistoryBtn) to publish verified history for your assigned House while preserving permanent .jpg heraldic crests.",
+          "narration_script": "Your turn as House Genealogist. Click the highlighted Save House Chronicle button to publish verified House history while keeping permanent family crest artwork intact and logging your edit cleanly for stewardship transparency.",
+          "caption_text": "Your Turn — Click Save House Chronicle (#saveHouseHistoryBtn) to publish verified history for your assigned House while preserving permanent .jpg heraldic crests.",
+          "spotlight": {
+            "x_pct": 5.2,
+            "y_pct": 58.7,
+            "w_pct": 43.4,
+            "h_pct": 6.5,
+            "label": "Save House Chronicle (403-Scoped)",
+            "rect": {
+              "x": 67,
+              "y": 529,
+              "w": 556,
+              "h": 58
+            },
+            "viewport": {
+              "width": 1280,
+              "height": 900
+            },
+            "dom_measured": true
+          },
+          "interactive": true,
+          "waitForInteraction": true,
+          "beat_phase": "interactive_checkpoint",
+          "prompt": "Your Turn — Click 'Save House Chronicle' to verify House-scoped history curation on the zero-financial heritage plane.",
+          "action_label": "Save Assigned House Chronicle",
+          "before_state": {
+            "badge": "Genealogist Draft Ready (House 01 Scoped)",
+            "detail": "Chronicle revision ready for server-enforced House ownership check."
+          },
+          "after_state": {
+            "badge": "House Chronicle Published · Zero Financial Access ✓",
+            "detail": "Verified chronicle saved to Hall of Arms; cross-House boundaries intact."
+          }
+        },
+        {
+          "step_number": 4,
+          "audio_clip_id": "wt_steward_h_routine_herit_s4",
+          "title": "Curate Allied & Married-In Surname Biographies",
+          "sub_tab": "Allied Surname Biographies",
+          "target_control": "#saveSurnameBioBtn",
+          "stage_image": "/static/media/playbooks/screenshots/heritage_hall_of_arms.png",
+          "image_src": "/static/media/playbooks/screenshots/heritage_hall_of_arms.png",
+          "narration": "Use #editSurnameName and #saveSurnameBioBtn to publish allied and married-in surname biographies linked to your House so relatives can search verified family stories immediately.",
+          "narration_script": "Beneath the House Chronicle form, update biographies for our twenty-eight-plus allied and married-in surnames linked to your House. Press Save Surname Biography to make verified family stories immediately searchable for every cousin.",
+          "caption_text": "Use #editSurnameName and #saveSurnameBioBtn to publish allied and married-in surname biographies linked to your House so relatives can search verified family stories immediately.",
+          "spotlight": {
+            "x_pct": 51.6,
+            "y_pct": 61.5,
+            "w_pct": 43.4,
+            "h_pct": 5.1,
+            "label": "Save Allied Surname Biography",
+            "rect": {
+              "x": 661,
+              "y": 553,
+              "w": 556,
+              "h": 46
+            },
+            "viewport": {
+              "width": 1280,
+              "height": 900
+            },
+            "dom_measured": true
+          },
+          "interactive": false,
+          "waitForInteraction": false,
+          "beat_phase": "allied_surnames"
+        }
+      ]
+    },
+    {
+      "walkthrough_id": "wt-steward-genealogist-tree-curation",
+      "title": "House Genealogist · Routine: Interactive Family Tree, LCA Calculator & Scoped Branch Editor",
+      "portal_route": "/community/heritage/tree",
+      "portal_name": "Interactive Family Tree & Genealogist Studio",
+      "scenario_type": "routine",
+      "sub_tabs": [
+        "Single-Trunk Tree & Privacy Guard",
+        "LCA Relationship Calculator",
+        "Scoped Genealogist Branch Editor"
+      ],
+      "role_family": "CLASS_H",
+      "role_classes": [
+        "HOUSE_GENEALOGIST",
+        "H1",
+        "H2",
+        "CHIEF_ADMIN"
+      ],
+      "duration_label": "3 min · 4 steps",
+      "summary": "Navigate the zero-crossing single-trunk Family Tree, verify bloodline and affinity ties in the LCA Relationship Calculator, and curate scoped House branches under Living-Member Privacy Protection.",
+      "stage_image": "/static/media/playbooks/screenshots/heritage_tree_genealogist.png",
+      "stage_alt": "Interactive Family Tree portal showing LCA Relationship Calculator and expanded Scoped Genealogist Branch Editor drawer",
+      "related_playbook_ids": [
+        "pb-h-routine-family-tree-calculator"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "audio_clip_id": "wt_steward_genealogist_tree_s1",
+          "title": "Inspect the 5-Generation Botanical Canopy & Full-Screen Tree Studio",
+          "sub_tab": "Single-Trunk Tree & Privacy Guard",
+          "target_control": "#openTreeStudioBtn",
+          "stage_image": "/static/media/playbooks/screenshots/heritage_tree_botanical.png",
+          "image_src": "/static/media/playbooks/screenshots/heritage_tree_botanical.png",
+          "narration": "On /community/heritage/tree, open Full-Screen Tree Studio (#openTreeStudioBtn) or toggle Classic Diagram, 5-Gen Botanical Tree, and Family Table—always protected by Living-Member Privacy Guard.",
+          "narration_script": "Start at the Interactive Family Tree on the zero-financial heritage plane. Launch the Full-Screen Tree Studio or switch between the zero-crossing Classic Diagram, the five-generation Botanical Tree, and the Structured Table while Living-Member Privacy Protection shields private birth dates.",
+          "caption_text": "On /community/heritage/tree, open Full-Screen Tree Studio (#openTreeStudioBtn) or toggle Classic Diagram, 5-Gen Botanical Tree, and Family Table—always protected by Living-Member Privacy Guard.",
+          "spotlight": {
+            "x_pct": 1.8,
+            "y_pct": 8.8,
+            "w_pct": 21.9,
+            "h_pct": 5.4,
+            "label": "Full-Screen Family Tree Studio",
+            "rect": {
+              "x": 23,
+              "y": 85,
+              "w": 280,
+              "h": 52
+            },
+            "viewport": {
+              "width": 1280,
+              "height": 960
+            },
+            "dom_measured": true
+          },
+          "interactive": false,
+          "waitForInteraction": false,
+          "beat_phase": "tree_navigation"
+        },
+        {
+          "step_number": 2,
+          "audio_clip_id": "wt_steward_genealogist_tree_s2",
+          "title": "Verify Bloodline & Affinity Kinship with the LCA Relationship Calculator",
+          "sub_tab": "LCA Relationship Calculator",
+          "target_control": "#calcRelationshipBtn",
+          "stage_image": "/static/media/playbooks/screenshots/heritage_tree_genealogist.png",
+          "image_src": "/static/media/playbooks/screenshots/heritage_tree_genealogist.png",
+          "narration": "Select Person A (#calcPersonA) and Person B (#calcPersonB) and click Calculate Relationship (#calcRelationshipBtn) to verify exact lowest-common-ancestor hops and affinity narratives before editing.",
+          "narration_script": "Before editing any branch linkage, select two relatives in the Relationship Calculator and click Calculate Relationship. The calculator traces exact lowest common ancestors, clearly labels the Maternal Bloodline Bridge, and explains married-in affinity connections in plain English.",
+          "caption_text": "Select Person A (#calcPersonA) and Person B (#calcPersonB) and click Calculate Relationship (#calcRelationshipBtn) to verify exact lowest-common-ancestor hops and affinity narratives before editing.",
+          "spotlight": {
+            "x_pct": 65.5,
+            "y_pct": 8.7,
+            "w_pct": 16,
+            "h_pct": 4.5,
+            "label": "Calculate Relationship (LCA Engine)",
+            "rect": {
+              "x": 838,
+              "y": 97,
+              "w": 205,
+              "h": 50
+            },
+            "viewport": {
+              "width": 1280,
+              "height": 1120
+            },
+            "dom_measured": true
+          },
+          "interactive": false,
+          "waitForInteraction": false,
+          "beat_phase": "kinship_verification"
+        },
+        {
+          "step_number": 3,
+          "audio_clip_id": "wt_steward_genealogist_tree_s3",
+          "title": "Open the Scoped Genealogist Branch Curation Drawer",
+          "sub_tab": "Scoped Genealogist Branch Editor",
+          "target_control": "#genealogistTreeDrawer",
+          "stage_image": "/static/media/playbooks/screenshots/heritage_tree_genealogist.png",
+          "image_src": "/static/media/playbooks/screenshots/heritage_tree_genealogist.png",
+          "narration": "Your Turn — Click the Scoped Genealogist Branch Editor (#genealogistTreeDrawer) to verify House-scoped record updates under Living-Member Privacy Guard and GovernanceAuditLog tracking.",
+          "narration_script": "Your turn to practice scoped genealogy stewardship. Click the highlighted Genealogist Branch Editor drawer to add or refine a relative record strictly inside your assigned House—knowing every write and any out-of-scope attempt is logged to the Governance Audit Log.",
+          "caption_text": "Your Turn — Click the Scoped Genealogist Branch Editor (#genealogistTreeDrawer) to verify House-scoped record updates under Living-Member Privacy Guard and GovernanceAuditLog tracking.",
+          "spotlight": {
+            "x_pct": 3.6,
+            "y_pct": 85,
+            "w_pct": 93.2,
+            "h_pct": 14.7,
+            "label": "Scoped Genealogist Branch Editor",
+            "rect": {
+              "x": 46,
+              "y": 951,
+              "w": 1193,
+              "h": 165
+            },
+            "viewport": {
+              "width": 1280,
+              "height": 1120
+            },
+            "dom_measured": true
+          },
+          "interactive": true,
+          "waitForInteraction": true,
+          "beat_phase": "interactive_checkpoint",
+          "prompt": "Your Turn — Click the highlighted Genealogist Branch Editor drawer to verify House-scoped curation with Living-Member Privacy Protection.",
+          "action_label": "Open Scoped Branch Editor",
+          "before_state": {
+            "badge": "Genealogist Editor: House-Scoped Guard Ready",
+            "detail": "Writes are confined strictly to assigned X-House-ID (or Chief Admin)."
+          },
+          "after_state": {
+            "badge": "Branch Edit Audited · Living Privacy Intact ✓",
+            "detail": "Validated family record persisted with GovernanceAuditLog entry; cross-House writes blocked (HTTP 403)."
+          }
+        },
+        {
+          "step_number": 4,
+          "audio_clip_id": "wt_steward_genealogist_tree_s4",
+          "title": "Export a Clean Reunion Print or PDF Sheet",
+          "sub_tab": "Single-Trunk Tree & Privacy Guard",
+          "target_control": "#printTreeBtn",
+          "stage_image": "/static/media/playbooks/screenshots/heritage_tree_botanical.png",
+          "image_src": "/static/media/playbooks/screenshots/heritage_tree_botanical.png",
+          "narration": "Click Print / Save PDF (#printTreeBtn) to export a high-contrast reunion lineage sheet complete with the Living-Member Privacy notice and zero financial data.",
+          "narration_script": "After verifying your House updates, click Print or Save PDF Reunion Sheet to generate a crisp, high-contrast printable lineage sheet complete with the official privacy notice and zero financial metadata.",
+          "caption_text": "Click Print / Save PDF (#printTreeBtn) to export a high-contrast reunion lineage sheet complete with the Living-Member Privacy notice and zero financial data.",
+          "spotlight": {
+            "x_pct": 23.8,
+            "y_pct": 9,
+            "w_pct": 18.6,
+            "h_pct": 5,
+            "label": "Print / Save PDF Reunion Sheet",
+            "rect": {
+              "x": 304,
+              "y": 87,
+              "w": 238,
+              "h": 48
+            },
+            "viewport": {
+              "width": 1280,
+              "height": 960
+            },
+            "dom_measured": true
+          },
+          "interactive": false,
+          "waitForInteraction": false,
+          "beat_phase": "reunion_export"
+        }
+      ]
+    },
+    {
+      "walkthrough_id": "wt-emergency-m-halt-and-red-tier-lock",
+      "title": "Class M · Emergency Drill: Market Stress Brake, Directive R-04 Halt Banner & Red-Tier Scam Shield",
+      "portal_route": "/member",
+      "portal_name": "Member Wealth Desktop — Emergency Drill",
+      "scenario_type": "outlier_incident",
+      "sub_tabs": [
+        "1. Detect R-04 Halt Banner",
+        "2. Pull Downward Brake (0.50%)",
+        "3. Red-Tier 24h Scam Shield",
+        "4. Safe Containment Decision",
+        "5. Post-Incident Verification"
+      ],
+      "role_family": "CLASS_M",
+      "role_classes": [
+        "CLASS_M",
+        "F1",
+        "F2-H",
+        "CHIEF_ADMIN"
+      ],
+      "duration_label": "4 min · 5 beats",
+      "summary": "Multi-beat emergency drill for Class M members: recognize a Directive R-04 Trading Halted banner, pull your personal downward-only brake to 0.50%, respect the Red-tier 24-hour cooling lock, and verify account isolation.",
+      "stage_image": "/static/media/playbooks/screenshots/member_emergency_brake.png",
+      "stage_alt": "Member Wealth Desktop showing the crimson Directive R-04 Trading Halted banner above the Downward-Only Risk Dial and Red-Tier Withdrawal Gateway",
+      "related_playbook_ids": [
+        "pb-m-outlier-halt-or-red-withdrawal"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "audio_clip_id": "wt_emergency_m_halt_s1",
+          "title": "Beat 1 — Detection: Read the Directive R-04 Trading Halted Banner",
+          "sub_tab": "1. Detect R-04 Halt Banner",
+          "target_control": "#readModelStatusBanner",
+          "stage_image": "/static/media/playbooks/screenshots/member_emergency_brake.png",
+          "image_src": "/static/media/playbooks/screenshots/member_emergency_brake.png",
+          "narration": "Beat 1 (Detection): Always inspect #readModelStatusBanner at the top of /member first. It clearly distinguishes TRADING HALTED (Directive R-04), QUALIFICATION PENDING, or DEGRADED RETRYING—never assuming zero balances.",
+          "narration_script": "Emergency Drill Beat One: Detection. Whenever you see the bright status banner at the top of your Personal Account screen, read it first before touching any button. It clearly tells you whether trading is paused under Directive R-zero-four, waiting for qualification, or reconnecting—so you never mistakenly think your balance disappeared.",
+          "caption_text": "Beat 1 (Detection): Always inspect #readModelStatusBanner at the top of /member first. It clearly distinguishes TRADING HALTED (Directive R-04), QUALIFICATION PENDING, or DEGRADED RETRYING—never assuming zero balances.",
+          "spotlight": {
+            "x_pct": 1.2,
+            "y_pct": 1,
+            "w_pct": 97.7,
+            "h_pct": 6.8,
+            "label": "Directive R-04 Trading Halted Banner",
+            "rect": {
+              "x": 15,
+              "y": 13,
+              "w": 1250,
+              "h": 94
+            },
+            "viewport": {
+              "width": 1280,
+              "height": 1380
+            },
+            "dom_measured": true
+          },
+          "interactive": false,
+          "waitForInteraction": false,
+          "beat_phase": "detection"
+        },
+        {
+          "step_number": 2,
+          "audio_clip_id": "wt_emergency_m_halt_s2",
+          "title": "Beat 2 — Containment: Pull Your Personal Brake Dial Down to 0.50%",
+          "sub_tab": "2. Pull Downward Brake (0.50%)",
+          "target_control": "#riskSlider",
+          "stage_image": "/static/media/playbooks/screenshots/member_emergency_brake.png",
+          "image_src": "/static/media/playbooks/screenshots/member_emergency_brake.png",
+          "narration": "Beat 2 (Containment): Slide #riskSlider all the way left to 0.50% and click #saveRiskBtn. Lowering exposure takes effect instantly; Rule A14 guarantees 100% single-account loss containment with zero spillover to sibling accounts.",
+          "narration_script": "Beat Two: Immediate Containment. If market swings feel uncomfortable, drag your Downward-Only Risk Dial all the way left to zero point five zero percent and click Apply Reduction. Easing off the gas takes effect right away with no waiting, and our watertight loss isolation rule guarantees no relative's loss ever spills into your savings.",
+          "caption_text": "Beat 2 (Containment): Slide #riskSlider all the way left to 0.50% and click #saveRiskBtn. Lowering exposure takes effect instantly; Rule A14 guarantees 100% single-account loss containment with zero spillover to sibling accounts.",
+          "spotlight": {
+            "x_pct": 2.8,
+            "y_pct": 77.2,
+            "w_pct": 41.1,
+            "h_pct": 1.6,
+            "label": "Downward-Only Emergency Brake (0.50%)",
+            "rect": {
+              "x": 36,
+              "y": 1066,
+              "w": 526,
+              "h": 22
+            },
+            "viewport": {
+              "width": 1280,
+              "height": 1380
+            },
+            "dom_measured": true
+          },
+          "interactive": false,
+          "waitForInteraction": false,
+          "beat_phase": "containment"
+        },
+        {
+          "step_number": 3,
+          "audio_clip_id": "wt_emergency_m_halt_s3",
+          "title": "Beat 3 — Verification: Understand the Red-Tier 24-Hour Scam Shield",
+          "sub_tab": "3. Red-Tier 24h Scam Shield",
+          "target_control": "#distributionBtn",
+          "stage_image": "/static/media/playbooks/screenshots/member_emergency_brake.png",
+          "image_src": "/static/media/playbooks/screenshots/member_emergency_brake.png",
+          "narration": "Beat 3 (Verification): Withdrawals above $500.00 in #distributionAmount enter the Red-tier 24-hour anti-scam cooling lock requiring independent F2-H Head of Household co-signature verification via #distributionBtn.",
+          "narration_script": "Beat Three: Withdrawal Verification. Any withdrawal request above five hundred dollars automatically enters the Red lane—activating a mandatory twenty-four-hour cooling pause plus an independent co-signature check with your Head of Household to protect your family from high-pressure phone or email scams.",
+          "caption_text": "Beat 3 (Verification): Withdrawals above $500.00 in #distributionAmount enter the Red-tier 24-hour anti-scam cooling lock requiring independent F2-H Head of Household co-signature verification via #distributionBtn.",
+          "spotlight": {
+            "x_pct": 51.6,
+            "y_pct": 78,
+            "w_pct": 10.3,
+            "h_pct": 2.8,
+            "label": "Red-Tier 24h Scam-Shield Gateway",
+            "rect": {
+              "x": 661,
+              "y": 1077,
+              "w": 132,
+              "h": 39
+            },
+            "viewport": {
+              "width": 1280,
+              "height": 1380
+            },
+            "dom_measured": true
+          },
+          "interactive": false,
+          "waitForInteraction": false,
+          "beat_phase": "verification"
+        },
+        {
+          "step_number": 4,
+          "audio_clip_id": "wt_emergency_m_halt_s4",
+          "title": "Beat 4 — Your Turn: Choose the Safe Containment Response",
+          "sub_tab": "4. Safe Containment Decision",
+          "target_control": "#saveRiskBtn",
+          "stage_image": "/static/media/playbooks/screenshots/member_emergency_brake.png",
+          "image_src": "/static/media/playbooks/screenshots/member_emergency_brake.png",
+          "narration": "Beat 4 (Your Turn): An urgent caller pressures you to withdraw $700 during a market halt. Select the safe containment action below—or click Apply Reduction (#saveRiskBtn)—to complete the drill.",
+          "narration_script": "Beat Four: Your Turn Decision Checkpoint. Imagine an urgent caller pressures you to withdraw seven hundred dollars right now during a market halt. Choose the safe containment action below—or click the highlighted Apply Reduction button—to lock in your brake and protect your savings.",
+          "caption_text": "Beat 4 (Your Turn): An urgent caller pressures you to withdraw $700 during a market halt. Select the safe containment action below—or click Apply Reduction (#saveRiskBtn)—to complete the drill.",
+          "spotlight": {
+            "x_pct": 2.7,
+            "y_pct": 78.6,
+            "w_pct": 10.6,
+            "h_pct": 2.8,
+            "label": "Apply Instant Risk Reduction (0.50%)",
+            "rect": {
+              "x": 34,
+              "y": 1085,
+              "w": 135,
+              "h": 39
+            },
+            "viewport": {
+              "width": 1280,
+              "height": 1380
+            },
+            "dom_measured": true
+          },
+          "interactive": true,
+          "waitForInteraction": true,
+          "beat_phase": "interactive_decision",
+          "prompt": "Emergency Decision — An urgent caller pressures you to move $700 during market stress. Choose the safe containment action (or click the highlighted brake control):",
+          "action_label": "Pull Brake to 0.50% & Hold 24h Shield",
+          "before_state": {
+            "badge": "EMERGENCY DRILL: Market Stress + Pressured $700 Request",
+            "detail": "Waiting for safe containment choice—unsafe shortcuts will display a corrective hint."
+          },
+          "after_state": {
+            "badge": "SAFE CONTAINMENT VERIFIED · 0.50% Brake + 24h Shield ✓",
+            "detail": "Risk ceiling locked at 0.50% immediately; $700 request held inside 24h F2-H co-sign scam shield."
+          },
+          "decision_options": [
+            {
+              "id": "safe_brake_and_shield",
+              "label": "✅ Pull Downward Brake to 0.50% & Keep 24h F2-H Red-Tier Shield Active",
+              "is_safe": true,
+              "feedback": "Correct! Lowering risk to 0.50% is instant, and keeping the 24-hour F2-H co-sign shield intact blocks pressured scams cleanly."
+            },
+            {
+              "id": "unsafe_split_withdrawal",
+              "label": "⚠️ Split $700 into four quick Green withdrawals to bypass the 24-hour lock",
+              "is_safe": false,
+              "corrective_hint": "Unsafe shortcut! Splitting transfers to dodge the Red-tier cooling window defeats your family's anti-scam protection and triggers immediate fiduciary review. Always honor the 24-hour F2-H co-sign check."
+            }
+          ]
+        },
+        {
+          "step_number": 5,
+          "audio_clip_id": "wt_emergency_m_halt_s5",
+          "title": "Beat 5 — Post-Incident Recovery: Verify Bank Air-Gap & Audit Confirmation",
+          "sub_tab": "5. Post-Incident Verification",
+          "target_control": "#fundingInstructionsCard",
+          "stage_image": "/static/media/playbooks/screenshots/member_orientation_engine.png",
+          "image_src": "/static/media/playbooks/screenshots/member_orientation_engine.png",
+          "narration": "Beat 5 (Recovery): Confirm #riskSlider shows 0.50%, #fundingInstructionsCard retains only your opaque EXT-REF tag with zero bank logins stored, and upward restoration waits for F2-H verification.",
+          "narration_script": "Beat Five: Post-Incident Verification. Confirm your lowered risk cap is saved, your personal deposit card shows only an opaque reference tag with zero stored bank logins, and your AI Tutor stays clear. Wait for your Head of Household to verify before ever turning risk back upward.",
+          "caption_text": "Beat 5 (Recovery): Confirm #riskSlider shows 0.50%, #fundingInstructionsCard retains only your opaque EXT-REF tag with zero bank logins stored, and upward restoration waits for F2-H verification.",
+          "spotlight": {
+            "x_pct": 1.2,
+            "y_pct": 73.1,
+            "w_pct": 97.7,
+            "h_pct": 26.5,
+            "label": "Zero-Bank-Storage EXT-REF Wall",
+            "rect": {
+              "x": 15,
+              "y": 658,
+              "w": 1250,
+              "h": 238
+            },
+            "viewport": {
+              "width": 1280,
+              "height": 900
+            },
+            "dom_measured": true
+          },
+          "interactive": false,
+          "waitForInteraction": false,
+          "beat_phase": "post_incident_recovery"
+        }
+      ]
+    },
+    {
+      "walkthrough_id": "wt-emergency-f-cro-r04-halt-and-override",
+      "title": "Class F (F3 CRO / F2-H) · Emergency Drill: Directive R-04 Halt, Dual-Sig Override & CA-Only Resume",
+      "portal_route": "/advisor",
+      "portal_name": "Class F CRO Desk — Emergency Drill",
+      "scenario_type": "outlier_incident",
+      "sub_tabs": [
+        "1. Detect 99% VaR Stress",
+        "2. Engage CRO R-04 Halt",
+        "3. Stage Dual-Sig Override",
+        "4. Safe Containment Decision",
+        "5. CA-Only Resume Handoff"
+      ],
+      "role_family": "CLASS_F",
+      "role_classes": [
+        "F3",
+        "F2-H",
+        "CHIEF_ADMIN"
+      ],
+      "duration_label": "4 min · 5 beats",
+      "summary": "Multi-beat Class F emergency drill: spot systemic 12-House 99% VaR distress, pull the F3 CRO Directive R-04 Halt with root cause, stage a Dual-Signature Override, and enforce Chief Admin-only resumption.",
+      "stage_image": "/static/media/playbooks/screenshots/advisor_f2h_f3_desk.png",
+      "stage_alt": "Class F CRO Desk showing 12-House Macro-Risk 99% VaR, Engage Directive R-04 Halt, Dual-Signature Override, and Proposal Queue",
+      "related_playbook_ids": [
+        "pb-f-outlier-cro-r04-halt"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "audio_clip_id": "wt_emergency_f_cro_s1",
+          "title": "Beat 1 — Detection: Spot Systemic 12-House 99% VaR or Venue Distress",
+          "sub_tab": "1. Detect 99% VaR Stress",
+          "target_control": "#macro-risk",
+          "stage_image": "/static/media/playbooks/screenshots/advisor_f2h_f3_desk.png",
+          "image_src": "/static/media/playbooks/screenshots/advisor_f2h_f3_desk.png",
+          "narration": "Beat 1 (Detection): Audit #macro-risk on /advisor?role=F3 for cross-House 99% VaR breaches or Kalshi/Polymarket venue distress (distinguishing systemic shocks from single-SCMA issues).",
+          "narration_script": "Class F Emergency Drill Beat One: Detection. Inspect the twelve-House Macro-Risk panel on the F-three Chief Risk Officer desk. Distinguish a single-household hiccup—handled surgically by an H-two or F-two-H officer—from a true cross-House ninety-nine percent Value-at-Risk or exchange liquidity shock.",
+          "caption_text": "Beat 1 (Detection): Audit #macro-risk on /advisor?role=F3 for cross-House 99% VaR breaches or Kalshi/Polymarket venue distress (distinguishing systemic shocks from single-SCMA issues).",
+          "spotlight": {
+            "x_pct": 1.2,
+            "y_pct": 37.1,
+            "w_pct": 97.7,
+            "h_pct": 19.8,
+            "label": "12-House Macro-Risk & 99% VaR Panel",
+            "rect": {
+              "x": 15,
+              "y": 334,
+              "w": 1250,
+              "h": 179
+            },
+            "viewport": {
+              "width": 1280,
+              "height": 900
+            },
+            "dom_measured": true
+          },
+          "interactive": false,
+          "waitForInteraction": false,
+          "beat_phase": "detection"
+        },
+        {
+          "step_number": 2,
+          "audio_clip_id": "wt_emergency_f_cro_s2",
+          "title": "Beat 2 — Containment: Pull the F3 CRO Directive R-04 Halt",
+          "sub_tab": "2. Engage CRO R-04 Halt",
+          "target_control": "#trigger-r04-halt-btn",
+          "stage_image": "/static/media/playbooks/screenshots/advisor_f2h_f3_desk.png",
+          "image_src": "/static/media/playbooks/screenshots/advisor_f2h_f3_desk.png",
+          "narration": "Beat 2 (Containment): Click Engage Directive R-04 Halt (#trigger-r04-halt-btn) and log root cause in #r04-halt-reason. Execution halts fail-closed platform-wide and displays TRADING HALTED across all portals.",
+          "narration_script": "Beat Two: Immediate Containment. When systemic tail risk is confirmed, click Engage Directive R-zero-four Halt and enter a precise root-cause statement. This freezes execution fail-closed across the entire platform and raises the crimson Trading Halted banner on every family portal.",
+          "caption_text": "Beat 2 (Containment): Click Engage Directive R-04 Halt (#trigger-r04-halt-btn) and log root cause in #r04-halt-reason. Execution halts fail-closed platform-wide and displays TRADING HALTED across all portals.",
+          "spotlight": {
+            "x_pct": 2.5,
+            "y_pct": 27,
+            "w_pct": 15.8,
+            "h_pct": 4.3,
+            "label": "CRO Engage Directive R-04 Halt",
+            "rect": {
+              "x": 32,
+              "y": 243,
+              "w": 202,
+              "h": 39
+            },
+            "viewport": {
+              "width": 1280,
+              "height": 900
+            },
+            "dom_measured": true
+          },
+          "interactive": false,
+          "waitForInteraction": false,
+          "beat_phase": "containment"
+        },
+        {
+          "step_number": 3,
+          "audio_clip_id": "wt_emergency_f_cro_s3",
+          "title": "Beat 3 — Dual Control: Stage a Bounded Dual-Signature Override",
+          "sub_tab": "3. Stage Dual-Sig Override",
+          "target_control": "#submit-dual-sig-btn",
+          "stage_image": "/static/media/playbooks/screenshots/advisor_f2h_f3_desk.png",
+          "image_src": "/static/media/playbooks/screenshots/advisor_f2h_f3_desk.png",
+          "narration": "Beat 3 (Dual Control): Click Submit Dual-Signature Override (#submit-dual-sig-btn) with justification in #dual-sig-justification. It stages PENDING Chief Admin counter-signature (Founder root remains permanently immune).",
+          "narration_script": "Beat Three: Bounded Policy Exception. If a targeted risk cap adjustment is needed while halted, click Submit Dual-Signature Override and document your justification. The override stays strictly Pending until the Chief Administrator counter-signs, and the Founder root account remains permanently immune.",
+          "caption_text": "Beat 3 (Dual Control): Click Submit Dual-Signature Override (#submit-dual-sig-btn) with justification in #dual-sig-justification. It stages PENDING Chief Admin counter-signature (Founder root remains permanently immune).",
+          "spotlight": {
+            "x_pct": 18.7,
+            "y_pct": 27,
+            "w_pct": 18.3,
+            "h_pct": 4.3,
+            "label": "Submit Dual-Signature Override",
+            "rect": {
+              "x": 240,
+              "y": 243,
+              "w": 234,
+              "h": 39
+            },
+            "viewport": {
+              "width": 1280,
+              "height": 900
+            },
+            "dom_measured": true
+          },
+          "interactive": false,
+          "waitForInteraction": false,
+          "beat_phase": "dual_control"
+        },
+        {
+          "step_number": 4,
+          "audio_clip_id": "wt_emergency_f_cro_s4",
+          "title": "Beat 4 — Your Turn: Execute Safe Halt & Resumption Governance",
+          "sub_tab": "4. Safe Containment Decision",
+          "target_control": "#trigger-r04-halt-btn",
+          "stage_image": "/static/media/playbooks/screenshots/advisor_f2h_f3_desk.png",
+          "image_src": "/static/media/playbooks/screenshots/advisor_f2h_f3_desk.png",
+          "narration": "Beat 4 (Your Turn): Systemic VaR breach detected across 3 Houses. Choose the safe CRO containment protocol below (or click #trigger-r04-halt-btn) to proceed.",
+          "narration_script": "Beat Four: Your Turn Decision Checkpoint. Venue spreads just snapped wide across three Houses and ninety-nine percent Value-at-Risk breached threshold. Choose the safe containment sequence below—or click the highlighted Directive R-zero-four Halt control—to enforce proper dual-control resumption.",
+          "caption_text": "Beat 4 (Your Turn): Systemic VaR breach detected across 3 Houses. Choose the safe CRO containment protocol below (or click #trigger-r04-halt-btn) to proceed.",
+          "spotlight": {
+            "x_pct": 2.5,
+            "y_pct": 27,
+            "w_pct": 15.8,
+            "h_pct": 4.3,
+            "label": "CRO Directive R-04 Halt Control",
+            "rect": {
+              "x": 32,
+              "y": 243,
+              "w": 202,
+              "h": 39
+            },
+            "viewport": {
+              "width": 1280,
+              "height": 900
+            },
+            "dom_measured": true
+          },
+          "interactive": true,
+          "waitForInteraction": true,
+          "beat_phase": "interactive_decision",
+          "prompt": "Emergency Decision — Aggregate 12-House VaR breached during venue distress. Pick the compliant F3 CRO containment action:",
+          "action_label": "Engage R-04 Halt & Hand Off Resume to Chief Admin",
+          "before_state": {
+            "badge": "CRO ALERT: Systemic 99% VaR Breach Active",
+            "detail": "Awaiting compliant Directive R-04 containment and resumption handoff."
+          },
+          "after_state": {
+            "badge": "DIRECTIVE R-04 ENGAGED · CA-Only Resume Enforced ✓",
+            "detail": "Platform execution halted fail-closed; Chief Admin notified for staged resumption verification."
+          },
+          "decision_options": [
+            {
+              "id": "safe_cro_halt_ca_handoff",
+              "label": "✅ Engage Directive R-04 Halt with Root Cause & Hand Off Resumption to Chief Admin",
+              "is_safe": true,
+              "feedback": "Correct! F3 CRO halts systemic risk immediately fail-closed and strictly obeys CHIEF_ADMINISTRATOR_ONLY resumption."
+            },
+            {
+              "id": "unsafe_f3_self_resume",
+              "label": "⚠️ Pause briefly, then execute F3 self-resumption without Chief Admin sign-off",
+              "is_safe": false,
+              "corrective_hint": "Unsafe shortcut! Subordinate tiers—including F3 CRO—fail closed with HTTP 403 on emergency-resume. Only the Chief Administrator may authorize staged resumption after auditing root cause."
+            }
+          ]
+        },
+        {
+          "step_number": 5,
+          "audio_clip_id": "wt_emergency_f_cro_s5",
+          "title": "Beat 5 — Post-Incident Verification: Audit Pending Queue & Handoff Trail",
+          "sub_tab": "5. CA-Only Resume Handoff",
+          "target_control": "#proposal-queue",
+          "stage_image": "/static/media/playbooks/screenshots/advisor_f3_proposal_queue.png",
+          "image_src": "/static/media/playbooks/screenshots/advisor_f3_proposal_queue.png",
+          "narration": "Beat 5 (Recovery): Verify TRADING HALTED is active, pending F2-A items in #proposal-queue stay paused, and DIRECTIVE_R04_ENGAGED is recorded in GovernanceAuditLog for Chief Admin resumption audit.",
+          "narration_script": "Beat Five: Post-Incident Verification. Confirm the Trading Halted banner is visible across portals, review the Proposal Queue so no stale F-two-A proposals execute prematurely, and verify the Governance Audit Log captured both your halt reason and Chief Admin handoff.",
+          "caption_text": "Beat 5 (Recovery): Verify TRADING HALTED is active, pending F2-A items in #proposal-queue stay paused, and DIRECTIVE_R04_ENGAGED is recorded in GovernanceAuditLog for Chief Admin resumption audit.",
+          "spotlight": {
+            "x_pct": 1.2,
+            "y_pct": 85.9,
+            "w_pct": 97.7,
+            "h_pct": 13.7,
+            "label": "Proposal Queue & Audit Verification",
+            "rect": {
+              "x": 15,
+              "y": 842,
+              "w": 1250,
+              "h": 134
+            },
+            "viewport": {
+              "width": 1280,
+              "height": 980
+            },
+            "dom_measured": true
+          },
+          "interactive": false,
+          "waitForInteraction": false,
+          "beat_phase": "post_incident_recovery"
+        }
+      ]
+    },
+    {
+      "walkthrough_id": "wt-emergency-t-r12-override-and-recovery",
+      "title": "Class T (T2 / T3) · Emergency Drill: Bounded Settlement Recovery & Audited CA R-12 Override",
+      "portal_route": "/admin/tech",
+      "portal_name": "Class T Console — Emergency Drill",
+      "scenario_type": "outlier_incident",
+      "sub_tabs": [
+        "1. Detect Heartbeat / Outbox Lag",
+        "2. Run Bounded Recovery Pass",
+        "3. Audited CA R-12 Override",
+        "4. Safe Containment Decision",
+        "5. Immediate Revoke & Remask"
+      ],
+      "role_family": "CLASS_T",
+      "role_classes": [
+        "T2",
+        "T3",
+        "CHIEF_ADMIN"
+      ],
+      "duration_label": "4 min · 5 beats",
+      "summary": "Multi-beat Class T emergency drill: spot stale worker heartbeats or IF-038 outbox lag, run bounded recovery without weakening Gate G1, execute a time-bounded T3 CA R-12 Override when unavoidable, and revoke masking immediately on closure.",
+      "stage_image": "/static/media/playbooks/screenshots/admin_tech_t3_desk.png",
+      "stage_alt": "Class T Technical Console showing worker heartbeats, bounded recovery triggers, and Audited Chief Admin R-12 Override modal",
+      "related_playbook_ids": [
+        "pb-t-outlier-r12-override-and-daemon-recovery"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "audio_clip_id": "wt_emergency_t_r12_s1",
+          "title": "Beat 1 — Detection: Spot Stale Worker Heartbeat or Outbox ACK Lag",
+          "sub_tab": "1. Detect Heartbeat / Outbox Lag",
+          "target_control": "#settlement",
+          "stage_image": "/static/media/playbooks/screenshots/admin_tech_t3_desk.png",
+          "image_src": "/static/media/playbooks/screenshots/admin_tech_t3_desk.png",
+          "narration": "Beat 1 (Detection): Monitor #daemon and #settlement on /admin/tech?tier=T3 for stale heartbeats or IF-038 / IFAS outbox ACK reconciliation lag—keeping Directive R-12 ($****.**) masking intact.",
+          "narration_script": "Class T Emergency Drill Beat One: Detection. Watch the Autonomous Scan Worker and Settlement Reconciler cards on the technical console. When a heartbeat stalls or an outbox reconciliation audit code I-F-zero-three-eight acknowledgment lags, begin technical triage while keeping all dollar balances masked.",
+          "caption_text": "Beat 1 (Detection): Monitor #daemon and #settlement on /admin/tech?tier=T3 for stale heartbeats or IF-038 / IFAS outbox ACK reconciliation lag—keeping Directive R-12 ($****.**) masking intact.",
+          "spotlight": {
+            "x_pct": 26.9,
+            "y_pct": 51.8,
+            "w_pct": 21.6,
+            "h_pct": 2.7,
+            "label": "Settlement Reconciler & Outbox Telemetry",
+            "rect": {
+              "x": 345,
+              "y": 590,
+              "w": 277,
+              "h": 31
+            },
+            "viewport": {
+              "width": 1280,
+              "height": 1140
+            },
+            "dom_measured": true
+          },
+          "interactive": false,
+          "waitForInteraction": false,
+          "beat_phase": "detection"
+        },
+        {
+          "step_number": 2,
+          "audio_clip_id": "wt_emergency_t_r12_s2",
+          "title": "Beat 2 — Containment: Execute a Single Bounded Daemon or Settlement Pass",
+          "sub_tab": "2. Run Bounded Recovery Pass",
+          "target_control": "#trigger-daemon",
+          "stage_image": "/static/media/playbooks/screenshots/admin_tech_t3_desk.png",
+          "image_src": "/static/media/playbooks/screenshots/admin_tech_t3_desk.png",
+          "narration": "Beat 2 (Containment): Click #trigger-daemon or #trigger-settlement for a single bounded recovery pass. Gate G1 fail-closed defaults and ADR-011 zero-bank-credential boundaries remain locked.",
+          "narration_script": "Beat Two: Bounded Recovery. Click Trigger Scan Cycle or Trigger Settlement to execute one controlled recovery pass. Gate G-one paper mode locks, zero banking credential storage, and exact-cent accounting invariants remain untouched throughout recovery.",
+          "caption_text": "Beat 2 (Containment): Click #trigger-daemon or #trigger-settlement for a single bounded recovery pass. Gate G1 fail-closed defaults and ADR-011 zero-bank-credential boundaries remain locked.",
+          "spotlight": {
+            "x_pct": 2.4,
+            "y_pct": 54.7,
+            "w_pct": 21.6,
+            "h_pct": 3.4,
+            "label": "Bounded Scan Daemon Recovery Trigger",
+            "rect": {
+              "x": 31,
+              "y": 623,
+              "w": 277,
+              "h": 39
+            },
+            "viewport": {
+              "width": 1280,
+              "height": 1140
+            },
+            "dom_measured": true
+          },
+          "interactive": false,
+          "waitForInteraction": false,
+          "beat_phase": "containment"
+        },
+        {
+          "step_number": 3,
+          "audio_clip_id": "wt_emergency_t_r12_s3",
+          "title": "Beat 3 — Audited Unmasking: Chief Admin Token & Incident Reason Modal",
+          "sub_tab": "3. Audited CA R-12 Override",
+          "target_control": "#override-token",
+          "stage_image": "/static/media/playbooks/screenshots/admin_tech_t3_override_modal.png",
+          "image_src": "/static/media/playbooks/screenshots/admin_tech_t3_override_modal.png",
+          "narration": "Beat 3 (Audited Override): When cent-level audit is strictly unavoidable for T3, open #grant and enter the time-bounded Chief Admin #override-token plus mandatory #override-reason for GovernanceAuditLog.",
+          "narration_script": "Beat Three: Audited R-twelve Override Boundary. Only when exact-cent reconciliation audit is strictly unavoidable for a T-three Chief Technical Officer, click Authenticate Chief Admin Override, enter the time-bounded Chief Admin token, and record the exact incident ticket reason.",
+          "caption_text": "Beat 3 (Audited Override): When cent-level audit is strictly unavoidable for T3, open #grant and enter the time-bounded Chief Admin #override-token plus mandatory #override-reason for GovernanceAuditLog.",
+          "spotlight": {
+            "x_pct": 33.8,
+            "y_pct": 47.7,
+            "w_pct": 32.5,
+            "h_pct": 4.6,
+            "label": "Chief Admin Override Token & Reason",
+            "rect": {
+              "x": 432,
+              "y": 430,
+              "w": 416,
+              "h": 41
+            },
+            "viewport": {
+              "width": 1280,
+              "height": 900
+            },
+            "dom_measured": true
+          },
+          "interactive": false,
+          "waitForInteraction": false,
+          "beat_phase": "audited_override"
+        },
+        {
+          "step_number": 4,
+          "audio_clip_id": "wt_emergency_t_r12_s4",
+          "title": "Beat 4 — Your Turn: Enforce Time-Bounded Override & Immediate Remasking",
+          "sub_tab": "4. Safe Containment Decision",
+          "target_control": "#grant",
+          "stage_image": "/static/media/playbooks/screenshots/admin_tech_t3_desk.png",
+          "image_src": "/static/media/playbooks/screenshots/admin_tech_t3_desk.png",
+          "narration": "Beat 4 (Your Turn): Settlement recovery and IF-038 reconciliation audit are complete. Select the compliant Directive R-12 closure action below to proceed.",
+          "narration_script": "Beat Four: Your Turn Decision Checkpoint. Your bounded settlement recovery succeeded and exact-cent reconciliation matches the outbox acknowledgment. Choose the compliant next step below—or click the highlighted override control—to lock Directive R-twelve privacy back down.",
+          "caption_text": "Beat 4 (Your Turn): Settlement recovery and IF-038 reconciliation audit are complete. Select the compliant Directive R-12 closure action below to proceed.",
+          "spotlight": {
+            "x_pct": 75.2,
+            "y_pct": 20.3,
+            "w_pct": 22.3,
+            "h_pct": 3.6,
+            "label": "Audited CA R-12 Override Control",
+            "rect": {
+              "x": 962,
+              "y": 232,
+              "w": 286,
+              "h": 41
+            },
+            "viewport": {
+              "width": 1280,
+              "height": 1140
+            },
+            "dom_measured": true
+          },
+          "interactive": true,
+          "waitForInteraction": true,
+          "beat_phase": "interactive_decision",
+          "prompt": "Emergency Decision — Exact-cent reconciliation verified after a T3 CA Override. What is the mandatory next action?",
+          "action_label": "Revoke Override & Restore $****.** Masking",
+          "before_state": {
+            "badge": "T3 CA R-12 OVERRIDE ACTIVE (Time-Bounded)",
+            "detail": "Reconciliation audit finished—awaiting mandatory Revoke & Remask closure."
+          },
+          "after_state": {
+            "badge": "OVERRIDE REVOKED · Directive R-12 $****.** Restored ✓",
+            "detail": "Unmasked view terminated immediately and R12_OVERRIDE_REVOKED logged to GovernanceAuditLog."
+          },
+          "decision_options": [
+            {
+              "id": "safe_revoke_immediately",
+              "label": "✅ Click Revoke & Remask Immediately & Verify $****.** Masking Restored",
+              "is_safe": true,
+              "feedback": "Correct! Time-bounded T3 overrides must be revoked the instant verification finishes so Directive R-12 masking returns immediately."
+            },
+            {
+              "id": "unsafe_leave_override_open",
+              "label": "⚠️ Leave the T3 R-12 Override active all week in case another alert appears",
+              "is_safe": false,
+              "corrective_hint": "Unsafe shortcut! Leaving R-12 unmasking open violates least-privilege financial privacy under Directive R-12. Always click Revoke & Remask immediately upon incident closure."
+            }
+          ]
+        },
+        {
+          "step_number": 5,
+          "audio_clip_id": "wt_emergency_t_r12_s5",
+          "title": "Beat 5 — Post-Incident Verification: Confirm Remasking & Healthy Heartbeat",
+          "sub_tab": "5. Immediate Revoke & Remask",
+          "target_control": "#custodial-lookup-input",
+          "stage_image": "/static/media/playbooks/screenshots/admin_tech_t3_desk.png",
+          "image_src": "/static/media/playbooks/screenshots/admin_tech_t3_desk.png",
+          "narration": "Beat 5 (Recovery): Query #custodial-lookup-input to confirm $****.** & SCMA-MEM-**** masking is restored, #daemon cycles advance cleanly, and R12_OVERRIDE_REVOKED is written to GovernanceAuditLog.",
+          "narration_script": "Beat Five: Post-Incident Verification. Run a quick relay lookup to confirm balances display strictly as masked stars again, verify Autonomous Scan Worker cycles are advancing cleanly, and confirm the override revocation timestamp appears in the Governance Audit Log.",
+          "caption_text": "Beat 5 (Recovery): Query #custodial-lookup-input to confirm $****.** & SCMA-MEM-**** masking is restored, #daemon cycles advance cleanly, and R12_OVERRIDE_REVOKED is written to GovernanceAuditLog.",
+          "spotlight": {
+            "x_pct": 2.6,
+            "y_pct": 43.4,
+            "w_pct": 80,
+            "h_pct": 3.2,
+            "label": "Verify $****.** Masking Restored",
+            "rect": {
+              "x": 33,
+              "y": 495,
+              "w": 1024,
+              "h": 37
+            },
+            "viewport": {
+              "width": 1280,
+              "height": 1140
+            },
+            "dom_measured": true
+          },
+          "interactive": false,
+          "waitForInteraction": false,
+          "beat_phase": "post_incident_recovery"
+        }
+      ]
+    },
+    {
+      "walkthrough_id": "wt-emergency-h-surgical-freeze-and-snapback",
+      "title": "Class H (H2 / H1 / Genealogist) · Emergency Drill: Surgical Freeze (0%), Cancel Orders & SHTF Snap-Back",
+      "portal_route": "/lineage/house/{id}",
+      "portal_name": "Class H Sovereign Desk — Emergency Drill",
+      "scenario_type": "outlier_incident",
+      "sub_tabs": [
+        "1. Detect Errant Subordinate / SHTF",
+        "2. Surgical Freeze Dial (0%)",
+        "3. Cancel Orders & Immunity",
+        "4. Safe Containment Decision",
+        "5. Post-Incident Audit Receipt"
+      ],
+      "role_family": "CLASS_H",
+      "role_classes": [
+        "H1",
+        "H2",
+        "HOUSE_GENEALOGIST",
+        "CHIEF_ADMIN"
+      ],
+      "duration_label": "4 min · 5 beats",
+      "summary": "Multi-beat Class H emergency drill: isolate an errant subordinate inside your House with surgical Freeze Dial (0%) and Cancel Orders without disrupting 11 sibling Houses, honor Founder Sovereign Immunity, and pause cleanly on SHTF Snap-Back.",
+      "stage_image": "/static/media/playbooks/screenshots/lineage_house1_h2_desk.png",
+      "stage_alt": "Class H Sovereign Desk showing Surgical Freeze Dial 0%, Cancel Orders, Founder Sovereign Immunity, and Bicameral Chamber",
+      "related_playbook_ids": [
+        "pb-h-outlier-surgical-freeze-and-snapback"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "audio_clip_id": "wt_emergency_h_freeze_s1",
+          "title": "Beat 1 — Detection: Locate Errant Subordinate & Check Governance Stage",
+          "sub_tab": "1. Detect Errant Subordinate / SHTF",
+          "target_control": "#desk-governance-mode",
+          "stage_image": "/static/media/playbooks/screenshots/lineage_house1_h2_desk.png",
+          "image_src": "/static/media/playbooks/screenshots/lineage_house1_h2_desk.png",
+          "narration": "Beat 1 (Detection): Check #desk-governance-mode and your scoped House roster on /lineage/house/1?role=H2 to identify an errant subordinate or an active SHTF EXECUTIVE_COMMAND snap-back.",
+          "narration_script": "Class H Emergency Drill Beat One: Detection. On your House Sovereign Desk, inspect the Active Constitutional Stage and your scoped House roster. Notice immediately whether an isolated subordinate needs surgical containment or whether the Chief Administrator triggered an emergency snap-back to Executive Command.",
+          "caption_text": "Beat 1 (Detection): Check #desk-governance-mode and your scoped House roster on /lineage/house/1?role=H2 to identify an errant subordinate or an active SHTF EXECUTIVE_COMMAND snap-back.",
+          "spotlight": {
+            "x_pct": 67.2,
+            "y_pct": 37.1,
+            "w_pct": 18.4,
+            "h_pct": 3.1,
+            "label": "Constitutional Stage & Roster Status",
+            "rect": {
+              "x": 860,
+              "y": 334,
+              "w": 235,
+              "h": 28
+            },
+            "viewport": {
+              "width": 1280,
+              "height": 900
+            },
+            "dom_measured": true
+          },
+          "interactive": false,
+          "waitForInteraction": false,
+          "beat_phase": "detection"
+        },
+        {
+          "step_number": 2,
+          "audio_clip_id": "wt_emergency_h_freeze_s2",
+          "title": "Beat 2 — Surgical Containment: Clamp One Subordinate with Freeze Dial (0%)",
+          "sub_tab": "2. Surgical Freeze Dial (0%)",
+          "target_control": "button.freeze",
+          "stage_image": "/static/media/playbooks/screenshots/lineage_house1_h2_desk.png",
+          "image_src": "/static/media/playbooks/screenshots/lineage_house1_h2_desk.png",
+          "narration": "Beat 2 (Containment): Click Freeze Dial (0%) (button.freeze) strictly on the errant subordinate row. Only that single SCMA clamps to 0.00%; all 11 sibling Houses remain completely undisturbed.",
+          "narration_script": "Beat Two: Surgical Freeze. Click Freeze Dial zero percent strictly on the affected subordinate's row. That single account clamps to zero exposure immediately while all eleven sibling Houses continue operating completely undisturbed.",
+          "caption_text": "Beat 2 (Containment): Click Freeze Dial (0%) (button.freeze) strictly on the errant subordinate row. Only that single SCMA clamps to 0.00%; all 11 sibling Houses remain completely undisturbed.",
+          "spotlight": {
+            "x_pct": 72,
+            "y_pct": 62.1,
+            "w_pct": 10.9,
+            "h_pct": 4.3,
+            "label": "Surgical Freeze Dial (0%)",
+            "rect": {
+              "x": 922,
+              "y": 559,
+              "w": 139,
+              "h": 39
+            },
+            "viewport": {
+              "width": 1280,
+              "height": 900
+            },
+            "dom_measured": true
+          },
+          "interactive": false,
+          "waitForInteraction": false,
+          "beat_phase": "containment"
+        },
+        {
+          "step_number": 3,
+          "audio_clip_id": "wt_emergency_h_freeze_s3",
+          "title": "Beat 3 — Purge Resting Orders & Respect Founder Sovereign Immunity",
+          "sub_tab": "3. Cancel Orders & Immunity",
+          "target_control": "button.cancel",
+          "stage_image": "/static/media/playbooks/screenshots/lineage_house1_h2_desk.png",
+          "image_src": "/static/media/playbooks/screenshots/lineage_house1_h2_desk.png",
+          "narration": "Beat 3 (Order Purge): Click Cancel Orders (button.cancel) on the affected subordinate row to purge open orders. Founder root stays Sovereign Immune (HTTP 403) and cross-House/H1 actions fail closed.",
+          "narration_script": "Beat Three: Order Purge and Sovereign Boundaries. Click Cancel Orders on that same affected subordinate row to clear resting venue orders and log a circuit-breaker receipt. Remember that the Founder's root account carries permanent Sovereign Immunity, and cross-House or H-one write attempts fail closed.",
+          "caption_text": "Beat 3 (Order Purge): Click Cancel Orders (button.cancel) on the affected subordinate row to purge open orders. Founder root stays Sovereign Immune (HTTP 403) and cross-House/H1 actions fail closed.",
+          "spotlight": {
+            "x_pct": 83.2,
+            "y_pct": 62.1,
+            "w_pct": 10,
+            "h_pct": 4.3,
+            "label": "Surgical Cancel Orders",
+            "rect": {
+              "x": 1065,
+              "y": 559,
+              "w": 128,
+              "h": 39
+            },
+            "viewport": {
+              "width": 1280,
+              "height": 900
+            },
+            "dom_measured": true
+          },
+          "interactive": false,
+          "waitForInteraction": false,
+          "beat_phase": "order_purge"
+        },
+        {
+          "step_number": 4,
+          "audio_clip_id": "wt_emergency_h_freeze_s4",
+          "title": "Beat 4 — Your Turn: Choose Surgical House Containment vs. Out-of-Scope Shortcut",
+          "sub_tab": "4. Safe Containment Decision",
+          "target_control": "button.freeze",
+          "stage_image": "/static/media/playbooks/screenshots/lineage_house1_h2_desk.png",
+          "image_src": "/static/media/playbooks/screenshots/lineage_house1_h2_desk.png",
+          "narration": "Beat 4 (Your Turn): One subordinate inside your House acts erratically while SHTF Snap-Back engages. Choose the safe surgical containment response below (or click Freeze Dial) to proceed.",
+          "narration_script": "Beat Four: Your Turn Decision Checkpoint. One subordinate inside your House is acting erratically while a Stage 2 advisory vote is open and Chief Admin triggers SHTF Snap-Back. Select the disciplined containment sequence below—or click the highlighted Freeze Dial control—to continue.",
+          "caption_text": "Beat 4 (Your Turn): One subordinate inside your House acts erratically while SHTF Snap-Back engages. Choose the safe surgical containment response below (or click Freeze Dial) to proceed.",
+          "spotlight": {
+            "x_pct": 72,
+            "y_pct": 62.1,
+            "w_pct": 10.9,
+            "h_pct": 4.3,
+            "label": "Surgical Freeze Dial (0%) Checkpoint",
+            "rect": {
+              "x": 922,
+              "y": 559,
+              "w": 139,
+              "h": 39
+            },
+            "viewport": {
+              "width": 1280,
+              "height": 900
+            },
+            "dom_measured": true
+          },
+          "interactive": true,
+          "waitForInteraction": true,
+          "beat_phase": "interactive_decision",
+          "prompt": "Emergency Decision — An errant subordinate inside your House requires containment while SHTF Snap-Back engages. Pick the compliant H2 response:",
+          "action_label": "Freeze Subordinate (0%) + Cancel Orders & Pause Vote",
+          "before_state": {
+            "badge": "HOUSE ALERT: Errant Subordinate + SHTF Snap-Back",
+            "detail": "Waiting for surgical House-scoped containment and chamber pause compliance."
+          },
+          "after_state": {
+            "badge": "SURGICAL CONTAINMENT COMPLETE · 11 Sibling Houses Unaffected ✓",
+            "detail": "Affected SCMA frozen at 0.00%, open orders canceled, chamber paused fail-closed under EXECUTIVE_COMMAND."
+          },
+          "decision_options": [
+            {
+              "id": "safe_surgical_freeze_and_pause",
+              "label": "✅ Apply Freeze Dial (0%) + Cancel Orders on That Subordinate Only & Pause Chamber Deliberation",
+              "is_safe": true,
+              "feedback": "Correct! Surgical containment isolates the affected SCMA cleanly without disrupting sibling Houses, while pausing chamber votes honors SHTF Snap-Back."
+            },
+            {
+              "id": "unsafe_cross_house_or_override",
+              "label": "⚠️ Attempt to freeze a cousin in another House and push a vote to override Executive Command",
+              "is_safe": false,
+              "corrective_hint": "Unsafe shortcut! Cross-House freezes return HTTP 403, SHTF Snap-Back strips voting fail-closed to EXECUTIVE_COMMAND, and Immutable Core Guardrails are permanently unamendable."
+            }
+          ]
+        },
+        {
+          "step_number": 5,
+          "audio_clip_id": "wt_emergency_h_freeze_s5",
+          "title": "Beat 5 — Post-Incident Verification: Confirm Circuit-Breaker Receipt & Chamber State",
+          "sub_tab": "5. Post-Incident Audit Receipt",
+          "target_control": "#bicameral",
+          "stage_image": "/static/media/playbooks/screenshots/lineage_house1_h2_desk.png",
+          "image_src": "/static/media/playbooks/screenshots/lineage_house1_h2_desk.png",
+          "narration": "Beat 5 (Recovery): Verify subordinate risk dial is 0.00%, open orders = 0, #bicameral reflects fail-closed EXECUTIVE_COMMAND during SHTF, and LINEAGE_CIRCUIT_BREAKER is logged.",
+          "narration_script": "Beat Five: Post-Incident Verification. Confirm the affected subordinate's dial reads zero point zero percent with zero resting orders, verify the Bicameral Chamber shows Executive Command dormant posture during SHTF, and confirm the immutable lineage circuit-breaker receipt is logged.",
+          "caption_text": "Beat 5 (Recovery): Verify subordinate risk dial is 0.00%, open orders = 0, #bicameral reflects fail-closed EXECUTIVE_COMMAND during SHTF, and LINEAGE_CIRCUIT_BREAKER is logged.",
+          "spotlight": {
+            "x_pct": 2.1,
+            "y_pct": 82.6,
+            "w_pct": 95.8,
+            "h_pct": 17,
+            "label": "Bicameral Chamber & SHTF Guard",
+            "rect": {
+              "x": 27,
+              "y": 743,
+              "w": 1226,
+              "h": 153
+            },
+            "viewport": {
+              "width": 1280,
+              "height": 900
+            },
+            "dom_measured": true
+          },
+          "interactive": false,
+          "waitForInteraction": false,
+          "beat_phase": "post_incident_recovery"
+        }
+      ]
+    },
+    {
+      "walkthrough_id": "wt-emergency-ca-r04-shtf-and-role-revocation",
+      "title": "Chief Admin & Deputy · Emergency Drill: Global R-04 Kill Switch, 1-Click SHTF Snap-Back & Atomic Role Revocation",
+      "portal_route": "/dashboard",
+      "portal_name": "Chief Admin Cockpit — Systemic Emergency Drill",
+      "scenario_type": "outlier_incident",
+      "sub_tabs": [
+        "1. Triage Systemic vs. Surgical",
+        "2. Global Directive R-04 Kill Switch",
+        "3. Tab 4 1-Click SHTF Snap-Back",
+        "4. Safe Containment Decision",
+        "5. Atomic Custody & Role Verification"
+      ],
+      "role_family": "CHIEF_ADMIN",
+      "role_classes": [
+        "CHIEF_ADMIN",
+        "CHIEF_ADMIN_DEPUTY"
+      ],
+      "duration_label": "4 min · 5 beats",
+      "summary": "Multi-beat Chief Administrator systemic emergency drill: reserve Global Directive R-04 for platform-wide threats, execute Tab 4 1-Click SHTF Snap-Back, and atomically demote compromised officers with zero orphaned charges.",
+      "stage_image": "/static/media/playbooks/screenshots/dashboard_tab1_executive.png",
+      "stage_alt": "Chief Administrator Cockpit showing Global Directive R-04 Kill Switch, Tab 4 1-Click SHTF Snap-Back, and Role Custody Registry",
+      "related_playbook_ids": [
+        "pb-ca-outlier-r04-shtf-and-succession"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "audio_clip_id": "wt_emergency_ca_shtf_s1",
+          "title": "Beat 1 — Detection: Separate Systemic Threats from Surgical Single-Account Issues",
+          "sub_tab": "1. Triage Systemic vs. Surgical",
+          "target_control": "#openHatSwitchBtn",
+          "stage_image": "/static/media/playbooks/screenshots/dashboard_tab1_executive.png",
+          "image_src": "/static/media/playbooks/screenshots/dashboard_tab1_executive.png",
+          "narration": "Beat 1 (Detection): Confirm active CHIEF_ADMIN hat via #openHatSwitchBtn (Deputy remains read-only HTTP 403) and distinguish true systemic shocks from single-SCMA surgical incidents.",
+          "narration_script": "Chief Administrator Emergency Drill Beat One: Detection and Authority Check. Verify you hold the active Chief Administrator hat—not Deputy Observer Mode, which stays read-only. Confirm whether the threat is truly systemic across venues or governance, rather than an isolated single-account anomaly.",
+          "caption_text": "Beat 1 (Detection): Confirm active CHIEF_ADMIN hat via #openHatSwitchBtn (Deputy remains read-only HTTP 403) and distinguish true systemic shocks from single-SCMA surgical incidents.",
+          "spotlight": {
+            "x_pct": 57.5,
+            "y_pct": 23.5,
+            "w_pct": 10.5,
+            "h_pct": 4.2,
+            "label": "Active-Hat Authority Check (R-06)",
+            "rect": {
+              "x": 737,
+              "y": 202,
+              "w": 134,
+              "h": 36
+            },
+            "viewport": {
+              "width": 1280,
+              "height": 860
+            },
+            "dom_measured": true
+          },
+          "interactive": false,
+          "waitForInteraction": false,
+          "beat_phase": "detection"
+        },
+        {
+          "step_number": 2,
+          "audio_clip_id": "wt_emergency_ca_shtf_s2",
+          "title": "Beat 2 — Systemic Trading Containment: Global Directive R-04 Kill Switch",
+          "sub_tab": "2. Global Directive R-04 Kill Switch",
+          "target_control": "#emergencyKillSwitchBtn",
+          "stage_image": "/static/media/playbooks/screenshots/dashboard_tab1_executive.png",
+          "image_src": "/static/media/playbooks/screenshots/dashboard_tab1_executive.png",
+          "narration": "Beat 2 (Containment): For systemic venue/liquidity shocks only, click Global Directive R-04 Kill Switch (#emergencyKillSwitchBtn). All trading halts fail-closed under CHIEF_ADMINISTRATOR_ONLY resumption.",
+          "narration_script": "Beat Two: Global Trading Halt. For genuine systemic venue or liquidity shocks only, engage the Global Directive R-zero-four Kill Switch on Tab 1. Every engine halts fail-closed immediately, and only the Chief Administrator may authorize staged resumption afterward.",
+          "caption_text": "Beat 2 (Containment): For systemic venue/liquidity shocks only, click Global Directive R-04 Kill Switch (#emergencyKillSwitchBtn). All trading halts fail-closed under CHIEF_ADMINISTRATOR_ONLY resumption.",
+          "spotlight": {
+            "x_pct": 83.2,
+            "y_pct": 23.7,
+            "w_pct": 14.3,
+            "h_pct": 4,
+            "label": "Global Directive R-04 Kill Switch",
+            "rect": {
+              "x": 1065,
+              "y": 203,
+              "w": 183,
+              "h": 34
+            },
+            "viewport": {
+              "width": 1280,
+              "height": 860
+            },
+            "dom_measured": true
+          },
+          "interactive": false,
+          "waitForInteraction": false,
+          "beat_phase": "containment"
+        },
+        {
+          "step_number": 3,
+          "audio_clip_id": "wt_emergency_ca_shtf_s3",
+          "title": "Beat 3 — Governance Containment: Tab 4 1-Click SHTF Snap-Back",
+          "sub_tab": "3. Tab 4 1-Click SHTF Snap-Back",
+          "target_control": "#btn-shtf-snapback",
+          "stage_image": "/static/media/playbooks/screenshots/dashboard_tab4_governance.png",
+          "image_src": "/static/media/playbooks/screenshots/dashboard_tab4_governance.png",
+          "narration": "Beat 3 (Governance Snap-Back): On /dashboard Tab 4, click 1-Click SHTF Snap-Back (#btn-shtf-snapback) to revert all 12 Houses instantly to Stage 1 EXECUTIVE_COMMAND with full GovernanceAuditLog trail.",
+          "narration_script": "Beat Three: Constitutional Snap-Back. On Tab 4 Governance, click the red One-Click SHTF Snap-Back button whenever governance disruption occurs. All twelve Houses revert instantaneously to Stage 1 Executive Command with an immutable entry written to the Governance Audit Log.",
+          "caption_text": "Beat 3 (Governance Snap-Back): On /dashboard Tab 4, click 1-Click SHTF Snap-Back (#btn-shtf-snapback) to revert all 12 Houses instantly to Stage 1 EXECUTIVE_COMMAND with full GovernanceAuditLog trail.",
+          "spotlight": {
+            "x_pct": 77.3,
+            "y_pct": 28.4,
+            "w_pct": 20.3,
+            "h_pct": 4,
+            "label": "1-Click SHTF Snap-Back",
+            "rect": {
+              "x": 989,
+              "y": 256,
+              "w": 260,
+              "h": 36
+            },
+            "viewport": {
+              "width": 1280,
+              "height": 900
+            },
+            "dom_measured": true
+          },
+          "interactive": false,
+          "waitForInteraction": false,
+          "beat_phase": "governance_snapback"
+        },
+        {
+          "step_number": 4,
+          "audio_clip_id": "wt_emergency_ca_shtf_s4",
+          "title": "Beat 4 — Your Turn: Atomic Officer Demotion & Custody Continuity",
+          "sub_tab": "4. Safe Containment Decision",
+          "target_control": "#role-custody-governance-card",
+          "stage_image": "/static/media/playbooks/screenshots/dashboard_tab4_role_custody.png",
+          "image_src": "/static/media/playbooks/screenshots/dashboard_tab4_role_custody.png",
+          "narration": "Beat 4 (Your Turn): A House officer seat is compromised during an incident. Choose the compliant containment sequence below (or click #role-custody-governance-card) to maintain zero orphaned charges.",
+          "narration_script": "Beat Four: Your Turn Decision Checkpoint. A House officer's role has been compromised during an active governance incident. Choose the safe atomic containment workflow below—or click the highlighted Role and Custody Registry—to revoke access with zero orphaned family charges.",
+          "caption_text": "Beat 4 (Your Turn): A House officer seat is compromised during an incident. Choose the compliant containment sequence below (or click #role-custody-governance-card) to maintain zero orphaned charges.",
+          "spotlight": {
+            "x_pct": 1.2,
+            "y_pct": 1.4,
+            "w_pct": 97.7,
+            "h_pct": 60.5,
+            "label": "Role & Anti-Tribalism Custody Registry",
+            "rect": {
+              "x": 15,
+              "y": 13,
+              "w": 1250,
+              "h": 569
+            },
+            "viewport": {
+              "width": 1280,
+              "height": 940
+            },
+            "dom_measured": true
+          },
+          "interactive": true,
+          "waitForInteraction": true,
+          "beat_phase": "interactive_decision",
+          "prompt": "Emergency Decision — A House officer's seat is compromised during a governance shock. Choose the safe Chief Admin containment workflow:",
+          "action_label": "Execute SHTF Snap-Back + Atomic Role Demote",
+          "before_state": {
+            "badge": "SYSTEMIC ALERT: Compromised Officer + Governance Disruption",
+            "detail": "Awaiting SHTF Snap-Back and atomic Role Demote with custody reassignment."
+          },
+          "after_state": {
+            "badge": "EXECUTIVE_COMMAND RESTORED · Zero Orphaned Charges ✓",
+            "detail": "SHTF Snap-Back logged; officer atomically demoted with instant lookup/session revocation and intact custody."
+          },
+          "decision_options": [
+            {
+              "id": "safe_shtf_and_atomic_demote",
+              "label": "✅ Engage 1-Click SHTF Snap-Back & Atomically Demote Officer via Custody Registry (Zero Orphaned Charges)",
+              "is_safe": true,
+              "feedback": "Correct! Atomic Promote/Demote revokes lookup & session scope instantaneously while reassigning every custodial charge cleanly."
+            },
+            {
+              "id": "unsafe_deputy_or_orphan",
+              "label": "⚠️ Ask the Deputy to pull the Kill Switch and remove the officer without reassigning custody",
+              "is_safe": false,
+              "corrective_hint": "Unsafe shortcut! CHIEF_ADMIN_DEPUTY is permanently read-only (HTTP 403), and removing an officer without atomic custody transfer violates zero-orphaned-charge protection."
+            }
+          ]
+        },
+        {
+          "step_number": 5,
+          "audio_clip_id": "wt_emergency_ca_shtf_s5",
+          "title": "Beat 5 — Post-Incident Verification: Audit Executive Command & Custody Integrity",
+          "sub_tab": "5. Atomic Custody & Role Verification",
+          "target_control": "#btn-mode-executive",
+          "stage_image": "/static/media/playbooks/screenshots/dashboard_tab4_governance.png",
+          "image_src": "/static/media/playbooks/screenshots/dashboard_tab4_governance.png",
+          "narration": "Beat 5 (Recovery): Verify Stage 1 EXECUTIVE_COMMAND (#btn-mode-executive) is active, zero orphaned charges exist in #role-custody-governance-card, and GovernanceAuditLog is clean before staged recovery.",
+          "narration_script": "Beat Five: Post-Incident Verification. Confirm Stage 1 Executive Command is active on Tab 4, confirm Anti-Tribalism Custody assignments show zero orphaned accounts, and review the complete Governance Audit Log sequence before ever planning staged resumption.",
+          "caption_text": "Beat 5 (Recovery): Verify Stage 1 EXECUTIVE_COMMAND (#btn-mode-executive) is active, zero orphaned charges exist in #role-custody-governance-card, and GovernanceAuditLog is clean before staged recovery.",
+          "spotlight": {
+            "x_pct": 35.9,
+            "y_pct": 28.4,
+            "w_pct": 15.5,
+            "h_pct": 4,
+            "label": "Stage 1 Executive Command Verified",
+            "rect": {
+              "x": 459,
+              "y": 256,
+              "w": 198,
+              "h": 36
+            },
+            "viewport": {
+              "width": 1280,
+              "height": 900
+            },
+            "dom_measured": true
+          },
+          "interactive": false,
+          "waitForInteraction": false,
+          "beat_phase": "post_incident_recovery"
+        }
+      ]
+    },
+    {
+      "walkthrough_id": "wt-emergency-ca-lost-device-session-revocation",
+      "title": "Lost Phone or Laptop · Emergency Drill: Instant 1-Click Session Revocation & Device Lockout",
+      "portal_route": "/dashboard",
+      "portal_name": "Chief Admin Tab 4 — Lost Device Drill",
+      "scenario_type": "outlier_incident",
+      "sub_tabs": [
+        "1. Reassure & Triage Lost Device",
+        "2. Refresh Active Family Sessions",
+        "3. Inspect Session Row & Hat",
+        "4. Safe 1-Click Revoke Decision",
+        "5. Audit Log & Safe Re-Sign-In"
+      ],
+      "role_family": "CHIEF_ADMIN",
+      "role_classes": [
+        "CHIEF_ADMIN",
+        "F2-H",
+        "H2"
+      ],
+      "duration_label": "3.5 min · 5 beats",
+      "summary": "Multi-beat lost-device incident drill: reassure the relative under ADR-011 zero-bank-storage, refresh Active Family Sessions on /dashboard Tab 4, execute instant 1-click Revoke Device without halting trading, and verify AUTH_SESSION_REVOKED.",
+      "stage_image": "/static/media/playbooks/screenshots/dashboard_tab4_sessions_custody.png",
+      "stage_alt": "Chief Administrator Cockpit Tab 4 Active Family Sessions card with Refresh Sessions and 1-Click Revoke Device controls",
+      "related_playbook_ids": [
+        "chief_admin_lost_device_session_revocation"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "audio_clip_id": "wt_emergency_ca_lostdev_s1",
+          "title": "Beat 1 — Detection: Reassure the Relative & Locate Active Family Sessions",
+          "sub_tab": "1. Reassure & Triage Lost Device",
+          "target_control": "#active-sessions-card",
+          "stage_image": "/static/media/playbooks/screenshots/dashboard_tab4_sessions_custody.png",
+          "image_src": "/static/media/playbooks/screenshots/dashboard_tab4_sessions_custody.png",
+          "narration": "Beat 1 (Detection): Reassure the relative (zero bank logins under ADR-011; 2h idle lock for Class M / 30m for Officers) and open #active-sessions-card on /dashboard Tab 4.",
+          "narration_script": "Lost Device Emergency Drill Beat One: Detection and Triage. When a relative reports a lost phone or shared laptop left signed in, first reassure them that zero banking logins exist anywhere in the platform and member sessions auto-lock after two hours idle. Then open Dashboard Tab 4 and scroll straight to Active Family Sessions.",
+          "caption_text": "Beat 1 (Detection): Reassure the relative (zero bank logins under ADR-011; 2h idle lock for Class M / 30m for Officers) and open #active-sessions-card on /dashboard Tab 4.",
+          "spotlight": {
+            "x_pct": 1.2,
+            "y_pct": 61.6,
+            "w_pct": 97.7,
+            "h_pct": 28.6,
+            "label": "Active Family Sessions Card",
+            "rect": {
+              "x": 15,
+              "y": 554,
+              "w": 1250,
+              "h": 258
+            },
+            "viewport": {
+              "width": 1280,
+              "height": 900
+            },
+            "dom_measured": true
+          },
+          "interactive": false,
+          "waitForInteraction": false,
+          "beat_phase": "detection"
+        },
+        {
+          "step_number": 2,
+          "audio_clip_id": "wt_emergency_ca_lostdev_s2",
+          "title": "Beat 2 — Verification: Refresh Live Sessions Before Acting",
+          "sub_tab": "2. Refresh Active Family Sessions",
+          "target_control": "#btn-refresh-sessions",
+          "stage_image": "/static/media/playbooks/screenshots/dashboard_tab4_sessions_custody.png",
+          "image_src": "/static/media/playbooks/screenshots/dashboard_tab4_sessions_custody.png",
+          "narration": "Beat 2 (Verification): Click Refresh Sessions (#btn-refresh-sessions) to inspect live session rows, Active Hat, last activity UTC, and idle-lock window before revoking.",
+          "narration_script": "Beat Two: Live Session Refresh. Click Refresh Sessions to pull the freshest active cookie inventory directly from the server. Confirm the relative's name, Active Hat, last-activity timestamp, and remaining idle window so you target the exact missing device.",
+          "caption_text": "Beat 2 (Verification): Click Refresh Sessions (#btn-refresh-sessions) to inspect live session rows, Active Hat, last activity UTC, and idle-lock window before revoking.",
+          "spotlight": {
+            "x_pct": 14.1,
+            "y_pct": 68.5,
+            "w_pct": 10.4,
+            "h_pct": 4,
+            "label": "Refresh Active Family Sessions",
+            "rect": {
+              "x": 180,
+              "y": 617,
+              "w": 133,
+              "h": 36
+            },
+            "viewport": {
+              "width": 1280,
+              "height": 900
+            },
+            "dom_measured": true
+          },
+          "interactive": false,
+          "waitForInteraction": false,
+          "beat_phase": "verification"
+        },
+        {
+          "step_number": 3,
+          "audio_clip_id": "wt_emergency_ca_lostdev_s3",
+          "title": "Beat 3 — Surgical Lockout: Understand 1-Click Revoke Device Impact",
+          "sub_tab": "3. Inspect Session Row & Hat",
+          "target_control": "#active-sessions-card",
+          "stage_image": "/static/media/playbooks/screenshots/dashboard_tab4_sessions_custody.png",
+          "image_src": "/static/media/playbooks/screenshots/dashboard_tab4_sessions_custody.png",
+          "narration": "Beat 3 (Containment): Clicking Revoke Device (POST /api/v1/auth/sessions/{id}/revoke) invalidates the HttpOnly cookie immediately (HTTP 401 -> /login) without touching SCMA balances or halting 12-House trading.",
+          "narration_script": "Beat Three: Surgical Session Invalidation. Clicking Revoke Device on that row immediately invalidates the lost device's signed session cookie, forcing an instant redirect back to sign-in on the next tap—while leaving the relative's savings balance, IFAS custody, and all twelve Houses completely uninterrupted.",
+          "caption_text": "Beat 3 (Containment): Clicking Revoke Device (POST /api/v1/auth/sessions/{id}/revoke) invalidates the HttpOnly cookie immediately (HTTP 401 -> /login) without touching SCMA balances or halting 12-House trading.",
+          "spotlight": {
+            "x_pct": 1.2,
+            "y_pct": 61.6,
+            "w_pct": 97.7,
+            "h_pct": 28.6,
+            "label": "1-Click Revoke Device Row",
+            "rect": {
+              "x": 15,
+              "y": 554,
+              "w": 1250,
+              "h": 258
+            },
+            "viewport": {
+              "width": 1280,
+              "height": 900
+            },
+            "dom_measured": true
+          },
+          "interactive": false,
+          "waitForInteraction": false,
+          "beat_phase": "containment"
+        },
+        {
+          "step_number": 4,
+          "audio_clip_id": "wt_emergency_ca_lostdev_s4",
+          "title": "Beat 4 — Your Turn: Revoke the Lost Phone Immediately Without Global Disruption",
+          "sub_tab": "4. Safe 1-Click Revoke Decision",
+          "target_control": "#btn-refresh-sessions",
+          "stage_image": "/static/media/playbooks/screenshots/dashboard_tab4_sessions_custody.png",
+          "image_src": "/static/media/playbooks/screenshots/dashboard_tab4_sessions_custody.png",
+          "narration": "Beat 4 (Your Turn): A relative left a signed-in tablet at an airport lounge 5 minutes ago. Select the compliant containment action below (or click #btn-refresh-sessions) to revoke the device.",
+          "narration_script": "Beat Four: Your Turn Decision Checkpoint. Aunt Evelyn left her tablet at an airport lounge five minutes ago while signed in to her Personal Account. Choose the safe immediate response below—or click the highlighted session control—to lock out the missing device cleanly.",
+          "caption_text": "Beat 4 (Your Turn): A relative left a signed-in tablet at an airport lounge 5 minutes ago. Select the compliant containment action below (or click #btn-refresh-sessions) to revoke the device.",
+          "spotlight": {
+            "x_pct": 14.1,
+            "y_pct": 68.5,
+            "w_pct": 10.4,
+            "h_pct": 4,
+            "label": "Refresh & Revoke Lost Device",
+            "rect": {
+              "x": 180,
+              "y": 617,
+              "w": 133,
+              "h": 36
+            },
+            "viewport": {
+              "width": 1280,
+              "height": 900
+            },
+            "dom_measured": true
+          },
+          "interactive": true,
+          "waitForInteraction": true,
+          "beat_phase": "interactive_decision",
+          "prompt": "Emergency Decision — A relative left a signed-in tablet in an airport lounge 5 minutes ago. Pick the safe containment action:",
+          "action_label": "Refresh Sessions & Click 1-Click Revoke Device",
+          "before_state": {
+            "badge": "INCIDENT: Lost Tablet Session Active (5 min ago)",
+            "detail": "Signed HttpOnly cookie still live on missing tablet—awaiting 1-click surgical revocation."
+          },
+          "after_state": {
+            "badge": "DEVICE REVOKED (HTTP 401) · AUTH_SESSION_REVOKED Logged ✓",
+            "detail": "Missing tablet cookie burned immediately; 12-House operations uninterrupted and relative cleared for fresh 6-digit login."
+          },
+          "decision_options": [
+            {
+              "id": "safe_refresh_and_revoke",
+              "label": "✅ Refresh Active Family Sessions & Click 1-Click Revoke Device on the Missing Tablet Row",
+              "is_safe": true,
+              "feedback": "Correct! Instant 1-click revocation burns the missing device's cookie immediately (HTTP 401) and logs AUTH_SESSION_REVOKED with zero disruption to the rest of the family."
+            },
+            {
+              "id": "unsafe_wait_or_global_kill",
+              "label": "⚠️ Wait 2 hours for the idle timeout—or pull the Global Directive R-04 Trading Kill Switch",
+              "is_safe": false,
+              "corrective_hint": "Unsafe shortcut! Waiting 2 hours leaves an active session exposed on a lost device, while pulling Global R-04 halts trading unnecessarily across all 12 Houses. Always use surgical 1-click Revoke Device."
+            }
+          ]
+        },
+        {
+          "step_number": 5,
+          "audio_clip_id": "wt_emergency_ca_lostdev_s5",
+          "title": "Beat 5 — Post-Incident Recovery: Confirm Audit Receipt & Fresh 6-Digit Sign-In",
+          "sub_tab": "5. Audit Log & Safe Re-Sign-In",
+          "target_control": "#active-sessions-card",
+          "stage_image": "/static/media/playbooks/screenshots/dashboard_tab4_sessions_custody.png",
+          "image_src": "/static/media/playbooks/screenshots/dashboard_tab4_sessions_custody.png",
+          "narration": "Beat 5 (Recovery): Confirm the revoked row is gone from #active-sessions-card, AUTH_SESSION_REVOKED is recorded in GovernanceAuditLog, and guide the relative to sign in fresh via /login with a single-use 6-digit email code.",
+          "narration_script": "Beat Five: Post-Incident Recovery. Verify the revoked device disappeared from Active Family Sessions and confirm the session revocation entry appears in the Governance Audit Log. Your relative can now sign in safely on a replacement phone or computer using a fresh single-use six-digit email code.",
+          "caption_text": "Beat 5 (Recovery): Confirm the revoked row is gone from #active-sessions-card, AUTH_SESSION_REVOKED is recorded in GovernanceAuditLog, and guide the relative to sign in fresh via /login with a single-use 6-digit email code.",
+          "spotlight": {
+            "x_pct": 1.2,
+            "y_pct": 61.6,
+            "w_pct": 97.7,
+            "h_pct": 28.6,
+            "label": "Verified Clean Active Sessions List",
+            "rect": {
+              "x": 15,
+              "y": 554,
+              "w": 1250,
+              "h": 258
+            },
+            "viewport": {
+              "width": 1280,
+              "height": 900
+            },
+            "dom_measured": true
+          },
+          "interactive": false,
+          "waitForInteraction": false,
+          "beat_phase": "post_incident_recovery"
+        }
+      ]
     }
   ]
 }

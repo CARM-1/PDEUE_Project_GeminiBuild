@@ -315,6 +315,19 @@ abbr.pdeue-term:hover::after,abbr.pdeue-term:focus::after,abbr.pdeue-term:focus-
 .theater-checkpoint-title{font-size:.76rem;font-weight:900;letter-spacing:.05em;text-transform:uppercase;color:#FCD34D}
 .theater-checkpoint.completed .theater-checkpoint-title{color:#6EE7B7}
 .theater-checkpoint-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.theater-decision-group{display:grid;gap:7px;margin-top:2px}
+.theater-decision-btn{width:100%;text-align:left;padding:.46rem .72rem;border-radius:9px;background:#0F233D;border:1.5px solid #38BDF8;color:#F8FAFC;font-size:.8rem;font-weight:700;line-height:1.35;cursor:pointer;transition:background .18s,border-color .18s,transform .12s}
+.theater-decision-btn:hover,.theater-decision-btn:focus-visible{background:#163256;border-color:#FCD34D}
+.theater-decision-btn.safe-selected{background:#065F46;border-color:#34D399;color:#ECFDF5}
+.theater-decision-btn.unsafe-selected{background:#7F1D1D;border-color:#F87171;color:#FEE2E2}
+.theater-decision-feedback{padding:8px 11px;border-radius:8px;font-size:.79rem;line-height:1.42;font-weight:700}
+.theater-decision-feedback.corrective{background:rgba(220,38,38,.2);border:1.5px solid #F87171;color:#FECACA}
+.theater-decision-feedback.verified{background:rgba(5,150,105,.22);border:1.5px solid #34D399;color:#D1FAE5}
+.playbook-card-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:4px}
+.pb-launch-walkthrough-btn{background:linear-gradient(135deg,#0284C7,#0369A1);border:1.5px solid #38BDF8;color:#FFFFFF;font-weight:800;padding:.42rem .82rem;border-radius:8px;font-size:.82rem;cursor:pointer;box-shadow:0 4px 14px rgba(2,132,199,.32)}
+.pb-launch-walkthrough-btn:hover,.pb-launch-walkthrough-btn:focus-visible{background:#0369A1;border-color:#BAE6FD}
+.pb-launch-walkthrough-btn.pb-launch-emergency-btn{background:linear-gradient(135deg,#991B1B,#B91C1C);border:1.5px solid #F59E0B;color:#FFFBEB;box-shadow:0 4px 14px rgba(185,28,28,.38)}
+.pb-launch-walkthrough-btn.pb-launch-emergency-btn:hover,.pb-launch-walkthrough-btn.pb-launch-emergency-btn:focus-visible{background:#B91C1C;border-color:#FDE68A}
 .theater-transcript-box{padding:12px 14px;border-radius:10px;background:#050E1C;border:1px solid rgba(56,189,248,.35);border-left:4px solid var(--cyan);display:grid;gap:8px}
 .theater-mode-badge{display:inline-flex;align-items:center;gap:6px;width:fit-content;max-width:100%;padding:3px 9px;border-radius:999px;font-size:.71rem;font-weight:800;letter-spacing:.02em;background:rgba(217,119,6,.18);border:1px solid #FBBF24;color:#FDE68A}
 .theater-mode-badge.audio-live{background:rgba(5,150,105,.22);border-color:#34D399;color:#A7F3D0}
@@ -860,6 +873,7 @@ abbr.pdeue-term:hover::after,abbr.pdeue-term:focus::after,abbr.pdeue-term:focus-
   <div class="theater-topbar">
     <div class="theater-title-wrap">
       <div class="theater-badges">
+        <span id="theaterScenarioBadge" class="pb-pill pb-pill-routine">ROUTINE WORKFLOW</span>
         <span id="theaterPortalBadge" class="pb-pill pb-pill-route">/member</span>
         <span id="theaterRoleBadge" class="pb-pill">CLASS_M</span>
         <span id="theaterSubTabBadge" class="pb-pill pb-pill-routine">Orientation</span>
@@ -879,16 +893,18 @@ abbr.pdeue-term:hover::after,abbr.pdeue-term:focus::after,abbr.pdeue-term:focus-
 
   <div id="theaterBody" class="theater-body">
     <div id="theaterStage" class="theater-stage" aria-label="Animated Portal Walkthrough Stage">
-      <div id="theaterViewport" class="theater-viewport">
-        <img id="theaterStageImg" class="theater-stage-img" src="/static/media/playbooks/screenshots/member_orientation_engine.png" alt="Portal walkthrough stage preview">
-        <div id="theaterSpotlightRing" class="theater-spotlight-ring" aria-hidden="true">
-          <span id="theaterLookHereBadge" class="spotlight-look-here-badge">👀 Look Here</span>
-          <span id="theaterSpotlightLabel" class="theater-spotlight-label">Highlighted Control</span>
+      <div id="theaterViewport" class="theater-viewport onboarding-exact-viewport">
+        <div class="theater-img-frame">
+          <img id="theaterStageImg" class="theater-stage-img" src="/static/media/playbooks/screenshots/member_orientation_engine.png" alt="Portal walkthrough stage preview">
+          <div id="theaterSpotlightRing" class="theater-spotlight-ring" aria-hidden="true">
+            <span id="theaterLookHereBadge" class="spotlight-look-here-badge">👀 Look Here</span>
+            <span id="theaterSpotlightLabel" class="theater-spotlight-label">Highlighted Control</span>
+          </div>
+          <svg id="theaterPointerCue" class="theater-pointer-cue" viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M5 3 L26 15 L16 18 L12 28 Z" fill="#FCD978" stroke="#06101E" stroke-width="2.2" stroke-linejoin="round"/>
+          </svg>
+          <button id="theaterHotspotBtn" type="button" class="theater-hotspot-btn hidden" aria-label="Interact with highlighted control">Click Highlighted Control</button>
         </div>
-        <svg id="theaterPointerCue" class="theater-pointer-cue" viewBox="0 0 32 32" aria-hidden="true">
-          <path d="M5 3 L26 15 L16 18 L12 28 Z" fill="#FCD978" stroke="#06101E" stroke-width="2.2" stroke-linejoin="round"/>
-        </svg>
-        <button id="theaterHotspotBtn" type="button" class="theater-hotspot-btn hidden" aria-label="Interact with highlighted control">Click Highlighted Control</button>
       </div>
       <div id="theaterLiveStateBanner" class="theater-live-state" role="status" aria-live="polite">
         <span id="theaterStateBadge" class="theater-state-badge">Stage Ready</span>
@@ -906,9 +922,11 @@ abbr.pdeue-term:hover::after,abbr.pdeue-term:focus::after,abbr.pdeue-term:focus-
       <div id="theaterCheckpointCard" class="theater-checkpoint hidden" role="region" aria-label="Interactive Your Turn checkpoint">
         <div id="theaterCheckpointHeading" class="theater-checkpoint-title">✋ Your Turn — Click the Highlighted Control</div>
         <p id="theaterCheckpointPrompt" style="margin:0;font-size:.86rem;color:#FEF3C7;line-height:1.45;"></p>
+        <div id="theaterDecisionGroup" class="theater-decision-group hidden" role="group" aria-label="Containment decision choices"></div>
+        <div id="theaterDecisionFeedback" class="theater-decision-feedback hidden" role="alert" aria-live="assertive"></div>
         <div class="theater-checkpoint-actions">
           <button id="theaterCheckpointActionBtn" type="button" class="manual-card-btn" style="padding:.36rem .78rem;font-size:.8rem;">Perform Action</button>
-          <button id="theaterSkipStepBtn" type="button" style="padding:.34rem .72rem;font-size:.78rem;">Skip / Next Step →</button>
+          <button id="theaterSkipStepBtn" type="button" style="padding:.34rem .72rem;font-size:.78rem;">Skip / Continue ➔</button>
         </div>
         <div id="theaterCheckpointStatus" style="font-size:.78rem;font-weight:700;color:#FDE68A;" role="status" aria-live="polite">Waiting for your click on the highlighted control…</div>
       </div>
@@ -1863,7 +1881,7 @@ function applyTransportCue(el,mode){
 
 function syncTransportCueClasses(){
   const campusHold=typeof campusPauseCtrl!=='undefined'&&['waiting_interaction','waiting_manual'].includes(campusPauseCtrl.getState().state);
-  const theaterHold=typeof theaterPauseCtrl!=='undefined'&&['waiting_interaction','waiting_manual'].includes(theaterPauseCtrl.getState().state);
+  const theaterHold=(typeof theaterWaitingInteraction!=='undefined'&&Boolean(theaterWaitingInteraction))||(typeof theaterPauseCtrl!=='undefined'&&['waiting_interaction','waiting_manual'].includes(theaterPauseCtrl.getState().state));
   const onboardingHold=typeof onboardingPauseCtrl!=='undefined'&&['waiting_interaction','waiting_manual'].includes(onboardingPauseCtrl.getState().state);
   const isTheaterOpen=typeof theaterOpen!=='undefined'&&Boolean(theaterOpen);
   const isTheaterPlaying=typeof theaterPlaying!=='undefined'&&Boolean(theaterPlaying);
@@ -1872,7 +1890,7 @@ function syncTransportCueClasses(){
 
   applyTransportCue($('playPause'),playing?(campusHold?'hold':'pause'):'play');
   applyTransportCue($('startUnifiedOnboardingBtn'),(!isOnboardingOpen&&!isTheaterOpen&&!playing)?'play':'idle');
-  applyTransportCue($('theaterPlayPauseBtn'),(isTheaterOpen&&isTheaterPlaying)?(theaterHold?'hold':'pause'):'play');
+  applyTransportCue($('theaterPlayPauseBtn'),(isTheaterOpen&&theaterHold)?'hold':((isTheaterOpen&&isTheaterPlaying)?'pause':'play'));
   applyTransportCue($('onboardingPlayPauseBtn'),(isOnboardingOpen&&isOnboardingPlaying)?(onboardingHold?'hold':'pause'):'play');
 }
 
@@ -2576,17 +2594,55 @@ let theaterReadingElapsedSec=0;
 let theaterActiveClipId='';
 let theaterActiveAudioSrc='';
 let theaterPausedMidStep=false;
+let theaterWaitingInteraction=false;
+let theaterAutoResumeTimer=0;
+let theaterTelemetryLog=[];
+let theaterLastTelemetry=null;
 
 const theaterPauseCtrl=createComprehensionPauseController({
   barId:'theaterPauseBar',
   labelId:'theaterPauseLabel',
   fillId:'theaterPauseFill',
   trackId:'theaterPauseTrack',
+  continueBtnId:'theaterContinueNowBtn',
   isWaitForMe:()=>Boolean($('theaterWaitForMeToggle')&&$('theaterWaitForMeToggle').checked),
   onStateChange:()=>syncTransportCueClasses()
 });
 if($('theaterContinueNowBtn'))$('theaterContinueNowBtn').onclick=()=>theaterPauseCtrl.continueNow();
 if($('theaterWaitForMeToggle'))$('theaterWaitForMeToggle').onchange=()=>theaterPauseCtrl.onWaitForMeChanged($('theaterWaitForMeToggle').checked);
+
+function buildTheaterStepTelemetry(wt,step,stepIdx,audioSrc,initialTime){
+  const spot=step&&step.spotlight?step.spotlight:{};
+  const stageSrc=(step&&(step.image_src||step.stage_image))||(wt&&wt.stage_image)||'';
+  const ringEl=$('theaterSpotlightRing');
+  const vpEl=$('theaterViewport');
+  let spotlightVisible=false;
+  let spotlightInBounds=false;
+  if(ringEl&&vpEl){
+    const rr=ringEl.getBoundingClientRect();
+    const vr=vpEl.getBoundingClientRect();
+    spotlightVisible=rr.width>4&&rr.height>4;
+    spotlightInBounds=spotlightVisible&&rr.left>=vr.left-4&&rr.top>=vr.top-4&&rr.right<=vr.right+4&&rr.bottom<=vr.bottom+4;
+  }
+  const entry={
+    walkthrough_id:(wt&&wt.walkthrough_id)||'',
+    scenario_type:(wt&&wt.scenario_type)||'routine',
+    step_index:stepIdx,
+    step_number:Number(step&&step.step_number)||(stepIdx+1),
+    audio_clip_id:String((step&&step.audio_clip_id)||'').trim(),
+    audio_src:String(audioSrc||''),
+    initial_current_time:Number(Number(initialTime||0).toFixed(3)),
+    image_src:stageSrc,
+    target_control:String((step&&step.target_control)||''),
+    spotlight:spot,
+    spotlight_visible:spotlightVisible,
+    spotlight_in_bounds:spotlightInBounds,
+    caption_text:String(($('theaterTranscript')&&$('theaterTranscript').textContent)||getTheaterStepScript(step)||'').trim(),
+    wait_for_interaction:Boolean(step&&(step.waitForInteraction||step.interactive))
+  };
+  theaterLastTelemetry=entry;
+  return entry;
+}
 
 function updateTheaterProgressUI(elapsedSec,durationSec){
   const dur=Math.max(0.5,Number(durationSec)||6);
@@ -2628,12 +2684,15 @@ function clearTheaterMediaAndTimers(){
   theaterPauseCtrl.cancel();
   clearTimeout(theaterTimer);
   theaterTimer=0;
+  clearTimeout(theaterAutoResumeTimer);
+  theaterAutoResumeTimer=0;
   cancelAnimationFrame(theaterRaf);
   theaterRaf=0;
   theaterReadingStartTs=0;
   theaterReadingElapsedSec=0;
   theaterActiveAudioSrc='';
   theaterPausedMidStep=false;
+  theaterWaitingInteraction=false;
   resetAudioElement(theaterAudio);
 }
 
@@ -2648,10 +2707,29 @@ function stopTheaterPlayback(statusLabel='Self-Paced · Paused'){
   syncTransportCueClasses();
 }
 
-function pauseTheaterPlayback(){
-  if(!theaterPlaying)return;
+function enterTheaterInteractiveHold(step){
+  cancelAnimationFrame(theaterRaf);
+  theaterRaf=0;
+  clearTimeout(theaterAutoResumeTimer);
+  theaterAutoResumeTimer=0;
   theaterPlaying=false;
+  theaterWaitingInteraction=true;
+  theaterPausedMidStep=false;
+  if($('theaterPlayPauseBtn'))$('theaterPlayPauseBtn').textContent='▶ Resume';
+  if($('theaterAudioStatus'))$('theaterAudioStatus').textContent='Paused · Your Turn Checkpoint (Complete Action or Skip / Continue ➔)';
+  if($('theaterCheckpointStatus')){
+    $('theaterCheckpointStatus').textContent='Paused for Your Turn — select the safe action or click the highlighted control to auto-resume (or click Skip / Continue ➔).';
+  }
+  syncTransportCueClasses();
+}
+
+function pauseTheaterPlayback(){
+  if(!theaterPlaying&&!theaterWaitingInteraction)return;
+  theaterPlaying=false;
+  theaterWaitingInteraction=false;
   theaterPausedMidStep=true;
+  clearTimeout(theaterAutoResumeTimer);
+  theaterAutoResumeTimer=0;
   cancelAnimationFrame(theaterRaf);
   theaterRaf=0;
   if(theaterPauseCtrl.getState().state==='counting'){
@@ -2667,6 +2745,7 @@ function pauseTheaterPlayback(){
 function resumeTheaterPlayback(){
   if(!theaterOpen||!theaterWalkthrough)return;
   theaterPlaying=true;
+  theaterWaitingInteraction=false;
   if($('theaterPlayPauseBtn'))$('theaterPlayPauseBtn').textContent='⏸ Pause';
   syncTransportCueClasses();
   if(theaterPauseCtrl.getState().state==='paused'){
@@ -2720,8 +2799,8 @@ function advanceTheaterStepAfterCompletion(sessionId){
   if(sessionId!==theaterPlaySessionId||!theaterPlaying||!theaterOpen||!theaterWalkthrough)return;
   const steps=theaterWalkthrough.steps||[];
   const currentStep=steps[theaterStepIdx];
-  if(currentStep&&currentStep.interactive&&!theaterCompletedSteps.has(theaterStepIdx)){
-    stopTheaterPlayback('Paused · Your Turn Checkpoint');
+  if(currentStep&&(currentStep.interactive||currentStep.waitForInteraction)&&!theaterCompletedSteps.has(theaterStepIdx)){
+    enterTheaterInteractiveHold(currentStep);
     return;
   }
   if(theaterStepIdx<steps.length-1){
@@ -2747,6 +2826,8 @@ function startTheaterReadingPaceTimer(step,sessionId){
   theaterActiveAudioSrc='';
   updateTheaterProgressUI(0,readingDurSec);
   refreshTheaterAudioBadge();
+  const telemetryEntry=buildTheaterStepTelemetry(theaterWalkthrough,step,theaterStepIdx,'',0);
+  theaterTelemetryLog.push(telemetryEntry);
   const voiceName=getVoiceDisplayName(voiceSelect.value);
   if($('theaterAudioStatus')){
     $('theaterAudioStatus').textContent=theaterMuted
@@ -2769,7 +2850,7 @@ function startTheaterReadingPaceTimer(step,sessionId){
   theaterRaf=requestAnimationFrame(tick);
 }
 
-function playTheaterStepAudio(){
+async function playTheaterStepAudio(){
   if(!theaterOpen||!theaterWalkthrough)return;
   const sessionId=++theaterPlaySessionId;
   clearTheaterMediaAndTimers();
@@ -2781,13 +2862,20 @@ function playTheaterStepAudio(){
   const fullCaption=String(step.caption_text||step.narration_script||step.narration||'').trim();
   if($('theaterTranscript'))$('theaterTranscript').textContent=fullCaption;
 
+  if(!studioManifest&&!theaterMuted){
+    await Promise.race([studioManifestReady,new Promise(resolve=>setTimeout(resolve,2000))]);
+    if(sessionId!==theaterPlaySessionId||!theaterOpen)return;
+  }
+
   const mappedTrack=(!theaterMuted&&clipId)?getWalkthroughStepTrack(clipId):null;
 
-  if(step.interactive&&!theaterCompletedSteps.has(theaterStepIdx)&&!(mappedTrack&&mappedTrack.mp3)){
+  if((step.interactive||step.waitForInteraction)&&!theaterCompletedSteps.has(theaterStepIdx)&&!(mappedTrack&&mappedTrack.mp3)){
     const estSec=computeReadingPaceSeconds(getTheaterStepScript(step),theaterSpeed);
     theaterStepDurationSec=estSec;
     updateTheaterProgressUI(0,estSec);
-    stopTheaterPlayback('Paused · Your Turn Checkpoint');
+    const telemetryEntry=buildTheaterStepTelemetry(theaterWalkthrough,step,theaterStepIdx,'',0);
+    theaterTelemetryLog.push(telemetryEntry);
+    enterTheaterInteractiveHold(step);
     return;
   }
 
@@ -2812,6 +2900,7 @@ function playTheaterStepAudio(){
         tr.default=true;
         tr.src=mappedTrack.vtt;
         tr.addEventListener('load',()=>{
+          if(sessionId!==theaterPlaySessionId)return;
           try{if(tr.track)tr.track.mode='hidden';}catch(_e){}
         });
         theaterAudio.appendChild(tr);
@@ -2837,17 +2926,47 @@ function playTheaterStepAudio(){
       theaterAudio.onerror=()=>{
         if(sessionId!==theaterPlaySessionId||!theaterPlaying)return;
         clearTheaterMediaAndTimers();
-        if(step.interactive&&!theaterCompletedSteps.has(theaterStepIdx)){
-          stopTheaterPlayback('Paused · Your Turn Checkpoint');
+        if((step.interactive||step.waitForInteraction)&&!theaterCompletedSteps.has(theaterStepIdx)){
+          enterTheaterInteractiveHold(step);
           return;
         }
         startTheaterReadingPaceTimer(step,sessionId);
       };
 
       theaterAudio.load();
+      if(theaterAudio.readyState<1){
+        await new Promise(resolve=>{
+          let settled=false;
+          const finish=()=>{
+            if(settled)return;
+            settled=true;
+            theaterAudio.removeEventListener('loadedmetadata',finish);
+            theaterAudio.removeEventListener('canplay',finish);
+            resolve();
+          };
+          theaterAudio.addEventListener('loadedmetadata',finish,{once:true});
+          theaterAudio.addEventListener('canplay',finish,{once:true});
+          setTimeout(finish,1200);
+        });
+        if(sessionId!==theaterPlaySessionId||!theaterOpen)return;
+      }
+
       try{theaterAudio.currentTime=0;}catch(_e){}
       theaterAudio.playbackRate=theaterSpeed;
       theaterAudio.muted=theaterMuted;
+      const initialTime=Number(theaterAudio.currentTime)||0;
+      const telemetryEntry=buildTheaterStepTelemetry(theaterWalkthrough,step,theaterStepIdx,mappedTrack.mp3,initialTime);
+      theaterTelemetryLog.push(telemetryEntry);
+
+      let enforcedStartReset=false;
+      theaterAudio.onplaying=()=>{
+        if(sessionId!==theaterPlaySessionId||enforcedStartReset)return;
+        enforcedStartReset=true;
+        if((theaterAudio.currentTime||0)>0.25){
+          try{theaterAudio.currentTime=0;}catch(_e){}
+        }
+      };
+
       refreshTheaterAudioBadge();
       const voiceName=getVoiceDisplayName(voiceSelect.value);
       if($('theaterAudioStatus')){
@@ -2859,8 +2978,8 @@ function playTheaterStepAudio(){
         playPromise.catch(()=>{
           if(sessionId!==theaterPlaySessionId||!theaterPlaying)return;
           clearTheaterMediaAndTimers();
-          if(step.interactive&&!theaterCompletedSteps.has(theaterStepIdx)){
-            stopTheaterPlayback('Paused · Your Turn Checkpoint');
+          if((step.interactive||step.waitForInteraction)&&!theaterCompletedSteps.has(theaterStepIdx)){
+            enterTheaterInteractiveHold(step);
             return;
           }
           startTheaterReadingPaceTimer(step,sessionId);
@@ -2909,17 +3028,26 @@ function renderTheaterStep(idx){
   const steps=theaterWalkthrough.steps||[];
   if(!steps.length)return;
   theaterPauseCtrl.cancel();
+  clearTimeout(theaterAutoResumeTimer);
+  theaterAutoResumeTimer=0;
   theaterPausedMidStep=false;
+  theaterWaitingInteraction=false;
   theaterStepIdx=Math.max(0,Math.min(steps.length-1,idx));
   const step=steps[theaterStepIdx];
-  const isInteractive=step.interactive===true;
+  const isInteractive=step.interactive===true||step.waitForInteraction===true;
   const isDone=theaterCompletedSteps.has(theaterStepIdx);
   const spot=step.spotlight||{x_pct:10,y_pct:15,w_pct:40,h_pct:25,label:step.title};
-  const stageSrc=step.stage_image||theaterWalkthrough.stage_image||'';
+  const stageSrc=step.image_src||step.stage_image||theaterWalkthrough.stage_image||'';
   if(stageSrc&&$('theaterStageImg')&&$('theaterStageImg').getAttribute('src')!==stageSrc){
     $('theaterStageImg').src=stageSrc;
   }
 
+  const scBadge=$('theaterScenarioBadge');
+  if(scBadge){
+    const isOutlier=theaterWalkthrough.scenario_type==='outlier_incident';
+    scBadge.textContent=isOutlier?'OUTLIER / EMERGENCY DRILL':'ROUTINE WORKFLOW';
+    scBadge.className=isOutlier?'pb-pill pb-pill-outlier':'pb-pill pb-pill-routine';
+  }
   $('theaterSubTabBadge').textContent=step.sub_tab||theaterWalkthrough.portal_name;
   $('theaterStepCounter').textContent=`Step ${theaterStepIdx+1} of ${steps.length}`;
   $('theaterStepTitle').textContent=step.title||'';
@@ -2940,6 +3068,11 @@ function renderTheaterStep(idx){
   ring.style.top=spot.y_pct+'%';
   ring.style.width=spot.w_pct+'%';
   ring.style.height=spot.h_pct+'%';
+  if(spot.rect){
+    ring.setAttribute('data-spot-rect',`${spot.rect.x},${spot.rect.y},${spot.rect.w},${spot.rect.h}`);
+  }else{
+    ring.removeAttribute('data-spot-rect');
+  }
   ring.classList.toggle('completed',isInteractive&&isDone);
   $('theaterSpotlightLabel').textContent=spot.label||step.title;
   scrollTargetToCenter(ring,'theaterSpotlightRing');
@@ -2951,6 +3084,14 @@ function renderTheaterStep(idx){
   const hotspot=$('theaterHotspotBtn');
   const cpCard=$('theaterCheckpointCard');
   const liveBanner=$('theaterLiveStateBanner');
+  const decGroup=$('theaterDecisionGroup');
+  const decFeedback=$('theaterDecisionFeedback');
+
+  if(decFeedback){
+    decFeedback.classList.add('hidden');
+    decFeedback.classList.remove('corrective','verified');
+    decFeedback.textContent='';
+  }
 
   if(isInteractive){
     hotspot.style.left=Math.min(86,Math.max(14,spot.x_pct+spot.w_pct/2))+'%';
@@ -2963,19 +3104,55 @@ function renderTheaterStep(idx){
     $('theaterCheckpointHeading').textContent=isDone?'✓ Interactive Checkpoint Completed':'✋ Your Turn — Click the Highlighted Control';
     $('theaterCheckpointPrompt').textContent=step.prompt||'Click the highlighted control on the stage to see the live state change.';
     $('theaterCheckpointActionBtn').textContent=isDone?`✓ ${step.action_label} Verified`:step.action_label;
-    $('theaterCheckpointStatus').textContent=isDone?'Live stage state updated! Click Next Step to continue.':'Waiting for your click on the highlighted control (or click Skip / Next Step).';
+    $('theaterCheckpointStatus').textContent=isDone?'Live stage state updated! Click Next Step to continue.':'Waiting for your click on the highlighted control (or click Skip / Continue ➔).';
+
+    const decisions=Array.isArray(step.decision_options)?step.decision_options:[];
+    if(decGroup){
+      if(decisions.length){
+        decGroup.classList.remove('hidden');
+        decGroup.innerHTML=decisions.map(opt=>{
+          const safeFlag=opt.is_safe?'true':'false';
+          const cls=`theater-decision-btn${isDone&&opt.is_safe?' safe-selected':''}`;
+          return `<button type="button" class="${cls}" data-decision-id="${escapeHtml(opt.id||'')}" data-decision-safe="${safeFlag}">${escapeHtml(opt.label||'')}</button>`;
+        }).join('');
+        decGroup.querySelectorAll('.theater-decision-btn').forEach((btn,bIdx)=>{
+          const opt=decisions[bIdx];
+          btn.onclick=()=>{
+            if(opt.is_safe){
+              btn.classList.add('safe-selected');
+              completeInteractiveCheckpoint(opt.feedback||'');
+            }else{
+              btn.classList.add('unsafe-selected');
+              if(decFeedback){
+                decFeedback.textContent=opt.corrective_hint||'Unsafe shortcut blocked. Choose the safe containment action instead.';
+                decFeedback.className='theater-decision-feedback corrective';
+                decFeedback.classList.remove('hidden');
+              }
+              if($('theaterCheckpointStatus')){
+                $('theaterCheckpointStatus').textContent='Unsafe shortcut blocked — review the corrective hint above and choose the safe containment action (or click Skip / Continue ➔).';
+              }
+            }
+          };
+        });
+      }else{
+        decGroup.classList.add('hidden');
+        decGroup.innerHTML='';
+      }
+    }
+
     const stateObj=isDone?(step.after_state||{}):(step.before_state||{});
     $('theaterStateBadge').textContent=stateObj.badge||(isDone?'Action Completed ✓':'Ready for Interaction');
     $('theaterStateDetail').textContent=stateObj.detail||'';
     liveBanner.classList.toggle('verified',isDone);
     if(theaterPlaying&&!isDone&&!(trackForStep&&trackForStep.mp3&&!theaterMuted)){
-      stopTheaterPlayback('Paused · Your Turn Checkpoint');
+      enterTheaterInteractiveHold(step);
     }
   }else{
     hotspot.classList.add('hidden');
     hotspot.classList.remove('completed');
     cpCard.classList.add('hidden');
     cpCard.classList.remove('completed');
+    if(decGroup){decGroup.classList.add('hidden');decGroup.innerHTML='';}
     liveBanner.classList.remove('verified');
     $('theaterStateBadge').textContent=`Focus: ${spot.label||step.sub_tab}`;
     $('theaterStateDetail').textContent=`${theaterWalkthrough.portal_name} (${theaterWalkthrough.portal_route}) · ${step.sub_tab}`;
@@ -2984,14 +3161,40 @@ function renderTheaterStep(idx){
   $('theaterPrevStepBtn').disabled=theaterStepIdx<=0;
   $('theaterNextStepBtn').textContent=theaterStepIdx>=steps.length-1?'Finish Walkthrough ✓':'Next Step →';
   renderTheaterDots();
+  buildTheaterStepTelemetry(theaterWalkthrough,step,theaterStepIdx,theaterActiveAudioSrc,theaterAudio?(Number(theaterAudio.currentTime)||0):0);
+  syncTransportCueClasses();
 }
 
-function completeInteractiveCheckpoint(){
+function completeInteractiveCheckpoint(customFeedback=''){
   if(!theaterOpen||!theaterWalkthrough)return;
-  const step=(theaterWalkthrough.steps||[])[theaterStepIdx];
-  if(!step||!step.interactive)return;
+  const steps=theaterWalkthrough.steps||[];
+  const step=steps[theaterStepIdx];
+  if(!step||!(step.interactive||step.waitForInteraction))return;
+  const wasWaitingHold=theaterWaitingInteraction;
   theaterCompletedSteps.add(theaterStepIdx);
   renderTheaterStep(theaterStepIdx);
+  const decFeedback=$('theaterDecisionFeedback');
+  const feedbackText=typeof customFeedback==='string'?customFeedback.trim():'';
+  if(decFeedback&&feedbackText){
+    decFeedback.textContent=feedbackText;
+    decFeedback.className='theater-decision-feedback verified';
+    decFeedback.classList.remove('hidden');
+  }
+  if(wasWaitingHold){
+    const nextIdx=theaterStepIdx+1;
+    if(nextIdx<steps.length){
+      if($('theaterCheckpointStatus'))$('theaterCheckpointStatus').textContent='Safe action verified ✓ Auto-resuming next step…';
+      theaterAutoResumeTimer=setTimeout(()=>{
+        if(!theaterOpen||!theaterWalkthrough)return;
+        theaterPlaying=true;
+        if($('theaterPlayPauseBtn'))$('theaterPlayPauseBtn').textContent='⏸ Pause';
+        renderTheaterStep(nextIdx);
+        playTheaterStepAudio();
+      },750);
+    }else{
+      stopTheaterPlayback('Walkthrough Complete ✓');
+    }
+  }
 }
 
 async function openWalkthroughTheater(walkthroughId){
@@ -3011,6 +3214,8 @@ async function openWalkthroughTheater(walkthroughId){
   theaterWalkthrough=wt;
   theaterStepIdx=0;
   theaterCompletedSteps=new Set();
+  theaterTelemetryLog=[];
+  theaterLastTelemetry=null;
   theaterOpen=true;
   stopTheaterPlayback('Self-Paced · Ready');
 
@@ -3041,14 +3246,23 @@ function closeWalkthroughTheater(){
   syncTransportCueClasses();
 }
 
-if($('theaterHotspotBtn'))$('theaterHotspotBtn').onclick=completeInteractiveCheckpoint;
-if($('theaterCheckpointActionBtn'))$('theaterCheckpointActionBtn').onclick=completeInteractiveCheckpoint;
+if($('theaterHotspotBtn'))$('theaterHotspotBtn').onclick=()=>completeInteractiveCheckpoint('');
+if($('theaterCheckpointActionBtn'))$('theaterCheckpointActionBtn').onclick=()=>completeInteractiveCheckpoint('');
 if($('theaterSkipStepBtn'))$('theaterSkipStepBtn').onclick=()=>{
   if(!theaterWalkthrough)return;
+  const resumeAfterSkip=theaterPlaying||theaterWaitingInteraction;
+  theaterWaitingInteraction=false;
+  clearTimeout(theaterAutoResumeTimer);
+  theaterAutoResumeTimer=0;
   const total=(theaterWalkthrough.steps||[]).length;
   if(theaterStepIdx<total-1){
     renderTheaterStep(theaterStepIdx+1);
-    if(theaterPlaying)playTheaterStepAudio();
+    if(resumeAfterSkip){
+      theaterPlaying=true;
+      if($('theaterPlayPauseBtn'))$('theaterPlayPauseBtn').textContent='⏸ Pause';
+      syncTransportCueClasses();
+      playTheaterStepAudio();
+    }
   }else{
     closeWalkthroughTheater();
   }
@@ -4137,6 +4351,16 @@ function openManualFromPlaybook(manualAnchor){
   switchCampusTab('colleges');
   loadManualByName(rawFile,true);
 }
+function resolvePlaybookWalkthroughId(pb){
+  if(pb&&pb.walkthrough_id)return String(pb.walkthrough_id).trim();
+  const pbId=String((pb&&pb.playbook_id)||'').trim();
+  for(const [wtId,wt] of walkthroughCatalogById.entries()){
+    if(Array.isArray(wt.related_playbook_ids)&&wt.related_playbook_ids.includes(pbId)){
+      return wtId;
+    }
+  }
+  return '';
+}
 async function loadPlaybooks(){
   const grid=$('playbookCardsGrid');
   const status=$('playbookCountStatus');
@@ -4163,6 +4387,10 @@ async function loadPlaybooks(){
       const scenarioLabel=isOutlier?'OUTLIER / EMERGENCY':'ROUTINE WORKFLOW';
       const scenarioCls=isOutlier?'pb-pill pb-pill-outlier':'pb-pill pb-pill-routine';
       const rolePills=(pb.role_classes||[]).map(r=>`<span class="pb-pill">${escapeHtml(r)}</span>`).join('');
+      const wtId=resolvePlaybookWalkthroughId(pb);
+      const launchBtnHtml=wtId
+        ?`<button type="button" class="pb-launch-walkthrough-btn${isOutlier?' pb-launch-emergency-btn':''}" data-launch-playbook-walkthrough="${escapeHtml(wtId)}" data-playbook-id="${escapeHtml(pb.playbook_id)}">▶ Launch Interactive Walkthrough</button>`
+        :'';
       const mediaHtml=(pb.media_assets||[]).map(asset=>{
         const mType=String(asset.media_type||'annotated_screenshot').toUpperCase();
         const legendItems=(asset.callout_legend||[]).map(c=>`<li><span class="callout-num">${escapeHtml(c.badge)}</span><span><strong>${escapeHtml(c.label)}</strong>${c.control_id?' (<code>#'+escapeHtml(c.control_id)+'</code>)':''}: ${escapeHtml(c.note||'')}</span></li>`).join('');
@@ -4179,17 +4407,21 @@ async function loadPlaybooks(){
         return `<li>${escapeHtml(st)}</li>`;
       }).join('');
       const manualFile=(String(pb.manual_anchor||'').split('#')[0]||'').split('/').pop()||'USER_QUICKSTART.md';
-      return `<article class="playbook-card" data-playbook-id="${escapeHtml(pb.playbook_id)}" data-scenario-type="${escapeHtml(pb.scenario_type)}">`
+      return `<article class="playbook-card" data-playbook-id="${escapeHtml(pb.playbook_id)}" data-scenario-type="${escapeHtml(pb.scenario_type)}" data-walkthrough-id="${escapeHtml(wtId)}">`
         +`<div class="playbook-card-head"><div class="playbook-badges"><span class="${scenarioCls}">${scenarioLabel}</span><span class="pb-pill pb-pill-route">${escapeHtml(pb.portal_route)}</span>${rolePills}</div></div>`
         +`<h3 style="margin:0;color:#F8FAFC;font-size:1.02rem;">${escapeHtml(pb.title)}</h3>`
         +`<p style="margin:0;color:#CBD5E1;font-size:.86rem;line-height:1.45;">${escapeHtml(pb.summary||'')}</p>`
+        +(launchBtnHtml?`<div class="playbook-card-actions">${launchBtnHtml}</div>`:'')
         +`<div class="playbook-media-wrap">${mediaHtml}</div>`
         +`<div><div class="tag" style="margin-bottom:6px;">CAUSE-AND-EFFECT CHECKLIST</div><ol class="playbook-steps">${stepsHtml}</ol></div>`
-        +`<div class="playbook-footer"><span>Controls: <code>${escapeHtml((pb.control_ids||[]).slice(0,5).join(', '))}</code></span><button type="button" class="manual-card-btn" style="padding:.32rem .65rem;font-size:.76rem;" data-open-manual-anchor="${escapeHtml(pb.manual_anchor||'')}">Open ${escapeHtml(manualFile)}</button></div>`
+        +`<div class="playbook-footer"><span>Controls: <code>${escapeHtml((pb.control_ids||[]).slice(0,5).join(', '))}</code></span><div class="playbook-card-actions">${launchBtnHtml}<button type="button" class="manual-card-btn" style="padding:.32rem .65rem;font-size:.76rem;" data-open-manual-anchor="${escapeHtml(pb.manual_anchor||'')}">Open ${escapeHtml(manualFile)}</button></div></div>`
         +`</article>`;
     }).join('');
     grid.querySelectorAll('[data-open-manual-anchor]').forEach(btn=>{
       btn.onclick=()=>openManualFromPlaybook(btn.getAttribute('data-open-manual-anchor'));
+    });
+    grid.querySelectorAll('[data-launch-playbook-walkthrough]').forEach(btn=>{
+      btn.onclick=()=>openWalkthroughTheater(btn.getAttribute('data-launch-playbook-walkthrough'));
     });
     playbooksLoadedOnce=true;
   }catch(err){
@@ -4241,6 +4473,18 @@ window.PDEUECompanion={
   play,
   pause,
   setAutoAdvance,
+  getWalkthroughTelemetry:()=>({
+    open:theaterOpen,
+    walkthrough_id:(theaterWalkthrough&&theaterWalkthrough.walkthrough_id)||'',
+    scenario_type:(theaterWalkthrough&&theaterWalkthrough.scenario_type)||'routine',
+    step_index:theaterStepIdx,
+    total_steps:(theaterWalkthrough&&Array.isArray(theaterWalkthrough.steps))?theaterWalkthrough.steps.length:0,
+    playing:theaterPlaying,
+    waiting_interaction:theaterWaitingInteraction,
+    checkpoint_completed:theaterCompletedSteps.has(theaterStepIdx),
+    current:theaterLastTelemetry,
+    log:theaterTelemetryLog.slice()
+  }),
   getOnboardingTelemetry:()=>({
     current:onboardingLastTelemetry,
     log:onboardingTelemetryLog.slice(),
@@ -4290,8 +4534,10 @@ window.PDEUECompanion={
     voiceDisplayName:getVoiceDisplayName(voiceSelect.value),
     hasManualVoicePreference:Boolean(readStoredGuideVoice()),
     theaterOpen,
+    theaterWalkthroughId:(theaterWalkthrough&&theaterWalkthrough.walkthrough_id)||'',
     theaterStepIdx,
     theaterPlaying,
+    theaterWaitingInteraction,
     theaterSpeed,
     theaterMuted,
     theaterMode,

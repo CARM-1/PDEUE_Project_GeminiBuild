@@ -73,7 +73,7 @@ def test_pr106_all_16_walkthroughs_have_full_scripts_unique_clip_ids_post_pr105_
     assert errors == [], f"Walkthrough catalog validation errors: {errors}"
 
     walkthroughs = catalog["walkthroughs"]
-    assert len(walkthroughs) == 16
+    assert len(walkthroughs) >= 16
 
     covered_portals = {wt["portal_route"] for wt in walkthroughs}
     assert set(REQUIRED_WALKTHROUGH_PORTALS).issubset(covered_portals)
@@ -144,6 +144,9 @@ def test_pr106_audio_builder_walkthroughs_voice_filter_models_and_dry_run_in_tmp
     monkeypatch: pytest.MonkeyPatch,
     capsys: pytest.CaptureFixture[str],
 ) -> None:
+    expected_wt_steps = len(audio_builder.extract_walkthrough_beats(WALKTHROUGHS_JSON))
+    assert expected_wt_steps >= 64
+
     # 1. Verify default Deepgram Aura-2 models map Maya -> aura-2-athena-en and Marcus -> aura-2-jupiter-en
     maya = audio_builder.VOICE_BY_ID["mentor_f_aa"]
     marcus = audio_builder.VOICE_BY_ID["mentor_m_aa"]
@@ -201,9 +204,9 @@ def test_pr106_audio_builder_walkthroughs_voice_filter_models_and_dry_run_in_tmp
     # Maya's existing Campus tracks must remain 100% untouched!
     assert len(manifest_after_wt["tracks"]["mentor_f_aa"]) == 25
     assert manifest_after_wt["tracks"]["mentor_f_aa"]["ch0_orientation"]["sha256"] == maya_ch0_sha_before
-    # Marcus's walkthrough tracks must be populated for all 64 steps!
+    # Marcus's walkthrough tracks must be populated for all steps!
     marcus_wt = manifest_after_wt["walkthrough_tracks"]["mentor_m_aa"]
-    assert len(marcus_wt) == 64
+    assert len(marcus_wt) == expected_wt_steps
     assert "mentor_f_aa" not in manifest_after_wt["walkthrough_tracks"]
 
     sample_clip = marcus_wt["wt_home_hub_s1"]
@@ -216,7 +219,7 @@ def test_pr106_audio_builder_walkthroughs_voice_filter_models_and_dry_run_in_tmp
     assert (tmp_path / "walkthroughs" / "mentor_m_aa" / "wt_home_hub_s1.mp3").is_file()
     assert (tmp_path / "walkthroughs" / "mentor_m_aa" / "wt_home_hub_s1.vtt").read_text(encoding="utf-8").startswith("WEBVTT\n\n")
 
-    # 4. Run `--walkthroughs --provider mock` for BOTH voices -> Marcus hits cache, Maya synthesizes all 64
+    # 4. Run `--walkthroughs --provider mock` for BOTH voices -> Marcus hits cache, Maya synthesizes all steps
     both_rc = audio_builder.main(
         [
             "--walkthroughs",
@@ -228,10 +231,10 @@ def test_pr106_audio_builder_walkthroughs_voice_filter_models_and_dry_run_in_tmp
     )
     assert both_rc == 0
     both_out = capsys.readouterr().out
-    assert "synthesized=64 cached=64" in both_out
+    assert f"synthesized={expected_wt_steps} cached={expected_wt_steps}" in both_out
     manifest_both = json.loads((tmp_path / "manifest.json").read_text(encoding="utf-8"))
-    assert len(manifest_both["walkthrough_tracks"]["mentor_f_aa"]) == 64
-    assert len(manifest_both["walkthrough_tracks"]["mentor_m_aa"]) == 64
+    assert len(manifest_both["walkthrough_tracks"]["mentor_f_aa"]) == expected_wt_steps
+    assert len(manifest_both["walkthrough_tracks"]["mentor_m_aa"]) == expected_wt_steps
 
     # 5. Dry-run with `--provider deepgram --all --voice mentor_m_aa --force --dry-run` makes ZERO API calls
     monkeypatch.delenv("DEEPGRAM_API_KEY", raising=False)
