@@ -1,0 +1,17 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.841
+Start on the T-one Technical Monitor console and check the Tier Scope Banner at the top.
+
+2
+00:00:05.841 --> 00:00:11.616
+T-one operators watch Autonomous Scan Worker heartbeats and settlement queues in strict
+
+3
+00:00:11.616 --> 00:00:17.524
+read-only mode—daemon triggers and Chief Admin overrides are stripped completely from the
+
+4
+00:00:17.524 --> 00:00:17.856
+page.

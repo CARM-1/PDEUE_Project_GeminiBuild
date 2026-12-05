@@ -1,0 +1,21 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.832
+Beat Two: Bounded Recovery.
+
+2
+00:00:01.832 --> 00:00:07.734
+Click Trigger Scan Cycle or Trigger Settlement to execute one controlled recovery pass.
+
+3
+00:00:07.734 --> 00:00:09.633
+Gate G-one paper mode locks,
+
+4
+00:00:09.633 --> 00:00:11.804
+zero banking credential storage,
+
+5
+00:00:11.804 --> 00:00:16.824
+and exact-cent accounting invariants remain untouched throughout recovery.

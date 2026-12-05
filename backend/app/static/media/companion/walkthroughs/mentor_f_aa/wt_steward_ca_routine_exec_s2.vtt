@@ -1,0 +1,17 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.151
+When a Chief Administrator Deputy shadows operations on the dashboard,
+
+2
+00:00:04.151 --> 00:00:08.479
+the bright amber Deputy Observer Mode banner stays locked across the top.
+
+3
+00:00:08.479 --> 00:00:11.977
+The Deputy can inspect every metric and run scoped lookups,
+
+4
+00:00:11.977 --> 00:00:16.128
+while every destructive or mutating control stays blocked server-side.
