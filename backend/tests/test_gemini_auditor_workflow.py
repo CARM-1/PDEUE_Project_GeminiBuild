@@ -79,27 +79,29 @@ def test_workflow_uses_run_gemini_cli_safely_with_empty_key_guardrail():
     gemini_steps = [
         s for s in steps if s.get("uses") == "google-github-actions/run-gemini-cli@v0"
     ]
-    assert len(gemini_steps) == 1, "Expected google-github-actions/run-gemini-cli@v0 step"
-    gemini_step = gemini_steps[0]
-    assert "steps.check_secret.outputs.enabled == 'true'" in str(gemini_step.get("if", ""))
-    assert gemini_step.get("with", {}).get("gemini_api_key") == "${{ secrets.GEMINI_API_KEY }}"
-    assert gemini_step.get("env", {}).get("GITHUB_TOKEN") == "", (
-        "LLM step must not receive write-capable GITHUB_TOKEN"
+    assert 1 <= len(gemini_steps) <= 2, (
+        f"Expected primary (and optional single bounded retry) google-github-actions/run-gemini-cli@v0 step; got {len(gemini_steps)}"
     )
+    for gemini_step in gemini_steps:
+        assert "steps.check_secret.outputs.enabled == 'true'" in str(gemini_step.get("if", ""))
+        assert gemini_step.get("with", {}).get("gemini_api_key") == "${{ secrets.GEMINI_API_KEY }}"
+        assert gemini_step.get("env", {}).get("GITHUB_TOKEN") == "", (
+            "LLM step must not receive write-capable GITHUB_TOKEN"
+        )
 
-    prompt = str(gemini_step.get("with", {}).get("prompt", ""))
-    for required_phrase in (
-        "GEMINI.md",
-        "git diff origin/ring1-alpha...HEAD",
-        "ADR-008",
-        "ADR-011",
-        "OBSERVED_TRADE",
-        "CONFIRMED_OWN_FILL",
-        "VERDICT: PASS",
-        "VERDICT: RETRY",
-        "VERDICT: ESCALATE",
-    ):
-        assert required_phrase in prompt, f"Auditor prompt missing required check: {required_phrase}"
+        prompt = str(gemini_step.get("with", {}).get("prompt", ""))
+        for required_phrase in (
+            "GEMINI.md",
+            "git diff origin/ring1-alpha...HEAD",
+            "ADR-008",
+            "ADR-011",
+            "OBSERVED_TRADE",
+            "CONFIRMED_OWN_FILL",
+            "VERDICT: PASS",
+            "VERDICT: RETRY",
+            "VERDICT: ESCALATE",
+        ):
+            assert required_phrase in prompt, f"Auditor prompt missing required check: {required_phrase}"
 
     # Read-only guarantee: workflow must never push commits or merge PRs.
     assert "git push" not in raw_text
