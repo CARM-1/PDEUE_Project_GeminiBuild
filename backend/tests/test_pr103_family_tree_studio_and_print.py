@@ -133,9 +133,10 @@ def test_pr103_subtree_isolation_breadcrumbs_and_living_privacy_guard(
             'House 01: Bertha "Bert" McCormick',
         ]
         assert house1["counts"]["bloodline_descendants"] == 114
-        assert house1["counts"]["subtree_people"] == 164
+        assert house1["counts"]["subtree_people"] == 165  # 114 bloodline + 51 spouses incl. P0920 William F. "Willie" Carmichael
         h1_ids = {p["person_id"] for p in house1["people"]}
         assert "P0018" in h1_ids
+        assert "P0920" in h1_ids  # Secondary Founder · Carmichael Clan
         assert "P0007" not in h1_ids  # House 02 head must not appear
 
         # Unknown person_id returns 404 cleanly

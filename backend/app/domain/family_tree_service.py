@@ -189,11 +189,22 @@ def _removed_phrase(diff: int) -> str:
     return f"{diff} times removed"
 
 
-FOUNDING_MATRIARCH_ID = "P0004"
 FOUNDING_PATRIARCH_ID = "P0005"
+FOUNDING_MATRIARCH_ID = "P0004"
+HOUSE_01_BLOODLINE_BRIDGE_ID = "P0006"
+SECONDARY_FOUNDER_CARMICHAEL_ID = "P0920"
+SECONDARY_FOUNDER_CARMICHAEL_CHILDREN: Tuple[str, ...] = (
+    "P0018",
+    "P0087",
+    "P0123",
+    "P0143",
+    "P0155",
+    "P0158",
+    "P0175",
+)
 FOUNDING_ANCESTOR_IDS: Set[str] = {"P0001", "P0002"}
-FOUNDERS_ANCHOR_TEXT = "Founding Matriarch & Patriarch (Ola & William McCormick)"
-EXTENDED_ANCHOR_TEXT = "Extended Ancestors (Roderick & Dillie Gaddy McCormick)"
+FOUNDERS_ANCHOR_TEXT = 'Founding Patriarch & Matriarch (William Fletcher & Mary Viola "Ola" McCormick)'
+EXTENDED_ANCHOR_TEXT = 'Maternal Bloodline Bridge · Roderick & Dillie Gaddy McCormick (via Mary Viola "Ola" McCormick)'
 
 
 def _great_prefix(greats: int) -> str:
@@ -250,46 +261,109 @@ def _direct_ancestor_word(steps: int) -> str:
 
 
 def _fallback_generation_meta(row: FamilyTreePersonModel) -> Dict[str, Any]:
-    """Deterministic fallback generation metadata when serialize_person is called without graph context."""
+    """Deterministic fallback generation and paternal-centered lineage metadata."""
     pid = str(row.person_id or "").strip()
-    if pid == FOUNDING_MATRIARCH_ID:
-        return {
-            "generation_from_founders": 0,
-            "generation_label": "Founding Matriarch",
-            "generation_anchor": FOUNDERS_ANCHOR_TEXT,
-        }
+    is_ref = bool(row.is_reference_branch) or str(row.house_id or "").upper() == "REFERENCE"
+    base_extra: Dict[str, Any] = {
+        "is_bloodline_member": not is_ref,
+        "is_secondary_founder": False,
+        "secondary_founder_clan": "",
+        "lineage_role_badge": "",
+        "is_paternal_line_head": not is_ref,
+        "lineage_display_priority": 10,
+        "maternal_bridge_via": FOUNDING_MATRIARCH_ID if is_ref else "",
+        "spouse_honorable_mentions": [],
+        "spouse_honorable_mention_text": "",
+    }
     if pid == FOUNDING_PATRIARCH_ID:
         return {
+            **base_extra,
             "generation_from_founders": 0,
             "generation_label": "Founding Patriarch",
             "generation_anchor": FOUNDERS_ANCHOR_TEXT,
+            "is_bloodline_member": True,
+            "lineage_role_badge": "Founding Patriarch · Primary Paternal Root",
+            "is_paternal_line_head": True,
+            "lineage_display_priority": 0,
+        }
+    if pid == FOUNDING_MATRIARCH_ID:
+        return {
+            **base_extra,
+            "generation_from_founders": 0,
+            "generation_label": "Founding Matriarch",
+            "generation_anchor": FOUNDERS_ANCHOR_TEXT,
+            "is_bloodline_member": True,
+            "lineage_role_badge": "Founding Matriarch · Maternal Bloodline Bridge",
+            "is_paternal_line_head": False,
+            "lineage_display_priority": 1,
+        }
+    if pid == SECONDARY_FOUNDER_CARMICHAEL_ID:
+        return {
+            **base_extra,
+            "generation_from_founders": 1,
+            "generation_label": "Secondary Founder · Carmichael Clan",
+            "generation_anchor": FOUNDERS_ANCHOR_TEXT,
+            "is_bloodline_member": False,
+            "is_secondary_founder": True,
+            "secondary_founder_clan": "Carmichael Clan",
+            "lineage_role_badge": "Secondary Founder · Carmichael Clan",
+            "is_paternal_line_head": True,
+            "lineage_display_priority": 11,
+        }
+    if pid == HOUSE_01_BLOODLINE_BRIDGE_ID:
+        return {
+            **base_extra,
+            "generation_from_founders": 1,
+            "generation_label": _founder_descendant_label(1),
+            "generation_anchor": FOUNDERS_ANCHOR_TEXT,
+            "is_bloodline_member": True,
+            "lineage_role_badge": "Bloodline Bridge · House 01 Co-Lead",
+            "is_paternal_line_head": True,
+            "lineage_display_priority": 10,
         }
     if pid in FOUNDING_ANCESTOR_IDS:
         return {
+            **base_extra,
             "generation_from_founders": -1,
             "generation_label": "Parents of Matriarch (Founding Ancestors)",
             "generation_anchor": EXTENDED_ANCHOR_TEXT,
+            "is_bloodline_member": True,
+            "lineage_role_badge": (
+                "Maternal Bloodline Bridge · Extended Patriarch"
+                if pid == "P0001"
+                else "Maternal Bloodline Bridge · Extended Matriarch"
+            ),
+            "is_paternal_line_head": pid == "P0001",
+            "lineage_display_priority": 2 if pid == "P0001" else 3,
+            "maternal_bridge_via": FOUNDING_MATRIARCH_ID,
         }
-    is_ref = bool(row.is_reference_branch) or str(row.house_id or "").upper() == "REFERENCE"
     raw_gen = int(row.generation or 0)
     if is_ref:
         rod_gen = max(1, raw_gen)
         return {
+            **base_extra,
             "generation_from_founders": rod_gen - 1,
             "generation_label": _extended_descendant_label(rod_gen),
             "generation_anchor": EXTENDED_ANCHOR_TEXT,
+            "is_bloodline_member": True,
+            "is_paternal_line_head": True,
+            "maternal_bridge_via": FOUNDING_MATRIARCH_ID,
         }
     if str(row.house_id or "").upper() == "FOUNDERS":
         return {
+            **base_extra,
             "generation_from_founders": 0,
             "generation_label": "Founding Generation",
             "generation_anchor": FOUNDERS_ANCHOR_TEXT,
+            "is_bloodline_member": True,
         }
     gen = max(1, raw_gen)
     return {
+        **base_extra,
         "generation_from_founders": gen,
         "generation_label": _founder_descendant_label(gen),
         "generation_anchor": FOUNDERS_ANCHOR_TEXT,
+        "is_bloodline_member": True,
     }
 
 
@@ -448,7 +522,146 @@ class FamilyTreeService:
             Base.metadata.create_all(bind=self._engine)
             with self._session_factory() as db:
                 self._seed_from_json_if_empty(db)
+                self._sync_secondary_founder_carmichael(db)
             self._initialized = True
+
+    def _sync_secondary_founder_carmichael(self, db: Session) -> None:
+        """Idempotently ensure Secondary Founder William F. 'Willie' Carmichael (1894-1941)
+        exists and is normalized in existing SQLite databases without altering P0007 (Arvell
+        'Son' McCormick, House 02) or any custom genealogist edits."""
+        bertha = db.get(FamilyTreePersonModel, HOUSE_01_BLOODLINE_BRIDGE_ID)
+        if bertha is None or "bertha" not in str(bertha.full_name or "").lower():
+            return
+
+        now = _utc_now()
+        dirty = False
+        canonical_name = 'William F. "Willie" Carmichael'
+        canonical_bio = (
+            'Secondary Founder of the Carmichael Clan (1894–1941). Married Bertha "Bert" McCormick '
+            '(eldest daughter of Founding Patriarch William Fletcher McCormick & Founding Matriarch '
+            'Mary Viola "Ola" McCormick), co-leading House 01 (House of Carmichael Prime) and fathering '
+            'the seven House 01 Carmichael children.'
+        )
+
+        # Normalize any pre-existing record titled 'William "Willie" Carmichael'
+        legacy_rows = (
+            db.query(FamilyTreePersonModel)
+            .filter(FamilyTreePersonModel.full_name == 'William "Willie" Carmichael')
+            .all()
+        )
+        for row in legacy_rows:
+            row.full_name = canonical_name
+            row.given_name = "William F."
+            row.surname = "Carmichael"
+            row.nickname = "Willie"
+            row.is_deceased = 1
+            if row.birth_year is None:
+                row.birth_year = 1894
+            if row.death_year is None:
+                row.death_year = 1941
+            row.updated_at_utc = now
+            dirty = True
+
+        # Ensure canonical P0920 Secondary Founder record exists in existing DBs
+        sec = db.get(FamilyTreePersonModel, SECONDARY_FOUNDER_CARMICHAEL_ID)
+        if sec is None:
+            sec = FamilyTreePersonModel(
+                person_id=SECONDARY_FOUNDER_CARMICHAEL_ID,
+                full_name=canonical_name,
+                given_name="William F.",
+                surname="Carmichael",
+                suffix="",
+                nickname="Willie",
+                house_id="HOUSE-01",
+                generation=1,
+                is_deceased=1,
+                birth_year=1894,
+                death_year=1941,
+                bio_notes=canonical_bio,
+                source_tag="FR_2026_FAMILY_TREE_PR110",
+                review_flag="",
+                is_reference_branch=0,
+                updated_by="SYSTEM_SEED",
+                updated_at_utc=now,
+            )
+            db.add(sec)
+            db.flush()
+            dirty = True
+        elif sec.updated_by == "SYSTEM_SEED" and sec.full_name != canonical_name:
+            sec.full_name = canonical_name
+            sec.given_name = "William F."
+            sec.nickname = "Willie"
+            sec.is_deceased = 1
+            sec.birth_year = 1894
+            sec.death_year = 1941
+            sec.updated_at_utc = now
+            dirty = True
+
+        # Ensure spouse link P0920 <-> P0006
+        existing_spouse = (
+            db.query(FamilyTreeRelationshipModel)
+            .filter(
+                FamilyTreeRelationshipModel.rel_type == "spouse",
+                (
+                    (
+                        (FamilyTreeRelationshipModel.person_a_id == SECONDARY_FOUNDER_CARMICHAEL_ID)
+                        & (FamilyTreeRelationshipModel.person_b_id == HOUSE_01_BLOODLINE_BRIDGE_ID)
+                    )
+                    | (
+                        (FamilyTreeRelationshipModel.person_a_id == HOUSE_01_BLOODLINE_BRIDGE_ID)
+                        & (FamilyTreeRelationshipModel.person_b_id == SECONDARY_FOUNDER_CARMICHAEL_ID)
+                    )
+                ),
+            )
+            .first()
+        )
+        if existing_spouse is None:
+            db.add(
+                FamilyTreeRelationshipModel(
+                    rel_id=self._next_rel_id(db),
+                    rel_type="spouse",
+                    person_a_id=SECONDARY_FOUNDER_CARMICHAEL_ID,
+                    person_b_id=HOUSE_01_BLOODLINE_BRIDGE_ID,
+                    notes='Secondary Founder of the Carmichael Clan & House 01 Bloodline Bridge (William F. "Willie" Carmichael & Bertha "Bert" McCormick)',
+                    source_tag="FR_2026_FAMILY_TREE_PR110",
+                    updated_by="SYSTEM_SEED",
+                    updated_at_utc=now,
+                )
+            )
+            db.flush()
+            dirty = True
+
+        # Ensure co-parent links from P0920 to the 7 House 01 Carmichael children present in DB
+        for child_id in SECONDARY_FOUNDER_CARMICHAEL_CHILDREN:
+            if db.get(FamilyTreePersonModel, child_id) is None:
+                continue
+            existing_parent = (
+                db.query(FamilyTreeRelationshipModel)
+                .filter(
+                    FamilyTreeRelationshipModel.rel_type == "parent",
+                    FamilyTreeRelationshipModel.person_a_id == SECONDARY_FOUNDER_CARMICHAEL_ID,
+                    FamilyTreeRelationshipModel.person_b_id == child_id,
+                )
+                .first()
+            )
+            if existing_parent is None:
+                db.add(
+                    FamilyTreeRelationshipModel(
+                        rel_id=self._next_rel_id(db),
+                        rel_type="parent",
+                        person_a_id=SECONDARY_FOUNDER_CARMICHAEL_ID,
+                        person_b_id=child_id,
+                        notes='Child of William F. "Willie" Carmichael & Bertha "Bert" McCormick',
+                        source_tag="FR_2026_FAMILY_TREE_PR110",
+                        updated_by="SYSTEM_SEED",
+                        updated_at_utc=now,
+                    )
+                )
+                db.flush()
+                dirty = True
+
+        if dirty:
+            db.commit()
 
     def _seed_from_json_if_empty(self, db: Session) -> None:
         if db.query(FamilyTreePersonModel).count() > 0:
@@ -516,7 +729,8 @@ class FamilyTreeService:
         children_of: Dict[str, Set[str]],
         spouses_of: Dict[str, Set[str]],
     ) -> Dict[str, Dict[str, Any]]:
-        """Compute deterministic generation_from_founders, generation_label, and generation_anchor for every person."""
+        """Compute deterministic generation_from_founders, paternal-centered lineage
+        metadata, Secondary Founder badges, and dignified spouse honorable mentions."""
 
         def _bfs_descendants(roots: Iterable[str]) -> Dict[str, int]:
             dist: Dict[str, int] = {r: 0 for r in roots if r in people}
@@ -530,23 +744,59 @@ class FamilyTreeService:
                         queue.append(child_id)
             return dist
 
-        founder_dist = _bfs_descendants((FOUNDING_MATRIARCH_ID, FOUNDING_PATRIARCH_ID))
+        founder_dist = _bfs_descendants((FOUNDING_PATRIARCH_ID, FOUNDING_MATRIARCH_ID))
         roderick_dist = _bfs_descendants(FOUNDING_ANCESTOR_IDS)
+
+        def _life_span_for(r: FamilyTreePersonModel) -> str:
+            if bool(r.is_deceased) and r.death_year is not None:
+                if r.birth_year is not None:
+                    return f"{int(r.birth_year)}–{int(r.death_year)}"
+                return f"–{int(r.death_year)}"
+            return ""
 
         context: Dict[str, Dict[str, Any]] = {}
         for pid, row in people.items():
-            if pid == FOUNDING_MATRIARCH_ID:
-                context[pid] = {
-                    "generation_from_founders": 0,
-                    "generation_label": "Founding Matriarch",
-                    "generation_anchor": FOUNDERS_ANCHOR_TEXT,
-                }
-                continue
+            is_ref = bool(row.is_reference_branch) or str(row.house_id or "").upper() == "REFERENCE"
             if pid == FOUNDING_PATRIARCH_ID:
                 context[pid] = {
                     "generation_from_founders": 0,
                     "generation_label": "Founding Patriarch",
                     "generation_anchor": FOUNDERS_ANCHOR_TEXT,
+                    "is_bloodline_member": True,
+                    "is_secondary_founder": False,
+                    "secondary_founder_clan": "",
+                    "lineage_role_badge": "Founding Patriarch · Primary Paternal Root",
+                    "is_paternal_line_head": True,
+                    "lineage_display_priority": 0,
+                    "maternal_bridge_via": "",
+                }
+                continue
+            if pid == FOUNDING_MATRIARCH_ID:
+                context[pid] = {
+                    "generation_from_founders": 0,
+                    "generation_label": "Founding Matriarch",
+                    "generation_anchor": FOUNDERS_ANCHOR_TEXT,
+                    "is_bloodline_member": True,
+                    "is_secondary_founder": False,
+                    "secondary_founder_clan": "",
+                    "lineage_role_badge": "Founding Matriarch · Maternal Bloodline Bridge",
+                    "is_paternal_line_head": False,
+                    "lineage_display_priority": 1,
+                    "maternal_bridge_via": "",
+                }
+                continue
+            if pid == SECONDARY_FOUNDER_CARMICHAEL_ID:
+                context[pid] = {
+                    "generation_from_founders": 1,
+                    "generation_label": "Secondary Founder · Carmichael Clan",
+                    "generation_anchor": FOUNDERS_ANCHOR_TEXT,
+                    "is_bloodline_member": False,
+                    "is_secondary_founder": True,
+                    "secondary_founder_clan": "Carmichael Clan",
+                    "lineage_role_badge": "Secondary Founder · Carmichael Clan",
+                    "is_paternal_line_head": True,
+                    "lineage_display_priority": 11,
+                    "maternal_bridge_via": "",
                 }
                 continue
             if pid in FOUNDING_ANCESTOR_IDS:
@@ -554,15 +804,38 @@ class FamilyTreeService:
                     "generation_from_founders": -1,
                     "generation_label": "Parents of Matriarch (Founding Ancestors)",
                     "generation_anchor": EXTENDED_ANCHOR_TEXT,
+                    "is_bloodline_member": True,
+                    "is_secondary_founder": False,
+                    "secondary_founder_clan": "",
+                    "lineage_role_badge": (
+                        "Maternal Bloodline Bridge · Extended Patriarch"
+                        if pid == "P0001"
+                        else "Maternal Bloodline Bridge · Extended Matriarch"
+                    ),
+                    "is_paternal_line_head": pid == "P0001",
+                    "lineage_display_priority": 2 if pid == "P0001" else 3,
+                    "maternal_bridge_via": FOUNDING_MATRIARCH_ID,
                 }
                 continue
 
             if pid in founder_dist:
                 gen = max(founder_dist[pid], int(row.generation or 0))
+                role_badge = (
+                    "Bloodline Bridge · House 01 Co-Lead"
+                    if pid == HOUSE_01_BLOODLINE_BRIDGE_ID
+                    else ""
+                )
                 context[pid] = {
                     "generation_from_founders": gen,
                     "generation_label": _founder_descendant_label(gen),
                     "generation_anchor": FOUNDERS_ANCHOR_TEXT,
+                    "is_bloodline_member": True,
+                    "is_secondary_founder": False,
+                    "secondary_founder_clan": "",
+                    "lineage_role_badge": role_badge,
+                    "is_paternal_line_head": True,
+                    "lineage_display_priority": 10,
+                    "maternal_bridge_via": "",
                 }
                 continue
 
@@ -577,6 +850,13 @@ class FamilyTreeService:
                     "generation_from_founders": gen,
                     "generation_label": _married_into_founders_label(gen),
                     "generation_anchor": FOUNDERS_ANCHOR_TEXT,
+                    "is_bloodline_member": False,
+                    "is_secondary_founder": False,
+                    "secondary_founder_clan": "",
+                    "lineage_role_badge": "",
+                    "is_paternal_line_head": False,
+                    "lineage_display_priority": 20,
+                    "maternal_bridge_via": "",
                 }
                 continue
 
@@ -586,6 +866,13 @@ class FamilyTreeService:
                     "generation_from_founders": rod_gen - 1,
                     "generation_label": _extended_descendant_label(rod_gen),
                     "generation_anchor": EXTENDED_ANCHOR_TEXT,
+                    "is_bloodline_member": True,
+                    "is_secondary_founder": False,
+                    "secondary_founder_clan": "",
+                    "lineage_role_badge": "",
+                    "is_paternal_line_head": True,
+                    "lineage_display_priority": 10,
+                    "maternal_bridge_via": FOUNDING_MATRIARCH_ID,
                 }
                 continue
 
@@ -600,13 +887,20 @@ class FamilyTreeService:
                     "generation_from_founders": rod_gen - 1,
                     "generation_label": "Extended Lineage · Married-In Spouse (Roderick & Dillie)",
                     "generation_anchor": EXTENDED_ANCHOR_TEXT,
+                    "is_bloodline_member": False,
+                    "is_secondary_founder": False,
+                    "secondary_founder_clan": "",
+                    "lineage_role_badge": "",
+                    "is_paternal_line_head": False,
+                    "lineage_display_priority": 20,
+                    "maternal_bridge_via": FOUNDING_MATRIARCH_ID,
                 }
                 continue
 
-            is_ref = bool(row.is_reference_branch) or str(row.house_id or "").upper() == "REFERENCE"
             if not is_ref and str(row.house_id or "").upper().startswith("HOUSE-"):
                 gen = max(1, int(row.generation or 0))
-                if spouses_of.get(pid):
+                is_spouse_only = bool(spouses_of.get(pid)) and not bool(parents_of.get(pid))
+                if is_spouse_only:
                     label = _married_into_founders_label(gen)
                 elif parents_of.get(pid):
                     label = f"{_ordinal(gen)} Gen · Allied House Family"
@@ -616,6 +910,13 @@ class FamilyTreeService:
                     "generation_from_founders": gen,
                     "generation_label": label,
                     "generation_anchor": FOUNDERS_ANCHOR_TEXT,
+                    "is_bloodline_member": not is_spouse_only,
+                    "is_secondary_founder": False,
+                    "secondary_founder_clan": "",
+                    "lineage_role_badge": "",
+                    "is_paternal_line_head": not is_spouse_only,
+                    "lineage_display_priority": 20 if is_spouse_only else 10,
+                    "maternal_bridge_via": "",
                 }
                 continue
 
@@ -625,10 +926,51 @@ class FamilyTreeService:
                     "generation_from_founders": rod_gen - 1,
                     "generation_label": "Extended Lineage · Archival Record (Roderick & Dillie)",
                     "generation_anchor": EXTENDED_ANCHOR_TEXT,
+                    "is_bloodline_member": False,
+                    "is_secondary_founder": False,
+                    "secondary_founder_clan": "",
+                    "lineage_role_badge": "",
+                    "is_paternal_line_head": False,
+                    "lineage_display_priority": 18,
+                    "maternal_bridge_via": FOUNDING_MATRIARCH_ID,
                 }
                 continue
 
             context[pid] = _fallback_generation_meta(row)
+
+        # Second pass: attach dignified spouse honorable mentions on every person
+        for pid, meta in context.items():
+            sp_ids = sorted(
+                (sid for sid in spouses_of.get(pid, ()) if sid in people),
+                key=lambda sid: (
+                    int(context.get(sid, {}).get("lineage_display_priority", 20)),
+                    sid,
+                ),
+            )
+            mentions: List[Dict[str, Any]] = []
+            for sid in sp_ids:
+                srow = people[sid]
+                sctx = context.get(sid, {})
+                mentions.append(
+                    {
+                        "person_id": sid,
+                        "full_name": srow.full_name,
+                        "life_span": _life_span_for(srow),
+                        "role_label": str(sctx.get("lineage_role_badge") or sctx.get("generation_label") or ""),
+                        "is_secondary_founder": bool(sctx.get("is_secondary_founder", False)),
+                    }
+                )
+            meta["spouse_honorable_mentions"] = mentions
+            if mentions:
+                names = [m["full_name"] for m in mentions]
+                if len(names) == 1:
+                    meta["spouse_honorable_mention_text"] = f"m. {names[0]}"
+                elif len(names) == 2:
+                    meta["spouse_honorable_mention_text"] = f"m. {names[0]} & {names[1]}"
+                else:
+                    meta["spouse_honorable_mention_text"] = f"m. {', '.join(names[:-1])} & {names[-1]}"
+            else:
+                meta["spouse_honorable_mention_text"] = ""
 
         return context
 
@@ -671,7 +1013,11 @@ class FamilyTreeService:
         house_name = (
             _HOUSE_NAME_BY_CODE.get(house_code)
             if h_num is not None
-            else ("Founding Spine" if house_code == "FOUNDERS" else "Roderick & Dillie Gaddy Extended Lineage")
+            else (
+                "Founding Spine"
+                if house_code == "FOUNDERS"
+                else 'Maternal Bloodline Bridge · Roderick & Dillie Gaddy Extended Lineage'
+            )
         )
         crest_path = (
             _HOUSE_CREST_BY_CODE.get(house_code, "/static/assets/crests/mccormick_crest.jpg")
@@ -716,6 +1062,15 @@ class FamilyTreeService:
             "generation_from_founders": int(gen_meta["generation_from_founders"]),
             "generation_label": str(gen_meta["generation_label"]),
             "generation_anchor": str(gen_meta["generation_anchor"]),
+            "is_bloodline_member": bool(gen_meta.get("is_bloodline_member", False)),
+            "is_secondary_founder": bool(gen_meta.get("is_secondary_founder", False)),
+            "secondary_founder_clan": str(gen_meta.get("secondary_founder_clan", "")),
+            "lineage_role_badge": str(gen_meta.get("lineage_role_badge", "")),
+            "is_paternal_line_head": bool(gen_meta.get("is_paternal_line_head", False)),
+            "lineage_display_priority": int(gen_meta.get("lineage_display_priority", 10)),
+            "maternal_bridge_via": str(gen_meta.get("maternal_bridge_via", "")),
+            "spouse_honorable_mentions": list(gen_meta.get("spouse_honorable_mentions", [])),
+            "spouse_honorable_mention_text": str(gen_meta.get("spouse_honorable_mention_text", "")),
             "is_deceased": bool(row.is_deceased),
             "birth_year": birth_year_out,
             "death_year": death_year_out,
@@ -796,6 +1151,17 @@ class FamilyTreeService:
                 self.serialize_person(r, known_surname_slugs=known_slugs, lineage_context=lineage_ctx)
                 for r in all_people_rows
             ]
+            # Paternal-centered + bloodline-precedence canonical ordering (William Fletcher before Ola,
+            # bloodline leads + Secondary Founder before married-in spouses)
+            all_serialized.sort(
+                key=lambda p: (
+                    1 if p["is_reference_branch"] else 0,
+                    int(p["generation"]),
+                    str(p["house_id"]),
+                    int(p["lineage_display_priority"]),
+                    str(p["person_id"]),
+                )
+            )
             reference_count = sum(1 for p in all_serialized if p["is_reference_branch"])
 
             # Filter visible people
@@ -807,7 +1173,6 @@ class FamilyTreeService:
             matched_people: List[Dict[str, Any]] = []
             for p in base_people:
                 if house_filter:
-                    # Keep Founders alongside a specific House filter only if requested? No: exact House match
                     if p["house_id"] != house_filter:
                         continue
                 if surname_filter and p["surname"].lower() != surname_filter:
@@ -824,6 +1189,8 @@ class FamilyTreeService:
                             p["house_id"],
                             p["house_name"],
                             p["generation_label"],
+                            p["lineage_role_badge"],
+                            p["spouse_honorable_mention_text"],
                             p["bio_notes"],
                             p["review_flag"],
                         ]
@@ -850,7 +1217,7 @@ class FamilyTreeService:
                 {
                     "house_id": "FOUNDERS",
                     "house_num": 0,
-                    "house_name": 'Founding Pair (Mary Viola "Ola" & William Fletcher McCormick)',
+                    "house_name": 'Founding Pair (William Fletcher & Mary Viola "Ola" McCormick)',
                     "member_count": house_counts.get("FOUNDERS", 0),
                     "crest_asset_path": "/static/assets/crests/mccormick_crest.jpg",
                     "history_url": "/community/heritage",
@@ -872,12 +1239,36 @@ class FamilyTreeService:
             distinct_surnames = sorted({p["surname"] for p in all_serialized if p["surname"]})
             living_protected = sum(1 for p in base_people if p["privacy_protected"])
             deceased_dated = sum(1 for p in base_people if not p["privacy_protected"])
+            sec_founder = next(
+                (p for p in all_serialized if p["person_id"] == SECONDARY_FOUNDER_CARMICHAEL_ID),
+                None,
+            )
 
             return {
                 "scope": "HERITAGE_FAMILY_TREE_NO_FINANCIAL_DATA",
                 "privacy_guard_active": True,
                 "include_reference": bool(include_reference),
                 "reference_branch_count": reference_count,
+                "lineage_structure": {
+                    "ordering_rule": "PATERNAL_CENTERED_BLOODLINE_PRECEDENCE",
+                    "primary_paternal_root_id": FOUNDING_PATRIARCH_ID,
+                    "founding_matriarch_id": FOUNDING_MATRIARCH_ID,
+                    "maternal_bridge": {
+                        "bridge_person_id": FOUNDING_MATRIARCH_ID,
+                        "bridge_person_name": 'Mary Viola "Ola" McCormick',
+                        "extended_ancestor_ids": sorted(FOUNDING_ANCESTOR_IDS),
+                        "label": EXTENDED_ANCHOR_TEXT,
+                    },
+                    "secondary_founder": {
+                        "person_id": sec_founder["person_id"] if sec_founder else SECONDARY_FOUNDER_CARMICHAEL_ID,
+                        "full_name": sec_founder["full_name"] if sec_founder else 'William F. "Willie" Carmichael',
+                        "life_span": sec_founder["life_span"] if sec_founder else "1894–1941",
+                        "clan": "Carmichael Clan",
+                        "house_id": "HOUSE-01",
+                        "co_lead_bloodline_bridge_id": HOUSE_01_BLOODLINE_BRIDGE_ID,
+                        "badge": "Secondary Founder · Carmichael Clan",
+                    },
+                },
                 "people": matched_people,
                 "relationships": visible_rels,
                 "catalog_people": all_serialized,
@@ -987,9 +1378,13 @@ class FamilyTreeService:
                 def _parent_rank(pid: str) -> Tuple[int, int, str]:
                     ctx = lineage_ctx.get(pid, {})
                     lbl = str(ctx.get("generation_label", "")).lower()
-                    is_married_in = 1 if ("married into" in lbl or "spouse" in lbl) else 0
+                    is_not_bloodline = (
+                        0
+                        if ctx.get("is_bloodline_member", False)
+                        else (1 if ("married into" in lbl or "spouse" in lbl or ctx.get("is_secondary_founder", False)) else 1)
+                    )
                     gen_val = int(ctx.get("generation_from_founders", 99))
-                    return (is_married_in, gen_val, pid)
+                    return (is_not_bloodline, gen_val, pid)
 
                 best_parent = min(p_candidates, key=_parent_rank)
                 visited_anc.add(best_parent)
@@ -1051,6 +1446,7 @@ class FamilyTreeService:
                 key=lambda p: (
                     int(p["subtree_depth"]),
                     1 if p["is_subtree_spouse"] else 0,
+                    int(p["lineage_display_priority"]),
                     str(p["person_id"]),
                 )
             )

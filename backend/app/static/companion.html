@@ -331,6 +331,12 @@ abbr.pdeue-term:hover::after,abbr.pdeue-term:focus::after,abbr.pdeue-term:focus-
 .theater-speed-btn.active{background:#38BDF8;color:#0B132B;border-color:#7DD3FC;font-weight:800}
 @keyframes theaterPulse{0%,100%{border-color:#FCD978;box-shadow:0 0 0 9999px rgba(4,10,22,.46),0 0 20px rgba(252,217,120,.65)}50%{border-color:#38BDF8;box-shadow:0 0 0 9999px rgba(4,10,22,.46),0 0 36px rgba(56,189,248,.92)}}
 
+.theater-play-btn{background:#0284C7;border-color:#38BDF8;color:#FFFFFF;font-weight:800}
+@keyframes transportPulsePlay{0%,100%{background:linear-gradient(135deg,#059669,#10B981);border-color:#6EE7B7;color:#FFFFFF;box-shadow:0 0 0 0 rgba(16,185,129,.84),0 0 18px rgba(16,185,129,.55)}50%{background:linear-gradient(135deg,#10B981,#34D399);border-color:#ECFDF5;color:#052E16;box-shadow:0 0 0 10px rgba(16,185,129,0),0 0 26px rgba(52,211,153,.9)}}
+@keyframes transportPulsePause{0%,100%{background:linear-gradient(135deg,#B45309,#D97706);border-color:#FDE68A;color:#FFFFFF;box-shadow:0 0 0 0 rgba(251,191,36,.84),0 0 18px rgba(245,158,11,.55)}50%{background:linear-gradient(135deg,#D97706,#F59E0B);border-color:#FEF3C7;color:#0B132B;box-shadow:0 0 0 10px rgba(251,191,36,0),0 0 26px rgba(251,191,36,.92)}}
+.transport-pulse-play{background:linear-gradient(135deg,#059669,#10B981);border:2px solid #6EE7B7;color:#FFFFFF;font-weight:900;animation:transportPulsePlay 1.35s ease-in-out infinite;will-change:box-shadow}
+.transport-pulse-pause{background:linear-gradient(135deg,#B45309,#D97706);border:2px solid #FDE68A;color:#FFFFFF;font-weight:900;animation:transportPulsePause 1.35s ease-in-out infinite;will-change:box-shadow}
+@media(prefers-reduced-motion:reduce){.transport-pulse-play{animation:none!important;background:#059669;border:2px solid #A7F3D0;color:#FFFFFF;box-shadow:0 0 0 3px #34D399,0 0 12px rgba(52,211,153,.55)}.transport-pulse-pause{animation:none!important;background:#B45309;border:2px solid #FDE68A;color:#FFFFFF;box-shadow:0 0 0 3px #FBBF24,0 0 12px rgba(251,191,36,.55)}}
 @media(max-width:1080px){.simulator-layout{grid-template-columns:minmax(0,1fr)}.orientation-card{position:static}.orientation-grid{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}.ch1-visual-split{grid-template-columns:minmax(0,1fr)}.theater-body{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:650px){.page-shell{padding:4px 10px 1.2rem}.portal-header-compact{padding:4px 8px!important;margin-bottom:4px!important}.portal-header-compact .portal-header-row1{gap:4px!important;padding-bottom:2px!important;margin-bottom:2px!important}.portal-header-compact .portal-header-row2{gap:3px!important;padding:1px 0!important;margin-bottom:2px!important}.portal-header-compact .portal-header-row3{gap:3px!important}.portal-header-compact .portal-hub-pills{gap:3px!important}.portal-header-compact .portal-hub-pill,.portal-header-compact .nav-link.campus-link{padding:2px 7px!important;font-size:.69rem!important;min-height:26px!important}.portal-header-compact .back-home-btn,.portal-header-compact .text-scale-btn{padding:2px 7px!important;font-size:.7rem!important;min-height:26px!important}.campus-info-drawer summary{padding:2px 7px;font-size:.67rem}.tabs{gap:.2rem;margin-bottom:.2rem}.tab{padding:.16rem .36rem;font-size:.67rem}.toolbar{position:static}.portal-title-block{flex:1 1 100%}.portal-title-block h1{margin:0;line-height:1.14}.seals{grid-template-columns:repeat(4,1fr)}.ch1-outputs-grid{grid-template-columns:minmax(0,1fr)}.playbook-cards-grid,.walkthrough-cards-grid{grid-template-columns:minmax(0,1fr)}.brand-lockup{gap:6px}.brand-crest{width:30px;height:36px}.brand-crest-divider{height:24px}.brand-title{font-size:.68rem}.brand-motto{font-size:.6rem;line-height:1.12}.walkthrough-cta-btn{margin-left:0}.campus-voice-switcher{width:100%;justify-content:flex-start;border-radius:.65rem;padding:2px 6px}.studio-mentor-control{width:100%;justify-content:flex-start;padding:.28rem .44rem}.studio-mentor-control .voice-select{width:100%;flex:1 1 100%;min-width:0;max-width:100%}.theater-topbar,.theater-controls-bar{padding:8px 12px}.theater-body{padding:10px 12px}.theater-hotspot-btn{left:50%!important;top:76%!important;font-size:.72rem;padding:.28rem .58rem}.onboarding-jumpoff-actions button,.comprehension-pause-actions button,.return-onboarding-banner button{width:100%}}
 @media print{body{background:#fff;color:#111}.portal-header-shell,.tabs,.toolbar,#simulator,.manual-tools,.manual-cards-grid,.manual-reader-bar,.pdeue-colophon,.theater-modal{display:none!important}.page-shell{max-width:none;padding:0}.hidden{display:block!important}#colleges,#manual-reader-panel{display:block!important}.manual-reader-panel{border:0;box-shadow:none}.manual-reader{border:0;background:#fff;color:#111;padding:0}.manual-reader details{break-inside:avoid;border-color:#bbb}.manual-reader details>*{display:block!important}.manual-reader summary{color:#111}.manual-reader pre{color:#111;font-size:10pt}}
@@ -400,7 +406,7 @@ abbr.pdeue-term:hover::after,abbr.pdeue-term:focus::after,abbr.pdeue-term:focus-
   <button id="tabSimulatorBtn" class="tab" type="button" role="tab" aria-selected="true" data-panel="simulator">Campus Simulator (6 Chapters)</button>
   <button id="tabCollegesBtn" class="tab" type="button" role="tab" aria-selected="false" data-panel="colleges">Degree Colleges (Syllabi &amp; Manuals)</button>
   <button id="tabLibraryBtn" class="tab" type="button" role="tab" aria-selected="false" data-panel="library">Deep-Dive Lesson Library (Audio &amp; Video)</button>
-  <button id="startUnifiedOnboardingBtn" class="tab onboarding-cta-btn" type="button">▶ Start Guided Onboarding</button>
+  <button id="startUnifiedOnboardingBtn" class="tab onboarding-cta-btn transport-pulse-play" data-transport-cue="play" type="button">▶ Start Guided Onboarding</button>
   <button id="openWalkthroughsTabBtn" class="tab walkthrough-cta-btn" type="button">🎬 Portal Walkthroughs (12)</button>
 </div>
 
@@ -450,7 +456,7 @@ abbr.pdeue-term:hover::after,abbr.pdeue-term:focus::after,abbr.pdeue-term:focus-
 
     <div class="toolbar-row-b">
       <div class="transport">
-        <button id="playPause" type="button">▶ Play</button>
+        <button id="playPause" type="button" class="transport-pulse-play" data-transport-cue="play">▶ Play</button>
         <button id="prevBeatBtn" type="button" aria-label="Previous narration beat">⏮ Prev Beat</button>
         <button id="nextBeatBtn" type="button" aria-label="Next narration beat">Next Beat ⏭</button>
         <button id="rewind" type="button" aria-label="Replay 10 seconds">↺ -10s</button>
@@ -940,7 +946,7 @@ abbr.pdeue-term:hover::after,abbr.pdeue-term:focus::after,abbr.pdeue-term:focus-
 
   <div id="theaterControlsBar" class="theater-controls-bar" role="toolbar" aria-label="Walkthrough Theater playback controls">
     <div class="toolbar-row-group">
-      <button id="theaterPlayPauseBtn" type="button" style="background:#0284C7;border-color:#38BDF8;color:#FFFFFF;font-weight:800;">▶ Play</button>
+      <button id="theaterPlayPauseBtn" type="button" class="theater-play-btn transport-pulse-play" data-transport-cue="play">▶ Play</button>
       <button id="theaterRewind10Btn" type="button" aria-label="Replay last 10 seconds in walkthrough">↺ Replay (-10s)</button>
       <button id="theaterRestartStepBtn" type="button" aria-label="Restart current walkthrough step">⟳ Restart Step</button>
       <button id="theaterPrevStepBtn" type="button">← Prev Step</button>
@@ -1078,7 +1084,7 @@ abbr.pdeue-term:hover::after,abbr.pdeue-term:focus::after,abbr.pdeue-term:focus-
 
   <div id="onboardingControlsBar" class="theater-controls-bar" role="toolbar" aria-label="Unified Onboarding single-purpose transport controls">
     <div class="toolbar-row-group">
-      <button id="onboardingPlayPauseBtn" type="button" style="background:#0284C7;border-color:#38BDF8;color:#FFFFFF;font-weight:800;">▶ Play</button>
+      <button id="onboardingPlayPauseBtn" type="button" class="theater-play-btn transport-pulse-play" data-transport-cue="play">▶ Play</button>
       <button id="onboardingRewind10Btn" type="button" aria-label="Replay last 10 seconds">↺ Replay (-10s)</button>
       <button id="onboardingRestartStepBtn" type="button" aria-label="Restart current onboarding step">⟳ Restart Step</button>
       <button id="onboardingPrevStepBtn" type="button">← Prev Step</button>
@@ -1602,6 +1608,7 @@ function createComprehensionPauseController(cfg){
   }
 
   function renderBar(){
+    if(typeof cfg.onStateChange==='function')cfg.onStateChange(state);
     const bar=$(cfg.barId);
     const label=$(cfg.labelId);
     const fill=$(cfg.fillId);
@@ -1847,13 +1854,36 @@ function applySpotlight(selector,shouldCenter=false){
   }
 }
 
+function applyTransportCue(el,mode){
+  if(!el)return;
+  el.classList.toggle('transport-pulse-play',mode==='play');
+  el.classList.toggle('transport-pulse-pause',mode==='pause');
+  el.setAttribute('data-transport-cue',mode);
+}
+
+function syncTransportCueClasses(){
+  const campusHold=typeof campusPauseCtrl!=='undefined'&&['waiting_interaction','waiting_manual'].includes(campusPauseCtrl.getState().state);
+  const theaterHold=typeof theaterPauseCtrl!=='undefined'&&['waiting_interaction','waiting_manual'].includes(theaterPauseCtrl.getState().state);
+  const onboardingHold=typeof onboardingPauseCtrl!=='undefined'&&['waiting_interaction','waiting_manual'].includes(onboardingPauseCtrl.getState().state);
+  const isTheaterOpen=typeof theaterOpen!=='undefined'&&Boolean(theaterOpen);
+  const isTheaterPlaying=typeof theaterPlaying!=='undefined'&&Boolean(theaterPlaying);
+  const isOnboardingOpen=typeof onboardingOpen!=='undefined'&&Boolean(onboardingOpen);
+  const isOnboardingPlaying=typeof onboardingPlaying!=='undefined'&&Boolean(onboardingPlaying);
+
+  applyTransportCue($('playPause'),playing?(campusHold?'hold':'pause'):'play');
+  applyTransportCue($('startUnifiedOnboardingBtn'),(!isOnboardingOpen&&!isTheaterOpen&&!playing)?'play':'idle');
+  applyTransportCue($('theaterPlayPauseBtn'),(isTheaterOpen&&isTheaterPlaying)?(theaterHold?'hold':'pause'):'play');
+  applyTransportCue($('onboardingPlayPauseBtn'),(isOnboardingOpen&&isOnboardingPlaying)?(onboardingHold?'hold':'pause'):'play');
+}
+
 const campusPauseCtrl=createComprehensionPauseController({
   barId:'campusPauseBar',
   labelId:'campusPauseLabel',
   fillId:'campusPauseFill',
   trackId:'campusPauseTrack',
   continueBtnId:'campusContinueNowBtn',
-  isWaitForMe:()=>Boolean($('campusWaitForMeToggle')&&$('campusWaitForMeToggle').checked)
+  isWaitForMe:()=>Boolean($('campusWaitForMeToggle')&&$('campusWaitForMeToggle').checked),
+  onStateChange:()=>syncTransportCueClasses()
 });
 if($('campusContinueNowBtn'))$('campusContinueNowBtn').onclick=()=>campusPauseCtrl.continueNow('skip');
 if($('campusWaitForMeToggle'))$('campusWaitForMeToggle').onchange=()=>campusPauseCtrl.onWaitForMeChanged($('campusWaitForMeToggle').checked);
@@ -2280,8 +2310,10 @@ function play(){
   lastTs=0;
   $('playPause').textContent='❚❚ Pause';
   $('audioBadge').classList.add('active');
+  syncTransportCueClasses();
   if(campusPauseCtrl.getState().state==='paused'){
     campusPauseCtrl.resume();
+    syncTransportCueClasses();
     raf=requestAnimationFrame(frame);
     return;
   }
@@ -2314,6 +2346,7 @@ function pause(badgeLabel='Paced Narration: Paused'){
   $('playPause').textContent='▶ Play';
   $('audioBadge').textContent=badgeLabel;
   $('audioBadge').classList.remove('active');
+  syncTransportCueClasses();
 }
 
 $('playPause').onclick=()=>playing?pause():play();
@@ -2549,7 +2582,8 @@ const theaterPauseCtrl=createComprehensionPauseController({
   labelId:'theaterPauseLabel',
   fillId:'theaterPauseFill',
   trackId:'theaterPauseTrack',
-  isWaitForMe:()=>Boolean($('theaterWaitForMeToggle')&&$('theaterWaitForMeToggle').checked)
+  isWaitForMe:()=>Boolean($('theaterWaitForMeToggle')&&$('theaterWaitForMeToggle').checked),
+  onStateChange:()=>syncTransportCueClasses()
 });
 if($('theaterContinueNowBtn'))$('theaterContinueNowBtn').onclick=()=>theaterPauseCtrl.continueNow();
 if($('theaterWaitForMeToggle'))$('theaterWaitForMeToggle').onchange=()=>theaterPauseCtrl.onWaitForMeChanged($('theaterWaitForMeToggle').checked);
@@ -2611,6 +2645,7 @@ function stopTheaterPlayback(statusLabel='Self-Paced · Paused'){
   if($('theaterPlayPauseBtn'))$('theaterPlayPauseBtn').textContent='▶ Play';
   if($('theaterAudioStatus'))$('theaterAudioStatus').textContent=statusLabel;
   refreshTheaterAudioBadge();
+  syncTransportCueClasses();
 }
 
 function pauseTheaterPlayback(){
@@ -2626,12 +2661,14 @@ function pauseTheaterPlayback(){
   }
   if($('theaterPlayPauseBtn'))$('theaterPlayPauseBtn').textContent='▶ Resume';
   if($('theaterAudioStatus'))$('theaterAudioStatus').textContent='Self-Paced · Paused';
+  syncTransportCueClasses();
 }
 
 function resumeTheaterPlayback(){
   if(!theaterOpen||!theaterWalkthrough)return;
   theaterPlaying=true;
   if($('theaterPlayPauseBtn'))$('theaterPlayPauseBtn').textContent='⏸ Pause';
+  syncTransportCueClasses();
   if(theaterPauseCtrl.getState().state==='paused'){
     theaterPausedMidStep=false;
     theaterPauseCtrl.resume();
@@ -3001,6 +3038,7 @@ function closeWalkthroughTheater(){
     modal.setAttribute('aria-hidden','true');
   }
   document.body.style.overflow='';
+  syncTransportCueClasses();
 }
 
 if($('theaterHotspotBtn'))$('theaterHotspotBtn').onclick=completeInteractiveCheckpoint;
@@ -3450,7 +3488,8 @@ const onboardingPauseCtrl=createComprehensionPauseController({
   labelId:'onboardingPauseLabel',
   fillId:'onboardingPauseFill',
   trackId:'onboardingPauseTrack',
-  isWaitForMe:()=>Boolean(($('onboardingWaitForMeToggle')&&$('onboardingWaitForMeToggle').checked)||($('onboardingWaitForMeBarToggle')&&$('onboardingWaitForMeBarToggle').checked))
+  isWaitForMe:()=>Boolean(($('onboardingWaitForMeToggle')&&$('onboardingWaitForMeToggle').checked)||($('onboardingWaitForMeBarToggle')&&$('onboardingWaitForMeBarToggle').checked)),
+  onStateChange:()=>syncTransportCueClasses()
 });
 if($('onboardingContinueNowBtn'))$('onboardingContinueNowBtn').onclick=()=>onboardingPauseCtrl.continueNow();
 if($('onboardingWaitForMeToggle'))$('onboardingWaitForMeToggle').onchange=()=>syncOnboardingWaitForMe($('onboardingWaitForMeToggle').checked);
@@ -3535,6 +3574,7 @@ function stopOnboardingPlayback(statusLabel='Self-Paced · Ready'){
   if($('onboardingPlayPauseBtn'))$('onboardingPlayPauseBtn').textContent='▶ Play';
   if($('onboardingAudioStatus'))$('onboardingAudioStatus').textContent=statusLabel;
   refreshOnboardingAudioBadge();
+  syncTransportCueClasses();
 }
 
 function pauseOnboardingPlayback(){
@@ -3550,12 +3590,14 @@ function pauseOnboardingPlayback(){
   }
   if($('onboardingPlayPauseBtn'))$('onboardingPlayPauseBtn').textContent='▶ Resume';
   if($('onboardingAudioStatus'))$('onboardingAudioStatus').textContent='Paused';
+  syncTransportCueClasses();
 }
 
 function resumeOnboardingPlayback(){
   if(!onboardingOpen)return;
   onboardingPlaying=true;
   if($('onboardingPlayPauseBtn'))$('onboardingPlayPauseBtn').textContent='⏸ Pause';
+  syncTransportCueClasses();
   if(onboardingPauseCtrl.getState().state==='paused'){
     onboardingPausedMidStep=false;
     onboardingPauseCtrl.resume();
@@ -3921,6 +3963,7 @@ function closeUnifiedOnboarding(shouldSave=true){
     modal.setAttribute('aria-hidden','true');
   }
   document.body.style.overflow='';
+  syncTransportCueClasses();
 }
 
 function saveAndExitOnboarding(){
@@ -4258,7 +4301,13 @@ window.PDEUECompanion={
     onboardingOpen,
     onboardingStepIdx,
     onboardingPlaying,
-    onboardingTotalSteps:UNIFIED_ONBOARDING_STEPS.length
+    onboardingTotalSteps:UNIFIED_ONBOARDING_STEPS.length,
+    transportCues:{
+      campus:$('playPause')?$('playPause').getAttribute('data-transport-cue'):'',
+      onboardingStart:$('startUnifiedOnboardingBtn')?$('startUnifiedOnboardingBtn').getAttribute('data-transport-cue'):'',
+      theater:$('theaterPlayPauseBtn')?$('theaterPlayPauseBtn').getAttribute('data-transport-cue'):'',
+      onboarding:$('onboardingPlayPauseBtn')?$('onboardingPlayPauseBtn').getAttribute('data-transport-cue'):''
+    }
   })
 };
 
@@ -4267,6 +4316,7 @@ refreshOnboardingEntryCTA();
 /* Always start cleanly at Chapter 1 unless explicitly deep-linked to Chapter 6 certification gate, Onboarding, or a Walkthrough */
 const startAtCertGate=urlParams.get('chapter')==='6'||urlParams.get('certify')==='1';
 seek(startAtCertGate?225:0,false);
+syncTransportCueClasses();
 
 const deepLinkOnboarding=(urlParams.get('onboarding')||'').trim();
 const deepLinkWalkthrough=(urlParams.get('walkthrough')||'').trim();
