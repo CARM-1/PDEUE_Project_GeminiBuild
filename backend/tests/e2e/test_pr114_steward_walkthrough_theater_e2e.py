@@ -299,7 +299,8 @@ def test_pr114_playbook_filters_all_6_emergency_drills_and_steward_routines_e2e(
             assert tel["scenario_type"] == "outlier_incident"
             assert tel["current"]["initial_current_time"] < 0.25
 
-            # Jump to Beat 4 (Interactive Decision Checkpoint, waitForInteraction: true) while playing -> enters hold!
+            # Jump to Beat 4 (Interactive Decision Checkpoint, waitForInteraction: true) while playing.
+            # With baked Studio Audio (post-541ddf6), Marcus's narration plays first and enters hold on `ended`.
             page.locator('#theaterStepDots button[data-theater-step="3"]').click()
             page.wait_for_timeout(200)
             assert "Step 4 of 5" in page.locator("#theaterStepCounter").inner_text()
@@ -307,6 +308,18 @@ def test_pr114_playbook_filters_all_6_emergency_drills_and_steward_routines_e2e(
             assert page.locator("#theaterCheckpointCard").is_visible()
             assert page.locator("#theaterDecisionGroup").is_visible()
             tel_hold = page.evaluate("() => window.PDEUECompanion.getWalkthroughTelemetry()")
+            if not tel_hold["waiting_interaction"]:
+                page.evaluate(
+                    """() => {
+                        const a = document.getElementById('theaterAudioPlayer');
+                        if (a && typeof a.onended === 'function') {
+                            a.pause();
+                            a.onended(new Event('ended'));
+                        }
+                    }"""
+                )
+                page.wait_for_timeout(120)
+                tel_hold = page.evaluate("() => window.PDEUECompanion.getWalkthroughTelemetry()")
             assert tel_hold["waiting_interaction"] is True, f"Expected interactive hold on {pb_id} Beat 4"
             assert page.locator("#theaterPlayPauseBtn").get_attribute("data-transport-cue") == "hold"
 

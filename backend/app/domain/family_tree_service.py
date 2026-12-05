@@ -218,7 +218,7 @@ def _great_prefix(greats: int) -> str:
 
 
 def _founder_descendant_label(gen: int) -> str:
-    """Return plain-English generation label for bloodline descendants of Ola & William McCormick."""
+    """Return plain-English generation label for bloodline descendants of William Fletcher & Mary Viola "Ola" McCormick."""
     if gen <= 0:
         return "Founding Generation"
     if gen == 1:
@@ -1385,12 +1385,7 @@ class FamilyTreeService:
 
                 def _parent_rank(pid: str) -> Tuple[int, int, str]:
                     ctx = lineage_ctx.get(pid, {})
-                    lbl = str(ctx.get("generation_label", "")).lower()
-                    is_not_bloodline = (
-                        0
-                        if ctx.get("is_bloodline_member", False)
-                        else (1 if ("married into" in lbl or "spouse" in lbl or ctx.get("is_secondary_founder", False)) else 1)
-                    )
+                    is_not_bloodline = 0 if ctx.get("is_bloodline_member", False) else 1
                     gen_val = int(ctx.get("generation_from_founders", 99))
                     return (is_not_bloodline, gen_val, pid)
 

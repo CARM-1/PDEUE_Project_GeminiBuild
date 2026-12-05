@@ -57,7 +57,7 @@
     }
     .eyebrow { color: var(--gold); font-size: 0.76rem; font-weight: 800; letter-spacing: 0.09em; text-transform: uppercase; }
 
-    .filter-card, .panel-card {
+    .filter-card {
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
       border-radius: 14px;
@@ -122,7 +122,7 @@
       color: var(--text-secondary); font-weight: 700;
     }
 
-    /* Prominent 1-Click View Switcher: Visual Tree Diagram | Easy-Read Family Directory */
+    /* Prominent 1-Click View Switcher: Classic Diagram | Botanical Lineage Tree | Structured Family Table | Easy-Read Directory */
     .view-switcher-bar {
       display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
       gap: 12px; margin-bottom: 14px;
@@ -427,25 +427,6 @@
     }
     .dir-privacy-tag {
       color: var(--text-muted); font-size: 0.84rem; font-weight: 600;
-    }
-    .dir-spouse-row {
-      margin-top: 6px;
-      display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
-    }
-    .dir-spouse-chip {
-      padding: 4px 10px; border-radius: 8px;
-      border: 1px dashed rgba(228,187,99,.68); background: rgba(228,187,99,.10);
-      color: #FDE68A; font-size: 0.84rem; font-weight: 700;
-      cursor: pointer;
-    }
-    .dir-spouse-chip:hover { background: rgba(228,187,99,.22); }
-    .dir-spouse-chip.secondary-founder {
-      border-style: solid;
-      border-width: 1.5px;
-      border-color: #E4BB63;
-      background: linear-gradient(135deg, rgba(228,187,99,.24), rgba(5,150,105,.20));
-      color: #FEF3C7;
-      font-weight: 800;
     }
     .dir-person-card.house01-unified {
       border: 1.5px solid var(--gold);
@@ -1190,8 +1171,7 @@
       .portal-header-shell,
       .filter-card,
       .view-switcher-bar,
-      .view-switcher-hint,
-      .studio-launch-hint,
+      .view-mode-hint,
       .canvas-controls,
       .house-branch-bar,
       .studio-toolbar,
@@ -3478,7 +3458,6 @@ function renderTreeSvg() {
 
   const positions = {};
   const cardsById = {};
-  const ownerCardByPersonId = {};
   const houseBandMeta = [];
   const houseHeaderByCardId = {};
   const houseRootCardByCode = {};
@@ -3738,10 +3717,6 @@ function renderTreeSvg() {
 
     cardsById[node.cardId] = node.card;
     positions[node.cardId] = { x: node.x, y: node.y, w: node.w, h: node.h, geom: node.geom, node: node };
-    ownerCardByPersonId[node.cardId] = node.cardId;
-    (node.card.absorbedIds || []).forEach(aid => {
-      ownerCardByPersonId[aid] = node.cardId;
-    });
 
     if (o.houseHeaderMap && o.houseHeaderMap[node.cardId]) {
       const hMeta = o.houseHeaderMap[node.cardId];
@@ -5148,7 +5123,6 @@ function renderBotanicalSvg() {
 
   /* Select active trunk root cleanly: Single Founding Household (William Fletcher McCormick P0005) leads */
   let primaryRoot = null;
-  const companionRoots = [];
   if (ds.isSubtree && ds.rootId && byId[ds.rootId]) {
     primaryRoot = buildTreeUnit(ds.rootId, 0, true);
   } else if (byId['P0005']) {
@@ -5163,20 +5137,12 @@ function renderBotanicalSvg() {
         if (ma !== mb) return ma - mb;
         return comparePaternalPriority(a, b);
       });
-    topCandidates.forEach(p => {
+    for (let i = 0; i < topCandidates.length && !primaryRoot; i++) {
+      const p = topCandidates[i];
       if (!visited.has(p.person_id)) {
-        const u = buildTreeUnit(p.person_id, 0, !primaryRoot);
-        if (u) {
-          if (!primaryRoot) primaryRoot = u;
-          else companionRoots.push(u);
-        }
+        primaryRoot = buildTreeUnit(p.person_id, 0, true);
       }
-    });
-  }
-
-  if (!ds.isSubtree && byId['P0001'] && !visited.has('P0001')) {
-    const refRoot = buildTreeUnit('P0001', 0, true);
-    if (refRoot) companionRoots.push(refRoot);
+    }
   }
 
   if (!primaryRoot) {
