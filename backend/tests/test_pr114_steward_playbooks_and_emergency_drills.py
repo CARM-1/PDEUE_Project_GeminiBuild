@@ -9,13 +9,12 @@
 3. `build_companion_audio.py --walkthroughs --provider deepgram --dry-run` (Marcus-only & Marcus+Maya)
    discovers all 59 new PR #114 clips cleanly with zero network calls and zero mutations to baked audio.
 4. 12/12 dual-served HTML byte-for-byte parity, permanent `.jpg` crests, zero external CDNs, PR #102
-   copy hygiene lock (zero `\\bcalm(?:ly)?\\b`), and intact `baseline/tree-pre-patrilineal-pr109` anchor.
+   copy hygiene lock (zero `\\bcalm(?:ly)?\\b`), and retired/archived `E23` rollback anchor record.
 """
 from __future__ import annotations
 
 from pathlib import Path
 import re
-import subprocess
 import sys
 
 from fastapi.testclient import TestClient
@@ -197,25 +196,25 @@ def test_pr114_deepgram_walkthroughs_dry_run_discovers_all_new_beats_with_zero_n
 
     monkeypatch.setattr(httpx.Client, "post", _forbid_network)
 
-    # 1. Marcus-only dry-run
+    # 1. Marcus-only dry-run (all 123 walkthrough steps baked & cached post-541ddf6, zero network calls)
     rc_marcus = audio_builder.main(
         ["--walkthroughs", "--provider", "deepgram", "--voice", "mentor_m_aa", "--dry-run"]
     )
     assert rc_marcus == 0
     out_marcus = capsys.readouterr().out
     assert "steps=123" in out_marcus
-    assert "to_synthesize=59 cached=64" in out_marcus
+    assert "to_synthesize=0 cached=123" in out_marcus
     assert "aura-2-jupiter-en" in out_marcus
     assert "dry_run=True" in out_marcus
 
-    # 2. Both Marcus & Maya dry-run
+    # 2. Both Marcus & Maya dry-run (all 246 tracks baked & cached, zero network calls)
     rc_both = audio_builder.main(
         ["--walkthroughs", "--provider", "deepgram", "--dry-run"]
     )
     assert rc_both == 0
     out_both = capsys.readouterr().out
     assert "steps=123" in out_both
-    assert "to_synthesize=118 cached=128" in out_both
+    assert "to_synthesize=0 cached=246" in out_both
     assert "aura-2-athena-en" in out_both
     assert "aura-2-jupiter-en" in out_both
     assert "dry_run=True" in out_both
@@ -260,16 +259,9 @@ def test_pr114_parity_crests_zero_cdn_copy_hygiene_and_rollback_anchor() -> None
     ):
         assert marker in comp_html, f"Missing PR #114 marker {marker} in companion.html"
 
-    # 4. Rollback anchor tag & commit record remain intact (shallow-clone safe in CI)
+    # 4. Temporary rollback anchor formally retired in E23 while archival commit SHA remains recorded
     checklist_text = (REPO_ROOT / "docs" / "PDEUE_MASTER_CHECKLIST.md").read_text(encoding="utf-8")
+    assert "**E23**" in checklist_text
     assert ROLLBACK_ANCHOR_TAG in checklist_text
     assert ROLLBACK_ANCHOR_COMMIT in checklist_text
-    tag_check = subprocess.run(
-        ["git", "rev-parse", f"{ROLLBACK_ANCHOR_TAG}^{{commit}}"],
-        cwd=str(REPO_ROOT),
-        capture_output=True,
-        text=True,
-        check=False,
-    )
-    if tag_check.returncode == 0:
-        assert tag_check.stdout.strip() == ROLLBACK_ANCHOR_COMMIT
+    assert "retired" in checklist_text.lower()

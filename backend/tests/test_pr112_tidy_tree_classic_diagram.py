@@ -5,7 +5,6 @@ from __future__ import annotations
 import ast
 import pathlib
 import re
-import subprocess
 
 from app.portal_discovery import audit_ui_lexicon_curriculum_parity
 
@@ -153,27 +152,9 @@ def test_pr112_template_parity_crests_cdn_copy_airgap_and_portal_discovery() -> 
     assert parity["undocumented_controls"] == []
 
 
-def test_pr112_pre_patrilineal_rollback_anchor_tag_intact() -> None:
+def test_pr112_pre_patrilineal_rollback_anchor_archived_in_e23() -> None:
     checklist_text = (REPO_ROOT / "docs" / "PDEUE_MASTER_CHECKLIST.md").read_text(encoding="utf-8")
+    assert "**E23**" in checklist_text
     assert "baseline/tree-pre-patrilineal-pr109" in checklist_text
     assert EXPECTED_ROLLBACK_COMMIT in checklist_text
-
-    if not (REPO_ROOT / ".git").exists():
-        return
-    tag_check = subprocess.run(
-        ["git", "tag", "-l", "baseline/tree-pre-patrilineal-pr109"],
-        cwd=str(REPO_ROOT),
-        capture_output=True,
-        text=True,
-        check=False,
-    )
-    if tag_check.returncode == 0 and tag_check.stdout.strip() == "baseline/tree-pre-patrilineal-pr109":
-        res = subprocess.run(
-            ["git", "rev-parse", "baseline/tree-pre-patrilineal-pr109^{commit}"],
-            cwd=str(REPO_ROOT),
-            capture_output=True,
-            text=True,
-            check=False,
-        )
-        assert res.returncode == 0, f"Rollback anchor tag rev-parse failed: {res.stderr}"
-        assert res.stdout.strip() == EXPECTED_ROLLBACK_COMMIT
+    assert "retired" in checklist_text.lower()

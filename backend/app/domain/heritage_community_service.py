@@ -59,10 +59,6 @@ _LEGACY_HOUSE_01_MOTTOS = frozenset(
     }
 )
 
-_SCRIPT_BLOCK_RE = re.compile(
-    r"(?is)<\s*(?:script|style|iframe|object|embed)[^>]*>.*?<\s*/\s*(?:script|style|iframe|object|embed)\s*>"
-)
-_HTML_TAG_RE = re.compile(r"(?s)<[^>]+>")
 _SLUG_CLEAN_RE = re.compile(r"[^a-z0-9]+")
 
 
