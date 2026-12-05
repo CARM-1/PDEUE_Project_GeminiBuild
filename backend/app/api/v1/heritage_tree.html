@@ -246,6 +246,42 @@
       z-index: 5;
     }
 
+    /* PR #112: Classic Diagram Zero-Crossing Tidy-Tree, Orthogonal Bus Connectors & Gold Lineage Track Highlight */
+    #familyTreeSvg .classic-tree-node,
+    #familyTreeSvg .classic-house-header,
+    #familyTreeSvg .classic-connector {
+      transition: opacity 0.16s ease, stroke 0.16s ease, filter 0.16s ease;
+    }
+    #familyTreeSvg.lineage-highlight-mode .classic-tree-node:not(.lineage-track-active),
+    #familyTreeSvg.lineage-highlight-mode .classic-house-header:not(.lineage-track-active) {
+      opacity: 0.35;
+    }
+    #familyTreeSvg.lineage-highlight-mode .classic-connector:not(.lineage-track-active) {
+      opacity: 0.35;
+    }
+    #familyTreeSvg .classic-tree-node.lineage-track-active {
+      opacity: 1;
+      filter: drop-shadow(0 0 9px rgba(228, 187, 99, 0.72));
+    }
+    #familyTreeSvg .classic-tree-node.lineage-track-active > rect:first-of-type {
+      stroke: #F6DE8D !important;
+      stroke-width: 3px !important;
+    }
+    #familyTreeSvg .classic-house-header.lineage-track-active {
+      opacity: 1;
+      filter: drop-shadow(0 0 6px rgba(228, 187, 99, 0.58));
+    }
+    #familyTreeSvg .classic-connector.lineage-track-active {
+      opacity: 1 !important;
+      stroke: #E4BB63 !important;
+      stroke-width: 3.4px !important;
+      filter: drop-shadow(0 0 5px rgba(228, 187, 99, 0.78));
+    }
+    #familyTreeSvg .classic-branch-toggle:hover > rect,
+    #familyTreeSvg .classic-branch-toggle:focus-visible > rect {
+      filter: brightness(1.18);
+    }
+
     /* Easy-Read Family Directory (Large-Type Indented Expandable Cards) */
     .directory-panel {
       display: none;
@@ -1173,7 +1209,8 @@
       [data-spinoff-person-id],
       [data-continue-branch-id],
       [data-botanical-expand-house],
-      [data-house-spinoff] {
+      [data-house-spinoff],
+      [data-branch-toggle-id] {
         display: none !important;
       }
       .print-header-sheet {
@@ -1308,6 +1345,13 @@
         stroke: #1B4332 !important;
         stroke-opacity: 0.9 !important;
       }
+      #familyTreeSvg.lineage-highlight-mode .classic-tree-node,
+      #familyTreeSvg.lineage-highlight-mode .classic-house-header,
+      #familyTreeSvg.lineage-highlight-mode .classic-connector {
+        opacity: 1 !important;
+        filter: none !important;
+      }
+      #treeHighlightLayer { display: none !important; }
       .family-data-table {
         min-width: 0 !important;
         width: 100% !important;
@@ -1840,6 +1884,13 @@ const TREE_STATE = {
   collapsedHouses: makeDefaultCollapsedHouses(),
   referenceExpanded: false,
   hasActiveFilter: false,
+  classicExpandedNodes: new Set(),
+  classicCollapsedOverrides: new Set(),
+  subtreeExpandAll: false,
+  subtreeDefaultDepth: 1,
+  hoveredLineageCardId: null,
+  pinnedLineageCardId: null,
+  classicLayout: { parentByCardId: {}, houseByCardId: {}, edgeGeomByChildId: {}, positions: {} },
   zoom: 1.0,
   boundsW: 1320,
   boundsH: 680,
@@ -2180,7 +2231,7 @@ function applyBotanicalZoomDimensions(anchorCenter) {
   }
 }
 
-function fitTreeToViewport() {
+function fitTreeToViewport(forceFullFit) {
   const vp = $('treeViewport');
   const contentW = Math.max(360, TREE_STATE.boundsW || 1320);
   const contentH = Math.max(320, TREE_STATE.boundsH || 680);
@@ -2188,7 +2239,8 @@ function fitTreeToViewport() {
   const availH = vp ? Math.max(400, vp.clientHeight - 28) : 660;
   const scaleX = availW / contentW;
   const scaleY = availH / contentH;
-  const fitScale = Math.max(0.35, Math.min(1.0, Math.min(scaleX, scaleY)));
+  const minScale = forceFullFit ? 0.35 : 0.52;
+  const fitScale = Math.max(minScale, Math.min(1.0, Math.min(scaleX, scaleY)));
   TREE_STATE.zoom = fitScale;
   applySvgZoomDimensions(false);
   if (vp) {
@@ -2238,7 +2290,7 @@ function fitActiveSvgToViewport(forceFullFit) {
   if (TREE_STATE.viewMode === 'botanical') {
     fitBotanicalToViewport(Boolean(forceFullFit));
   } else if (TREE_STATE.viewMode === 'tree') {
-    fitTreeToViewport();
+    fitTreeToViewport(Boolean(forceFullFit));
   }
 }
 
@@ -2389,6 +2441,10 @@ function renderActiveView(refit) {
 function setTreeViewMode(mode) {
   const allowed = ['tree', 'botanical', 'table', 'directory'];
   const nextMode = allowed.includes(mode) ? mode : 'tree';
+  if (nextMode !== TREE_STATE.viewMode) {
+    TREE_STATE.hoveredLineageCardId = null;
+    TREE_STATE.pinnedLineageCardId = null;
+  }
   TREE_STATE.viewMode = nextMode;
   if ((nextMode === 'directory' || nextMode === 'table') && TREE_STATE.fullscreen) {
     toggleFullscreenTree();
@@ -2504,6 +2560,20 @@ async function spinOffBranch(personId, autoOpenStudio) {
 
   TREE_STATE.subtreeRootId = payload.root_person_id;
   TREE_STATE.subtreeData = payload;
+  const subCount = (payload.people || []).length;
+  const subRootPerson = payload.root_person || (TREE_STATE.catalogById || {})[payload.root_person_id];
+  const isHouseLevelRoot = Boolean(
+    payload.root_person_id === 'P0006' ||
+    payload.root_person_id === 'P0920' ||
+    (subRootPerson && subRootPerson.house_id && subRootPerson.house_id.startsWith('HOUSE-') && Number(subRootPerson.generation_from_founders) === 1)
+  );
+  /* Large / House-level spin-offs start cleanly at root + immediate children (depth 1); smaller sub-branches open 2 tiers */
+  TREE_STATE.subtreeDefaultDepth = (isHouseLevelRoot || subCount > 75) ? 1 : 2;
+  TREE_STATE.subtreeExpandAll = false;
+  TREE_STATE.classicExpandedNodes = new Set();
+  TREE_STATE.classicCollapsedOverrides = new Set();
+  TREE_STATE.hoveredLineageCardId = null;
+  TREE_STATE.pinnedLineageCardId = null;
   closePersonDrawer();
 
   if (autoOpenStudio !== false && !TREE_STATE.studioOpen) {
@@ -2523,6 +2593,12 @@ function spinOffHouseBranch(houseCode) {
 function resetSubtreeRoot() {
   TREE_STATE.subtreeRootId = null;
   TREE_STATE.subtreeData = null;
+  TREE_STATE.subtreeExpandAll = false;
+  TREE_STATE.subtreeDefaultDepth = 1;
+  TREE_STATE.classicExpandedNodes = new Set();
+  TREE_STATE.classicCollapsedOverrides = new Set();
+  TREE_STATE.hoveredLineageCardId = null;
+  TREE_STATE.pinnedLineageCardId = null;
   renderActiveView(true);
   requestAnimationFrame(() => fitActiveSvgToViewport());
 }
@@ -2643,6 +2719,19 @@ function printCurrentFamilyTree() {
 }
 
 function setAllHousesExpanded(expand) {
+  const ds = getActiveDataset();
+  TREE_STATE.hoveredLineageCardId = null;
+  TREE_STATE.classicExpandedNodes = new Set();
+  TREE_STATE.classicCollapsedOverrides = new Set();
+  if (ds.isSubtree) {
+    TREE_STATE.subtreeExpandAll = Boolean(expand);
+    if (!expand) {
+      /* Collapse folds subtree cleanly back to root + immediate children (depth 1) */
+      TREE_STATE.subtreeDefaultDepth = 1;
+    }
+    renderActiveView(true);
+    return;
+  }
   TREE_STATE.collapsedHouses.clear();
   if (!expand) {
     TREE_STATE.collapsedHouses = makeDefaultCollapsedHouses();
@@ -2654,6 +2743,15 @@ function setAllHousesExpanded(expand) {
 }
 
 function toggleHouseBranch(houseId) {
+  const byId = TREE_STATE.catalogById || {};
+  TREE_STATE.hoveredLineageCardId = null;
+  /* Clear any per-card overrides within this House so House chip expands/collapses the entire House cleanly */
+  Array.from(TREE_STATE.classicExpandedNodes).forEach(cid => {
+    if (byId[cid] && byId[cid].house_id === houseId) TREE_STATE.classicExpandedNodes.delete(cid);
+  });
+  Array.from(TREE_STATE.classicCollapsedOverrides).forEach(cid => {
+    if (byId[cid] && byId[cid].house_id === houseId) TREE_STATE.classicCollapsedOverrides.delete(cid);
+  });
   if (TREE_STATE.collapsedHouses.has(houseId)) {
     TREE_STATE.collapsedHouses.delete(houseId);
   } else {
@@ -2663,6 +2761,14 @@ function toggleHouseBranch(houseId) {
 }
 
 function toggleReferenceDescendants() {
+  const byId = TREE_STATE.catalogById || {};
+  TREE_STATE.hoveredLineageCardId = null;
+  Array.from(TREE_STATE.classicExpandedNodes).forEach(cid => {
+    if (byId[cid] && byId[cid].is_reference_branch) TREE_STATE.classicExpandedNodes.delete(cid);
+  });
+  Array.from(TREE_STATE.classicCollapsedOverrides).forEach(cid => {
+    if (byId[cid] && byId[cid].is_reference_branch) TREE_STATE.classicCollapsedOverrides.delete(cid);
+  });
   TREE_STATE.referenceExpanded = !TREE_STATE.referenceExpanded;
   renderActiveView(true);
 }
@@ -2833,166 +2939,356 @@ function unifyMembersIntoHouseholdCards(memberList, visibleById, options) {
   return { cards: cards, ownerMap: ownerMap };
 }
 
-function appendInlineSvgSpouseRow(parentG, x, y, width, spouses, mode) {
-  /* Render independently clickable inline spouse/bridge pill(s) inside an SVG household card */
-  if (!spouses || !spouses.length) return 0;
-
+function computeSpousePillLayout(spouses, innerWidth, mode) {
+  if (!spouses || !spouses.length) {
+    return { rows: [], totalHeight: 0 };
+  }
   if (mode === 'founding') {
     const ola = spouses[0];
-    const spG = svgEl('g', {
-      'data-inline-spouse-id': ola.person_id,
-      'data-maternal-bridge-root': 'true',
-      role: 'button',
-      tabindex: '0',
-      'aria-label': 'Inspect Mary Viola Ola McCormick, Founding Matriarch',
-      style: 'cursor:pointer'
-    });
-    spG.appendChild(svgEl('rect', {
-      x: x, y: y, width: width, height: 26, rx: 7,
-      fill: 'rgba(228,187,99,0.16)', stroke: 'rgba(228,187,99,0.78)', 'stroke-width': 1.2
-    }));
-    const txt = svgEl('text', {
-      x: x + 10, y: y + 17, fill: '#FEF3C7',
-      'font-size': 11.4, 'font-weight': 700,
-      'data-node-spouse-mention': 'true'
-    });
-    txt.textContent = 'm. Mary Viola "Ola" McCormick — Founding Matriarch';
-    spG.appendChild(txt);
-    spG.addEventListener('click', ev => { ev.stopPropagation(); selectPerson(ola.person_id, true); });
-    spG.addEventListener('keydown', ev => {
-      if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); ev.stopPropagation(); selectPerson(ola.person_id, true); }
-    });
-    parentG.appendChild(spG);
-    return 26;
+    return {
+      rows: [[{
+        spouse: ola,
+        label: 'm. Mary Viola "Ola" McCormick — Founding Matriarch',
+        x: 0, y: 0, w: innerWidth, h: 26, fontSize: 11.4, mode: 'founding'
+      }]],
+      totalHeight: 26
+    };
   }
-
   if (mode === 'house01') {
     const bertha = spouses[0];
-    const spG = svgEl('g', {
-      'data-inline-spouse-id': bertha.person_id,
-      'data-bloodline-bridge-link': 'true',
-      role: 'button',
-      tabindex: '0',
-      'aria-label': 'Inspect Bertha Bert McCormick, House 01 Bloodline Bridge',
-      style: 'cursor:pointer'
-    });
-    spG.appendChild(svgEl('rect', {
-      x: x, y: y, width: width, height: 26, rx: 7,
-      fill: 'rgba(228,187,99,0.16)', stroke: '#E4BB63', 'stroke-width': 1.2
-    }));
     const life = bertha.life_span ? ' (' + bertha.life_span + ')' : ' (1895–1943)';
     const labelStr = 'via Bertha "Bert" McCormick' + life;
-    const txt = svgEl('text', {
-      x: x + 9, y: y + 17, fill: '#FEF3C7',
-      'font-size': labelStr.length > 36 ? 10.6 : 11.2, 'font-weight': 700,
-      'data-node-spouse-mention': 'true'
-    });
-    txt.textContent = labelStr;
-    spG.appendChild(txt);
-    spG.addEventListener('click', ev => { ev.stopPropagation(); selectPerson(bertha.person_id, true); });
-    spG.addEventListener('keydown', ev => {
-      if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); ev.stopPropagation(); selectPerson(bertha.person_id, true); }
-    });
-    parentG.appendChild(spG);
-    return 26;
+    return {
+      rows: [[{
+        spouse: bertha,
+        label: labelStr,
+        x: 0, y: 0, w: innerWidth, h: 26,
+        fontSize: labelStr.length > 36 ? 10.6 : 11.2, mode: 'house01'
+      }]],
+      totalHeight: 26
+    };
   }
-
   if (mode === 'extended_root') {
     const dillie = spouses[0];
-    const spG = svgEl('g', {
-      'data-inline-spouse-id': dillie.person_id,
-      role: 'button',
-      tabindex: '0',
-      'aria-label': 'Inspect Dillie Gaddy McCormick',
-      style: 'cursor:pointer'
-    });
-    spG.appendChild(svgEl('rect', {
-      x: x, y: y, width: width, height: 25, rx: 7,
-      fill: 'rgba(217,119,6,0.18)', stroke: 'rgba(228,187,99,0.78)', 'stroke-width': 1.1
-    }));
-    const txt = svgEl('text', {
-      x: x + 10, y: y + 16.5, fill: '#FEF3C7',
-      'font-size': 11.2, 'font-weight': 700,
-      'data-node-spouse-mention': 'true'
-    });
-    txt.textContent = 'm. Dillie "Gaddy" McCormick';
-    spG.appendChild(txt);
-    spG.addEventListener('click', ev => { ev.stopPropagation(); selectPerson(dillie.person_id, true); });
-    spG.addEventListener('keydown', ev => {
-      if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); ev.stopPropagation(); selectPerson(dillie.person_id, true); }
-    });
-    parentG.appendChild(spG);
-    return 25;
+    return {
+      rows: [[{
+        spouse: dillie,
+        label: 'm. Dillie "Gaddy" McCormick',
+        x: 0, y: 0, w: innerWidth, h: 25, fontSize: 11.2, mode: 'extended_root'
+      }]],
+      totalHeight: 25
+    };
   }
 
-  /* Standard descendant household card: 1 or multiple independently clickable inline spouse pills */
+  /* Standard household card: 1 full-width pill or cleanly wrapped multi-spouse pill rows (zero clipping/overflow) */
   if (spouses.length === 1) {
     const sp = spouses[0];
-    const spG = svgEl('g', {
-      'data-inline-spouse-id': sp.person_id,
-      role: 'button',
-      tabindex: '0',
-      'aria-label': 'Inspect spouse ' + sp.full_name,
-      style: 'cursor:pointer'
-    });
-    spG.appendChild(svgEl('rect', {
-      x: x, y: y, width: width, height: 24, rx: 6,
-      fill: 'rgba(228,187,99,0.12)', stroke: 'rgba(228,187,99,0.58)', 'stroke-width': 1
-    }));
     const labelStr = 'm. ' + sp.full_name;
-    const fSize = labelStr.length > 42 ? 9.6 : (labelStr.length > 34 ? 10.4 : 11.2);
-    const txt = svgEl('text', {
-      x: x + 9, y: y + 15.8, fill: '#FDE68A',
-      'font-size': fSize, 'font-weight': 700,
-      'data-node-spouse-mention': 'true'
-    });
-    txt.textContent = labelStr;
-    spG.appendChild(txt);
-    spG.addEventListener('click', ev => { ev.stopPropagation(); selectPerson(sp.person_id, true); });
-    spG.addEventListener('keydown', ev => {
-      if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); ev.stopPropagation(); selectPerson(sp.person_id, true); }
-    });
-    parentG.appendChild(spG);
-    return 24;
+    const fSize = labelStr.length > 42 ? 9.4 : (labelStr.length > 34 ? 10.2 : 11.0);
+    return {
+      rows: [[{
+        spouse: sp,
+        label: labelStr,
+        x: 0, y: 0, w: innerWidth, h: 24, fontSize: fSize, mode: 'standard'
+      }]],
+      totalHeight: 24
+    };
   }
 
-  /* Multiple spouses: side-by-side clickable chips joined as m. Spouse 1 · Spouse 2 */
-  const gap = 5;
-  const count = Math.min(3, spouses.length);
-  const chipW = Math.floor((width - gap * (count - 1)) / count);
-  spouses.slice(0, count).forEach((sp, idx) => {
-    const cx = x + idx * (chipW + gap);
-    const spG = svgEl('g', {
-      'data-inline-spouse-id': sp.person_id,
-      role: 'button',
-      tabindex: '0',
-      'aria-label': 'Inspect spouse ' + sp.full_name,
-      style: 'cursor:pointer'
-    });
-    spG.appendChild(svgEl('rect', {
-      x: cx, y: y, width: chipW, height: 24, rx: 6,
-      fill: 'rgba(228,187,99,0.12)', stroke: 'rgba(228,187,99,0.58)', 'stroke-width': 1
-    }));
+  const PILL_H = 24;
+  const GAP_X = 6;
+  const GAP_Y = 5;
+  const rows = [];
+  let curRow = [];
+  let curRowW = 0;
+
+  spouses.forEach((sp, idx) => {
     const prefix = idx === 0 ? 'm. ' : '· ';
-    const maxC = Math.max(10, Math.floor((chipW - 10) / 5.7));
-    const rawName = prefix + sp.full_name;
-    const dispName = rawName.length > maxC ? (rawName.slice(0, maxC - 1) + '…') : rawName;
-    const txt = svgEl('text', {
-      x: cx + 6, y: y + 15.8, fill: '#FDE68A',
-      'font-size': 9.8, 'font-weight': 700,
-      'data-node-spouse-mention': 'true'
-    });
-    txt.textContent = dispName;
-    spG.appendChild(txt);
-    spG.addEventListener('click', ev => { ev.stopPropagation(); selectPerson(sp.person_id, true); });
-    spG.addEventListener('keydown', ev => {
-      if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); ev.stopPropagation(); selectPerson(sp.person_id, true); }
-    });
-    parentG.appendChild(spG);
+    const rawLabel = prefix + sp.full_name;
+    const fSize = rawLabel.length > 38 ? 9.4 : (rawLabel.length > 30 ? 10.0 : 10.4);
+    const charW = fSize * 0.68;
+    const estW = Math.min(innerWidth, Math.max(62, Math.ceil(rawLabel.length * charW) + 20));
+    if (curRow.length > 0 && (curRowW + GAP_X + estW) > innerWidth) {
+      rows.push(curRow);
+      curRow = [];
+      curRowW = 0;
+    }
+    const pill = {
+      spouse: sp,
+      label: rawLabel,
+      x: curRowW + (curRow.length > 0 ? GAP_X : 0),
+      y: rows.length * (PILL_H + GAP_Y),
+      w: estW,
+      h: PILL_H,
+      fontSize: fSize,
+      mode: 'standard'
+    };
+    curRow.push(pill);
+    curRowW = pill.x + pill.w;
   });
-  return 24;
+  if (curRow.length) rows.push(curRow);
+
+  const totalHeight = rows.length * PILL_H + Math.max(0, rows.length - 1) * GAP_Y;
+  return { rows: rows, totalHeight: totalHeight };
 }
 
+function appendInlineSvgSpouseRow(parentG, x, y, width, spouses, mode) {
+  /* Render independently clickable inline spouse/bridge pill(s) cleanly inside card bounds */
+  const layout = computeSpousePillLayout(spouses, width, mode);
+  if (!layout.rows.length) return 0;
+
+  layout.rows.forEach((row, rowIdx) => {
+    row.forEach(pill => {
+      const sp = pill.spouse;
+      const px = x + pill.x;
+      const py = y + pill.y;
+      const isFounding = pill.mode === 'founding';
+      const isHouse01 = pill.mode === 'house01';
+      const isExt = pill.mode === 'extended_root';
+
+      const gAttrs = {
+        'data-inline-spouse-id': sp.person_id,
+        'data-spouse-pill': 'true',
+        'data-spouse-pill-row': String(rowIdx),
+        role: 'button',
+        tabindex: '0',
+        'aria-label': isFounding
+          ? 'Inspect Mary Viola Ola McCormick, Founding Matriarch'
+          : (isHouse01
+            ? 'Inspect Bertha Bert McCormick, House 01 Bloodline Bridge'
+            : ('Inspect spouse ' + sp.full_name)),
+        style: 'cursor:pointer'
+      };
+      if (isFounding) gAttrs['data-maternal-bridge-root'] = 'true';
+      if (isHouse01) gAttrs['data-bloodline-bridge-link'] = 'true';
+
+      const spG = svgEl('g', gAttrs);
+      spG.appendChild(svgEl('rect', {
+        x: px, y: py, width: pill.w, height: pill.h, rx: isFounding || isHouse01 || isExt ? 7 : 6,
+        fill: isExt ? 'rgba(217,119,6,0.18)' : (isFounding || isHouse01 ? 'rgba(228,187,99,0.16)' : 'rgba(228,187,99,0.13)'),
+        stroke: isHouse01 ? '#E4BB63' : (isFounding || isExt ? 'rgba(228,187,99,0.78)' : 'rgba(228,187,99,0.62)'),
+        'stroke-width': isFounding || isHouse01 ? 1.2 : (isExt ? 1.1 : 1)
+      }));
+
+      const txt = svgEl('text', {
+        x: px + (isFounding || isExt ? 10 : 8),
+        y: py + Math.round(pill.h * 0.66),
+        fill: isFounding || isHouse01 || isExt ? '#FEF3C7' : '#FDE68A',
+        'font-size': pill.fontSize,
+        'font-weight': 700,
+        'data-node-spouse-mention': 'true'
+      });
+      txt.textContent = pill.label;
+      spG.appendChild(txt);
+
+      spG.addEventListener('click', ev => { ev.stopPropagation(); selectPerson(sp.person_id, true); });
+      spG.addEventListener('keydown', ev => {
+        if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); ev.stopPropagation(); selectPerson(sp.person_id, true); }
+      });
+      parentG.appendChild(spG);
+    });
+  });
+
+  return layout.totalHeight;
+}
+
+function computeClassicCardGeometry(card, opts) {
+  const options = opts || {};
+  const isSubRoot = Boolean(options.isSubRoot);
+  const hasToggle = Boolean(options.hasToggle);
+  const NODE_W = 324;
+  const SUBROOT_W = 356;
+
+  if (card.cardKind === 'founding') {
+    return { w: 442, h: 172, nameLines: [card.primary.full_name], afterNameY: 64, spouseY: 92, metaY: 0, toggleY: 0 };
+  }
+  if (card.cardKind === 'house01') {
+    const w = isSubRoot ? SUBROOT_W : NODE_W;
+    const metaY = 79;
+    const spouseY = 92;
+    const toggleY = hasToggle ? 126 : 0;
+    const h = hasToggle ? 160 : 144;
+    return { w: w, h: h, nameLines: [card.primary.full_name], afterNameY: 61, spouseY: spouseY, metaY: metaY, toggleY: toggleY };
+  }
+  if (card.cardKind === 'extended_root') {
+    const w = 382;
+    const metaY = 79;
+    const spouseY = 92;
+    const toggleY = hasToggle ? 125 : 0;
+    const h = hasToggle ? 160 : 144;
+    return { w: w, h: h, nameLines: [card.primary.full_name], afterNameY: 61, spouseY: spouseY, metaY: metaY, toggleY: toggleY };
+  }
+  if (card.cardKind === 'child_one_bridge') {
+    return { w: NODE_W, h: 148, nameLines: ['Mary Viola "Ola" McCormick'], afterNameY: 66, spouseY: 0, metaY: 136, toggleY: 0 };
+  }
+
+  /* Standard household card: upper half holds Name + Gen + House/Dates; lower half holds wrapped Spouse Pill(s) + Branch Toggle.
+     Guarantee spouseY and toggleY sit strictly below h / 2 so card-center clicks always open the primary person. */
+  const w = isSubRoot ? SUBROOT_W : NODE_W;
+  const maxNameChars = Math.max(24, Math.floor((w - 28) / 9.0));
+  const nameLines = wrapSvgLines(card.primary.full_name, maxNameChars, 2);
+  const afterNameY = nameLines.length > 1 ? 58 : 44;
+  const metaY = afterNameY + 18;
+  const spouseLayout = computeSpousePillLayout(card.inlineSpouses || [], w - 24, 'standard');
+  const spH = spouseLayout.totalHeight;
+  const toggleBlockH = hasToggle ? (8 + 24) : 0;
+
+  let spouseY = 0;
+  let toggleY = 0;
+  let h = 144;
+
+  if (spH > 0) {
+    const bottomH = spH + toggleBlockH + 12;
+    spouseY = Math.max(metaY + 14, 90, bottomH + 10);
+    toggleY = hasToggle ? (spouseY + spH + 8) : 0;
+    h = Math.max(144, spouseY + bottomH);
+  } else if (hasToggle) {
+    toggleY = Math.max(metaY + 24, 108);
+    h = Math.max(144, toggleY + 24 + 12);
+  }
+
+  return {
+    w: w,
+    h: h,
+    nameLines: nameLines,
+    afterNameY: afterNameY,
+    spouseY: spouseY,
+    spouseHeight: spH,
+    metaY: metaY,
+    toggleY: toggleY
+  };
+}
+
+function clearLineageTrackHighlight() {
+  TREE_STATE.hoveredLineageCardId = null;
+  TREE_STATE.pinnedLineageCardId = null;
+  applyClassicLineageTrackHighlight();
+}
+
+function applyClassicLineageTrackHighlight() {
+  const svg = $('familyTreeSvg');
+  if (!svg) return;
+  const highlightLayer = $('treeHighlightLayer');
+  const layout = TREE_STATE.classicLayout || { parentByCardId: {}, houseByCardId: {}, edgeGeomByChildId: {} };
+  const targetCardId = TREE_STATE.hoveredLineageCardId || TREE_STATE.pinnedLineageCardId;
+
+  /* Clear previous highlight state */
+  svg.querySelectorAll('.lineage-track-active').forEach(el => el.classList.remove('lineage-track-active'));
+  if (highlightLayer) {
+    while (highlightLayer.firstChild) highlightLayer.removeChild(highlightLayer.firstChild);
+  }
+
+  const targetEl = targetCardId
+    ? svg.querySelector('#treeNodesLayer > [data-card-id="' + targetCardId + '"]')
+    : null;
+  if (!targetCardId || !targetEl) {
+    svg.classList.remove('lineage-highlight-mode');
+    return;
+  }
+
+  /* Walk upward from hovered/selected household card to active root */
+  const activeCardIds = new Set();
+  const activeHouseCodes = new Set();
+  const activeEdgeSteps = [];
+  let cursor = targetCardId;
+  let guard = 0;
+  while (cursor && !activeCardIds.has(cursor) && guard < 32) {
+    guard++;
+    activeCardIds.add(cursor);
+    if (layout.houseByCardId[cursor]) {
+      activeHouseCodes.add(layout.houseByCardId[cursor]);
+    }
+    const parentId = layout.parentByCardId[cursor];
+    if (parentId) {
+      const edgeGeom = layout.edgeGeomByChildId[cursor];
+      activeEdgeSteps.push({ parentId: parentId, childId: cursor, geom: edgeGeom });
+    }
+    cursor = parentId;
+  }
+
+  svg.classList.add('lineage-highlight-mode');
+
+  activeCardIds.forEach(cid => {
+    const nodeEl = svg.querySelector('#treeNodesLayer > [data-card-id="' + cid + '"]');
+    if (nodeEl) nodeEl.classList.add('lineage-track-active');
+  });
+
+  activeHouseCodes.forEach(hCode => {
+    const hdrEl = svg.querySelector('#treeHouseHeadersLayer > [data-house-header-code="' + hCode + '"]');
+    if (hdrEl) hdrEl.classList.add('lineage-track-active');
+  });
+
+  activeEdgeSteps.forEach(step => {
+    /* Mark active stem & child tick in base layer */
+    svg.querySelectorAll(
+      '#treeEdgesLayer [data-connector-segment="stem"][data-connector-parent="' + step.parentId + '"]'
+    ).forEach(el => el.classList.add('lineage-track-active'));
+    svg.querySelectorAll(
+      '#treeEdgesLayer [data-connector-segment="tick"][data-connector-parent="' + step.parentId + '"][data-connector-child="' + step.childId + '"]'
+    ).forEach(el => el.classList.add('lineage-track-active'));
+
+    /* Render crisp 90-degree gold overlay path along exact parent->bus->child orthogonal route */
+    if (highlightLayer && step.geom) {
+      const g = step.geom;
+      const dParts = [];
+      if (g.headerTopY != null && g.headerBotY != null) {
+        dParts.push('M ' + g.px + ' ' + g.stemTopY + ' V ' + g.busY + ' H ' + g.cx + ' V ' + g.headerTopY);
+        dParts.push('M ' + g.cx + ' ' + g.headerBotY + ' V ' + g.childTopY);
+      } else {
+        dParts.push('M ' + g.px + ' ' + g.stemTopY + ' V ' + g.busY + ' H ' + g.cx + ' V ' + g.childTopY);
+      }
+      dParts.forEach(dStr => {
+        highlightLayer.appendChild(svgEl('path', {
+          d: dStr,
+          class: 'classic-connector lineage-track-active lineage-track-overlay',
+          'data-lineage-track-path': 'true',
+          'data-connector-parent': step.parentId,
+          'data-connector-child': step.childId,
+          fill: 'none',
+          stroke: '#E4BB63',
+          'stroke-width': 3.5,
+          'stroke-linecap': 'round',
+          'stroke-linejoin': 'round',
+          'pointer-events': 'none'
+        }));
+      });
+    }
+  });
+}
+
+function toggleClassicBranchNode(cardId) {
+  if (!cardId) return;
+  TREE_STATE.hoveredLineageCardId = null;
+  const layout = TREE_STATE.classicLayout || {};
+  const currentlyExpanded = Boolean((layout.expandedStateByCardId || {})[cardId]);
+
+  if (currentlyExpanded) {
+    /* Collapse this card and fold any open descendants inside its branch cleanly */
+    TREE_STATE.classicExpandedNodes.delete(cardId);
+    TREE_STATE.classicCollapsedOverrides.add(cardId);
+    const descendants = (layout.descendantsByCardId || {})[cardId] || [];
+    descendants.forEach(did => {
+      TREE_STATE.classicExpandedNodes.delete(did);
+    });
+  } else {
+    TREE_STATE.classicCollapsedOverrides.delete(cardId);
+    TREE_STATE.classicExpandedNodes.add(cardId);
+  }
+
+  renderTreeSvg();
+
+  /* Smoothly keep the toggled parent card centered horizontally in the viewport without jarring zoom jumps */
+  const vp = $('treeViewport');
+  const nextPos = ((TREE_STATE.classicLayout || {}).positions || {})[cardId];
+  if (vp && nextPos) {
+    const z = TREE_STATE.zoom || 1.0;
+    const targetCenterX = (nextPos.x + nextPos.w / 2) * z;
+    const nextScrollLeft = Math.max(0, Math.round(targetCenterX - vp.clientWidth / 2));
+    vp.scrollLeft = nextScrollLeft;
+  }
+}
+
+/* PR #112: Zero-Crossing Reingold-Tilford Tidy-Tree + Crisp 90-Degree Orthogonal Bus Connectors */
 function renderTreeSvg() {
   const g = $('treePanZoomGroup');
   if (!g) return;
@@ -3007,6 +3303,7 @@ function renderTreeSvg() {
     g.appendChild(t);
     TREE_STATE.boundsW = 900;
     TREE_STATE.boundsH = 260;
+    TREE_STATE.classicLayout = { parentByCardId: {}, houseByCardId: {}, edgeGeomByChildId: {}, positions: {} };
     applySvgZoomDimensions(false);
     return;
   }
@@ -3014,391 +3311,760 @@ function renderTreeSvg() {
   const byId = {};
   people.forEach(p => { byId[p.person_id] = p; });
 
-  /* Generous readable card dimensions for Single-Trunk Biblical Patrilineal household cards */
-  const NODE_W = 324;
-  const NODE_H = 144;
-  const FOUNDING_W = 442;
-  const FOUNDING_H = 172;
-  const EXT_ROOT_W = 382;
-  const EXT_ROOT_H = 144;
-  const CARD_GAP_X = 20;
-  const COL_GAP = 30;
-  const ROW_GAP = 164;
-  const SUB_ROW_GAP = 158;
-  const MAX_CARDS_PER_HOUSE_ROW = 4;
-  const MAX_CARDS_PER_REF_ROW = 4;
+  const SIBLING_GAP_X = 24;
+  const HOUSE_BAND_GAP_X = 34;
+  const TIER_GAP_Y = 64;
+  const HOUSE_HEADER_H = 32;
+  const HOUSE_HEADER_GAP = 8;
 
   const positions = {};
   const cardsById = {};
   const ownerCardByPersonId = {};
   const houseBandMeta = [];
-  const trunkLines = [];
-  let foundingCardId = null;
-  let extRootCardId = null;
-  let extChildOneCardId = null;
+  const houseHeaderByCardId = {};
+  const parentByCardId = {};
+  const houseByCardId = {};
+  const edgeGeomByChildId = {};
+  const expandedStateByCardId = {};
+  const descendantsByCardId = {};
+  const connectorEdges = []; /* { parentNode, childrenNodes, busY, isMainTrunk, isExtTrunk, isRef } */
+  let refFrameBox = null;
 
-  function registerCard(card, pos) {
-    cardsById[card.cardId] = card;
-    positions[card.cardId] = pos;
-    ownerCardByPersonId[card.cardId] = card.cardId;
-    (card.absorbedIds || []).forEach(aid => {
-      ownerCardByPersonId[aid] = card.cardId;
+  /* Helper: construct a strict Reingold-Tilford tree/forest from a set of unified household cards */
+  function buildStrictHierarchy(unifiedResult, rootIds, relList, scopeOpts) {
+    const opts = scopeOpts || {};
+    const cards = unifiedResult.cards || [];
+    const oMap = unifiedResult.ownerMap || {};
+    const cardMap = {};
+    cards.forEach(c => { cardMap[c.cardId] = c; });
+
+    /* Map parentCard -> childCard candidates, preferring direct primary-head parent edges over absorbed-spouse edges */
+    const directChildren = {};
+    const spouseChildren = {};
+    cards.forEach(c => {
+      directChildren[c.cardId] = [];
+      spouseChildren[c.cardId] = [];
+    });
+    (relList || []).forEach(rel => {
+      if (rel.rel_type !== 'parent') return;
+      const fromCid = oMap[rel.person_a_id];
+      const toCid = oMap[rel.person_b_id];
+      if (!fromCid || !toCid || fromCid === toCid) return;
+      if (!cardMap[fromCid] || !cardMap[toCid]) return;
+      /* Check if person_a_id is the card's primary head (or P0006/P0004/P0002 unified matriarch bridge) */
+      const fromCard = cardMap[fromCid];
+      const isCoreParent =
+        rel.person_a_id === fromCid ||
+        fromCard.cardKind === 'founding' ||
+        fromCard.cardKind === 'house01' ||
+        fromCard.cardKind === 'extended_root';
+      const targetBucket = isCoreParent ? directChildren[fromCid] : spouseChildren[fromCid];
+      if (!targetBucket.includes(toCid)) targetBucket.push(toCid);
+    });
+
+    /* Claim each child card strictly ONCE via BFS from rootIds (guarantees a cycle-free spanning forest) */
+    const claimed = new Set();
+    const treeNodesById = {};
+
+    function makeNode(cid, depth) {
+      const card = cardMap[cid];
+      const node = {
+        cardId: cid,
+        card: card,
+        depth: depth,
+        allChildren: [],
+        visibleChildren: [],
+        isExpanded: false,
+        hasToggle: false,
+        isSubRoot: Boolean(opts.isSubtree && depth === 0),
+        isRefTree: Boolean(opts.isRefTree),
+        geom: null,
+        w: 324,
+        h: 144,
+        subtreeW: 324,
+        x: 0,
+        y: 0
+      };
+      treeNodesById[cid] = node;
+      return node;
+    }
+
+    const roots = [];
+    const queue = [];
+    (rootIds || []).forEach(rid => {
+      const cid = oMap[rid] || rid;
+      if (!cardMap[cid] || claimed.has(cid)) return;
+      claimed.add(cid);
+      const rNode = makeNode(cid, 0);
+      roots.push(rNode);
+      queue.push(rNode);
+    });
+
+    /* Pass 1: BFS claiming via direct/core parents first so paternal lines claim their own children cleanly */
+    const deferredSpouseEdges = [];
+    while (queue.length) {
+      const cur = queue.shift();
+      const kidIds = (directChildren[cur.cardId] || []).slice().sort((a, b) => {
+        const ca = cardMap[a], cb = cardMap[b];
+        if (cur.card.cardKind === 'founding' && ca.primary.house_id !== cb.primary.house_id) {
+          return ca.primary.house_id.localeCompare(cb.primary.house_id);
+        }
+        return (ca.primary.generation - cb.primary.generation) || comparePaternalPriority(ca.primary, cb.primary);
+      });
+      kidIds.forEach(kCid => {
+        if (claimed.has(kCid)) return;
+        claimed.add(kCid);
+        const childNode = makeNode(kCid, cur.depth + 1);
+        cur.allChildren.push(childNode);
+        queue.push(childNode);
+      });
+      (spouseChildren[cur.cardId] || []).forEach(kCid => {
+        deferredSpouseEdges.push({ parentNode: cur, childCid: kCid });
+      });
+    }
+
+    /* Pass 2: Remaining unreached cards become sibling forest roots (e.g., Esau Monroe in House 01 or search hits) */
+    const unclaimedCards = cards
+      .filter(c => !claimed.has(c.cardId))
+      .sort((a, b) => (a.primary.generation - b.primary.generation) || comparePaternalPriority(a.primary, b.primary));
+
+    unclaimedCards.forEach(c => {
+      if (claimed.has(c.cardId)) return;
+      /* Check if a deferred spouse edge can claim it only if it has no unclaimed direct parent */
+      const hasUnclaimedDirectParent = cards.some(other => !claimed.has(other.cardId) && (directChildren[other.cardId] || []).includes(c.cardId));
+      if (hasUnclaimedDirectParent) return;
+      claimed.add(c.cardId);
+      const orphanRoot = makeNode(c.cardId, opts.orphanDepth != null ? opts.orphanDepth : 0);
+      roots.push(orphanRoot);
+      const q2 = [orphanRoot];
+      while (q2.length) {
+        const cur = q2.shift();
+        const kids = (directChildren[cur.cardId] || []).concat(spouseChildren[cur.cardId] || []);
+        kids.forEach(kCid => {
+          if (claimed.has(kCid)) return;
+          claimed.add(kCid);
+          const cn = makeNode(kCid, cur.depth + 1);
+          cur.allChildren.push(cn);
+          q2.push(cn);
+        });
+      }
+    });
+
+    /* Any remaining unclaimed cards (e.g., from a deferred spouse link) attach to their parent cleanly */
+    deferredSpouseEdges.forEach(edge => {
+      if (claimed.has(edge.childCid)) return;
+      claimed.add(edge.childCid);
+      const cn = makeNode(edge.childCid, edge.parentNode.depth + 1);
+      edge.parentNode.allChildren.push(cn);
+    });
+
+    return { roots: roots, treeNodesById: treeNodesById };
+  }
+
+  /* Helper: resolve branch-by-branch expansion visibility & collect descendant IDs */
+  function resolveVisibilityAndGeometry(node, opts) {
+    const cid = node.cardId;
+    const isRef = Boolean(opts.isRefTree);
+    const isSub = Boolean(opts.isSubtree);
+    const houseCode = (node.card.primary && node.card.primary.house_id) || '';
+
+    /* Collect all descendant card IDs so − Collapse cleanly folds sub-branches */
+    const descList = [];
+    function collectDesc(n) {
+      n.allChildren.forEach(c => {
+        descList.push(c.cardId);
+        collectDesc(c);
+      });
+    }
+    collectDesc(node);
+    descendantsByCardId[cid] = descList;
+
+    const hasKids = node.allChildren.length > 0;
+    let isExpanded = false;
+    let showToggle = false;
+
+    if (!hasKids) {
+      isExpanded = false;
+      showToggle = false;
+    } else if (node.card.cardKind === 'founding' || node.card.cardKind === 'extended_root') {
+      isExpanded = true;
+      showToggle = false;
+    } else if (isSub && node.depth === 0) {
+      isExpanded = true;
+      showToggle = false;
+    } else {
+      showToggle = true;
+      if (TREE_STATE.hasActiveFilter && !isSub) {
+        isExpanded = !TREE_STATE.classicCollapsedOverrides.has(cid);
+      } else if (isSub) {
+        if (TREE_STATE.subtreeExpandAll || node.depth < TREE_STATE.subtreeDefaultDepth) {
+          isExpanded = !TREE_STATE.classicCollapsedOverrides.has(cid);
+        } else {
+          isExpanded = TREE_STATE.classicExpandedNodes.has(cid);
+        }
+      } else if (isRef) {
+        if (TREE_STATE.referenceExpanded) {
+          isExpanded = !TREE_STATE.classicCollapsedOverrides.has(cid);
+        } else {
+          isExpanded = TREE_STATE.classicExpandedNodes.has(cid);
+        }
+      } else {
+        const houseExpanded = houseCode.startsWith('HOUSE-') && !TREE_STATE.collapsedHouses.has(houseCode);
+        if (houseExpanded) {
+          isExpanded = !TREE_STATE.classicCollapsedOverrides.has(cid);
+        } else {
+          isExpanded = TREE_STATE.classicExpandedNodes.has(cid);
+        }
+      }
+    }
+
+    node.isExpanded = isExpanded;
+    node.hasToggle = showToggle;
+    expandedStateByCardId[cid] = isExpanded;
+
+    node.geom = computeClassicCardGeometry(node.card, {
+      isSubRoot: node.isSubRoot,
+      hasToggle: node.hasToggle
+    });
+    node.w = node.geom.w;
+    node.h = node.geom.h;
+
+    if (isExpanded) {
+      node.visibleChildren = node.allChildren.slice();
+      node.visibleChildren.forEach(c => resolveVisibilityAndGeometry(c, opts));
+    } else {
+      node.visibleChildren = [];
+    }
+  }
+
+  /* Reingold-Tilford Pass 1 (Bottom-Up): compute exact non-overlapping subtree widths */
+  function measureSubtreeWidth(node) {
+    if (!node.visibleChildren.length) {
+      node.subtreeW = node.w;
+      return node.subtreeW;
+    }
+    const gap = node.card.cardKind === 'founding' ? HOUSE_BAND_GAP_X : SIBLING_GAP_X;
+    let sumW = 0;
+    node.visibleChildren.forEach((c, idx) => {
+      sumW += measureSubtreeWidth(c);
+      if (idx > 0) sumW += gap;
+    });
+    node.subtreeW = Math.max(node.w, sumW);
+    return node.subtreeW;
+  }
+
+  /* Collect max card height at each visible depth so depth tiers never collide vertically */
+  function collectDepthHeights(node, depthMap) {
+    const cur = depthMap[node.depth] || 0;
+    if (node.h > cur) depthMap[node.depth] = node.h;
+    node.visibleChildren.forEach(c => collectDepthHeights(c, depthMap));
+  }
+
+  /* Reingold-Tilford Pass 2 (Top-Down): assign guaranteed disjoint horizontal lanes & orthogonal connectors */
+  function placeSubtree(node, laneLeftX, depthYMap, depthMaxBottomMap, opts) {
+    const o = opts || {};
+    node.x = Math.round(laneLeftX + (node.subtreeW - node.w) / 2);
+    node.y = Math.round(depthYMap[node.depth]);
+
+    cardsById[node.cardId] = node.card;
+    positions[node.cardId] = { x: node.x, y: node.y, w: node.w, h: node.h, geom: node.geom, node: node };
+    ownerCardByPersonId[node.cardId] = node.cardId;
+    (node.card.absorbedIds || []).forEach(aid => {
+      ownerCardByPersonId[aid] = node.cardId;
+    });
+
+    if (o.houseHeaderMap && o.houseHeaderMap[node.cardId]) {
+      const hMeta = o.houseHeaderMap[node.cardId];
+      const hdrY = node.y - HOUSE_HEADER_H - HOUSE_HEADER_GAP;
+      const bandObj = {
+        code: hMeta.code,
+        x: node.x,
+        y: hdrY,
+        width: node.w,
+        count: hMeta.count,
+        collapsed: !node.isExpanded,
+        rootCardId: node.cardId
+      };
+      houseBandMeta.push(bandObj);
+      houseHeaderByCardId[node.cardId] = bandObj;
+      houseByCardId[node.cardId] = hMeta.code;
+    }
+
+    if (!node.visibleChildren.length) return;
+
+    const gap = node.card.cardKind === 'founding' ? HOUSE_BAND_GAP_X : SIBLING_GAP_X;
+    let kidsTotalW = 0;
+    node.visibleChildren.forEach((c, idx) => {
+      kidsTotalW += c.subtreeW;
+      if (idx > 0) kidsTotalW += gap;
+    });
+    let childCursorX = laneLeftX + (node.subtreeW - kidsTotalW) / 2;
+
+    node.visibleChildren.forEach(c => {
+      parentByCardId[c.cardId] = node.cardId;
+      if (houseByCardId[node.cardId] && !houseByCardId[c.cardId]) {
+        houseByCardId[c.cardId] = houseByCardId[node.cardId];
+      }
+      placeSubtree(c, childCursorX, depthYMap, depthMaxBottomMap, o);
+      childCursorX += c.subtreeW + gap;
+    });
+
+    /* Compute crisp 90-degree horizontal bus Y midway in empty corridor between depth d and depth d+1 */
+    const nextDepthTopY = depthYMap[node.depth + 1];
+    const isFoundingBus = node.card.cardKind === 'founding';
+    const childCeilingY = isFoundingBus && o.hasHouseHeaders
+      ? (nextDepthTopY - HOUSE_HEADER_H - HOUSE_HEADER_GAP)
+      : nextDepthTopY;
+    const parentFloorY = depthMaxBottomMap[node.depth];
+    const busY = Math.round(parentFloorY + (childCeilingY - parentFloorY) * 0.50);
+
+    connectorEdges.push({
+      parentNode: node,
+      childrenNodes: node.visibleChildren.slice(),
+      busY: busY,
+      isMainTrunk: isFoundingBus,
+      isExtTrunk: node.card.cardKind === 'extended_root',
+      isRef: Boolean(o.isRefTree)
     });
   }
 
+  /* =========================================================================
+     BUILD & LAY OUT ACTIVE TREE (SUBTREE MODE vs. FULL 12-HOUSE + EXTENDED)
+     ========================================================================= */
   if (ds.isSubtree) {
-    /* Isolated Spun-Off Sub-Tree: unified household cards per generation depth */
-    const byDepth = {};
-    people.forEach(p => {
-      const d = p.subtree_depth != null ? Number(p.subtree_depth) : 0;
-      if (!byDepth[d]) byDepth[d] = [];
-      byDepth[d].push(p);
+    const unified = unifyMembersIntoHouseholdCards(people, byId, { allowHouse01Unify: true });
+    const rootCid = unified.ownerMap[ds.rootId] || ds.rootId;
+    const forest = buildStrictHierarchy(unified, [rootCid], relationships, { isSubtree: true });
+
+    const depthMaxH = {};
+    forest.roots.forEach(r => {
+      resolveVisibilityAndGeometry(r, { isSubtree: true, isRefTree: false });
+      measureSubtreeWidth(r);
+      collectDepthHeights(r, depthMaxH);
     });
-    const depths = Object.keys(byDepth).map(Number).sort((a, b) => a - b);
-    const depthCards = {};
-    depths.forEach(d => {
-      const unified = unifyMembersIntoHouseholdCards(byDepth[d], byId, { allowHouse01Unify: true });
-      depthCards[d] = unified.cards;
-    });
-    const MAX_SUB_ROW = 4;
-    const maxCols = Math.max(1, ...depths.map(d => Math.min(MAX_SUB_ROW, depthCards[d].length)));
-    const totalW = Math.max(820, maxCols * (NODE_W + CARD_GAP_X) - CARD_GAP_X + 64);
+
+    const depths = Object.keys(depthMaxH).map(Number).sort((a, b) => a - b);
+    const depthY = {};
+    const depthMaxBottom = {};
     let yCursor = 28;
-    depths.forEach(depth => {
-      const rowCards = depthCards[depth];
-      for (let start = 0; start < rowCards.length; start += MAX_SUB_ROW) {
-        const chunk = rowCards.slice(start, start + MAX_SUB_ROW);
-        const wEach = depth === 0 ? Math.max(NODE_W, 356) : NODE_W;
-        const hEach = depth === 0 ? 150 : NODE_H;
-        const rowW = chunk.length * (wEach + CARD_GAP_X) - CARD_GAP_X;
-        const offsetX = Math.max(32, (totalW - rowW) / 2);
-        chunk.forEach((card, idx) => {
-          registerCard(card, {
-            x: offsetX + idx * (wEach + CARD_GAP_X),
-            y: yCursor,
-            w: wEach,
-            h: hEach
-          });
-        });
-        yCursor += (start + MAX_SUB_ROW < rowCards.length) ? SUB_ROW_GAP : ROW_GAP;
-      }
+    depths.forEach(d => {
+      depthY[d] = yCursor;
+      depthMaxBottom[d] = yCursor + depthMaxH[d];
+      yCursor = depthMaxBottom[d] + TIER_GAP_Y;
+    });
+
+    const totalForestW = forest.roots.reduce((acc, r, i) => acc + r.subtreeW + (i > 0 ? HOUSE_BAND_GAP_X : 0), 0);
+    const canvasMinW = Math.max(820, totalForestW + 64);
+    let xCursor = Math.max(32, Math.round((canvasMinW - totalForestW) / 2));
+    forest.roots.forEach(r => {
+      placeSubtree(r, xCursor, depthY, depthMaxBottom, { isSubtree: true, isRefTree: false });
+      xCursor += r.subtreeW + HOUSE_BAND_GAP_X;
     });
   } else {
-    /* Main Full / Filtered Single-Trunk Patrilineal Tree */
-    const founders = people
-      .filter(p => !p.is_reference_branch && p.house_id === 'FOUNDERS')
-      .slice()
-      .sort(comparePaternalPriority);
-    const housePeople = {};
-    people.filter(p => !p.is_reference_branch && p.house_id.startsWith('HOUSE-')).forEach(p => {
-      if (!housePeople[p.house_id]) housePeople[p.house_id] = [];
-      housePeople[p.house_id].push(p);
-    });
+    /* Main Single-Trunk 12-House Patrilineal Tree */
+    const mainPeople = people.filter(p => !p.is_reference_branch);
     const refPeople = people.filter(p => p.is_reference_branch);
 
-    const founderIds = new Set(founders.map(f => f.person_id));
-    const founderChildren = new Set();
-    relationships.forEach(r => {
-      if (r.rel_type === 'parent' && founderIds.has(r.person_a_id)) {
-        founderChildren.add(r.person_b_id);
+    const houseCounts = {};
+    mainPeople.forEach(p => {
+      if (p.house_id && p.house_id.startsWith('HOUSE-')) {
+        houseCounts[p.house_id] = (houseCounts[p.house_id] || 0) + 1;
       }
     });
 
-    const houseCodes = Object.keys(housePeople).sort();
-    const allHousesCollapsed = !TREE_STATE.hasActiveFilter && houseCodes.length > 4 && houseCodes.every(code => TREE_STATE.collapsedHouses.has(code));
-    let cursorX = 28;
-    const HOUSE_TOP_Y = 236;
-
-    if (allHousesCollapsed) {
-      /* Clean symmetrical 4 x 3 grid — House 01 is ONE unified card alongside Houses 02-12 */
-      const GRID_COLS = 4;
-      const CELL_W = NODE_W;
-      const CELL_H = NODE_H;
-      const CELL_GAP_X = 22;
-      const CELL_ROW_H = 204;
-      const START_X = 28;
-      const START_Y = HOUSE_TOP_Y;
-
-      houseCodes.forEach((code, idx) => {
-        const members = housePeople[code].slice().sort((a, b) => (a.generation - b.generation) || comparePaternalPriority(a, b));
-        const col = idx % GRID_COLS;
-        const row = Math.floor(idx / GRID_COLS);
-        const cellX = START_X + col * (CELL_W + CELL_GAP_X);
-        const cellY = START_Y + row * CELL_ROW_H;
-
-        houseBandMeta.push({
-          code: code,
-          x: cellX,
-          y: cellY,
-          width: CELL_W,
-          count: members.length,
-          collapsed: true,
-          gridRow: row,
-          gridCol: col
-        });
-
-        if (code === 'HOUSE-01') {
-          const gen1 = members.filter(m => m.person_id === 'P0920' || m.person_id === 'P0006');
-          const unified = unifyMembersIntoHouseholdCards(gen1.length ? gen1 : [members[0]], byId, { allowHouse01Unify: true });
-          if (unified.cards[0]) {
-            registerCard(unified.cards[0], { x: cellX, y: cellY + 40, w: CELL_W, h: CELL_H });
-          }
-        } else {
-          const rootMember = members.find(m => founderChildren.has(m.person_id)) ||
-            members.find(m => m.generation === 1 && m.is_bloodline_member !== false) ||
-            members[0];
-          if (rootMember) {
-            const unified = unifyMembersIntoHouseholdCards([rootMember], byId, { allowHouse01Unify: false });
-            if (unified.cards[0]) {
-              registerCard(unified.cards[0], { x: cellX, y: cellY + 40, w: CELL_W, h: CELL_H });
-            }
-          }
-        }
+    if (mainPeople.length) {
+      const unifiedMain = unifyMembersIntoHouseholdCards(mainPeople, byId, {
+        isFoundersGroup: true,
+        allowHouse01Unify: true
       });
-      cursorX = START_X + Math.min(GRID_COLS, Math.max(1, houseCodes.length)) * (CELL_W + CELL_GAP_X);
-    } else {
-      houseCodes.forEach(code => {
-        const members = housePeople[code].slice().sort((a, b) => (a.generation - b.generation) || comparePaternalPriority(a, b));
-        const isCollapsed = !TREE_STATE.hasActiveFilter && TREE_STATE.collapsedHouses.has(code);
-        const byGenCards = {};
+      const mainRels = relationships.filter(r =>
+        unifiedMain.ownerMap[r.person_a_id] && unifiedMain.ownerMap[r.person_b_id]
+      );
 
-        if (isCollapsed) {
-          if (code === 'HOUSE-01') {
-            const gen1 = members.filter(m => m.person_id === 'P0920' || m.person_id === 'P0006');
-            const unified = unifyMembersIntoHouseholdCards(gen1.length ? gen1 : [members[0]], byId, { allowHouse01Unify: true });
-            byGenCards[1] = unified.cards;
-          } else {
-            const rootMember = members.find(m => founderChildren.has(m.person_id)) ||
-              members.find(m => m.generation === 1 && m.is_bloodline_member !== false) ||
-              members[0];
-            if (rootMember) {
-              const unified = unifyMembersIntoHouseholdCards([rootMember], byId, { allowHouse01Unify: false });
-              byGenCards[rootMember.generation || 1] = unified.cards;
-            }
-          }
-        } else {
-          const rawByGen = {};
-          members.forEach(m => {
-            const gKey = Number(m.generation != null ? m.generation : 1);
-            if (!rawByGen[gKey]) rawByGen[gKey] = [];
-            rawByGen[gKey].push(m);
-          });
-          Object.keys(rawByGen).forEach(gk => {
-            const unified = unifyMembersIntoHouseholdCards(rawByGen[gk], byId, { allowHouse01Unify: code === 'HOUSE-01' });
-            byGenCards[Number(gk)] = unified.cards;
-          });
-        }
-
-        const maxCols = Math.max(
-          1,
-          ...Object.values(byGenCards).map(arr => Math.min(MAX_CARDS_PER_HOUSE_ROW, arr.length))
-        );
-        const colWidth = maxCols * (NODE_W + CARD_GAP_X) - CARD_GAP_X;
-        const bandStartX = cursorX;
-        const gens = Object.keys(byGenCards).map(Number).sort((a, b) => a - b);
-
-        let yCursor = HOUSE_TOP_Y + 46;
-        gens.forEach(gen => {
-          const rowCards = byGenCards[gen];
-          for (let start = 0; start < rowCards.length; start += MAX_CARDS_PER_HOUSE_ROW) {
-            const chunk = rowCards.slice(start, start + MAX_CARDS_PER_HOUSE_ROW);
-            const rowWidth = chunk.length * (NODE_W + CARD_GAP_X) - CARD_GAP_X;
-            const offsetX = bandStartX + Math.max(0, (colWidth - rowWidth) / 2);
-            chunk.forEach((card, idx) => {
-              registerCard(card, {
-                x: offsetX + idx * (NODE_W + CARD_GAP_X),
-                y: yCursor,
-                w: NODE_W,
-                h: NODE_H
-              });
-            });
-            yCursor += (start + MAX_CARDS_PER_HOUSE_ROW < rowCards.length) ? SUB_ROW_GAP : ROW_GAP;
+      /* Determine primary root(s): Founding Household (P0005) if present, else top house/filtered roots */
+      const mainRootIds = [];
+      const hasFoundingRoot = Boolean(unifiedMain.ownerMap['P0005']);
+      if (hasFoundingRoot) {
+        mainRootIds.push(unifiedMain.ownerMap['P0005']);
+      } else {
+        /* Filtered by single House or search: pick top-most heads in paternal order */
+        const hasParentInMain = new Set();
+        mainRels.forEach(r => {
+          if (r.rel_type === 'parent') {
+            const fc = unifiedMain.ownerMap[r.person_a_id];
+            const tc = unifiedMain.ownerMap[r.person_b_id];
+            if (fc && tc && fc !== tc) hasParentInMain.add(tc);
           }
         });
-
-        houseBandMeta.push({
-          code: code,
-          x: bandStartX,
-          y: HOUSE_TOP_Y,
-          width: colWidth,
-          count: members.length,
-          collapsed: isCollapsed
-        });
-        cursorX += colWidth + COL_GAP;
-      });
-    }
-
-    /* ONE SINGLE CENTERED FOUNDING HOUSEHOLD ROOT CARD AT THE TOP */
-    const totalMainWidth = Math.max(820, cursorX - (allHousesCollapsed ? 22 : COL_GAP));
-    if (founders.length) {
-      const unifiedFounders = unifyMembersIntoHouseholdCards(founders, byId, { isFoundersGroup: true });
-      const rootCard = unifiedFounders.cards[0];
-      if (rootCard) {
-        foundingCardId = rootCard.cardId;
-        const rootX = Math.max(28, Math.round((totalMainWidth - FOUNDING_W) / 2));
-        registerCard(rootCard, { x: rootX, y: 18, w: FOUNDING_W, h: FOUNDING_H });
-
-        /* Single vertical trunk dropping from bottom center of Founding Household splitting into the 12 Houses */
-        if (houseBandMeta.length) {
-          const trunkX = Math.round(rootX + FOUNDING_W / 2);
-          const trunkTopY = 18 + FOUNDING_H;
-          const busY = HOUSE_TOP_Y - 22;
-          trunkLines.push({ kind: 'main_trunk', x1: trunkX, y1: trunkTopY, x2: trunkX, y2: busY });
-
-          const topBands = allHousesCollapsed ? houseBandMeta.filter(hb => hb.gridRow === 0) : houseBandMeta;
-          if (topBands.length) {
-            const minBandCx = Math.min(...topBands.map(hb => hb.x + hb.width / 2));
-            const maxBandCx = Math.max(...topBands.map(hb => hb.x + hb.width / 2));
-            trunkLines.push({ kind: 'bus', x1: Math.min(minBandCx, trunkX), y1: busY, x2: Math.max(maxBandCx, trunkX), y2: busY });
-            topBands.forEach(hb => {
-              const cx = Math.round(hb.x + hb.width / 2);
-              trunkLines.push({ kind: 'stem', x1: cx, y1: busY, x2: cx, y2: hb.y });
-            });
-          }
-          if (allHousesCollapsed) {
-            /* Subtle vertical lineage continuation stems between stacked 4x3 House grid rows */
-            const maxRow = Math.max(...houseBandMeta.map(hb => hb.gridRow || 0));
-            for (let r = 0; r < maxRow; r++) {
-              houseBandMeta.filter(hb => hb.gridRow === r).forEach(topHb => {
-                const below = houseBandMeta.find(hb => hb.gridRow === r + 1 && hb.gridCol === topHb.gridCol);
-                if (below) {
-                  const cx = Math.round(topHb.x + topHb.width / 2);
-                  trunkLines.push({ kind: 'grid_drop', x1: cx, y1: topHb.y + 40 + NODE_H, x2: cx, y2: below.y });
-                }
-              });
-            }
-          }
-        }
+        unifiedMain.cards
+          .filter(c => !hasParentInMain.has(c.cardId))
+          .sort((a, b) => (a.primary.generation - b.primary.generation) || comparePaternalPriority(a.primary, b.primary))
+          .forEach(c => mainRootIds.push(c.cardId));
       }
+
+      const mainForest = buildStrictHierarchy(unifiedMain, mainRootIds, mainRels, {
+        isSubtree: false,
+        isRefTree: false,
+        orphanDepth: hasFoundingRoot ? 1 : 0
+      });
+
+      /* Identify House header metadata for depth-1 House roots (when Founding Household is present) */
+      const houseHeaderMap = {};
+      if (hasFoundingRoot && mainForest.roots[0]) {
+        mainForest.roots[0].allChildren.forEach(childNode => {
+          const hc = childNode.card.primary && childNode.card.primary.house_id;
+          if (hc && hc.startsWith('HOUSE-') && !houseHeaderMap[childNode.cardId]) {
+            houseHeaderMap[childNode.cardId] = {
+              code: hc,
+              count: houseCounts[hc] || 1
+            };
+          }
+        });
+      }
+
+      /* Hide orphan House-01 sidecards (e.g., Esau Monroe) while HOUSE-01 is collapsed */
+      const visibleMainRoots = mainForest.roots.filter(r => {
+        if (r.card.cardKind === 'founding') return true;
+        if (!hasFoundingRoot) return true;
+        const hc = r.card.primary && r.card.primary.house_id;
+        if (hc && hc.startsWith('HOUSE-') && !TREE_STATE.hasActiveFilter && TREE_STATE.collapsedHouses.has(hc)) {
+          return false;
+        }
+        return true;
+      });
+
+      const depthMaxH = {};
+      visibleMainRoots.forEach(r => {
+        resolveVisibilityAndGeometry(r, { isSubtree: false, isRefTree: false });
+        measureSubtreeWidth(r);
+        collectDepthHeights(r, depthMaxH);
+      });
+
+      const hasHeaders = Object.keys(houseHeaderMap).length > 0;
+      const depths = Object.keys(depthMaxH).map(Number).sort((a, b) => a - b);
+      const depthY = {};
+      const depthMaxBottom = {};
+      let yCursor = 20;
+      depths.forEach(d => {
+        if (d === 1 && hasHeaders) {
+          yCursor += HOUSE_HEADER_H + HOUSE_HEADER_GAP;
+        }
+        depthY[d] = yCursor;
+        depthMaxBottom[d] = yCursor + depthMaxH[d];
+        yCursor = depthMaxBottom[d] + TIER_GAP_Y;
+      });
+
+      const totalMainW = visibleMainRoots.reduce((acc, r, i) => acc + r.subtreeW + (i > 0 ? HOUSE_BAND_GAP_X : 0), 0);
+      const minCanvasW = Math.max(960, totalMainW + 64);
+      let xCursor = Math.max(32, Math.round((minCanvasW - totalMainW) / 2));
+      visibleMainRoots.forEach(r => {
+        placeSubtree(r, xCursor, depthY, depthMaxBottom, {
+          isSubtree: false,
+          isRefTree: false,
+          hasHouseHeaders: hasHeaders,
+          houseHeaderMap: houseHeaderMap
+        });
+        xCursor += r.subtreeW + HOUSE_BAND_GAP_X;
+      });
     }
 
-    /* Extended Lineage Single-Trunk Parity (Roderick McCormick P0001 + clickable m. Dillie "Gaddy" inside) */
-    let refBandY = 400;
-    if (Object.keys(positions).length) {
-      const maxY = Math.max(...Object.values(positions).map(pos => pos.y + pos.h));
-      refBandY = maxY + 86;
-    }
+    /* Extended Lineage Single-Trunk Tidy-Tree (Roderick McCormick P0001 + m. Dillie "Gaddy" + Child I Bridge + Children II-IX) */
     if (refPeople.length) {
-      const showAllRef = TREE_STATE.hasActiveFilter || TREE_STATE.referenceExpanded;
-      const visibleRef = refPeople
-        .filter(p => showAllRef || p.generation <= 1)
-        .slice()
-        .sort((a, b) => (a.generation - b.generation) || comparePaternalPriority(a, b));
+      const existingPos = Object.values(positions);
+      const refBandY = existingPos.length
+        ? (Math.max(...existingPos.map(pos => pos.y + pos.h)) + 92)
+        : 60;
+      const mainMaxX = existingPos.length
+        ? Math.max(...existingPos.map(pos => pos.x + pos.w))
+        : 920;
 
-      const refByGen = {};
-      visibleRef.forEach(p => {
-        const gKey = Number(p.generation != null ? p.generation : 0);
-        if (!refByGen[gKey]) refByGen[gKey] = [];
-        refByGen[gKey].push(p);
+      const unifiedRef = unifyMembersIntoHouseholdCards(refPeople, byId, { isReferenceGroup: true });
+      const refRels = relationships.filter(r =>
+        unifiedRef.ownerMap[r.person_a_id] && unifiedRef.ownerMap[r.person_b_id]
+      );
+
+      const refRootIds = [];
+      if (unifiedRef.ownerMap['P0001']) {
+        refRootIds.push(unifiedRef.ownerMap['P0001']);
+      } else {
+        const hasPar = new Set();
+        refRels.forEach(r => {
+          if (r.rel_type === 'parent') {
+            const fc = unifiedRef.ownerMap[r.person_a_id];
+            const tc = unifiedRef.ownerMap[r.person_b_id];
+            if (fc && tc && fc !== tc) hasPar.add(tc);
+          }
+        });
+        unifiedRef.cards
+          .filter(c => !hasPar.has(c.cardId))
+          .sort((a, b) => (a.primary.generation - b.primary.generation) || comparePaternalPriority(a.primary, b.primary))
+          .forEach(c => refRootIds.push(c.cardId));
+      }
+
+      const refForest = buildStrictHierarchy(unifiedRef, refRootIds, refRels, {
+        isSubtree: false,
+        isRefTree: true
       });
 
-      const refCardsByGen = {};
-      Object.keys(refByGen).forEach(gk => {
-        const gNum = Number(gk);
-        const unified = unifyMembersIntoHouseholdCards(refByGen[gNum], byId, { isReferenceGroup: gNum === 0 });
-        refCardsByGen[gNum] = unified.cards;
-      });
-
-      /* Inject Child I Bridge Card (Mary Viola "Ola" McCormick -> 12 Founding Houses) alongside Children II-IX */
+      /* Inject Child I Bridge Card (Mary Viola "Ola" McCormick -> 12 Founding Houses) as first child of Roderick P0001 */
       const olaObj = (TREE_STATE.catalogById || {})['P0004'];
-      if (refCardsByGen[0] && refCardsByGen[0].length && olaObj) {
-        if (!refCardsByGen[1]) refCardsByGen[1] = [];
-        const childOneCard = {
+      const extRootNode = refForest.roots.find(r => r.card.cardKind === 'extended_root');
+      if (extRootNode && olaObj) {
+        const bridgeCard = {
           cardId: 'BRIDGE_CHILD_I_P0004',
           cardKind: 'child_one_bridge',
           primary: olaObj,
           inlineSpouses: [],
           absorbedIds: []
         };
-        refCardsByGen[1] = [childOneCard].concat(refCardsByGen[1]);
-        extChildOneCardId = childOneCard.cardId;
+        const bridgeNode = {
+          cardId: bridgeCard.cardId,
+          card: bridgeCard,
+          depth: 1,
+          allChildren: [],
+          visibleChildren: [],
+          isExpanded: false,
+          hasToggle: false,
+          isSubRoot: false,
+          isRefTree: true,
+          geom: null,
+          w: 324,
+          h: 148,
+          subtreeW: 324,
+          x: 0,
+          y: 0
+        };
+        extRootNode.allChildren.unshift(bridgeNode);
       }
 
-      const refGens = Object.keys(refCardsByGen).map(Number).sort((a, b) => a - b);
-      const maxRefCols = Math.max(
-        2,
-        ...Object.values(refCardsByGen).map(arr => Math.min(MAX_CARDS_PER_REF_ROW, arr.length))
-      );
-      const refInnerW = Math.max(totalMainWidth - 36, maxRefCols * (NODE_W + CARD_GAP_X) - CARD_GAP_X);
-      let refY = refBandY + 18;
-
-      refGens.forEach(gen => {
-        const items = refCardsByGen[gen];
-        for (let start = 0; start < items.length; start += MAX_CARDS_PER_REF_ROW) {
-          const chunk = items.slice(start, start + MAX_CARDS_PER_REF_ROW);
-          const isExtRootRow = gen === 0 && chunk.length === 1 && chunk[0].cardKind === 'extended_root';
-          const wEach = isExtRootRow ? EXT_ROOT_W : NODE_W;
-          const hEach = isExtRootRow ? EXT_ROOT_H : NODE_H;
-          const rowW = chunk.length * (wEach + CARD_GAP_X) - CARD_GAP_X;
-          const startX = 32 + Math.max(0, (refInnerW - rowW) / 2);
-          chunk.forEach((card, idx) => {
-            if (card.cardKind === 'extended_root') extRootCardId = card.cardId;
-            registerCard(card, {
-              x: startX + idx * (wEach + CARD_GAP_X),
-              y: refY,
-              w: wEach,
-              h: hEach
-            });
-          });
-          refY += (start + MAX_CARDS_PER_REF_ROW < items.length) ? SUB_ROW_GAP : ROW_GAP;
-        }
+      const refDepthMaxH = {};
+      refForest.roots.forEach(r => {
+        resolveVisibilityAndGeometry(r, { isSubtree: false, isRefTree: true });
+        measureSubtreeWidth(r);
+        collectDepthHeights(r, refDepthMaxH);
       });
 
-      /* Single vertical trunk line from Roderick McCormick (P0001) to Children I-IX */
-      if (extRootCardId && positions[extRootCardId] && refCardsByGen[1] && refCardsByGen[1].length) {
-        const rp = positions[extRootCardId];
-        const rx = Math.round(rp.x + rp.w / 2);
-        const rBotY = rp.y + rp.h;
-        const firstRowChildren = refCardsByGen[1].slice(0, MAX_CARDS_PER_REF_ROW).map(c => positions[c.cardId]).filter(Boolean);
-        if (firstRowChildren.length) {
-          const busY = firstRowChildren[0].y - 16;
-          trunkLines.push({ kind: 'ext_trunk', x1: rx, y1: rBotY, x2: rx, y2: busY });
-          const minCx = Math.min(...firstRowChildren.map(p => p.x + p.w / 2));
-          const maxCx = Math.max(...firstRowChildren.map(p => p.x + p.w / 2));
-          trunkLines.push({ kind: 'ext_bus', x1: Math.min(minCx, rx), y1: busY, x2: Math.max(maxCx, rx), y2: busY });
-          firstRowChildren.forEach(cp => {
-            const cx = Math.round(cp.x + cp.w / 2);
-            trunkLines.push({ kind: 'ext_stem', x1: cx, y1: busY, x2: cx, y2: cp.y });
-          });
-        }
-      }
-
-      const refBoxH = Math.max(186, (refY - refBandY) + 38);
-      const refBox = svgEl('rect', {
-        x: 18, y: refBandY - 40,
-        width: Math.max(820, refInnerW + 28),
-        height: refBoxH, rx: 14,
-        fill: 'rgba(30,41,59,0.58)', stroke: '#D97706', 'stroke-dasharray': '6 5', 'stroke-width': 1.6
+      const refDepths = Object.keys(refDepthMaxH).map(Number).sort((a, b) => a - b);
+      const refDepthY = {};
+      const refDepthMaxBottom = {};
+      let ry = refBandY + 20;
+      refDepths.forEach(d => {
+        refDepthY[d] = ry;
+        refDepthMaxBottom[d] = ry + refDepthMaxH[d];
+        ry = refDepthMaxBottom[d] + TIER_GAP_Y;
       });
-      g.appendChild(refBox);
 
-      const refHdr = svgEl('g', { style: 'cursor:pointer', 'data-house-svg-toggle': 'REFERENCE', 'data-maternal-bridge-header': 'true' });
-      const refLabel = svgEl('text', { x: 32, y: refBandY - 14, fill: '#FDE68A', 'font-size': 13.2, 'font-weight': 800 });
-      refLabel.textContent = (showAllRef ? '▾ ' : '▸ ') +
-        'MATERNAL BLOODLINE BRIDGE (VIA MARY VIOLA "OLA" McCORMICK) — RODERICK McCORMICK & CHILDREN I–IX (' +
-        visibleRef.length + ' of ' + refPeople.length + ' records)';
-      refHdr.appendChild(refLabel);
-      refHdr.addEventListener('click', ev => {
-        ev.stopPropagation();
-        toggleReferenceDescendants();
+      const totalRefW = refForest.roots.reduce((acc, r, i) => acc + r.subtreeW + (i > 0 ? SIBLING_GAP_X : 0), 0);
+      const frameW = Math.max(mainMaxX - 10, totalRefW + 56, 860);
+      let rx = Math.max(36, Math.round(18 + (frameW - totalRefW) / 2));
+      refForest.roots.forEach(r => {
+        placeSubtree(r, rx, refDepthY, refDepthMaxBottom, { isSubtree: false, isRefTree: true });
+        rx += r.subtreeW + SIBLING_GAP_X;
       });
-      g.appendChild(refHdr);
+
+      /* Count visible reference cards for header readout */
+      const visibleRefCount = Object.values(positions).filter(p => p.node && p.node.isRefTree && p.node.card.cardKind !== 'child_one_bridge').length;
+      const refMaxY = Object.values(positions)
+        .filter(p => p.node && p.node.isRefTree)
+        .reduce((m, p) => Math.max(m, p.y + p.h), refBandY + 180);
+
+      refFrameBox = {
+        x: 18,
+        y: refBandY - 40,
+        w: frameW,
+        h: Math.max(190, (refMaxY - refBandY) + 64),
+        labelY: refBandY - 14,
+        showAll: Boolean(TREE_STATE.hasActiveFilter || TREE_STATE.referenceExpanded),
+        visibleCards: visibleRefCount,
+        totalRecords: refPeople.length
+      };
     }
   }
 
-  /* Draw House column headers + quick 1-click House Spin-Off pill */
+  /* =========================================================================
+     RENDER LAYERS IN CLEAN Z-ORDER:
+       1. Extended Lineage Frame (if visible)
+       2. Base Orthogonal Bus Connectors (#treeEdgesLayer)
+       3. Active Gold Lineage Track Overlay (#treeHighlightLayer)
+       4. House Column Header Pills (#treeHouseHeadersLayer)
+       5. Unified Household Cards (#treeNodesLayer)
+     ========================================================================= */
+
+  if (refFrameBox) {
+    g.appendChild(svgEl('rect', {
+      x: refFrameBox.x, y: refFrameBox.y,
+      width: refFrameBox.w, height: refFrameBox.h, rx: 14,
+      fill: 'rgba(30,41,59,0.58)', stroke: '#D97706', 'stroke-dasharray': '6 5', 'stroke-width': 1.6
+    }));
+    const refHdr = svgEl('g', { style: 'cursor:pointer', 'data-house-svg-toggle': 'REFERENCE', 'data-maternal-bridge-header': 'true' });
+    const refLabel = svgEl('text', { x: 32, y: refFrameBox.labelY, fill: '#FDE68A', 'font-size': 13.2, 'font-weight': 800 });
+    refLabel.textContent = (refFrameBox.showAll ? '▾ ' : '▸ ') +
+      'MATERNAL BLOODLINE BRIDGE (VIA MARY VIOLA "OLA" McCORMICK) — RODERICK McCORMICK & CHILDREN I–IX (' +
+      refFrameBox.visibleCards + ' households shown · ' + refFrameBox.totalRecords + ' total records)';
+    refHdr.appendChild(refLabel);
+    refHdr.addEventListener('click', ev => {
+      ev.stopPropagation();
+      toggleReferenceDescendants();
+    });
+    g.appendChild(refHdr);
+  }
+
+  /* Layer 2: Crisp 90-Degree Orthogonal Bus Connectors (ZERO diagonals, ZERO curves, ZERO crossings) */
+  const edgesLayer = svgEl('g', { id: 'treeEdgesLayer', 'data-connector-style': 'orthogonal-bus' });
+
+  connectorEdges.forEach(bus => {
+    const pNode = bus.parentNode;
+    const kids = bus.childrenNodes;
+    if (!kids.length) return;
+
+    const px = Math.round(pNode.x + pNode.w / 2);
+    const stemTopY = Math.round(pNode.y + pNode.h);
+    const busY = bus.busY;
+    const strokeCol = bus.isRef ? '#D97706' : (bus.isMainTrunk ? '#E4BB63' : '#38BDF8');
+    const stemW = bus.isMainTrunk ? 3.2 : (bus.isExtTrunk ? 2.6 : 1.9);
+    const busW = bus.isMainTrunk ? 2.4 : (bus.isExtTrunk ? 2.2 : 1.8);
+    const tickCol = bus.isRef ? '#D97706' : '#38BDF8';
+    const tickW = bus.isMainTrunk ? 1.8 : 1.7;
+
+    /* 1. Vertical stem dropping from bottom center of parent card to shared horizontal crossbar */
+    const stemAttrs = {
+      d: 'M ' + px + ' ' + stemTopY + ' V ' + busY,
+      class: 'classic-connector',
+      'data-connector-segment': 'stem',
+      'data-connector-parent': pNode.cardId,
+      'data-connector-branch': pNode.cardId,
+      'data-x1': px, 'data-y1': stemTopY, 'data-x2': px, 'data-y2': busY,
+      fill: 'none',
+      stroke: strokeCol,
+      'stroke-width': stemW,
+      'stroke-opacity': '0.88',
+      'stroke-linecap': 'round'
+    };
+    if (kids.length === 1) {
+      stemAttrs['data-connector-child'] = kids[0].cardId;
+    }
+    if (bus.isMainTrunk) stemAttrs['data-single-trunk-line'] = 'true';
+    if (bus.isExtTrunk) stemAttrs['data-extended-trunk-line'] = 'true';
+    edgesLayer.appendChild(svgEl('path', stemAttrs));
+
+    /* 2. Shared horizontal crossbar spanning leftmost child center-x to rightmost child center-x */
+    const childCxs = kids.map(c => Math.round(c.x + c.w / 2));
+    const minCx = Math.min(px, ...childCxs);
+    const maxCx = Math.max(px, ...childCxs);
+    if (maxCx > minCx) {
+      edgesLayer.appendChild(svgEl('path', {
+        d: 'M ' + minCx + ' ' + busY + ' H ' + maxCx,
+        class: 'classic-connector',
+        'data-connector-segment': 'crossbar',
+        'data-connector-parent': pNode.cardId,
+        'data-connector-branch': pNode.cardId,
+        'data-x1': minCx, 'data-y1': busY, 'data-x2': maxCx, 'data-y2': busY,
+        fill: 'none',
+        stroke: bus.isMainTrunk ? '#E4BB63' : strokeCol,
+        'stroke-width': busW,
+        'stroke-opacity': '0.84',
+        'stroke-linecap': 'round'
+      }));
+    }
+
+    /* 3. Short vertical ticks dropping straight down from crossbar into top center of each child card */
+    kids.forEach((cNode, idx) => {
+      const cx = childCxs[idx];
+      const childTopY = Math.round(cNode.y);
+      const hdr = houseHeaderByCardId[cNode.cardId];
+      if (hdr) {
+        const hdrTopY = Math.round(hdr.y);
+        const hdrBotY = Math.round(hdr.y + HOUSE_HEADER_H);
+        edgesLayer.appendChild(svgEl('path', {
+          d: 'M ' + cx + ' ' + busY + ' V ' + hdrTopY,
+          class: 'classic-connector',
+          'data-connector-segment': 'tick',
+          'data-connector-parent': pNode.cardId,
+          'data-connector-child': cNode.cardId,
+          'data-connector-branch': pNode.cardId,
+          'data-x1': cx, 'data-y1': busY, 'data-x2': cx, 'data-y2': hdrTopY,
+          fill: 'none',
+          stroke: tickCol,
+          'stroke-width': tickW,
+          'stroke-opacity': '0.86',
+          'stroke-linecap': 'round'
+        }));
+        edgesLayer.appendChild(svgEl('path', {
+          d: 'M ' + cx + ' ' + hdrBotY + ' V ' + childTopY,
+          class: 'classic-connector',
+          'data-connector-segment': 'tick',
+          'data-connector-parent': pNode.cardId,
+          'data-connector-child': cNode.cardId,
+          'data-connector-branch': pNode.cardId,
+          'data-x1': cx, 'data-y1': hdrBotY, 'data-x2': cx, 'data-y2': childTopY,
+          fill: 'none',
+          stroke: tickCol,
+          'stroke-width': tickW,
+          'stroke-opacity': '0.86',
+          'stroke-linecap': 'round'
+        }));
+        edgeGeomByChildId[cNode.cardId] = {
+          parentId: pNode.cardId,
+          px: px,
+          stemTopY: stemTopY,
+          busY: busY,
+          cx: cx,
+          headerTopY: hdrTopY,
+          headerBotY: hdrBotY,
+          childTopY: childTopY
+        };
+      } else {
+        edgesLayer.appendChild(svgEl('path', {
+          d: 'M ' + cx + ' ' + busY + ' V ' + childTopY,
+          class: 'classic-connector',
+          'data-connector-segment': 'tick',
+          'data-connector-parent': pNode.cardId,
+          'data-connector-child': cNode.cardId,
+          'data-connector-branch': pNode.cardId,
+          'data-x1': cx, 'data-y1': busY, 'data-x2': cx, 'data-y2': childTopY,
+          fill: 'none',
+          stroke: tickCol,
+          'stroke-width': tickW,
+          'stroke-opacity': '0.82',
+          'stroke-linecap': 'round'
+        }));
+        edgeGeomByChildId[cNode.cardId] = {
+          parentId: pNode.cardId,
+          px: px,
+          stemTopY: stemTopY,
+          busY: busY,
+          cx: cx,
+          headerTopY: null,
+          headerBotY: null,
+          childTopY: childTopY
+        };
+      }
+    });
+  });
+  g.appendChild(edgesLayer);
+
+  /* Layer 3: Active Gold Lineage Track Highlight Overlay */
+  const highlightLayer = svgEl('g', { id: 'treeHighlightLayer' });
+  g.appendChild(highlightLayer);
+
+  /* Layer 4: House Header Pills + 1-Click House Spin-Off Triggers */
+  const houseHeadersLayer = svgEl('g', { id: 'treeHouseHeadersLayer' });
   houseBandMeta.forEach(hb => {
-    const hdrY = hb.y != null ? hb.y : 236;
+    const hdrY = hb.y;
+    const hdrWrap = svgEl('g', {
+      class: 'classic-house-header',
+      'data-house-header-code': hb.code
+    });
     const hdr = svgEl('g', { style: 'cursor:pointer', 'data-house-svg-toggle': hb.code });
     const pill = svgEl('rect', {
-      x: hb.x, y: hdrY, width: hb.width, height: 32, rx: 9,
+      x: hb.x, y: hdrY, width: hb.width, height: HOUSE_HEADER_H, rx: 9,
       fill: hb.code === 'HOUSE-01' ? '#132D36' : (hb.collapsed ? '#1E293B' : '#18294A'),
       stroke: hb.code === 'HOUSE-01' ? '#E4BB63' : (hb.collapsed ? '#475569' : '#E4BB63'),
       'stroke-width': hb.code === 'HOUSE-01' ? 1.8 : 1.3
     });
     const txt = svgEl('text', {
-      x: hb.x + 12, y: hdrY + 21, fill: (hb.code === 'HOUSE-01' || !hb.collapsed) ? '#F6DE8D' : '#CBD5E1',
-      'font-size': 12.2, 'font-weight': 800
+      x: hb.x + 11, y: hdrY + 20.5, fill: (hb.code === 'HOUSE-01' || !hb.collapsed) ? '#F6DE8D' : '#CBD5E1',
+      'font-size': hb.code === 'HOUSE-01' ? 11.4 : 12.0, 'font-weight': 800
     });
     const houseSuffix = hb.code === 'HOUSE-01' ? ' · Carmichael Clan' : '';
     txt.textContent = (hb.collapsed ? '▸ ' : '▾ ') + formatShortHouse(hb.code) + houseSuffix + ' (' + hb.count + ')';
@@ -3408,10 +4074,10 @@ function renderTreeSvg() {
       ev.stopPropagation();
       toggleHouseBranch(hb.code);
     });
-    g.appendChild(hdr);
+    hdrWrap.appendChild(hdr);
 
     if ((TREE_STATE.houseHeadByCode || {})[hb.code]) {
-      const spinW = 86;
+      const spinW = 80;
       const spinX = hb.x + hb.width - spinW - 5;
       const spinG = svgEl('g', {
         style: 'cursor:pointer',
@@ -3424,8 +4090,8 @@ function renderTreeSvg() {
         fill: 'rgba(5,150,105,0.28)', stroke: '#34D399', 'stroke-width': 1.1
       }));
       const spinTxt = svgEl('text', {
-        x: spinX + 9, y: hdrY + 20, fill: '#A7F3D0',
-        'font-size': 11, 'font-weight': 800
+        x: spinX + 8, y: hdrY + 19.5, fill: '#A7F3D0',
+        'font-size': 10.6, 'font-weight': 800
       });
       spinTxt.textContent = '🌿 Spin Off';
       spinG.appendChild(spinTxt);
@@ -3433,66 +4099,89 @@ function renderTreeSvg() {
         ev.stopPropagation();
         spinOffHouseBranch(hb.code);
       });
-      g.appendChild(spinG);
+      hdrWrap.appendChild(spinG);
     }
+    houseHeadersLayer.appendChild(hdrWrap);
   });
+  g.appendChild(houseHeadersLayer);
 
-  /* Draw Single-Trunk Spine + Deduplicated Parent->Child Edges under nodes */
-  const edgesLayer = svgEl('g', { id: 'treeEdgesLayer' });
-  trunkLines.forEach(tl => {
-    const isMain = tl.kind === 'main_trunk';
-    const isExt = tl.kind.startsWith('ext_');
-    const attrs = {
-      x1: tl.x1, y1: tl.y1, x2: tl.x2, y2: tl.y2,
-      stroke: isExt ? '#D97706' : (isMain || tl.kind === 'bus' ? '#E4BB63' : '#38BDF8'),
-      'stroke-width': isMain ? 3.2 : (tl.kind === 'bus' || tl.kind === 'ext_trunk' ? 2.4 : 1.7),
-      'stroke-opacity': tl.kind === 'grid_drop' ? '0.42' : '0.88',
-      'stroke-linecap': 'round'
-    };
-    if (isMain) attrs['data-single-trunk-line'] = 'true';
-    if (tl.kind === 'ext_trunk') attrs['data-extended-trunk-line'] = 'true';
-    if (tl.kind === 'grid_drop') attrs['stroke-dasharray'] = '4 4';
-    edgesLayer.appendChild(svgEl('line', attrs));
-  });
+  /* Helper: append crisp clickable + Expand (N) / − Collapse branch toggle pill at bottom of parent card */
+  function appendBranchTogglePill(nodeG, pos, treeNode) {
+    if (!treeNode || !treeNode.hasToggle || !treeNode.allChildren.length) return;
+    const cid = treeNode.cardId;
+    const isExp = Boolean(treeNode.isExpanded);
+    const childCount = treeNode.allChildren.length;
+    const ty = pos.y + pos.geom.toggleY;
+    const tx = pos.x + 12;
+    const tw = pos.w - 24;
+    const th = 24;
 
-  const drawnEdgeKeys = new Set();
-  relationships.forEach(rel => {
-    if (rel.rel_type !== 'parent') return;
-    const fromCardId = ownerCardByPersonId[rel.person_a_id];
-    const toCardId = ownerCardByPersonId[rel.person_b_id];
-    if (!fromCardId || !toCardId || fromCardId === toCardId) return;
-    /* Founding Household -> 12 Houses and Roderick -> Children I-IX are drawn via the crisp single trunk bus above */
-    if (!ds.isSubtree && (fromCardId === foundingCardId || fromCardId === extRootCardId)) return;
-    const key = fromCardId + '->' + toCardId;
-    if (drawnEdgeKeys.has(key)) return;
-    drawnEdgeKeys.add(key);
+    const btnG = svgEl('g', {
+      class: 'classic-branch-toggle',
+      'data-branch-toggle-id': cid,
+      'data-branch-expanded': isExp ? 'true' : 'false',
+      'data-branch-child-count': String(childCount),
+      role: 'button',
+      tabindex: '0',
+      'aria-expanded': isExp ? 'true' : 'false',
+      'aria-label': (isExp ? 'Collapse ' : 'Expand ') + treeNode.card.primary.full_name + ' branch (' + childCount + ' children)',
+      style: 'cursor:pointer'
+    });
+    btnG.appendChild(svgEl('rect', {
+      x: tx, y: ty, width: tw, height: th, rx: 7,
+      fill: isExp ? 'rgba(228,187,99,0.16)' : 'rgba(56,189,248,0.16)',
+      stroke: isExp ? 'rgba(228,187,99,0.78)' : '#38BDF8',
+      'stroke-width': 1.15
+    }));
+    const lbl = svgEl('text', {
+      x: tx + tw / 2, y: ty + 16, 'text-anchor': 'middle',
+      fill: isExp ? '#FDE68A' : '#BAE6FD',
+      'font-size': 11, 'font-weight': 800
+    });
+    lbl.textContent = isExp ? '− Collapse' : ('+ Expand (' + childCount + ')');
+    btnG.appendChild(lbl);
 
-    const pa = positions[fromCardId];
-    const pb = positions[toCardId];
-    if (!pa || !pb) return;
-    const isRefBridge = (cardsById[fromCardId] && cardsById[fromCardId].primary.is_reference_branch) !==
-      (cardsById[toCardId] && cardsById[toCardId].primary.is_reference_branch);
-    const x1 = pa.x + pa.w / 2;
-    const y1 = pa.y + pa.h;
-    const x2 = pb.x + pb.w / 2;
-    const y2 = pb.y;
-    const midY = y1 + (y2 - y1) * 0.48;
-    const pathAttrs = {
-      d: 'M ' + x1 + ' ' + y1 + ' C ' + x1 + ' ' + midY + ', ' + x2 + ' ' + midY + ', ' + x2 + ' ' + y2,
-      fill: 'none',
-      stroke: isRefBridge ? '#D97706' : '#38BDF8',
-      'stroke-opacity': isRefBridge ? '0.86' : '0.54',
-      'stroke-width': isRefBridge ? 2.4 : 1.7
-    };
-    if (isRefBridge) {
-      pathAttrs['stroke-dasharray'] = '6 4';
-      pathAttrs['data-maternal-bridge-edge'] = 'true';
-    }
-    edgesLayer.appendChild(svgEl('path', pathAttrs));
-  });
-  g.appendChild(edgesLayer);
+    btnG.addEventListener('click', ev => {
+      ev.stopPropagation();
+      toggleClassicBranchNode(cid);
+    });
+    btnG.addEventListener('keydown', ev => {
+      if (ev.key === 'Enter' || ev.key === ' ') {
+        ev.preventDefault();
+        ev.stopPropagation();
+        toggleClassicBranchNode(cid);
+      }
+    });
+    nodeG.appendChild(btnG);
+  }
 
-  /* Draw Unified Household Cards */
+  /* Helper: wire Gold Lineage Track hover + pinned selection listeners on every household card */
+  function attachLineageTrackInteractions(nodeG, cardId, personId) {
+    nodeG.addEventListener('mouseenter', () => {
+      TREE_STATE.hoveredLineageCardId = cardId;
+      applyClassicLineageTrackHighlight();
+    });
+    nodeG.addEventListener('mouseleave', () => {
+      if (TREE_STATE.hoveredLineageCardId === cardId) {
+        TREE_STATE.hoveredLineageCardId = null;
+        applyClassicLineageTrackHighlight();
+      }
+    });
+    nodeG.addEventListener('click', ev => {
+      ev.stopPropagation();
+      TREE_STATE.pinnedLineageCardId = cardId;
+      selectPerson(personId, true);
+    });
+    nodeG.addEventListener('keydown', ev => {
+      if (ev.key === 'Enter' || ev.key === ' ') {
+        ev.preventDefault();
+        TREE_STATE.pinnedLineageCardId = cardId;
+        selectPerson(personId, true);
+      }
+    });
+  }
+
+  /* Layer 5: Draw Unified Household Cards */
   const nodesLayer = svgEl('g', { id: 'treeNodesLayer' });
   Object.keys(positions).forEach(cid => {
     const card = cardsById[cid];
@@ -3500,12 +4189,15 @@ function renderTreeSvg() {
     if (!card || !pos) return;
     const p = card.primary;
     const pid = p.person_id;
+    const treeNode = pos.node;
+    const geom = pos.geom;
     const isSelected = TREE_STATE.selectedPersonId === pid ||
       (card.absorbedIds || []).includes(TREE_STATE.selectedPersonId);
 
     if (card.cardKind === 'founding') {
-      /* ONE SINGLE CENTERED GOLD-BORDERED FOUNDING HOUSEHOLD ROOT CARD */
       const nodeG = svgEl('g', {
+        class: 'classic-tree-node',
+        'data-card-id': cid,
         'data-person-id': pid,
         'data-founding-household': 'true',
         'data-primary-paternal-root': 'true',
@@ -3549,7 +4241,6 @@ function renderTreeSvg() {
 
       appendInlineSvgSpouseRow(nodeG, pos.x + 16, pos.y + 92, pos.w - 32, card.inlineSpouses, 'founding');
 
-      /* Subordinated Maternal Bridge pill/button inside Founding Household card */
       const mbG = svgEl('g', {
         'data-maternal-bridge-btn': 'true',
         role: 'button',
@@ -3573,18 +4264,16 @@ function renderTreeSvg() {
       });
       nodeG.appendChild(mbG);
 
-      nodeG.addEventListener('click', ev => { ev.stopPropagation(); selectPerson(pid, true); });
-      nodeG.addEventListener('keydown', ev => {
-        if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); selectPerson(pid, true); }
-      });
+      attachLineageTrackInteractions(nodeG, cid, pid);
       nodesLayer.appendChild(nodeG);
       return;
     }
 
     if (card.cardKind === 'house01') {
-      /* UNIFIED HOUSE 01 CARMICHAEL CLAN SECONDARY FOUNDER CARD (gold-and-emerald accented) */
       const bertha = card.inlineSpouses[0];
       const nodeG = svgEl('g', {
+        class: 'classic-tree-node',
+        'data-card-id': cid,
         'data-person-id': pid,
         'data-house01-unified': 'true',
         'data-secondary-founder': 'true',
@@ -3600,7 +4289,6 @@ function renderTreeSvg() {
         stroke: isSelected ? '#38BDF8' : '#E4BB63',
         'stroke-width': isSelected ? 2.8 : 2.3
       }));
-      /* Dual Gold + Emerald Top Accent Bar */
       const halfBarW = Math.floor((pos.w - 28) / 2);
       nodeG.appendChild(svgEl('rect', { x: pos.x + 14, y: pos.y + 1, width: halfBarW, height: 4, rx: 2, fill: '#E4BB63' }));
       nodeG.appendChild(svgEl('rect', { x: pos.x + 14 + halfBarW, y: pos.y + 1, width: halfBarW, height: 4, rx: 2, fill: '#34D399' }));
@@ -3630,27 +4318,26 @@ function renderTreeSvg() {
       nodeG.appendChild(roleTxt);
 
       if (bertha) {
-        appendInlineSvgSpouseRow(nodeG, pos.x + 12, pos.y + pos.h - 54, pos.w - 24, [bertha], 'house01');
+        appendInlineSvgSpouseRow(nodeG, pos.x + 12, pos.y + geom.spouseY, pos.w - 24, [bertha], 'house01');
       }
 
       const metaTxt = svgEl('text', {
-        x: pos.x + 14, y: pos.y + pos.h - 12, fill: '#F6DE8D',
+        x: pos.x + 14, y: pos.y + geom.metaY, fill: '#F6DE8D',
         'font-size': 11.6, 'font-weight': 700
       });
       metaTxt.textContent = (p.life_span || '1894–1941') + ' · House 01 · 1st Gen';
       nodeG.appendChild(metaTxt);
 
-      nodeG.addEventListener('click', ev => { ev.stopPropagation(); selectPerson(pid, true); });
-      nodeG.addEventListener('keydown', ev => {
-        if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); selectPerson(pid, true); }
-      });
+      appendBranchTogglePill(nodeG, pos, treeNode);
+      attachLineageTrackInteractions(nodeG, cid, pid);
       nodesLayer.appendChild(nodeG);
       return;
     }
 
     if (card.cardKind === 'extended_root') {
-      /* EXTENDED LINEAGE SINGLE PATERNAL ROOT CARD (Roderick McCormick P0001 + clickable m. Dillie "Gaddy") */
       const nodeG = svgEl('g', {
+        class: 'classic-tree-node',
+        'data-card-id': cid,
         'data-person-id': pid,
         'data-extended-root': 'true',
         tabindex: '0',
@@ -3688,26 +4375,25 @@ function renderTreeSvg() {
       genTxt.textContent = 'Maternal Bloodline Bridge · Extended Patriarch';
       nodeG.appendChild(genTxt);
 
-      appendInlineSvgSpouseRow(nodeG, pos.x + 12, pos.y + pos.h - 54, pos.w - 24, card.inlineSpouses, 'extended_root');
+      appendInlineSvgSpouseRow(nodeG, pos.x + 12, pos.y + geom.spouseY, pos.w - 24, card.inlineSpouses, 'extended_root');
 
       const metaTxt = svgEl('text', {
-        x: pos.x + 14, y: pos.y + pos.h - 12, fill: '#CBD5E1',
+        x: pos.x + 14, y: pos.y + geom.metaY, fill: '#CBD5E1',
         'font-size': 11.4, 'font-weight': 600
       });
       metaTxt.textContent = 'Parents of Matriarch · Children I (Ola) & II–IX';
       nodeG.appendChild(metaTxt);
 
-      nodeG.addEventListener('click', ev => { ev.stopPropagation(); selectPerson(pid, true); });
-      nodeG.addEventListener('keydown', ev => {
-        if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); selectPerson(pid, true); }
-      });
+      appendBranchTogglePill(nodeG, pos, treeNode);
+      attachLineageTrackInteractions(nodeG, cid, pid);
       nodesLayer.appendChild(nodeG);
       return;
     }
 
     if (card.cardKind === 'child_one_bridge') {
-      /* Child I inside Extended Lineage linking back to the 12 Founding Houses */
       const nodeG = svgEl('g', {
+        class: 'classic-tree-node',
+        'data-card-id': cid,
         'data-child-one-bridge': 'true',
         'data-bridge-person-id': 'P0004',
         tabindex: '0',
@@ -3761,19 +4447,18 @@ function renderTreeSvg() {
       metaTxt.textContent = 'Click card to inspect Ola · Click pill to jump up';
       nodeG.appendChild(metaTxt);
 
-      nodeG.addEventListener('click', ev => { ev.stopPropagation(); selectPerson('P0004', true); });
-      nodeG.addEventListener('keydown', ev => {
-        if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); selectPerson('P0004', true); }
-      });
+      attachLineageTrackInteractions(nodeG, cid, 'P0004');
       nodesLayer.appendChild(nodeG);
       return;
     }
 
     /* STANDARD SINGLE-CARD PATERNAL HOUSEHOLD (Houses 02-12 & All Descendant Generations) */
-    const isSubRoot = ds.isSubtree && pid === ds.rootId;
+    const isSubRoot = Boolean(treeNode && treeNode.isSubRoot);
     const isRef = p.is_reference_branch;
     const genLabel = p.generation_label || ('Generation ' + p.generation);
     const nodeG = svgEl('g', {
+      class: 'classic-tree-node',
+      'data-card-id': cid,
       'data-person-id': pid,
       tabindex: '0',
       role: 'button',
@@ -3787,8 +4472,7 @@ function renderTreeSvg() {
       fill: fillColor, stroke: strokeColor, 'stroke-width': isSelected ? 2.8 : (isSubRoot ? 2.4 : 1.5)
     }));
 
-    const maxNameChars = Math.max(24, Math.floor((pos.w - 28) / 9.0));
-    const nameLines = wrapSvgLines(p.full_name, maxNameChars, 2);
+    const nameLines = geom.nameLines || [p.full_name];
     const nameText = svgEl('text', {
       x: pos.x + 14, y: pos.y + 24, fill: '#FFFFFF',
       'font-size': 15.2, 'font-weight': 800,
@@ -3801,25 +4485,23 @@ function renderTreeSvg() {
     });
     nodeG.appendChild(nameText);
 
-    const afterNameY = nameLines.length > 1 ? pos.y + 60 : pos.y + 45;
     const genColor = isSubRoot ? '#FDE68A' : (isRef ? '#FCD34D' : '#7DD3FC');
     const genText = svgEl('text', {
-      x: pos.x + 14, y: afterNameY, fill: genColor,
+      x: pos.x + 14, y: pos.y + geom.afterNameY, fill: genColor,
       'font-size': genLabel.length > 40 ? 11.2 : 12.1, 'font-weight': 700,
       'data-node-gen-label': 'true'
     });
     genText.textContent = genLabel;
     nodeG.appendChild(genText);
 
-    /* Independently clickable inline spouse pill(s) cleanly below vertical center of card */
-    if (card.inlineSpouses && card.inlineSpouses.length) {
-      const spY = pos.y + pos.h - 54;
-      appendInlineSvgSpouseRow(nodeG, pos.x + 12, spY, pos.w - 24, card.inlineSpouses, 'standard');
+    /* Independently clickable inline spouse pill(s) cleanly wrapped inside card bounds */
+    if (card.inlineSpouses && card.inlineSpouses.length && geom.spouseY > 0) {
+      appendInlineSvgSpouseRow(nodeG, pos.x + 12, pos.y + geom.spouseY, pos.w - 24, card.inlineSpouses, 'standard');
     }
 
     const dateColor = p.life_span ? '#F6DE8D' : '#CBD5E1';
     const metaText = svgEl('text', {
-      x: pos.x + 14, y: pos.y + pos.h - 12, fill: dateColor,
+      x: pos.x + 14, y: pos.y + geom.metaY, fill: dateColor,
       'font-size': 11.6, 'font-weight': 600
     });
     const statusTail = p.life_span
@@ -3830,27 +4512,40 @@ function renderTreeSvg() {
 
     if (p.review_flag) {
       nodeG.appendChild(svgEl('circle', {
-        cx: pos.x + pos.w - 14, cy: pos.y + pos.h - 16, r: 5, fill: '#D97706'
+        cx: pos.x + pos.w - 14, cy: pos.y + geom.metaY - 4, r: 5, fill: '#D97706'
       }));
     }
 
-    nodeG.addEventListener('click', ev => { ev.stopPropagation(); selectPerson(pid, true); });
-    nodeG.addEventListener('keydown', ev => {
-      if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); selectPerson(pid, true); }
-    });
+    appendBranchTogglePill(nodeG, pos, treeNode);
+    attachLineageTrackInteractions(nodeG, cid, pid);
     nodesLayer.appendChild(nodeG);
   });
   g.appendChild(nodesLayer);
 
+  /* Store layout geometry for instant hover/pinned Gold Lineage Track Highlight & branch toggling */
+  TREE_STATE.classicLayout = {
+    parentByCardId: parentByCardId,
+    houseByCardId: houseByCardId,
+    edgeGeomByChildId: edgeGeomByChildId,
+    expandedStateByCardId: expandedStateByCardId,
+    descendantsByCardId: descendantsByCardId,
+    positions: positions
+  };
+
   const posList = Object.values(positions);
   if (posList.length) {
-    TREE_STATE.boundsW = Math.max(...posList.map(p => p.x + p.w)) + 36;
-    TREE_STATE.boundsH = Math.max(...posList.map(p => p.y + p.h)) + 44;
+    const maxNodeX = Math.max(...posList.map(p => p.x + p.w));
+    const maxNodeY = Math.max(...posList.map(p => p.y + p.h));
+    const maxFrameX = refFrameBox ? (refFrameBox.x + refFrameBox.w) : 0;
+    const maxFrameY = refFrameBox ? (refFrameBox.y + refFrameBox.h) : 0;
+    TREE_STATE.boundsW = Math.max(maxNodeX, maxFrameX) + 36;
+    TREE_STATE.boundsH = Math.max(maxNodeY, maxFrameY) + 44;
   } else {
     TREE_STATE.boundsW = 1320;
     TREE_STATE.boundsH = 680;
   }
   applySvgZoomDimensions(false);
+  applyClassicLineageTrackHighlight();
 }
 
 /* PR #105: Illustrated 5-Generation Botanical Family Tree (Zero-CDN Heirloom Inline SVG) */
@@ -5330,6 +6025,10 @@ function renderEasyReadDirectory() {
 /* Slide-Over Person Detail Drawer */
 function openPersonDrawer() {
   TREE_STATE.drawerOpen = true;
+  if (TREE_STATE.hoveredLineageCardId) {
+    TREE_STATE.hoveredLineageCardId = null;
+    applyClassicLineageTrackHighlight();
+  }
   const drawer = $('personDetailCard');
   const backdrop = $('personDrawerBackdrop');
   if (drawer) {
@@ -5801,6 +6500,12 @@ function resetTreeFilters() {
   }
   TREE_STATE.subtreeRootId = null;
   TREE_STATE.subtreeData = null;
+  TREE_STATE.subtreeExpandAll = false;
+  TREE_STATE.subtreeDefaultDepth = 1;
+  TREE_STATE.classicExpandedNodes = new Set();
+  TREE_STATE.classicCollapsedOverrides = new Set();
+  TREE_STATE.hoveredLineageCardId = null;
+  TREE_STATE.pinnedLineageCardId = null;
   TREE_STATE.collapsedHouses = makeDefaultCollapsedHouses();
   TREE_STATE.referenceExpanded = false;
   loadFamilyTreeData();
@@ -5809,6 +6514,11 @@ function resetTreeFilters() {
 function onTreeFilterChange() {
   TREE_STATE.subtreeRootId = null;
   TREE_STATE.subtreeData = null;
+  TREE_STATE.subtreeExpandAll = false;
+  TREE_STATE.classicExpandedNodes = new Set();
+  TREE_STATE.classicCollapsedOverrides = new Set();
+  TREE_STATE.hoveredLineageCardId = null;
+  TREE_STATE.pinnedLineageCardId = null;
   loadFamilyTreeData();
 }
 
@@ -5898,12 +6608,14 @@ async function loadFamilyTreeData() {
 
 /* Pointer drag-to-pan scrolling on Classic & Botanical overflow:auto viewports */
 (function setupDragScrollPan() {
+  let dragMoved = false;
   [$('treeViewport'), $('botanicalViewport')].filter(Boolean).forEach(vp => {
     vp.addEventListener('pointerdown', ev => {
       if (ev.button !== 0) return;
       if (ev.target && ev.target.closest && (
         ev.target.closest('[data-person-id]') ||
         ev.target.closest('[data-inline-spouse-id]') ||
+        ev.target.closest('[data-branch-toggle-id]') ||
         ev.target.closest('[data-maternal-bridge-btn]') ||
         ev.target.closest('[data-child-one-bridge]') ||
         ev.target.closest('[data-house-svg-toggle]') ||
@@ -5913,6 +6625,7 @@ async function loadFamilyTreeData() {
         ev.target.closest('[data-botanical-spouse-id]') ||
         ev.target.closest('[data-botanical-expand-house]')
       )) return;
+      dragMoved = false;
       TREE_STATE.draggingViewport = vp;
       TREE_STATE.dragStartClientX = ev.clientX;
       TREE_STATE.dragStartClientY = ev.clientY;
@@ -5926,6 +6639,7 @@ async function loadFamilyTreeData() {
     if (!vp) return;
     const dx = ev.clientX - TREE_STATE.dragStartClientX;
     const dy = ev.clientY - TREE_STATE.dragStartClientY;
+    if (Math.abs(dx) > 4 || Math.abs(dy) > 4) dragMoved = true;
     vp.scrollLeft = TREE_STATE.dragStartScrollLeft - dx;
     vp.scrollTop = TREE_STATE.dragStartScrollTop - dy;
   });
@@ -5934,14 +6648,19 @@ async function loadFamilyTreeData() {
     if (!vp) return;
     TREE_STATE.draggingViewport = null;
     vp.classList.remove('dragging');
+    if (!dragMoved && vp.id === 'treeViewport' && (TREE_STATE.pinnedLineageCardId || TREE_STATE.hoveredLineageCardId)) {
+      clearLineageTrackHighlight();
+    }
   });
 })();
 
-/* Close slide-over drawer, Studio overlay, picker dropdowns, or full-screen mode on Escape / outside click */
+/* Close slide-over drawer, pinned lineage highlight, Studio overlay, picker dropdowns, or full-screen mode on Escape / outside click */
 document.addEventListener('keydown', ev => {
   if (ev.key === 'Escape') {
     if (TREE_STATE.drawerOpen) {
       closePersonDrawer();
+    } else if (TREE_STATE.viewMode === 'tree' && TREE_STATE.pinnedLineageCardId) {
+      clearLineageTrackHighlight();
     } else if (TREE_STATE.studioOpen) {
       closeTreeStudio();
     } else if (TREE_STATE.fullscreen) {
