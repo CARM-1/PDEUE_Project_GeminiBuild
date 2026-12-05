@@ -301,14 +301,14 @@ def _fallback_generation_meta(row: FamilyTreePersonModel) -> Dict[str, Any]:
         return {
             **base_extra,
             "generation_from_founders": 1,
-            "generation_label": "Secondary Founder · Carmichael Clan",
+            "generation_label": "Secondary Founder · Carmichael Clan · 1st Gen",
             "generation_anchor": FOUNDERS_ANCHOR_TEXT,
             "is_bloodline_member": False,
             "is_secondary_founder": True,
             "secondary_founder_clan": "Carmichael Clan",
             "lineage_role_badge": "Secondary Founder · Carmichael Clan",
             "is_paternal_line_head": True,
-            "lineage_display_priority": 11,
+            "lineage_display_priority": 9,
         }
     if pid == HOUSE_01_BLOODLINE_BRIDGE_ID:
         return {
@@ -788,14 +788,14 @@ class FamilyTreeService:
             if pid == SECONDARY_FOUNDER_CARMICHAEL_ID:
                 context[pid] = {
                     "generation_from_founders": 1,
-                    "generation_label": "Secondary Founder · Carmichael Clan",
+                    "generation_label": "Secondary Founder · Carmichael Clan · 1st Gen",
                     "generation_anchor": FOUNDERS_ANCHOR_TEXT,
                     "is_bloodline_member": False,
                     "is_secondary_founder": True,
                     "secondary_founder_clan": "Carmichael Clan",
                     "lineage_role_badge": "Secondary Founder · Carmichael Clan",
                     "is_paternal_line_head": True,
-                    "lineage_display_priority": 11,
+                    "lineage_display_priority": 9,
                     "maternal_bridge_via": "",
                 }
                 continue
@@ -965,10 +965,8 @@ class FamilyTreeService:
                 names = [m["full_name"] for m in mentions]
                 if len(names) == 1:
                     meta["spouse_honorable_mention_text"] = f"m. {names[0]}"
-                elif len(names) == 2:
-                    meta["spouse_honorable_mention_text"] = f"m. {names[0]} & {names[1]}"
                 else:
-                    meta["spouse_honorable_mention_text"] = f"m. {', '.join(names[:-1])} & {names[-1]}"
+                    meta["spouse_honorable_mention_text"] = f"m. {' · '.join(names)}"
             else:
                 meta["spouse_honorable_mention_text"] = ""
 
@@ -1217,7 +1215,7 @@ class FamilyTreeService:
                 {
                     "house_id": "FOUNDERS",
                     "house_num": 0,
-                    "house_name": 'Founding Pair (William Fletcher & Mary Viola "Ola" McCormick)',
+                    "house_name": 'Founding Household (William Fletcher & Mary Viola "Ola" McCormick)',
                     "member_count": house_counts.get("FOUNDERS", 0),
                     "crest_asset_path": "/static/assets/crests/mccormick_crest.jpg",
                     "history_url": "/community/heritage",
@@ -1250,6 +1248,8 @@ class FamilyTreeService:
                 "include_reference": bool(include_reference),
                 "reference_branch_count": reference_count,
                 "lineage_structure": {
+                    "tree_layout": "SINGLE_TRUNK_BIBLICAL_PATRILINEAL",
+                    "founding_household_title": "Founding Household",
                     "ordering_rule": "PATERNAL_CENTERED_BLOODLINE_PRECEDENCE",
                     "primary_paternal_root_id": FOUNDING_PATRIARCH_ID,
                     "founding_matriarch_id": FOUNDING_MATRIARCH_ID,
@@ -1267,6 +1267,7 @@ class FamilyTreeService:
                         "house_id": "HOUSE-01",
                         "co_lead_bloodline_bridge_id": HOUSE_01_BLOODLINE_BRIDGE_ID,
                         "badge": "Secondary Founder · Carmichael Clan",
+                        "generation_label": "Secondary Founder · Carmichael Clan · 1st Gen",
                     },
                 },
                 "people": matched_people,
@@ -1361,10 +1362,17 @@ class FamilyTreeService:
                         subtree_ids.add(sp_id)
                         spouse_depths[sp_id] = m_depth
 
-            # 3. Build deterministic Lineage Breadcrumb Trail back to Full 12-House Tree
+            # 3. Build deterministic Lineage Breadcrumb Trail back to Founding Household
+            #    When spinning off House 01 via P0920 (Secondary Founder), resolve upward path through P0006
+            #    so House 01 always traces cleanly back to the Founding Patriarch.
             anc_chain: List[str] = []
             visited_anc: Set[str] = {root_id}
-            cursor = root_id
+            cursor = (
+                HOUSE_01_BLOODLINE_BRIDGE_ID
+                if (root_id == SECONDARY_FOUNDER_CARMICHAEL_ID and HOUSE_01_BLOODLINE_BRIDGE_ID in people_map)
+                else root_id
+            )
+            visited_anc.add(cursor)
             while True:
                 p_candidates = [
                     pid
@@ -1399,8 +1407,8 @@ class FamilyTreeService:
             breadcrumbs: List[Dict[str, Any]] = [
                 {
                     "person_id": None,
-                    "label": "Full 12-House Tree",
-                    "house_id": "",
+                    "label": "Founding Household",
+                    "house_id": "FOUNDERS",
                     "kind": "full_tree",
                 }
             ]
@@ -1410,20 +1418,24 @@ class FamilyTreeService:
                 h_num = house_code_to_int(h_code)
                 ctx = lineage_ctx.get(pid, {})
                 gen_from_f = int(ctx.get("generation_from_founders", row.generation or 0))
+                is_house_01_root = pid in {HOUSE_01_BLOODLINE_BRIDGE_ID, SECONDARY_FOUNDER_CARMICHAEL_ID}
                 is_house_head = h_num is not None and gen_from_f == 1 and not bool(row.is_reference_branch)
-                crumb_label = (
-                    f"House {h_num:02d}: {row.full_name}"
-                    if is_house_head
-                    else row.full_name
-                )
-                breadcrumbs.append(
-                    {
-                        "person_id": pid,
-                        "label": crumb_label,
-                        "house_id": h_code,
-                        "kind": "subtree_root" if pid == root_id else ("house_head" if is_house_head else "ancestor"),
-                    }
-                )
+                if is_house_01_root:
+                    crumb_label = "House 01 · Carmichael Clan"
+                elif is_house_head:
+                    crumb_label = f"House {h_num:02d}: {row.full_name}"
+                else:
+                    crumb_label = row.full_name
+                crumb_entry: Dict[str, Any] = {
+                    "person_id": HOUSE_01_BLOODLINE_BRIDGE_ID if is_house_01_root else pid,
+                    "label": crumb_label,
+                    "house_id": h_code,
+                    "kind": "subtree_root" if pid == root_id else ("house_head" if (is_house_head or is_house_01_root) else "ancestor"),
+                }
+                if is_house_01_root:
+                    crumb_entry["bridge_person_id"] = HOUSE_01_BLOODLINE_BRIDGE_ID
+                    crumb_entry["secondary_founder_id"] = SECONDARY_FOUNDER_CARMICHAEL_ID
+                breadcrumbs.append(crumb_entry)
 
             # 4. Serialize isolated sub-tree people with strict Living-Member Privacy Guard
             subtree_people: List[Dict[str, Any]] = []
@@ -1603,10 +1615,32 @@ class FamilyTreeService:
         return [ancestor_id, descendant_id]
 
     @staticmethod
+    def _path_crosses_maternal_bridge(
+        node_ids: List[str],
+        people: Dict[str, FamilyTreePersonModel],
+    ) -> bool:
+        """Return True when a Lineage Trail crosses P0004 between the 12 Houses/Founders and Extended Lineage."""
+        if FOUNDING_MATRIARCH_ID not in node_ids:
+            return False
+        has_extended = False
+        has_main_house_or_patriarch = False
+        for pid in node_ids:
+            row = people.get(pid)
+            if row is None or pid == FOUNDING_MATRIARCH_ID:
+                continue
+            if bool(row.is_reference_branch) or str(row.house_id or "").upper() == "REFERENCE" or pid in FOUNDING_ANCESTOR_IDS:
+                has_extended = True
+            else:
+                has_main_house_or_patriarch = True
+        return has_extended and has_main_house_or_patriarch
+
+    @staticmethod
     def _serialize_path_nodes(
         node_ids: List[str],
         people: Dict[str, FamilyTreePersonModel],
         lineage_ctx: Dict[str, Dict[str, Any]],
+        *,
+        mark_maternal_bridge: bool = False,
     ) -> List[Dict[str, Any]]:
         out: List[Dict[str, Any]] = []
         for pid in node_ids:
@@ -1614,15 +1648,62 @@ class FamilyTreeService:
             if row is None:
                 continue
             meta = lineage_ctx.get(pid) or _fallback_generation_meta(row)
-            out.append(
-                {
-                    "person_id": row.person_id,
-                    "full_name": row.full_name,
-                    "house_id": str(row.house_id or "FOUNDERS"),
-                    "generation_label": str(meta["generation_label"]),
-                }
+            is_bridge_hop = bool(mark_maternal_bridge and pid == FOUNDING_MATRIARCH_ID)
+            display_name = (
+                'Mary Viola "Ola" McCormick (Maternal Bloodline Bridge)'
+                if is_bridge_hop
+                else row.full_name
             )
+            entry: Dict[str, Any] = {
+                "person_id": row.person_id,
+                "full_name": display_name,
+                "house_id": str(row.house_id or "FOUNDERS"),
+                "generation_label": str(meta["generation_label"]),
+            }
+            if is_bridge_hop:
+                entry["is_maternal_bridge_hop"] = True
+            out.append(entry)
         return out
+
+    @staticmethod
+    def _order_lca_ids(lca_ids: List[str]) -> List[str]:
+        """Order shared LCAs deterministically, placing Secondary Founder William F. 'Willie' Carmichael
+        alongside Bertha 'Bert' McCormick as shared House 01 founders."""
+        lca_set = set(lca_ids)
+        if {HOUSE_01_BLOODLINE_BRIDGE_ID, SECONDARY_FOUNDER_CARMICHAEL_ID} <= lca_set:
+            ordered = [SECONDARY_FOUNDER_CARMICHAEL_ID, HOUSE_01_BLOODLINE_BRIDGE_ID]
+            for x in lca_ids:
+                if x not in ordered:
+                    ordered.append(x)
+            return ordered
+        return list(lca_ids)
+
+    @staticmethod
+    def _secondary_founder_affinity_terms(
+        sp_steps: int,
+        other_steps: int,
+        sp_to_other: str,
+        other_to_sp: str,
+    ) -> Tuple[str, str, str]:
+        """Return (willie_to_other_label, other_to_willie_label, plain_phrase_for_willie) for P0920 via P0006."""
+        if sp_steps == 1 and other_steps == 0:
+            return ("Son-in-Law (by marriage)", "Parent-in-Law (by marriage)", "son-in-law")
+        if sp_steps == 1 and other_steps == 1:
+            return ("Brother-in-Law (by marriage)", "Sibling-in-Law (by marriage)", "brother-in-law")
+        if sp_steps == 1 and other_steps == 2:
+            return ("Uncle (by marriage)", "Niece / Nephew (by marriage)", "uncle by marriage")
+        if sp_steps == 1 and other_steps >= 3:
+            prefix = _great_prefix(other_steps - 2)
+            return (
+                f"{prefix}Uncle (by marriage)",
+                f"{prefix}Niece / {prefix}Nephew (by marriage)",
+                f"{prefix.lower()}uncle by marriage",
+            )
+        return (
+            f"{sp_to_other} (by marriage)",
+            f"{other_to_sp} (by marriage)",
+            f"{sp_to_other.lower()} by marriage",
+        )
 
     @staticmethod
     def _build_bloodline_story(
@@ -1641,7 +1722,28 @@ class FamilyTreeService:
         """Build a warm, specific, jargon-free plain-English story naming bridging relatives."""
         name_a = ser_a["full_name"]
         name_b = ser_b["full_name"]
-        anc_names = " and ".join(c["full_name"] for c in common_out) if common_out else "their shared ancestor"
+        common_ids = {c["person_id"] for c in common_out}
+        if {HOUSE_01_BLOODLINE_BRIDGE_ID, SECONDARY_FOUNDER_CARMICHAEL_ID} <= common_ids:
+            anc_names = (
+                'William F. "Willie" Carmichael & Bertha "Bert" McCormick '
+                '(shared House 01 founders)'
+            )
+        else:
+            anc_names = " and ".join(c["full_name"] for c in common_out) if common_out else "their shared ancestor"
+
+        has_bridge_hop = any(bool(n.get("is_maternal_bridge_hop")) for n in (path_a + path_b))
+        bridge_suffix = (
+            ' (bridged via Mary Viola "Ola" McCormick — Maternal Bloodline Bridge)'
+            if has_bridge_hop
+            else ""
+        )
+
+        def _finalize(msg: str) -> str:
+            if bridge_suffix and "Maternal Bloodline Bridge" not in msg:
+                if msg.endswith("."):
+                    return msg[:-1] + bridge_suffix + "."
+                return msg + bridge_suffix
+            return msg
 
         if da == 0 and db_steps == 0:
             return f"Both selections point to {name_a}."
@@ -1652,11 +1754,15 @@ class FamilyTreeService:
         if da == 0 and db_steps >= 2:
             middle = [n["full_name"] for n in path_b[1:-1]]
             bridge = f" through {' → '.join(middle)}" if middle else ""
-            return f"{name_a} is {name_b}'s {a_to_b.lower()} ({db_steps} generations above), connected directly{bridge}."
+            return _finalize(
+                f"{name_a} is {name_b}'s {a_to_b.lower()} ({db_steps} generations above), connected directly{bridge}."
+            )
         if db_steps == 0 and da >= 2:
             middle = [n["full_name"] for n in path_a[1:-1]]
             bridge = f" through {' → '.join(middle)}" if middle else ""
-            return f"{name_b} is {name_a}'s {b_to_a.lower()} ({da} generations above), connected directly{bridge}."
+            return _finalize(
+                f"{name_b} is {name_a}'s {b_to_a.lower()} ({da} generations above), connected directly{bridge}."
+            )
         if da == 1 and db_steps == 1:
             if is_half_sibling:
                 return f"{name_a} and {name_b} are half-siblings who share {anc_names} as a parent."
@@ -1664,14 +1770,14 @@ class FamilyTreeService:
         if da == 1 and db_steps >= 2:
             sib_anc = path_b[1]["full_name"] if len(path_b) > 1 else name_b
             anc_word = _direct_ancestor_word(db_steps - 1)
-            return (
+            return _finalize(
                 f"{name_a} and {name_b}'s {anc_word} ({sib_anc}) are siblings "
                 f"(children of {anc_names}), making {name_a} {name_b}'s {a_to_b.lower()}."
             )
         if db_steps == 1 and da >= 2:
             sib_anc = path_a[1]["full_name"] if len(path_a) > 1 else name_a
             anc_word = _direct_ancestor_word(da - 1)
-            return (
+            return _finalize(
                 f"{name_b} and {name_a}'s {anc_word} ({sib_anc}) are siblings "
                 f"(children of {anc_names}), making {name_b} {name_a}'s {b_to_a.lower()}."
             )
@@ -1684,18 +1790,20 @@ class FamilyTreeService:
             parent_a = path_a[-2]["full_name"] if len(path_a) >= 2 else ""
             parent_b = path_b[-2]["full_name"] if len(path_b) >= 2 else ""
             if degree == 1 and parent_a and parent_b:
-                return (
+                return _finalize(
                     f"{name_a} and {name_b} are 1st cousins — their parents "
                     f"({parent_a} and {parent_b}) are siblings, both children of {anc_names}."
                 )
             if parent_a and parent_b:
                 prev_plural = f"{_ordinal(degree - 1)} cousins"
-                return (
+                return _finalize(
                     f"{name_a} and {name_b} are {deg_plural} in the same generation. "
                     f"Their parents ({parent_a} and {parent_b}) are {prev_plural}, "
                     f"and both lines trace back to {anc_names}."
                 )
-            return f"{name_a} and {name_b} are {deg_plural} in the same generation, both descending from {anc_names}."
+            return _finalize(
+                f"{name_a} and {name_b} are {deg_plural} in the same generation, both descending from {anc_names}."
+            )
 
         # Removed cousins: identify the ancestor of the younger relative who sits at the older relative's generation
         rem_text = _removed_phrase(removed)
@@ -1709,12 +1817,12 @@ class FamilyTreeService:
             bridge_node = path_b[da] if len(path_b) > da else None
 
         if bridge_node is not None:
-            return (
+            return _finalize(
                 f"{younger_name}'s {anc_word} ({bridge_node['full_name']}) and {older_name} are {deg_plural}. "
                 f"Because {younger_name} is {gen_phrase} younger than {older_name}, "
                 f"they are {deg_plural} {rem_text}."
             )
-        return (
+        return _finalize(
             f"{name_a} and {name_b} are {deg_plural} {rem_text} — "
             f"{younger_name} is {gen_phrase} younger than {older_name} along lines tracing back to {anc_names}."
         )
@@ -1779,6 +1887,7 @@ class FamilyTreeService:
                 path_b_out = self._serialize_path_nodes([clean_b], people, lineage_ctx)
                 if bloodline is not None:
                     da, db_steps, lca_ids, is_half = bloodline
+                    lca_ids = self._order_lca_ids(lca_ids)
                     b_primary, _, _, _ = _bloodline_labels_from_steps(da, db_steps, is_half_sibling=is_half)
                     labels.append(b_primary)
                     common_out = [
@@ -1786,11 +1895,19 @@ class FamilyTreeService:
                         for x in lca_ids
                     ]
                     a_steps_out, b_steps_out = da, db_steps
+                    pa_raw = self._trace_ancestor_path(lca_ids[0], clean_a, parents_of)
+                    pb_raw = self._trace_ancestor_path(lca_ids[0], clean_b, parents_of)
                     path_a_out = self._serialize_path_nodes(
-                        self._trace_ancestor_path(lca_ids[0], clean_a, parents_of), people, lineage_ctx
+                        pa_raw,
+                        people,
+                        lineage_ctx,
+                        mark_maternal_bridge=self._path_crosses_maternal_bridge(pa_raw, people),
                     )
                     path_b_out = self._serialize_path_nodes(
-                        self._trace_ancestor_path(lca_ids[0], clean_b, parents_of), people, lineage_ctx
+                        pb_raw,
+                        people,
+                        lineage_ctx,
+                        mark_maternal_bridge=self._path_crosses_maternal_bridge(pb_raw, people),
                     )
                 return {
                     "scope": "HERITAGE_FAMILY_TREE_NO_FINANCIAL_DATA",
@@ -1823,6 +1940,7 @@ class FamilyTreeService:
             # 3. Direct or collateral bloodline relationship via Lowest Common Ancestor(s)
             if bloodline is not None:
                 da, db_steps, lca_ids, is_half = bloodline
+                lca_ids = self._order_lca_ids(lca_ids)
                 primary, a_to_b, b_to_a, glossary = _bloodline_labels_from_steps(
                     da, db_steps, is_half_sibling=is_half
                 )
@@ -1831,15 +1949,19 @@ class FamilyTreeService:
                     for x in lca_ids
                 ]
                 primary_lca_id = lca_ids[0]
+                pa_raw = self._trace_ancestor_path(primary_lca_id, clean_a, parents_of)
+                pb_raw = self._trace_ancestor_path(primary_lca_id, clean_b, parents_of)
                 path_a_out = self._serialize_path_nodes(
-                    self._trace_ancestor_path(primary_lca_id, clean_a, parents_of),
+                    pa_raw,
                     people,
                     lineage_ctx,
+                    mark_maternal_bridge=self._path_crosses_maternal_bridge(pa_raw, people),
                 )
                 path_b_out = self._serialize_path_nodes(
-                    self._trace_ancestor_path(primary_lca_id, clean_b, parents_of),
+                    pb_raw,
                     people,
                     lineage_ctx,
+                    mark_maternal_bridge=self._path_crosses_maternal_bridge(pb_raw, people),
                 )
                 story = self._build_bloodline_story(
                     ser_a=ser_a,
@@ -1900,75 +2022,132 @@ class FamilyTreeService:
                 m = self._find_bloodline_match(sp_a, clean_b, parents_of)
                 if m is not None:
                     da, db_steps, lca_ids, is_half = m
+                    lca_ids = self._order_lca_ids(lca_ids)
                     _, sp_to_b, b_to_sp, _ = _bloodline_labels_from_steps(
                         da, db_steps, is_half_sibling=is_half
                     )
                     score = da + db_steps
                     if best_marriage is None or score < best_marriage[0]:
-                        label = f"{sp_to_b} (by marriage)"
                         sp_name = people[sp_a].full_name
-                        explanation = (
-                            f"{ser_a['full_name']} is connected to {ser_b['full_name']} by marriage: "
-                            f"{ser_a['full_name']} is married to {sp_name}, who is "
-                            f"{ser_b['full_name']}'s {sp_to_b}."
-                        )
-                        story = (
-                            f"{ser_a['full_name']} is married to {sp_name}, who is {ser_b['full_name']}'s "
-                            f"{sp_to_b.lower()}. That connects {ser_a['full_name']} and {ser_b['full_name']} "
-                            f"as {sp_to_b.lower()} by marriage."
-                        )
                         pa_ids = self._trace_ancestor_path(lca_ids[0], sp_a, parents_of) + [clean_a]
                         pb_ids = self._trace_ancestor_path(lca_ids[0], clean_b, parents_of)
-                        best_marriage = (
-                            score,
-                            label,
-                            label,
-                            f"Spouse of {b_to_sp} (by marriage)",
-                            lca_ids,
-                            da,
-                            db_steps,
-                            explanation,
-                            story,
-                            pa_ids,
-                            pb_ids,
-                        )
+                        if clean_a == SECONDARY_FOUNDER_CARMICHAEL_ID and sp_a == HOUSE_01_BLOODLINE_BRIDGE_ID:
+                            a_lbl, b_lbl, w_phrase = self._secondary_founder_affinity_terms(
+                                da, db_steps, sp_to_b, b_to_sp
+                            )
+                            label = a_lbl
+                            story = (
+                                f'Secondary Founder of the Carmichael Clan, married into the family via '
+                                f'Bertha "Bert" McCormick (House 01) — {w_phrase} to {ser_b["full_name"]}.'
+                            )
+                            explanation = (
+                                f'{ser_a["full_name"]} is the Secondary Founder of the Carmichael Clan, '
+                                f'married into the family via {sp_name} (House 01) — {w_phrase} to {ser_b["full_name"]}.'
+                            )
+                            best_marriage = (
+                                score,
+                                label,
+                                a_lbl,
+                                b_lbl,
+                                lca_ids,
+                                da,
+                                db_steps,
+                                explanation,
+                                story,
+                                pa_ids,
+                                pb_ids,
+                            )
+                        else:
+                            label = f"{sp_to_b} (by marriage)"
+                            explanation = (
+                                f"{ser_a['full_name']} is connected to {ser_b['full_name']} by marriage: "
+                                f"{ser_a['full_name']} is married to {sp_name}, who is "
+                                f"{ser_b['full_name']}'s {sp_to_b}."
+                            )
+                            story = (
+                                f"{ser_a['full_name']} is married to {sp_name}, who is {ser_b['full_name']}'s "
+                                f"{sp_to_b.lower()}. That connects {ser_a['full_name']} and {ser_b['full_name']} "
+                                f"as {sp_to_b.lower()} by marriage."
+                            )
+                            best_marriage = (
+                                score,
+                                label,
+                                label,
+                                f"Spouse of {b_to_sp} (by marriage)",
+                                lca_ids,
+                                da,
+                                db_steps,
+                                explanation,
+                                story,
+                                pa_ids,
+                                pb_ids,
+                            )
 
             for sp_b in sorted(spouses_of.get(clean_b, set())):
                 m = self._find_bloodline_match(clean_a, sp_b, parents_of)
                 if m is not None:
                     da, db_steps, lca_ids, is_half = m
+                    lca_ids = self._order_lca_ids(lca_ids)
                     _, a_to_sp, sp_to_a, _ = _bloodline_labels_from_steps(
                         da, db_steps, is_half_sibling=is_half
                     )
                     score = da + db_steps
                     if best_marriage is None or score < best_marriage[0]:
-                        label = f"{a_to_sp} (by marriage)"
                         sp_name = people[sp_b].full_name
-                        explanation = (
-                            f"{ser_a['full_name']} is connected to {ser_b['full_name']} by marriage: "
-                            f"{ser_b['full_name']} is married to {sp_name}, and "
-                            f"{ser_a['full_name']} is {sp_name}'s {a_to_sp}."
-                        )
-                        story = (
-                            f"{ser_b['full_name']} is married to {sp_name}, and {ser_a['full_name']} is "
-                            f"{sp_name}'s {a_to_sp.lower()}. That connects {ser_a['full_name']} and "
-                            f"{ser_b['full_name']} as {a_to_sp.lower()} by marriage."
-                        )
                         pa_ids = self._trace_ancestor_path(lca_ids[0], clean_a, parents_of)
                         pb_ids = self._trace_ancestor_path(lca_ids[0], sp_b, parents_of) + [clean_b]
-                        best_marriage = (
-                            score,
-                            label,
-                            f"{a_to_sp} (by marriage)",
-                            f"{sp_to_a} (by marriage)",
-                            lca_ids,
-                            da,
-                            db_steps,
-                            explanation,
-                            story,
-                            pa_ids,
-                            pb_ids,
-                        )
+                        if clean_b == SECONDARY_FOUNDER_CARMICHAEL_ID and sp_b == HOUSE_01_BLOODLINE_BRIDGE_ID:
+                            w_lbl, a_lbl, w_phrase = self._secondary_founder_affinity_terms(
+                                db_steps, da, sp_to_a, a_to_sp
+                            )
+                            label = a_lbl
+                            story = (
+                                f'{ser_a["full_name"]} is connected by marriage to William F. "Willie" Carmichael — '
+                                f'Secondary Founder of the Carmichael Clan, married into the family via '
+                                f'Bertha "Bert" McCormick (House 01) ({w_phrase} to {ser_a["full_name"]}).'
+                            )
+                            explanation = (
+                                f'{ser_b["full_name"]} is the Secondary Founder of the Carmichael Clan, '
+                                f'married into the family via {sp_name} (House 01) — {w_phrase} to {ser_a["full_name"]}.'
+                            )
+                            best_marriage = (
+                                score,
+                                label,
+                                a_lbl,
+                                w_lbl,
+                                lca_ids,
+                                da,
+                                db_steps,
+                                explanation,
+                                story,
+                                pa_ids,
+                                pb_ids,
+                            )
+                        else:
+                            label = f"{a_to_sp} (by marriage)"
+                            explanation = (
+                                f"{ser_a['full_name']} is connected to {ser_b['full_name']} by marriage: "
+                                f"{ser_b['full_name']} is married to {sp_name}, and "
+                                f"{ser_a['full_name']} is {sp_name}'s {a_to_sp}."
+                            )
+                            story = (
+                                f"{ser_b['full_name']} is married to {sp_name}, and {ser_a['full_name']} is "
+                                f"{sp_name}'s {a_to_sp.lower()}. That connects {ser_a['full_name']} and "
+                                f"{ser_b['full_name']} as {a_to_sp.lower()} by marriage."
+                            )
+                            best_marriage = (
+                                score,
+                                label,
+                                f"{a_to_sp} (by marriage)",
+                                f"{sp_to_a} (by marriage)",
+                                lca_ids,
+                                da,
+                                db_steps,
+                                explanation,
+                                story,
+                                pa_ids,
+                                pb_ids,
+                            )
 
             if best_marriage is not None:
                 _, primary, a_to_b, b_to_a, lca_ids, da, db_steps, explanation, story, pa_ids, pb_ids = best_marriage
@@ -1990,8 +2169,18 @@ class FamilyTreeService:
                     "b_steps": db_steps,
                     "generation_steps": {"a_steps": da, "b_steps": db_steps},
                     "via_marriage": True,
-                    "path_a": self._serialize_path_nodes(pa_ids, people, lineage_ctx),
-                    "path_b": self._serialize_path_nodes(pb_ids, people, lineage_ctx),
+                    "path_a": self._serialize_path_nodes(
+                        pa_ids,
+                        people,
+                        lineage_ctx,
+                        mark_maternal_bridge=self._path_crosses_maternal_bridge(pa_ids, people),
+                    ),
+                    "path_b": self._serialize_path_nodes(
+                        pb_ids,
+                        people,
+                        lineage_ctx,
+                        mark_maternal_bridge=self._path_crosses_maternal_bridge(pb_ids, people),
+                    ),
                     "plain_english_story": story,
                     "explanation": explanation,
                     "glossary_definition": (
@@ -2006,6 +2195,18 @@ class FamilyTreeService:
             if ext_path is not None:
                 hops = len(ext_path)
                 chain_ids = [clean_a] + [nid for nid, _ in ext_path]
+                if SECONDARY_FOUNDER_CARMICHAEL_ID in {clean_a, clean_b}:
+                    other_ser = ser_b if clean_a == SECONDARY_FOUNDER_CARMICHAEL_ID else ser_a
+                    ext_story = (
+                        f'Secondary Founder of the Carmichael Clan, married into the family via '
+                        f'Bertha "Bert" McCormick (House 01) — connected by marriage to '
+                        f'{other_ser["full_name"]} across {hops} family links.'
+                    )
+                else:
+                    ext_story = (
+                        f"{ser_a['full_name']} and {ser_b['full_name']} belong to the wider "
+                        f"Carmichael — McCormick family circle, connected through {hops} family and marriage links."
+                    )
                 return {
                     "scope": "HERITAGE_FAMILY_TREE_NO_FINANCIAL_DATA",
                     "person_a": ser_a,
@@ -2020,12 +2221,14 @@ class FamilyTreeService:
                     "b_steps": None,
                     "generation_steps": {"a_steps": None, "b_steps": None},
                     "via_marriage": True,
-                    "path_a": self._serialize_path_nodes(chain_ids, people, lineage_ctx),
-                    "path_b": self._serialize_path_nodes([clean_b], people, lineage_ctx),
-                    "plain_english_story": (
-                        f"{ser_a['full_name']} and {ser_b['full_name']} belong to the wider "
-                        f"Carmichael — McCormick family circle, connected through {hops} family and marriage links."
+                    "path_a": self._serialize_path_nodes(
+                        chain_ids,
+                        people,
+                        lineage_ctx,
+                        mark_maternal_bridge=self._path_crosses_maternal_bridge(chain_ids, people),
                     ),
+                    "path_b": self._serialize_path_nodes([clean_b], people, lineage_ctx),
+                    "plain_english_story": ext_story,
                     "explanation": (
                         f"{ser_a['full_name']} and {ser_b['full_name']} share no direct bloodline ancestor, "
                         f"but are connected through {hops} recorded family and marriage links."
