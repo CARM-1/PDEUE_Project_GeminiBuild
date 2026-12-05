@@ -26,11 +26,19 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
+          set -euo pipefail
           if [ -n "${GEMINI_API_KEY}" ]; then
             echo "enabled=true" >> "${GITHUB_OUTPUT}"
           else
             echo "enabled=false" >> "${GITHUB_OUTPUT}"
-            echo "::notice::GEMINI_API_KEY is empty (e.g., forked PR or secret not configured). Skipping Gemini PR Auditor gracefully."
+            echo "::warning title=Gemini PR Auditor Skipped (Missing GEMINI_API_KEY)::GEMINI_API_KEY is empty (e.g., forked PR or secret not configured). Skipping Layer A Gemini PR Auditor gracefully."
+            if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then
+              {
+                echo "### Layer A Gemini PR Auditor — Skipped (Missing \`GEMINI_API_KEY\`)"
+                echo ""
+                echo "\`GEMINI_API_KEY\` is not configured for this run (e.g., forked PR or unset secret). Check exited green with a warning."
+              } >> "${GITHUB_STEP_SUMMARY}"
+            fi
           fi
 
       - name: Checkout repository (read-only)
@@ -98,46 +106,133 @@ jobs:
                  `VERDICT: RETRY`
                  `VERDICT: ESCALATE`
 
-      - name: Handle Gemini PR Auditor Error (Graceful 429/503)
-        id: handle_auditor_error
+      - name: Evaluate Per-Minute 429 Backoff Retry
+        id: decide_retry
         if: steps.check_secret.outputs.enabled == 'true' && steps.gemini_auditor.outcome == 'failure'
         env:
           AUDIT_ERROR: ${{ steps.gemini_auditor.outputs.error }}
           AUDIT_SUMMARY: ${{ steps.gemini_auditor.outputs.summary }}
         run: |
           set -euo pipefail
-          ERR_BLOB="${AUDIT_ERROR:-}"
-          if [ -n "${AUDIT_SUMMARY:-}" ]; then
-            ERR_BLOB="${ERR_BLOB}"$'\n'"${AUDIT_SUMMARY}"
+          if [ -n "${GITHUB_WORKSPACE:-}" ] && [ -f "${GITHUB_WORKSPACE}/.github/scripts/classify_pr_auditor_result.py" ]; then
+            CLASSIFIER="${GITHUB_WORKSPACE}/.github/scripts/classify_pr_auditor_result.py"
+          elif [ -f ".github/scripts/classify_pr_auditor_result.py" ]; then
+            CLASSIFIER=".github/scripts/classify_pr_auditor_result.py"
+          elif [ -f "../.github/scripts/classify_pr_auditor_result.py" ]; then
+            CLASSIFIER="../.github/scripts/classify_pr_auditor_result.py"
+          else
+            CLASSIFIER="$(git rev-parse --show-toplevel)/.github/scripts/classify_pr_auditor_result.py"
           fi
-          for f in /tmp/gemini-client-error-*.json; do
-            if [ -f "$f" ]; then
-              ERR_BLOB="${ERR_BLOB}"$'\n'"$(cat "$f" 2>/dev/null || true)"
-            fi
-          done
-          if printf '%s' "${ERR_BLOB}" | grep -Eqi '("?(code|status)"?[[:space:]]*[:=][[:space:]]*(429|503)([^0-9]|$)|HTTP[[:space:]]*(429|503)([^0-9]|$)|exhausted your daily quota|quota exceeded|experiencing high demand|RetryableQuotaError|TerminalQuotaError|RESOURCE_EXHAUSTED|Service Unavailable|Too Many Requests)'; then
-            echo "::warning title=Gemini PR Auditor Skipped (Transient HTTP 429/503)::Upstream Gemini API returned a transient HTTP 429 (quota) or HTTP 503 (high demand) error. Skipping automated Layer A audit gracefully without failing the PR check."
-            if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then
-              {
-                echo "### Layer A Gemini PR Auditor — Skipped (Transient API 429/503)"
-                echo ""
-                echo "Upstream Gemini API returned a transient HTTP 429 (quota) or HTTP 503 (high demand) error. Check exited green with a warning."
-              } >> "${GITHUB_STEP_SUMMARY}"
-            fi
-            exit 0
+          RETRY_OUT="$(mktemp)"
+          trap 'rm -f "${RETRY_OUT}"' EXIT
+          python3 "${CLASSIFIER}" --mode retry-check --outcome failure --github-output "${RETRY_OUT}"
+          if [ -n "${GITHUB_OUTPUT:-}" ]; then
+            cat "${RETRY_OUT}" >> "${GITHUB_OUTPUT}"
           fi
-          echo "::error title=Gemini PR Auditor Failed::Gemini PR Auditor failed with a non-transient error."
-          exit 1
+          if grep -Fq "should_retry=true" "${RETRY_OUT}"; then
+            rm -f /tmp/gemini-client-error-*.json || true
+            sleep 15
+          fi
+
+      - name: Retry Gemini PR Auditor (Read-Only, Single Bounded Backoff)
+        id: gemini_auditor_retry
+        if: steps.check_secret.outputs.enabled == 'true' && steps.gemini_auditor.outcome == 'failure' && steps.decide_retry.outputs.should_retry == 'true'
+        continue-on-error: true
+        uses: google-github-actions/run-gemini-cli@v0
+        env:
+          GEMINI_CLI_TRUST_WORKSPACE: 'true'
+          # Keep GitHub write tokens out of the LLM execution environment;
+          # comment posting is handled deterministically in the next step.
+          GITHUB_TOKEN: ''
+        with:
+          gemini_api_key: ${{ secrets.GEMINI_API_KEY }}
+          gemini_model: ${{ vars.GEMINI_MODEL || 'gemini-3.8-flash' }}
+          workflow_name: gemini-pr-auditor
+          github_pr_number: ${{ github.event.pull_request.number }}
+          settings: |-
+            {
+              "model": {
+                "maxSessionTurns": 15
+              },
+              "tools": {
+                "exclude": [
+                  "write_file",
+                  "replace"
+                ]
+              }
+            }
+          prompt: |
+            You are the PDEUE Layer A Autonomous PR Auditor operating strictly in READ-ONLY mode.
+            NEVER modify files, commit changes, push branches, or merge PRs.
+
+            Follow these exact steps:
+            1. Read `GEMINI.md` in full (Sections 1–4, including Brief #01 Microstructure & Statistical Invariants).
+            2. Inspect the Pull Request diff against `ring1-alpha` by running:
+               - `git diff --stat origin/ring1-alpha...HEAD`
+               - `git diff origin/ring1-alpha...HEAD`
+            3. Audit the diff for ANY violation of:
+               - **ADR-008 & Brief #01 3-Unit Exact Integers:** Any `float()` arithmetic or float casting on prices, sizes, balances, or fees; verify exact integers (`price_pips`, `qty_centi`, `micro_dollars`, 64-bit integer cents) and v1 uniform 1c-grid zero-maker-fee Kalshi series scope.
+               - **ADR-011 Banking Air-Gap:** Any bank routing numbers, account numbers, SWIFT/IBAN codes, or banking API credentials.
+               - **ADR-012 / Rule A14:** Any weakening of the 87/10/3 High-Water Mark waterfall or 100% SCMA loss isolation.
+               - **Zero Synthetic Fills:** Any violation of "No print, no fill" or promotion of public prints (`OBSERVED_TRADE`) to `CONFIRMED_OWN_FILL`.
+               - **Brief #01 Guardrails:** Strategy D spread band (4c–10c default; 3c replay only; 1c–2c observation only), short-horizon Crypto `BENCHMARK_ONLY` (never live-traded), and G2A/G2B/G2C governance splits ($5 max order / $10 max cumulative loss micro-pilot; G2C `e >= 20`).
+               - **Protected Boundaries:** Accidental `main` targeting/overwrites, unauthorized AWS Lightsail or production infrastructure mutations, Gate G1 fail-closed weakening (`HOLD_OBSERVATIONS_ONLY`, `paper` mode), live exchange credential hooks, or external CDN `<script>`/`<link>` tags in `backend/` HTML templates.
+            4. Return a concise, plain-English audit comment for the PR with:
+               - A short summary of files audited.
+               - Bulleted invariant findings (or confirmation that each checked invariant passed).
+               - A final verdict line matching EXACTLY one of:
+                 `VERDICT: PASS`
+                 `VERDICT: RETRY`
+                 `VERDICT: ESCALATE`
+
+      - name: Handle Gemini PR Auditor Error (Graceful 429/503)
+        id: handle_auditor_error
+        if: steps.check_secret.outputs.enabled == 'true' && ((steps.gemini_auditor.outcome == 'failure' && steps.decide_retry.outputs.should_retry != 'true') || steps.gemini_auditor_retry.outcome == 'failure')
+        env:
+          AUDIT_ERROR: ${{ steps.gemini_auditor.outputs.error }}
+          AUDIT_SUMMARY: ${{ steps.gemini_auditor.outputs.summary }}
+          RETRY_AUDIT_ERROR: ${{ steps.gemini_auditor_retry.outputs.error }}
+          RETRY_AUDIT_SUMMARY: ${{ steps.gemini_auditor_retry.outputs.summary }}
+          RETRY_OUTCOME: ${{ steps.gemini_auditor_retry.outcome }}
+        run: |
+          set -euo pipefail
+          # SIGPIPE-safe classifier: transient HTTP 429/503 quota errors emit ::warning and exit 0;
+          # non-transient auth/config or unexpected errors emit ::error and exit 1.
+          if [ -n "${GITHUB_WORKSPACE:-}" ] && [ -f "${GITHUB_WORKSPACE}/.github/scripts/classify_pr_auditor_result.py" ]; then
+            CLASSIFIER="${GITHUB_WORKSPACE}/.github/scripts/classify_pr_auditor_result.py"
+          elif [ -f ".github/scripts/classify_pr_auditor_result.py" ]; then
+            CLASSIFIER=".github/scripts/classify_pr_auditor_result.py"
+          elif [ -f "../.github/scripts/classify_pr_auditor_result.py" ]; then
+            CLASSIFIER="../.github/scripts/classify_pr_auditor_result.py"
+          else
+            CLASSIFIER="$(git rev-parse --show-toplevel)/.github/scripts/classify_pr_auditor_result.py"
+          fi
+          python3 "${CLASSIFIER}" --mode classify --outcome failure
 
       - name: Post PR Audit Comment
-        if: steps.check_secret.outputs.enabled == 'true' && steps.gemini_auditor.outcome == 'success'
+        if: steps.check_secret.outputs.enabled == 'true' && (steps.gemini_auditor.outcome == 'success' || steps.gemini_auditor_retry.outcome == 'success')
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
           AUDIT_BODY: ${{ steps.gemini_auditor.outputs.summary }}
+          PRIMARY_OUTCOME: ${{ steps.gemini_auditor.outcome }}
+          RETRY_AUDIT_BODY: ${{ steps.gemini_auditor_retry.outputs.summary }}
         run: |
           set -euo pipefail
-          if [ -z "$(printf '%s' "${AUDIT_BODY}" | tr -d '[:space:]')" ]; then
+          if [ -n "${GITHUB_WORKSPACE:-}" ] && [ -f "${GITHUB_WORKSPACE}/.github/scripts/classify_pr_auditor_result.py" ]; then
+            CLASSIFIER="${GITHUB_WORKSPACE}/.github/scripts/classify_pr_auditor_result.py"
+          elif [ -f ".github/scripts/classify_pr_auditor_result.py" ]; then
+            CLASSIFIER=".github/scripts/classify_pr_auditor_result.py"
+          elif [ -f "../.github/scripts/classify_pr_auditor_result.py" ]; then
+            CLASSIFIER="../.github/scripts/classify_pr_auditor_result.py"
+          else
+            CLASSIFIER="$(git rev-parse --show-toplevel)/.github/scripts/classify_pr_auditor_result.py"
+          fi
+          FINAL_BODY="${AUDIT_BODY:-}"
+          if [ "${PRIMARY_OUTCOME:-}" != "success" ] && [ -n "${RETRY_AUDIT_BODY:-}" ]; then
+            FINAL_BODY="${RETRY_AUDIT_BODY}"
+          fi
+          if [[ -z "${FINAL_BODY//[[:space:]]/}" ]]; then
             echo "::warning::Gemini PR Auditor returned an empty response; skipping PR comment."
             exit 0
           fi
@@ -146,6 +241,7 @@ jobs:
           {
             echo "## PDEUE Layer A Autonomous PR Audit"
             echo ""
-            printf '%s\n' "${AUDIT_BODY}"
+            printf '%s\n' "${FINAL_BODY}"
           } > "${COMMENT_FILE}"
           gh pr comment "${PR_NUMBER}" --repo "${GITHUB_REPOSITORY}" --body-file "${COMMENT_FILE}"
+          python3 "${CLASSIFIER}" --mode classify --outcome success --summary-file "${COMMENT_FILE}" --error-glob ""
