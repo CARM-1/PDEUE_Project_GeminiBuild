@@ -167,51 +167,51 @@ def test_pr97_family_tree_portal_renders_filters_calculates_and_has_zero_overflo
         resp = page.goto(f"{live_server}/community/heritage/tree", wait_until="networkidle", timeout=15000)
         assert resp is not None and resp.status == 200
 
-        # Wait for SVG tree nodes to hydrate (fast render at scale)
-        page.wait_for_selector('[data-person-id="P0004"]', timeout=8000)
+        # Wait for SVG tree nodes to hydrate (fast render at scale — single-trunk Founding Household)
+        page.wait_for_selector('[data-person-id="P0005"]', timeout=8000)
         page.wait_for_selector('#calcPrimaryLabel', timeout=8000)
 
         # Standard member view: read-only notice visible, curation drawer stripped
         assert page.locator("#treeReadOnlyBanner").count() == 1
         assert page.locator("#genealogistTreeDrawer").count() == 0
 
-        # Calm scale-safe default: Houses collapsed to Gen 1 roots + Founders (< 45 SVG nodes),
+        # Scale-safe default: 1 unified Founding Household + 12 unified House roots = 13 SVG cards (< 45),
         # and Extended Roderick & Dillie Gaddy branch OFF by default (P0001 not rendered)
         initial_node_count = page.locator("#treeNodesLayer [data-person-id]").count()
-        assert 14 <= initial_node_count <= 45, f"Expected calm collapsed default view, got {initial_node_count} nodes"
+        assert 13 <= initial_node_count <= 45, f"Expected collapsed default view, got {initial_node_count} nodes"
         assert page.locator('[data-person-id="P0001"]').count() == 0
         assert page.locator('[data-person-id="P0058"]').count() == 0  # Gen 4 hidden until House 01 expanded
 
-        # PR #101 Deliverable 1: Full-width canvas, legible untruncated Founder/House names (>=280x96, >=15px),
+        # PR #101 + PR #111: Full-width canvas, legible untruncated Founding Household / House 01 names (>=280x96, >=15px),
         # plain-English generation badges on SVG nodes, and slide-over drawer starts closed
         assert not page.locator("#personDetailCard").evaluate("el => el.classList.contains('open')")
-        ola_node_info = page.evaluate(
+        root_node_info = page.evaluate(
             """() => {
-                const g = document.querySelector('[data-person-id="P0004"]');
+                const g = document.querySelector('[data-person-id="P0005"]');
                 const rect = g.querySelector('rect');
                 const nameEl = g.querySelector('[data-node-name]');
                 const genEl = g.querySelector('[data-node-gen-label]');
-                const bertha = document.querySelector('[data-person-id="P0006"]');
-                const berthaGen = bertha ? bertha.querySelector('[data-node-gen-label]').textContent : '';
+                const h01 = document.querySelector('[data-house01-unified="true"]');
+                const h01Gen = h01 ? h01.querySelector('[data-node-gen-label]').textContent : '';
                 return {
                     w: Number(rect.getAttribute('width')),
                     h: Number(rect.getAttribute('height')),
                     nameFontSize: Number(nameEl.getAttribute('font-size')),
                     genFontSize: Number(genEl.getAttribute('font-size')),
-                    olaName: nameEl.textContent,
-                    olaGen: genEl.textContent,
-                    berthaGen: berthaGen,
+                    rootName: nameEl.textContent,
+                    rootGen: genEl.textContent,
+                    h01Gen: h01Gen,
                 };
             }"""
         )
-        assert ola_node_info["w"] >= 280, f"Expected node width >= 280px, got {ola_node_info['w']}"
-        assert ola_node_info["h"] >= 96, f"Expected node height >= 96px, got {ola_node_info['h']}"
-        assert ola_node_info["nameFontSize"] >= 15, f"Expected name font >= 15px, got {ola_node_info['nameFontSize']}"
-        assert ola_node_info["genFontSize"] >= 12, f"Expected gen font >= 12px, got {ola_node_info['genFontSize']}"
-        assert "Mary Viola" in ola_node_info["olaName"] and "McCormick" in ola_node_info["olaName"]
-        assert "…" not in ola_node_info["olaName"] and "..." not in ola_node_info["olaName"]
-        assert ola_node_info["olaGen"] == "Founding Matriarch"
-        assert ola_node_info["berthaGen"] == "1st Gen · Child of Founders"
+        assert root_node_info["w"] >= 280, f"Expected node width >= 280px, got {root_node_info['w']}"
+        assert root_node_info["h"] >= 96, f"Expected node height >= 96px, got {root_node_info['h']}"
+        assert root_node_info["nameFontSize"] >= 15, f"Expected name font >= 15px, got {root_node_info['nameFontSize']}"
+        assert root_node_info["genFontSize"] >= 12, f"Expected gen font >= 12px, got {root_node_info['genFontSize']}"
+        assert "William Fletcher" in root_node_info["rootName"] and "McCormick" in root_node_info["rootName"]
+        assert "…" not in root_node_info["rootName"] and "..." not in root_node_info["rootName"]
+        assert "Founding Patriarch" in root_node_info["rootGen"]
+        assert "Secondary Founder" in root_node_info["h01Gen"]
 
         # PR #101 Zoom unclipped check: zooming in physically increases SVG width & scrollable area
         before_zoom = page.evaluate(
@@ -283,7 +283,7 @@ def test_pr97_family_tree_portal_renders_filters_calculates_and_has_zero_overflo
         page.wait_for_timeout(150)
         assert not page.locator("#personDetailCard").evaluate("el => el.classList.contains('open')")
 
-        page.locator('[data-person-id="P0004"]').click(force=True)
+        page.locator('[data-inline-spouse-id="P0004"]').click(force=True)
         page.wait_for_timeout(200)
         ola_detail = page.locator("#personDetailCard").inner_text()
         assert "Mary Viola" in ola_detail
@@ -298,7 +298,7 @@ def test_pr97_family_tree_portal_renders_filters_calculates_and_has_zero_overflo
         page.wait_for_selector('[data-dir-person-id="P0004"]', timeout=6000)
         dir_text = page.locator("#familyDirectoryContent").inner_text()
         assert "Founding Matriarch" in dir_text
-        assert "1st Gen · Child of Founders" in dir_text
+        assert "Secondary Founder · Carmichael Clan · 1st Gen" in dir_text
         assert "4th Gen · 2nd Great-Grandchild of Founders" in dir_text
         page.locator('[data-dir-person-id="P0028"]').click()
         page.wait_for_timeout(200)
@@ -316,7 +316,7 @@ def test_pr97_family_tree_portal_renders_filters_calculates_and_has_zero_overflo
 
         # Switch back to Visual Tree Diagram
         page.click("#viewModeTreeBtn")
-        page.wait_for_selector('[data-person-id="P0004"]', timeout=6000)
+        page.wait_for_selector('[data-person-id="P0005"]', timeout=6000)
 
         # PR #101 Deliverable 4: Relationship Calculator default (Ronnie Carmichael <-> Debora Simmons),
         # single-step picker labels (no raw IDs), Plain-English Story, Lineage Trails, and zero-network Clear button
@@ -391,15 +391,15 @@ def test_pr97_family_tree_portal_renders_filters_calculates_and_has_zero_overflo
         page.wait_for_timeout(350)
         page.fill("#treeSearchInput", "Whitehead")
         page.wait_for_timeout(350)
-        assert page.locator('[data-person-id="P0032"]').count() == 1
+        assert page.locator('[data-person-id="P0032"], [data-inline-spouse-id="P0032"]').count() >= 1
 
-        # Test Extended Roderick & Dillie Gaddy Lineage toggle reveals P0001 & P0002
+        # Test Extended Roderick & Dillie Gaddy Lineage toggle reveals single-trunk P0001 with clickable m. Dillie P0002
         page.click("#treeResetFiltersBtn")
         page.wait_for_timeout(350)
         page.check("#toggleReferenceBranches")
         page.wait_for_selector('[data-person-id="P0001"]', timeout=6000)
         assert page.locator('[data-person-id="P0001"]').count() == 1
-        assert page.locator('[data-person-id="P0002"]').count() == 1
+        assert page.locator('[data-inline-spouse-id="P0002"]').count() == 1
 
         # Reset view to default Ronnie <-> Debora for clean PR screenshot
         page.uncheck("#toggleReferenceBranches")
@@ -440,7 +440,7 @@ def test_pr97_genealogist_drawer_and_heritage_community_ctas(
         assert page.locator("#exploreFamilyTreeBtn").is_visible()
         page.click("#exploreFamilyTreeBtn")
         page.wait_for_url("**/community/heritage/tree", timeout=8000)
-        page.wait_for_selector('[data-person-id="P0004"]', timeout=8000)
+        page.wait_for_selector('[data-person-id="P0005"]', timeout=8000)
 
         # 2. Verify CTA on /community navigates to /community/heritage/tree
         page.goto(f"{live_server}/community", wait_until="networkidle", timeout=15000)
@@ -504,7 +504,7 @@ def test_pr103_studio_branch_spinoff_botanical_table_and_print(
 
         resp = page.goto(f"{live_server}/community/heritage/tree", wait_until="networkidle", timeout=15000)
         assert resp is not None and resp.status == 200
-        page.wait_for_selector('[data-person-id="P0004"]', timeout=8000)
+        page.wait_for_selector('[data-person-id="P0005"]', timeout=8000)
 
         # 1. Open and close the retractable Full-Screen Tree Studio overlay
         assert page.locator("#openTreeStudioBtn").is_visible()
@@ -542,8 +542,8 @@ def test_pr103_studio_branch_spinoff_botanical_table_and_print(
         page.wait_for_selector('#resetSubtreeRootBtn', state="visible", timeout=6000)
         assert page.locator("#treeStudioModal").evaluate("el => el.classList.contains('open')")
         crumb_text = page.locator("#lineageBreadcrumbTrail").inner_text()
-        assert "Full 12-House Tree" in crumb_text
-        assert 'House 01: Bertha "Bert" McCormick' in crumb_text
+        assert "Founding Household" in crumb_text
+        assert "House 01 · Carmichael Clan" in crumb_text
         assert "John Willie Carmichael" in crumb_text
         summary_text = page.locator("#subtreeSummaryPill").inner_text()
         assert "66 Relatives" in summary_text

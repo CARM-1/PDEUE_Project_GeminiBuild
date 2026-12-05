@@ -124,7 +124,7 @@ def test_pr110_paternal_root_ordering_maternal_bridge_and_relationship_accuracy(
 
     # Top-level houses summary and lineage_structure reflect paternal ordering & Maternal Bloodline Bridge
     assert data["houses"][0]["house_id"] == "FOUNDERS"
-    assert data["houses"][0]["house_name"].startswith("Founding Pair (William Fletcher")
+    assert data["houses"][0]["house_name"].startswith("Founding Household (William Fletcher")
     ls = data["lineage_structure"]
     assert ls["ordering_rule"] == "PATERNAL_CENTERED_BLOODLINE_PRECEDENCE"
     assert ls["primary_paternal_root_id"] == FOUNDING_PATRIARCH_ID
@@ -226,7 +226,7 @@ def test_pr110_secondary_founder_carmichael_and_idempotent_legacy_db_sync(
     assert willie["is_secondary_founder"] is True
     assert willie["secondary_founder_clan"] == "Carmichael Clan"
     assert willie["lineage_role_badge"] == "Secondary Founder · Carmichael Clan"
-    assert willie["generation_label"] == "Secondary Founder · Carmichael Clan"
+    assert willie["generation_label"] == "Secondary Founder · Carmichael Clan · 1st Gen"
     assert willie["is_paternal_line_head"] is True
     assert willie["spouse_honorable_mention_text"] == 'm. Bertha "Bert" McCormick'
 

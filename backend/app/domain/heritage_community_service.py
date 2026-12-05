@@ -132,7 +132,7 @@ def make_surname_slug(surname: str) -> str:
 # Two-scale heraldic metadata per House (emblem, achievement, lineage descent, and Scottish bordure differencing)
 HOUSE_HERALDRY_META: Dict[int, Dict[str, Any]] = {
     1: {
-        "lineage_descent": "Carmichael Line — Descending from Eldest McCormick Daughter",
+        "lineage_descent": 'Carmichael Clan — Secondary Founder William F. "Willie" Carmichael (via Eldest McCormick Daughter Bertha "Bert" McCormick)',
         "is_bordure_differenced": False,
         "border_style": "Wreathed Fess, Displayed Eagle & SAC Gauntlet Crest",
         "tincture": "Or, Sable, Azure, Gules & Braided Gold-and-Green Ribbon",
@@ -285,10 +285,13 @@ SEEDED_HOUSES: Tuple[Dict[str, Any], ...] = (
         "house_name": "House of Carmichael Prime",
         "motto": HOUSE_01_OFFICIAL_MOTTO,
         "crest_asset_path": "/static/assets/crests/carmichael_crest.jpg",
-        "founding_branch": "Carmichael Line — Descending from Eldest McCormick Daughter",
+        "founding_branch": 'Carmichael Clan — Secondary Founder William F. "Willie" Carmichael (via Eldest McCormick Daughter Bertha "Bert" McCormick)',
         "history_body": (
-            "Descending from the eldest McCormick daughter and anchored by the Carmichael covenant (IEHOVA SEMPER VIGILANS), "
-            "House 01 preserves the family charter of generational love, harmony, resilience, and shared stewardship. "
+            'Anchored by Secondary Founder William F. "Willie" Carmichael (1894–1941, Carmichael Clan) via '
+            'eldest McCormick daughter Bertha "Bert" McCormick (1895–1943)—daughter of Founding Patriarch '
+            'William Fletcher McCormick (Primary Paternal Root) and Founding Matriarch Mary Viola "Ola" McCormick '
+            '(Maternal Bloodline Bridge)—and bearing the official motto IEHOVA SEMPER VIGILANS, House 01 preserves '
+            'the family charter of generational love, harmony, resilience, and shared stewardship. '
             "Its finalized heraldic achievement pays homage to the Founder's father's Cold War service in the U.S. Air Force "
             "Strategic Air Command (SAC)—uniting a single bent dark-steel armored arm and gauntlet gripping bright yellow "
             "lightning bolts and a slender green olive branch with the gold displayed-eagle shield, silver Carmichael "
@@ -457,15 +460,15 @@ SEEDED_SURNAMES: Tuple[Tuple[str, int, int, str, str], ...] = (
         "Carmichael",
         1,
         1,
-        "Founding Pillar · IEHOVA SEMPER VIGILANS · Scottish & Strategic Air Command (SAC) heritage",
-        "Co-founding lineage of the FUTURE Enclave bearing the official motto IEHOVA SEMPER VIGILANS. Its finalized coat of arms honors the Founder's father's Cold War service in the U.S. Air Force Strategic Air Command (SAC) via the dark-steel armored arm and gauntlet gripping bright yellow lightning bolts and a slender green olive branch, uniting Scottish heritage (gold displayed-eagle shield, silver Carmichael inescutcheon, jewelled gold coronet, purple thistles) with a visor-up African American knight supporter, a crowned golden Barbary lion with a rich dark-brown/black mane, and a braided gold-and-green heritage ribbon.",
+        'Founding Pillar · Secondary Founder William F. "Willie" Carmichael (Carmichael Clan) · IEHOVA SEMPER VIGILANS · Scottish & Strategic Air Command (SAC) heritage',
+        'Co-founding lineage of the FUTURE Enclave anchored in House 01 by Secondary Founder William F. "Willie" Carmichael (1894–1941, Carmichael Clan) via Bertha "Bert" McCormick (1895–1943) and bearing the official motto IEHOVA SEMPER VIGILANS. Its finalized coat of arms honors the Founder\'s father\'s Cold War service in the U.S. Air Force Strategic Air Command (SAC) via the dark-steel armored arm and gauntlet gripping bright yellow lightning bolts and a slender green olive branch, uniting Scottish heritage (gold displayed-eagle shield, silver Carmichael inescutcheon, jewelled gold coronet, purple thistles) with a visor-up African American knight supporter, a crowned golden Barbary lion with a rich dark-brown/black mane, and a braided gold-and-green heritage ribbon.',
     ),
     (
         "McCormick",
         1,
         2,
-        "Founding Pillar · Steadfast resilience, scholarship, and kinship",
-        "Co-founding lineage of the FUTURE Enclave. Celebrated for steady leadership, deep devotion to family education, and passing down generational harmony without fear.",
+        'Founding Pillar · Primary Paternal Root William Fletcher McCormick & Founding Matriarch Mary Viola "Ola" McCormick (Maternal Bloodline Bridge)',
+        'Co-founding lineage of the FUTURE Enclave led by Founding Patriarch William Fletcher McCormick (Primary Paternal Root) and Founding Matriarch Mary Viola "Ola" McCormick (Maternal Bloodline Bridge to Roderick & Dillie Gaddy McCormick). Celebrated for steady leadership, deep devotion to family education, and passing down generational harmony without fear.',
     ),
     ("Vance", 0, 1, "Allied Lineage · House 01 stewardship & advisory branch", "Longstanding allied family line contributing mentorship, household organization, and generational recordkeeping to House 01."),
     ("Sinclair", 0, 1, "Allied Lineage · Coastal navigators and chronicle keepers", "Connected by marriage into the Carmichael pillar, the Sinclair branch brings a heritage of archival storytelling and steady counsel."),

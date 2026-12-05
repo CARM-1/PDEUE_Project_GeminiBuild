@@ -292,7 +292,7 @@ def test_pr105_illustrated_5gen_botanical_tree_and_continue_branch(
         page.evaluate(
             f"() => window.PDEUESeniorA11y && window.PDEUESeniorA11y.setScale('{scale}')"
         )
-        page.wait_for_selector('#familyTreeSvg [data-person-id="P0004"]', timeout=10000)
+        page.wait_for_selector('#familyTreeSvg [data-person-id="P0005"]', timeout=10000)
 
         # Switch to Illustrated Botanical Family Tree
         page.click("#viewModeBotanicalBtn")
@@ -356,9 +356,9 @@ def test_pr105_illustrated_5gen_botanical_tree_and_continue_branch(
         assert founders_metrics["rootBelowCanopy"] is True, f"Root must sit at trunk base: {founders_metrics}"
         assert founders_metrics["overlaps"] == 0, f"Overlapping plaques detected: {founders_metrics}"
 
-        # 2. Spin off House 01 (Bertha P0006 — 164 relatives across 6 generations) -> verify 5-gen cap & Continue Branch
+        # 2. Spin off House 01 (Bertha P0006 — 165 relatives across 6 generations) -> verify 5-gen cap & Continue Branch
         page.evaluate("() => spinOffBranch('P0006', false)")
-        page.wait_for_selector('#botanicalNodesLayer [data-person-id="P0006"]', timeout=8000)
+        page.wait_for_selector('#botanicalNodesLayer [data-house01-unified="true"]', timeout=8000)
         page.wait_for_timeout(300)
 
         h1_metrics = page.evaluate(
@@ -409,7 +409,7 @@ def test_pr105_illustrated_5gen_botanical_tree_and_continue_branch(
 
         # Verify Lineage Breadcrumb Trail updated & clicking plaque opens Person Detail Drawer
         trail_text = page.locator("#lineageBreadcrumbTrail").inner_text()
-        assert "Full 12-House Tree" in trail_text
+        assert "Founding Household" in trail_text
         page.locator(f'#botanicalNodesLayer [data-person-id="{target_continue_id}"]').first.click(force=True)
         page.wait_for_timeout(200)
         assert page.locator("#personDetailCard").evaluate("el => el.classList.contains('open')")

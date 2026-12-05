@@ -411,6 +411,53 @@
       color: #FEF3C7;
       font-weight: 800;
     }
+    .dir-person-card.house01-unified {
+      border: 1.5px solid var(--gold);
+      background: linear-gradient(145deg, #132D36 0%, #162742 100%);
+      box-shadow: inset 0 3px 0 0 #34D399;
+    }
+    .dir-person-card.founding-household-card {
+      border: 2px solid var(--gold);
+      background: linear-gradient(150deg, #1D2E57 0%, #121F3D 100%);
+      box-shadow: inset 0 4px 0 0 var(--gold);
+    }
+    .dir-inline-links {
+      margin-top: 6px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .dir-inline-spouse-btn {
+      padding: 4px 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(228,187,99,.68);
+      background: rgba(228,187,99,.14);
+      color: #FEF3C7;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: left;
+    }
+    .dir-inline-spouse-btn:hover {
+      background: rgba(228,187,99,.28);
+      border-color: #F6DE8D;
+      color: #FFFFFF;
+    }
+    .dir-maternal-bridge-btn {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(217,119,6,.78);
+      background: rgba(217,119,6,.18);
+      color: #FDE68A;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .dir-maternal-bridge-btn:hover {
+      background: rgba(217,119,6,.32);
+      color: #FFFFFF;
+    }
 
     /* Slide-Over Person Detail Drawer */
     .drawer-backdrop {
@@ -662,6 +709,7 @@
     }
     .trail-step-btn:hover { border-color: var(--accent-sky); }
     .trail-step-btn.endpoint { border-color: var(--accent-sky); background: #16294A; }
+    .trail-step-btn.maternal-bridge { border-color: var(--gold); background: rgba(217,119,6,.16); }
     .trail-step-name { font-weight: 800; font-size: 0.9rem; color: #FFFFFF; }
     .trail-step-gen { font-size: 0.78rem; color: #93C5FD; font-weight: 700; }
     .trail-arrow { text-align: center; color: var(--accent-sky); font-size: 0.84rem; line-height: 1; }
@@ -992,6 +1040,33 @@
       font: inherit; font-size: 0.9rem; min-width: 0;
     }
     .table-toolbar input[type="search"] { flex: 1 1 220px; }
+    .table-record-filter-group {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 10px;
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-subtle);
+      max-width: 100%;
+    }
+    .table-filter-pill {
+      min-height: 36px;
+      padding: 5px 12px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 0.83rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .table-filter-pill:hover { color: #FFFFFF; background: rgba(56,189,248,.12); }
+    .table-filter-pill.active {
+      background: var(--accent-sky-deep);
+      border-color: var(--accent-sky);
+      color: #FFFFFF;
+    }
     .table-card {
       margin-bottom: 32px;
       clear: both;
@@ -1316,7 +1391,7 @@
       <div class="portal-title-block">
         <div class="eyebrow">CARMICHAEL &amp; McCORMICK LINEAGE SPINE · 12 FOUNDING HOUSES · ZERO-CDN INTERACTIVE ARCHIVE</div>
         <h1 style="margin:4px 0 4px;font-size:clamp(1.42rem,2.6vw,1.98rem);">Interactive Family Tree &amp; Relationship Finder</h1>
-        <p style="margin:0;color:var(--text-secondary);font-size:0.94rem;">Explore the 12-House lineage connected to our <abbr class="pdeue-term" tabindex="0" data-term="hall-of-arms" data-tooltip="Our family heritage gallery displaying the founding Carmichael and McCormick crests, all 12 Houses, and 28+ allied surnames—curated by trusted House Genealogists.">Hall of Arms<span class="pdeue-term-info" aria-hidden="true">ⓘ</span></abbr>, trace how any two relatives are connected in plain English, and browse safely with automatic Living-Member Privacy Protection curated by assigned <abbr class="pdeue-term" tabindex="0" data-term="house-genealogist" data-tooltip="A trusted family historian assigned to help verify how new relatives connect to the family tree and prepare welcome paperwork—without ever moving money or activating accounts on their own.">House Genealogist<span class="pdeue-term-info" aria-hidden="true">ⓘ</span></abbr> officers.</p>
+        <p style="margin:0;color:var(--text-secondary);font-size:0.94rem;">Explore the single-trunk patrilineal 12-House lineage anchored at Founding Patriarch <strong>William Fletcher McCormick</strong> (Primary Paternal Root), Founding Matriarch <strong>Mary Viola &ldquo;Ola&rdquo; McCormick</strong> (Maternal Bloodline Bridge), and House 01 Secondary Founder <strong>William F. &ldquo;Willie&rdquo; Carmichael</strong> (Carmichael Clan) connected to our <abbr class="pdeue-term" tabindex="0" data-term="hall-of-arms" data-tooltip="Our family heritage gallery displaying the founding Carmichael and McCormick crests, all 12 Houses, and 28+ allied surnames—curated by trusted House Genealogists.">Hall of Arms<span class="pdeue-term-info" aria-hidden="true">ⓘ</span></abbr>, curated by assigned <abbr class="pdeue-term" tabindex="0" data-term="house-genealogist" data-tooltip="A trusted family historian assigned to help verify how new relatives connect to the family tree and prepare welcome paperwork—without ever moving money or activating accounts on their own.">House Genealogist<span class="pdeue-term-info" aria-hidden="true">ⓘ</span></abbr> officers.</p>
       </div>
       <div class="portal-action-strip portal-status-stack">
         <span class="plane-badge" style="border-radius:10px;">🛡️ Family Social Space — No Financial Data</span>
@@ -1330,9 +1405,9 @@
     <div class="filter-row">
       <input id="treeSearchInput" type="search" aria-label="Search by name, House, or allied surname" placeholder="Search by name, House, generation, or allied surname (e.g., Ola, Carmichael, Arvell, Thompson, House 03)…" oninput="onTreeFilterChange()">
       <select id="treeHouseFilter" aria-label="Filter by House" onchange="onTreeFilterChange()">
-        <option value="">All 12 Houses + Founders</option>
-        <option value="FOUNDERS">Founding Pair (William Fletcher &amp; Mary Viola "Ola" McCormick)</option>
-        <option value="HOUSE-01">House 01 — Bertha "Bert" &amp; William F. "Willie" Carmichael (Carmichael Prime)</option>
+        <option value="">All 12 Houses + Founding Household</option>
+        <option value="FOUNDERS">Founding Household (William Fletcher &amp; Mary Viola "Ola" McCormick)</option>
+        <option value="HOUSE-01">House 01 · Carmichael Clan — William F. "Willie" Carmichael (via Bertha "Bert" McCormick)</option>
         <option value="HOUSE-02">House 02 — Arvell "Son" (McCormick Prime)</option>
         <option value="HOUSE-03">House 03 — Tony (Highland Hearth)</option>
         <option value="HOUSE-04">House 04 — John H. "Uncle Bull" (Riverbend)</option>
@@ -1375,7 +1450,7 @@
     </div>
   </div>
   <div style="margin:-6px 0 12px;">
-    <span class="view-mode-hint" id="viewModeHint">Click any relative in any view to open their Family Detail Drawer, check relationships, or spin off their branch as an isolated sub-tree.</span>
+    <span class="view-mode-hint" id="viewModeHint">Click any household card or inline spouse link (<code>m. Spouse</code> / <code>via Bertha</code>) to open their individual Family Detail Drawer, check relationships, or spin off their branch as an isolated sub-tree.</span>
   </div>
 
   <!-- Full-Width Family Tree Workspace (100% Width) -->
@@ -1385,7 +1460,7 @@
         <div id="activeTreeStageMount">
           <!-- Printable Institutional Header Sheet (visible in @media print) -->
           <div id="printHeaderSheet" class="print-header-sheet" aria-hidden="true">
-            <h1 id="printSheetTitle" class="print-header-title">Carmichael — McCormick Family Tree · Full 12-House Lineage Archive</h1>
+            <h1 id="printSheetTitle" class="print-header-title">Founding Patriarch: William Fletcher McCormick (m. Mary Viola "Ola" McCormick) — Carmichael · McCormick 12-House Lineage Archive</h1>
             <p id="printSheetMeta" class="print-header-meta">View: Classic Tree Diagram · Printed from PDEUE Family Heritage Archive</p>
             <div class="print-header-privacy">🔒 Living-Member Privacy Guard Active — Exact birthdates and contact details of living relatives are strictly omitted.</div>
           </div>
@@ -1393,7 +1468,7 @@
           <!-- Lineage Breadcrumb Trail & 1-Click Sub-Tree Return Bar -->
           <div id="lineageBreadcrumbBar" class="lineage-breadcrumb-bar" aria-label="Lineage Branch Breadcrumb Trail">
             <div id="lineageBreadcrumbTrail" class="lineage-breadcrumb-trail" role="navigation" aria-label="Active Lineage Branch Path">
-              <span class="breadcrumb-crumb-current">🌳 Full 12-House Tree</span>
+              <span class="breadcrumb-crumb-current">🌳 Founding Patriarch: William Fletcher McCormick (m. Mary Viola "Ola" McCormick)</span>
             </div>
             <div class="subtree-bar-actions">
               <span id="subtreeSummaryPill" class="subtree-summary-pill">All 12 Founding Houses</span>
@@ -1405,8 +1480,8 @@
           <div id="treeDiagramSection" class="stage-svg-mode">
             <div class="canvas-header host-only-header">
               <div>
-                <h2>12-House Interactive Lineage Canvas</h2>
-                <span style="font-size:0.84rem;color:var(--text-secondary);">Drag or scroll to explore · Click any relative for details · Click House chips to expand or collapse branches</span>
+                <h2>12-House Single-Trunk Patrilineal Lineage Canvas</h2>
+                <span style="font-size:0.84rem;color:var(--text-secondary);">Single Founding Household trunk splitting into all 12 Houses · Click any card or inline spouse link for details · Click House chips to expand or collapse branches</span>
               </div>
               <div class="canvas-controls" role="group" aria-label="Tree canvas zoom and view controls">
                 <button id="treeZoomInBtn" type="button" class="btn-secondary" onclick="zoomTree(1.2)">+ Zoom In</button>
@@ -1437,7 +1512,7 @@
             <div class="canvas-header host-only-header">
               <div>
                 <h2>Botanical Lineage Tree</h2>
-                <span style="font-size:0.84rem;color:var(--text-secondary);">Illustrated 5-generation heirloom tree · Root anchored at the trunk base with symmetrical left &amp; right canopy branches · Click any plaque to inspect, or <strong>Continue Branch →</strong> on 5th-gen outer leaves</span>
+                <span style="font-size:0.84rem;color:var(--text-secondary);">Illustrated 5-generation heirloom tree · Single Founding Household plaque anchored at the trunk base with unified household plaques across symmetrical left &amp; right canopy branches · Click <strong>Continue Branch →</strong> on 5th-gen outer leaves</span>
               </div>
               <div class="canvas-controls" role="group" aria-label="Botanical tree zoom and view controls">
                 <button id="botanicalZoomInBtn" type="button" class="btn-secondary" onclick="zoomActiveSvg(1.2)">+ Zoom In</button>
@@ -1451,8 +1526,8 @@
 
             <div class="botanical-legend" aria-label="Generation tier color legend">
               <span id="botanicalFocusWindowPill" class="botanical-window-pill">🌳 5-Generation Focus Window (Root + 4 Canopy Tiers)</span>
-              <span class="botanical-tier-pill"><span class="tier-dot" style="background:#E4BB63;"></span>Trunk Root (Gen 1)</span>
-              <span class="botanical-tier-pill"><span class="tier-dot" style="background:#34D399;"></span>Gen 2 · Inner Boughs</span>
+              <span class="botanical-tier-pill"><span class="tier-dot" style="background:#E4BB63;"></span>Founding Household Trunk Root</span>
+              <span class="botanical-tier-pill"><span class="tier-dot" style="background:#34D399;"></span>Gen 2 · Inner Boughs (12 Houses)</span>
               <span class="botanical-tier-pill"><span class="tier-dot" style="background:#38BDF8;"></span>Gen 3 · Mid Canopy</span>
               <span class="botanical-tier-pill"><span class="tier-dot" style="background:#818CF8;"></span>Gen 4 · Upper Canopy</span>
               <span class="botanical-tier-pill"><span class="tier-dot" style="background:#F59E0B;"></span>Gen 5 · Outer Crown (Continue →)</span>
@@ -1477,7 +1552,7 @@
             <div class="directory-header host-only-header">
               <div>
                 <h2>Structured Family Table</h2>
-                <span style="font-size:0.86rem;color:var(--text-secondary);">Sortable, filterable lineage table across all 919 relatives or any spun-off branch — zero zooming required, scales natively with A / A+ / A++.</span>
+                <span style="font-size:0.86rem;color:var(--text-secondary);">Sortable, filterable lineage table across all 920 individual records (including spouses &amp; Secondary Founder) or any spun-off branch — default-sorted by patrilineal display priority, scales natively with A / A+ / A++.</span>
               </div>
             </div>
             <div class="table-toolbar">
@@ -1486,13 +1561,17 @@
                 <select id="tableGenFilterSelect" aria-label="Filter Structured Family Table by generation" onchange="onTableQuickFilterChange()">
                   <option value="">All Generations</option>
                   <option value="0">Founding Generation (Gen 0)</option>
-                  <option value="1">1st Gen · Children of Founders</option>
+                  <option value="1">1st Gen · Children of Founders &amp; Secondary Founder</option>
                   <option value="2">2nd Gen · Grandchildren</option>
                   <option value="3">3rd Gen · Great-Grandchildren</option>
                   <option value="4">4th Gen · 2nd Great-Grandchildren</option>
                   <option value="5">5th Gen · 3rd Great-Grandchildren</option>
                   <option value="6">6th Gen+ · 4th Great-Grandchildren</option>
                 </select>
+                <div id="tableRecordFilterGroup" class="table-record-filter-group" role="group" aria-label="Filter table by bloodline and founders or all 920 records">
+                  <button id="tableFilterAllBtn" type="button" class="table-filter-pill active" aria-pressed="true" onclick="setTableRecordFilter('all')">All 920 Records (incl. Spouses)</button>
+                  <button id="tableFilterBloodlineBtn" type="button" class="table-filter-pill" aria-pressed="false" onclick="setTableRecordFilter('bloodline')">Bloodline &amp; Founders Only</button>
+                </div>
               </div>
               <span id="tableRowCountBadge" class="stat-pill">0 Relatives Shown</span>
             </div>
@@ -1502,7 +1581,7 @@
                   <tr>
                     <th scope="col"><button id="sortColNameBtn" type="button" class="sort-header-btn" onclick="sortFamilyTable('full_name')">Full Name <span id="sortIndName" aria-hidden="true"></span></button></th>
                     <th scope="col"><button id="sortColHouseBtn" type="button" class="sort-header-btn" onclick="sortFamilyTable('house_id')">House <span id="sortIndHouse" aria-hidden="true"></span></button></th>
-                    <th scope="col"><button id="sortColGenBtn" type="button" class="sort-header-btn" onclick="sortFamilyTable('generation')">Generation from Founders <span id="sortIndGen" aria-hidden="true">▲</span></button></th>
+                    <th scope="col"><button id="sortColGenBtn" type="button" class="sort-header-btn" onclick="sortFamilyTable('generation')">Generation from Founders <span id="sortIndGen" aria-hidden="true"></span></button></th>
                     <th scope="col">Parents</th>
                     <th scope="col">Spouse / Partner</th>
                     <th scope="col">Children</th>
@@ -1519,7 +1598,7 @@
             <div class="directory-header">
               <div>
                 <h2>Easy-Read Family Directory</h2>
-                <span style="font-size:0.86rem;color:var(--text-secondary);">Large-type expandable family list grouped by House → Children → Grandchildren → Great-Grandchildren. Scales automatically with A / A+ / A++.</span>
+                <span style="font-size:0.86rem;color:var(--text-secondary);">Founding Household top banner followed by all 12 expandable Houses ordered paternal-first, with House 01 led by William F. &ldquo;Willie&rdquo; Carmichael (via Bertha &ldquo;Bert&rdquo; McCormick) and clickable inline <code>m. Spouse</code> links. Scales with A / A+ / A++.</span>
               </div>
               <div class="canvas-controls">
                 <button id="dirExpandAllBtn" type="button" class="btn-secondary" onclick="setDirectoryAllExpanded(true)">Expand All Houses</button>
@@ -1537,7 +1616,7 @@
   <section id="relationshipCalculatorPanel" class="calc-panel" aria-label="Family Relationship Finder">
     <div class="eyebrow">FAMILY RELATIONSHIP FINDER</div>
     <h2>How Are We Related?</h2>
-    <p style="margin:0;color:var(--text-secondary);font-size:0.94rem;">Choose any two relatives below to see how they are connected in plain English, trace each person's line back to their shared ancestors, and view their generation from our Founding Matriarch &amp; Patriarch.</p>
+    <p style="margin:0;color:var(--text-secondary);font-size:0.94rem;">Choose any two of all 920 relatives below to see how they are connected in plain English, trace each person's line across the 12 Houses and Maternal Bloodline Bridge, and view their generation from Founding Patriarch &amp; Matriarch (William Fletcher &amp; Mary Viola &ldquo;Ola&rdquo; McCormick).</p>
 
     <div class="calc-grid">
       <div class="calc-col">
@@ -1767,10 +1846,11 @@ const TREE_STATE = {
   botanicalZoom: 1.0,
   botanicalBoundsW: 1320,
   botanicalBoundsH: 720,
-  tableSortCol: 'generation',
+  tableSortCol: 'priority',
   tableSortDir: 'asc',
   tableQuickQuery: '',
   tableGenFilter: '',
+  tableRecordFilter: 'all',
   draggingViewport: null,
   dragStartClientX: 0,
   dragStartClientY: 0,
@@ -1800,7 +1880,7 @@ function curationHeaders() {
 
 function formatShortHouse(houseId) {
   if (!houseId) return 'Family';
-  if (houseId === 'FOUNDERS') return 'Founders';
+  if (houseId === 'FOUNDERS') return 'Founding Household';
   if (houseId === 'REFERENCE') return 'Extended Lineage';
   if (houseId.startsWith('HOUSE-')) return 'House ' + houseId.slice(6);
   return houseId;
@@ -1812,8 +1892,8 @@ function isSecondaryFounderPerson(person) {
 
 function comparePaternalPriority(a, b) {
   if (!a || !b) return 0;
-  const pa = a.lineage_display_priority != null ? Number(a.lineage_display_priority) : (a.person_id === 'P0005' ? 0 : (a.person_id === 'P0004' ? 1 : 10));
-  const pb = b.lineage_display_priority != null ? Number(b.lineage_display_priority) : (b.person_id === 'P0005' ? 0 : (b.person_id === 'P0004' ? 1 : 10));
+  const pa = a.lineage_display_priority != null ? Number(a.lineage_display_priority) : (a.person_id === 'P0005' ? 0 : (a.person_id === 'P0004' ? 1 : (a.person_id === 'P0920' ? 9 : 10)));
+  const pb = b.lineage_display_priority != null ? Number(b.lineage_display_priority) : (b.person_id === 'P0005' ? 0 : (b.person_id === 'P0004' ? 1 : (b.person_id === 'P0920' ? 9 : 10)));
   if (pa !== pb) return pa - pb;
   const ga = Number(a.generation != null ? a.generation : 0);
   const gb = Number(b.generation != null ? b.generation : 0);
@@ -1828,9 +1908,65 @@ function getSpouseHonorableText(person) {
   const spIds = (TREE_STATE.catalogSpousesById || {})[person.person_id] || [];
   const names = spIds.map(sid => catById[sid] ? catById[sid].full_name : '').filter(Boolean);
   if (!names.length) return '';
-  if (names.length === 1) return 'm. ' + names[0];
-  if (names.length === 2) return 'm. ' + names[0] + ' & ' + names[1];
-  return 'm. ' + names.slice(0, -1).join(', ') + ' & ' + names[names.length - 1];
+  return 'm. ' + names.join(' · ');
+}
+
+function getSpouseObjectsForPerson(personId, fallbackMap) {
+  const catById = TREE_STATE.catalogById || {};
+  const spIds = (TREE_STATE.catalogSpousesById || {})[personId] || [];
+  const out = [];
+  spIds.forEach(sid => {
+    const obj = (fallbackMap && fallbackMap[sid]) || catById[sid];
+    if (obj) out.push(obj);
+  });
+  out.sort(comparePaternalPriority);
+  return out;
+}
+
+async function focusMaternalBridgeBranch() {
+  const toggle = $('toggleReferenceBranches');
+  TREE_STATE.subtreeRootId = null;
+  TREE_STATE.subtreeData = null;
+  TREE_STATE.referenceExpanded = true;
+  const needsReload = toggle && !toggle.checked;
+  if (toggle) toggle.checked = true;
+  if (needsReload) {
+    await loadFamilyTreeData();
+  } else {
+    renderActiveView(true);
+  }
+  setTimeout(() => {
+    if (TREE_STATE.viewMode === 'directory') {
+      const refDir = document.querySelector('[data-dir-house="REFERENCE"]');
+      if (refDir) {
+        refDir.open = true;
+        if (refDir.scrollIntoView) refDir.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    } else if (TREE_STATE.viewMode === 'tree') {
+      const vp = $('treeViewport');
+      const refEl = document.querySelector('#familyTreeSvg [data-maternal-bridge-header="true"]') ||
+        document.querySelector('#familyTreeSvg [data-extended-root="true"]');
+      if (vp && refEl) {
+        vp.scrollTop = Math.max(0, vp.scrollHeight - vp.clientHeight);
+      } else if (refEl && refEl.scrollIntoView) {
+        refEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    } else if (TREE_STATE.viewMode === 'botanical') {
+      const refBtn = document.querySelector('#botanicalHouseBranchBar [data-botanical-house-toggle="REFERENCE"]');
+      if (refBtn && refBtn.scrollIntoView) refBtn.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  }, 80);
+}
+
+function focusFoundingHousehold() {
+  if (TREE_STATE.subtreeRootId) {
+    resetSubtreeRoot();
+  }
+  const vp = $('treeViewport');
+  if (vp) {
+    vp.scrollTop = 0;
+    vp.scrollLeft = Math.max(0, Math.round((vp.scrollWidth - vp.clientWidth) / 2));
+  }
 }
 
 function formatShortGenForPicker(person) {
@@ -1838,7 +1974,7 @@ function formatShortGenForPicker(person) {
   if (!lbl) return 'Generation ' + person.generation;
   if (person.person_id === 'P0005') return 'Founding Patriarch';
   if (person.person_id === 'P0004') return 'Founding Matriarch';
-  if (isSecondaryFounderPerson(person)) return 'Secondary Founder · Carmichael Clan';
+  if (isSecondaryFounderPerson(person)) return 'Secondary Founder · Carmichael Clan · 1st Gen';
   if (person.person_id === 'P0001' || person.person_id === 'P0002') return 'Maternal Bridge Ancestors';
   if (lbl.startsWith('Married into ')) return lbl.replace(' (Spouse)', '');
   const dotIdx = lbl.indexOf(' · ');
@@ -1848,9 +1984,21 @@ function formatShortGenForPicker(person) {
   return lbl;
 }
 
+function formatPickerHouseholdMeta(person) {
+  if (!person) return '';
+  if (person.person_id === 'P0005') return 'Founding Household · Founding Patriarch';
+  if (person.person_id === 'P0004') return 'Founding Household · Founding Matriarch';
+  if (isSecondaryFounderPerson(person)) return 'Secondary Founder · Carmichael Clan · House 01';
+  const spText = getSpouseHonorableText(person);
+  if (person.is_bloodline_member === false && spText) {
+    return spText + ' · ' + formatShortHouse(person.house_id);
+  }
+  return formatShortHouse(person.house_id) + ' · ' + formatShortGenForPicker(person);
+}
+
 function formatPickerDisplay(person) {
   if (!person) return '';
-  return person.full_name + ' — ' + formatShortHouse(person.house_id) + ' · ' + formatShortGenForPicker(person);
+  return person.full_name + ' — ' + formatPickerHouseholdMeta(person);
 }
 
 function genBadgeClass(person) {
@@ -2282,7 +2430,8 @@ function computeLocalSubtreeFallback(rootId) {
 
   const ancChain = [];
   const visited = new Set([rootId]);
-  let cursor = rootId;
+  let cursor = (rootId === 'P0920' && byId['P0006']) ? 'P0006' : rootId;
+  visited.add(cursor);
   while (ancChain.length < 12) {
     const cands = (pa[cursor] || []).filter(p => !visited.has(p) && p !== 'P0004' && p !== 'P0005' && byId[p]);
     if (!cands.length) break;
@@ -2298,15 +2447,16 @@ function computeLocalSubtreeFallback(rootId) {
     cursor = best;
   }
   ancChain.reverse();
-  const breadcrumbs = [{ person_id: null, label: 'Full 12-House Tree', house_id: '', kind: 'full_tree' }];
+  const breadcrumbs = [{ person_id: null, label: 'Founding Household', house_id: 'FOUNDERS', kind: 'full_tree' }];
   ancChain.concat([rootId]).forEach(pid => {
     const p = byId[pid];
+    const isHouse01Root = pid === 'P0006' || pid === 'P0920';
     const isHouseHead = p.house_id && p.house_id.startsWith('HOUSE-') && p.generation_from_founders === 1 && !p.is_reference_branch;
     breadcrumbs.push({
-      person_id: pid,
-      label: isHouseHead ? (formatShortHouse(p.house_id) + ': ' + p.full_name) : p.full_name,
+      person_id: isHouse01Root ? 'P0006' : pid,
+      label: isHouse01Root ? 'House 01 · Carmichael Clan' : (isHouseHead ? (formatShortHouse(p.house_id) + ': ' + p.full_name) : p.full_name),
       house_id: p.house_id,
-      kind: pid === rootId ? 'subtree_root' : (isHouseHead ? 'house_head' : 'ancestor')
+      kind: pid === rootId ? 'subtree_root' : ((isHouseHead || isHouse01Root) ? 'house_head' : 'ancestor')
     });
   });
 
@@ -2391,7 +2541,7 @@ function renderLineageBreadcrumbs() {
   if (!ds.isSubtree) {
     const cur = document.createElement('span');
     cur.className = 'breadcrumb-crumb-current';
-    cur.textContent = '🌳 Full 12-House Tree';
+    cur.textContent = '🌳 Founding Patriarch: William Fletcher McCormick (m. Mary Viola "Ola" McCormick)';
     trail.appendChild(cur);
     if (pill) {
       pill.textContent = 'Showing ' + (ds.people || []).length + ' relatives · Click any ancestor to spin off a focused sub-tree';
@@ -2422,6 +2572,9 @@ function renderLineageBreadcrumbs() {
       btn.className = 'breadcrumb-crumb-btn';
       btn.textContent = crumb.label;
       btn.setAttribute('data-breadcrumb-target', crumb.person_id || 'FULL_TREE');
+      if (!crumb.person_id) {
+        btn.title = 'Return to Founding Patriarch: William Fletcher McCormick (m. Mary Viola "Ola" McCormick)';
+      }
       btn.onclick = () => {
         if (!crumb.person_id) resetSubtreeRoot();
         else spinOffBranch(crumb.person_id, false);
@@ -2440,7 +2593,7 @@ function renderLineageBreadcrumbs() {
   if (resetBtn) resetBtn.style.display = 'inline-flex';
 }
 
-/* PR #103: Print / Save PDF Header Preparation */
+/* PR #103 + PR #111: Print / Save PDF Header Preparation */
 function updatePrintHeaderSheet() {
   const titleEl = $('printSheetTitle');
   const metaEl = $('printSheetMeta');
@@ -2454,9 +2607,15 @@ function updatePrintHeaderSheet() {
   };
   const modeLabel = modeNames[TREE_STATE.viewMode] || 'Family Tree';
   const today = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+  const FOUNDING_PRINT_LEAD = 'Founding Patriarch: William Fletcher McCormick (m. Mary Viola "Ola" McCormick)';
+  const HOUSE_01_PRINT_TITLE = 'House 01 · Carmichael Clan — Secondary Founder: William F. "Willie" Carmichael (via Bertha "Bert" McCormick)';
 
   if (ds.isSubtree && ds.rootPerson) {
-    titleEl.textContent = 'Carmichael — McCormick Family Tree · Sub-Tree: ' + ds.rootPerson.full_name;
+    if (ds.rootId === 'P0006' || ds.rootId === 'P0920') {
+      titleEl.textContent = HOUSE_01_PRINT_TITLE;
+    } else {
+      titleEl.textContent = FOUNDING_PRINT_LEAD + ' · Sub-Tree: ' + ds.rootPerson.full_name;
+    }
     metaEl.textContent = 'View: ' + modeLabel + ' · Isolated Branch (' + (ds.people || []).length + ' Relatives) · Printed ' + today;
   } else {
     const hid = ($('treeHouseFilter') && $('treeHouseFilter').value) || '';
@@ -2466,7 +2625,11 @@ function updatePrintHeaderSheet() {
     if (hid) filterParts.push('House: ' + formatShortHouse(hid));
     if (sur) filterParts.push('Surname: ' + sur);
     if (q) filterParts.push('Search: "' + q + '"');
-    titleEl.textContent = 'Carmichael — McCormick Family Tree' + (hid ? ' · ' + formatShortHouse(hid) : ' · Full 12-House Lineage Archive');
+    if (hid === 'HOUSE-01') {
+      titleEl.textContent = HOUSE_01_PRINT_TITLE;
+    } else {
+      titleEl.textContent = FOUNDING_PRINT_LEAD + (hid ? ' · ' + formatShortHouse(hid) : ' — 12-House Lineage Archive');
+    }
     metaEl.textContent = 'View: ' + modeLabel + ' · ' + (ds.people || []).length + ' Relatives Shown' +
       (filterParts.length ? ' · Filters: ' + filterParts.join(', ') : '') + ' · Printed ' + today;
   }
@@ -2555,6 +2718,281 @@ function svgEl(tag, attrs) {
   return el;
 }
 
+/* PR #111: View-Model Unification — collapse spouses into single household cards at the rendering layer
+   while preserving every person (P0001-P0920) as an independent clickable SQLite record. */
+function unifyMembersIntoHouseholdCards(memberList, visibleById, options) {
+  const opts = options || {};
+  const catById = TREE_STATE.catalogById || {};
+  const catSpouses = TREE_STATE.catalogSpousesById || {};
+  const listById = {};
+  (memberList || []).forEach(p => { listById[p.person_id] = p; });
+  const absorbed = new Set();
+  const cards = [];
+  const ownerMap = {};
+
+  function addCard(card) {
+    cards.push(card);
+    ownerMap[card.cardId] = card.cardId;
+    (card.absorbedIds || []).forEach(aid => {
+      absorbed.add(aid);
+      ownerMap[aid] = card.cardId;
+    });
+  }
+
+  /* 1. Founding Household (P0005 leads, P0004 unified inside as clickable Founding Matriarch) */
+  if (listById['P0005'] || (opts.isFoundersGroup && listById['P0004'])) {
+    const primary = listById['P0005'] || catById['P0005'] || listById['P0004'];
+    const ola = listById['P0004'] || catById['P0004'] || null;
+    const abs = [primary.person_id];
+    if (ola && listById['P0004'] && primary.person_id !== 'P0004') abs.push('P0004');
+    addCard({
+      cardId: primary.person_id,
+      cardKind: 'founding',
+      primary: primary,
+      inlineSpouses: (ola && primary.person_id !== 'P0004') ? [ola] : [],
+      absorbedIds: abs
+    });
+  }
+
+  /* 2. Extended Lineage Root (P0001 Roderick leads, P0002 Dillie "Gaddy" unified inside) */
+  if (listById['P0001'] || (opts.isReferenceGroup && listById['P0002'] && !listById['P0001'])) {
+    const primary = listById['P0001'] || catById['P0001'] || listById['P0002'];
+    const dillie = listById['P0002'] || catById['P0002'] || null;
+    const abs = [primary.person_id];
+    if (dillie && listById['P0002'] && primary.person_id !== 'P0002') abs.push('P0002');
+    addCard({
+      cardId: primary.person_id,
+      cardKind: 'extended_root',
+      primary: primary,
+      inlineSpouses: (dillie && primary.person_id !== 'P0002') ? [dillie] : [],
+      absorbedIds: abs
+    });
+  }
+
+  /* 3. House 01 Unified Secondary Founder Card (P0920 Willie Carmichael leads, via P0006 Bertha inside) */
+  if ((listById['P0920'] && listById['P0006']) ||
+      (listById['P0920'] && catById['P0006']) ||
+      (listById['P0006'] && catById['P0920'] && opts.allowHouse01Unify !== false)) {
+    const willie = listById['P0920'] || catById['P0920'];
+    const bertha = listById['P0006'] || catById['P0006'];
+    if (willie && bertha && !absorbed.has('P0920') && !absorbed.has('P0006')) {
+      const abs = ['P0920', 'P0006'];
+      addCard({
+        cardId: 'P0920',
+        cardKind: 'house01',
+        primary: willie,
+        inlineSpouses: [bertha],
+        absorbedIds: abs
+      });
+    }
+  }
+
+  /* 4. Remaining bloodline leads (male & female, married or unmarried leaf) absorb their married-in spouses */
+  const ordered = (memberList || []).slice().sort(comparePaternalPriority);
+  ordered.forEach(p => {
+    const pid = p.person_id;
+    if (absorbed.has(pid)) return;
+    if (p.is_bloodline_member === false && !isSecondaryFounderPerson(p)) return;
+    const spIds = (catSpouses[pid] || []).slice();
+    const inlineSpouses = [];
+    const abs = [pid];
+    spIds.forEach(sid => {
+      const spObj = listById[sid] || (visibleById && visibleById[sid]) || catById[sid];
+      if (!spObj) return;
+      if (listById[sid] && !absorbed.has(sid) && spObj.is_bloodline_member === false && !isSecondaryFounderPerson(spObj)) {
+        abs.push(sid);
+      }
+      if (!inlineSpouses.some(x => x.person_id === sid)) {
+        inlineSpouses.push(spObj);
+      }
+    });
+    inlineSpouses.sort(comparePaternalPriority);
+    addCard({
+      cardId: pid,
+      cardKind: 'standard',
+      primary: p,
+      inlineSpouses: inlineSpouses,
+      absorbedIds: abs
+    });
+  });
+
+  /* 5. Any remaining unabsorbed records (e.g., Esau Monroe or standalone searched married-in spouse) stay visible */
+  ordered.forEach(p => {
+    const pid = p.person_id;
+    if (absorbed.has(pid)) return;
+    const spObjs = getSpouseObjectsForPerson(pid, visibleById);
+    addCard({
+      cardId: pid,
+      cardKind: 'standard',
+      primary: p,
+      inlineSpouses: spObjs,
+      absorbedIds: [pid]
+    });
+  });
+
+  return { cards: cards, ownerMap: ownerMap };
+}
+
+function appendInlineSvgSpouseRow(parentG, x, y, width, spouses, mode) {
+  /* Render independently clickable inline spouse/bridge pill(s) inside an SVG household card */
+  if (!spouses || !spouses.length) return 0;
+
+  if (mode === 'founding') {
+    const ola = spouses[0];
+    const spG = svgEl('g', {
+      'data-inline-spouse-id': ola.person_id,
+      'data-maternal-bridge-root': 'true',
+      role: 'button',
+      tabindex: '0',
+      'aria-label': 'Inspect Mary Viola Ola McCormick, Founding Matriarch',
+      style: 'cursor:pointer'
+    });
+    spG.appendChild(svgEl('rect', {
+      x: x, y: y, width: width, height: 26, rx: 7,
+      fill: 'rgba(228,187,99,0.16)', stroke: 'rgba(228,187,99,0.78)', 'stroke-width': 1.2
+    }));
+    const txt = svgEl('text', {
+      x: x + 10, y: y + 17, fill: '#FEF3C7',
+      'font-size': 11.4, 'font-weight': 700,
+      'data-node-spouse-mention': 'true'
+    });
+    txt.textContent = 'm. Mary Viola "Ola" McCormick — Founding Matriarch';
+    spG.appendChild(txt);
+    spG.addEventListener('click', ev => { ev.stopPropagation(); selectPerson(ola.person_id, true); });
+    spG.addEventListener('keydown', ev => {
+      if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); ev.stopPropagation(); selectPerson(ola.person_id, true); }
+    });
+    parentG.appendChild(spG);
+    return 26;
+  }
+
+  if (mode === 'house01') {
+    const bertha = spouses[0];
+    const spG = svgEl('g', {
+      'data-inline-spouse-id': bertha.person_id,
+      'data-bloodline-bridge-link': 'true',
+      role: 'button',
+      tabindex: '0',
+      'aria-label': 'Inspect Bertha Bert McCormick, House 01 Bloodline Bridge',
+      style: 'cursor:pointer'
+    });
+    spG.appendChild(svgEl('rect', {
+      x: x, y: y, width: width, height: 26, rx: 7,
+      fill: 'rgba(228,187,99,0.16)', stroke: '#E4BB63', 'stroke-width': 1.2
+    }));
+    const life = bertha.life_span ? ' (' + bertha.life_span + ')' : ' (1895–1943)';
+    const labelStr = 'via Bertha "Bert" McCormick' + life;
+    const txt = svgEl('text', {
+      x: x + 9, y: y + 17, fill: '#FEF3C7',
+      'font-size': labelStr.length > 36 ? 10.6 : 11.2, 'font-weight': 700,
+      'data-node-spouse-mention': 'true'
+    });
+    txt.textContent = labelStr;
+    spG.appendChild(txt);
+    spG.addEventListener('click', ev => { ev.stopPropagation(); selectPerson(bertha.person_id, true); });
+    spG.addEventListener('keydown', ev => {
+      if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); ev.stopPropagation(); selectPerson(bertha.person_id, true); }
+    });
+    parentG.appendChild(spG);
+    return 26;
+  }
+
+  if (mode === 'extended_root') {
+    const dillie = spouses[0];
+    const spG = svgEl('g', {
+      'data-inline-spouse-id': dillie.person_id,
+      role: 'button',
+      tabindex: '0',
+      'aria-label': 'Inspect Dillie Gaddy McCormick',
+      style: 'cursor:pointer'
+    });
+    spG.appendChild(svgEl('rect', {
+      x: x, y: y, width: width, height: 25, rx: 7,
+      fill: 'rgba(217,119,6,0.18)', stroke: 'rgba(228,187,99,0.78)', 'stroke-width': 1.1
+    }));
+    const txt = svgEl('text', {
+      x: x + 10, y: y + 16.5, fill: '#FEF3C7',
+      'font-size': 11.2, 'font-weight': 700,
+      'data-node-spouse-mention': 'true'
+    });
+    txt.textContent = 'm. Dillie "Gaddy" McCormick';
+    spG.appendChild(txt);
+    spG.addEventListener('click', ev => { ev.stopPropagation(); selectPerson(dillie.person_id, true); });
+    spG.addEventListener('keydown', ev => {
+      if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); ev.stopPropagation(); selectPerson(dillie.person_id, true); }
+    });
+    parentG.appendChild(spG);
+    return 25;
+  }
+
+  /* Standard descendant household card: 1 or multiple independently clickable inline spouse pills */
+  if (spouses.length === 1) {
+    const sp = spouses[0];
+    const spG = svgEl('g', {
+      'data-inline-spouse-id': sp.person_id,
+      role: 'button',
+      tabindex: '0',
+      'aria-label': 'Inspect spouse ' + sp.full_name,
+      style: 'cursor:pointer'
+    });
+    spG.appendChild(svgEl('rect', {
+      x: x, y: y, width: width, height: 24, rx: 6,
+      fill: 'rgba(228,187,99,0.12)', stroke: 'rgba(228,187,99,0.58)', 'stroke-width': 1
+    }));
+    const labelStr = 'm. ' + sp.full_name;
+    const fSize = labelStr.length > 42 ? 9.6 : (labelStr.length > 34 ? 10.4 : 11.2);
+    const txt = svgEl('text', {
+      x: x + 9, y: y + 15.8, fill: '#FDE68A',
+      'font-size': fSize, 'font-weight': 700,
+      'data-node-spouse-mention': 'true'
+    });
+    txt.textContent = labelStr;
+    spG.appendChild(txt);
+    spG.addEventListener('click', ev => { ev.stopPropagation(); selectPerson(sp.person_id, true); });
+    spG.addEventListener('keydown', ev => {
+      if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); ev.stopPropagation(); selectPerson(sp.person_id, true); }
+    });
+    parentG.appendChild(spG);
+    return 24;
+  }
+
+  /* Multiple spouses: side-by-side clickable chips joined as m. Spouse 1 · Spouse 2 */
+  const gap = 5;
+  const count = Math.min(3, spouses.length);
+  const chipW = Math.floor((width - gap * (count - 1)) / count);
+  spouses.slice(0, count).forEach((sp, idx) => {
+    const cx = x + idx * (chipW + gap);
+    const spG = svgEl('g', {
+      'data-inline-spouse-id': sp.person_id,
+      role: 'button',
+      tabindex: '0',
+      'aria-label': 'Inspect spouse ' + sp.full_name,
+      style: 'cursor:pointer'
+    });
+    spG.appendChild(svgEl('rect', {
+      x: cx, y: y, width: chipW, height: 24, rx: 6,
+      fill: 'rgba(228,187,99,0.12)', stroke: 'rgba(228,187,99,0.58)', 'stroke-width': 1
+    }));
+    const prefix = idx === 0 ? 'm. ' : '· ';
+    const maxC = Math.max(10, Math.floor((chipW - 10) / 5.7));
+    const rawName = prefix + sp.full_name;
+    const dispName = rawName.length > maxC ? (rawName.slice(0, maxC - 1) + '…') : rawName;
+    const txt = svgEl('text', {
+      x: cx + 6, y: y + 15.8, fill: '#FDE68A',
+      'font-size': 9.8, 'font-weight': 700,
+      'data-node-spouse-mention': 'true'
+    });
+    txt.textContent = dispName;
+    spG.appendChild(txt);
+    spG.addEventListener('click', ev => { ev.stopPropagation(); selectPerson(sp.person_id, true); });
+    spG.addEventListener('keydown', ev => {
+      if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); ev.stopPropagation(); selectPerson(sp.person_id, true); }
+    });
+    parentG.appendChild(spG);
+  });
+  return 24;
+}
+
 function renderTreeSvg() {
   const g = $('treePanZoomGroup');
   if (!g) return;
@@ -2576,22 +3014,40 @@ function renderTreeSvg() {
   const byId = {};
   people.forEach(p => { byId[p.person_id] = p; });
 
-  /* Generous readable card dimensions (>= 304px wide, >= 126px tall) to prevent any name or spouse-mention clipping */
-  const NODE_W = 306;
-  const NODE_H = 128;
-  const FOUNDER_W = 336;
-  const FOUNDER_H = 128;
+  /* Generous readable card dimensions for Single-Trunk Biblical Patrilineal household cards */
+  const NODE_W = 324;
+  const NODE_H = 144;
+  const FOUNDING_W = 442;
+  const FOUNDING_H = 172;
+  const EXT_ROOT_W = 382;
+  const EXT_ROOT_H = 144;
   const CARD_GAP_X = 20;
-  const COL_GAP = 32;
-  const ROW_GAP = 148;
-  const SUB_ROW_GAP = 142;
+  const COL_GAP = 30;
+  const ROW_GAP = 164;
+  const SUB_ROW_GAP = 158;
   const MAX_CARDS_PER_HOUSE_ROW = 4;
-  const MAX_CARDS_PER_REF_ROW = 5;
+  const MAX_CARDS_PER_REF_ROW = 4;
+
   const positions = {};
+  const cardsById = {};
+  const ownerCardByPersonId = {};
   const houseBandMeta = [];
+  const trunkLines = [];
+  let foundingCardId = null;
+  let extRootCardId = null;
+  let extChildOneCardId = null;
+
+  function registerCard(card, pos) {
+    cardsById[card.cardId] = card;
+    positions[card.cardId] = pos;
+    ownerCardByPersonId[card.cardId] = card.cardId;
+    (card.absorbedIds || []).forEach(aid => {
+      ownerCardByPersonId[aid] = card.cardId;
+    });
+  }
 
   if (ds.isSubtree) {
-    /* Clean centered generation-tier layout for an isolated spun-off sub-tree */
+    /* Isolated Spun-Off Sub-Tree: unified household cards per generation depth */
     const byDepth = {};
     people.forEach(p => {
       const d = p.subtree_depth != null ? Number(p.subtree_depth) : 0;
@@ -2599,31 +3055,36 @@ function renderTreeSvg() {
       byDepth[d].push(p);
     });
     const depths = Object.keys(byDepth).map(Number).sort((a, b) => a - b);
+    const depthCards = {};
+    depths.forEach(d => {
+      const unified = unifyMembersIntoHouseholdCards(byDepth[d], byId, { allowHouse01Unify: true });
+      depthCards[d] = unified.cards;
+    });
     const MAX_SUB_ROW = 4;
-    const maxCols = Math.max(1, ...depths.map(d => Math.min(MAX_SUB_ROW, byDepth[d].length)));
-    const totalW = Math.max(760, maxCols * (NODE_W + CARD_GAP_X) - CARD_GAP_X + 56);
+    const maxCols = Math.max(1, ...depths.map(d => Math.min(MAX_SUB_ROW, depthCards[d].length)));
+    const totalW = Math.max(820, maxCols * (NODE_W + CARD_GAP_X) - CARD_GAP_X + 64);
     let yCursor = 28;
     depths.forEach(depth => {
-      const rowItems = byDepth[depth].slice().sort(comparePaternalPriority);
-      for (let start = 0; start < rowItems.length; start += MAX_SUB_ROW) {
-        const chunk = rowItems.slice(start, start + MAX_SUB_ROW);
-        const wEach = depth === 0 ? FOUNDER_W : NODE_W;
-        const hEach = depth === 0 ? FOUNDER_H : NODE_H;
+      const rowCards = depthCards[depth];
+      for (let start = 0; start < rowCards.length; start += MAX_SUB_ROW) {
+        const chunk = rowCards.slice(start, start + MAX_SUB_ROW);
+        const wEach = depth === 0 ? Math.max(NODE_W, 356) : NODE_W;
+        const hEach = depth === 0 ? 150 : NODE_H;
         const rowW = chunk.length * (wEach + CARD_GAP_X) - CARD_GAP_X;
-        const offsetX = Math.max(28, (totalW - rowW) / 2);
-        chunk.forEach((person, idx) => {
-          positions[person.person_id] = {
+        const offsetX = Math.max(32, (totalW - rowW) / 2);
+        chunk.forEach((card, idx) => {
+          registerCard(card, {
             x: offsetX + idx * (wEach + CARD_GAP_X),
             y: yCursor,
             w: wEach,
             h: hEach
-          };
+          });
         });
-        yCursor += (start + MAX_SUB_ROW < rowItems.length) ? SUB_ROW_GAP : ROW_GAP;
+        yCursor += (start + MAX_SUB_ROW < rowCards.length) ? SUB_ROW_GAP : ROW_GAP;
       }
     });
   } else {
-    /* Paternal-Centered Founding Pair: William Fletcher McCormick (P0005) left/first, Mary Viola "Ola" McCormick (P0004) right/beside */
+    /* Main Full / Filtered Single-Trunk Patrilineal Tree */
     const founders = people
       .filter(p => !p.is_reference_branch && p.house_id === 'FOUNDERS')
       .slice()
@@ -2646,113 +3107,119 @@ function renderTreeSvg() {
     const houseCodes = Object.keys(housePeople).sort();
     const allHousesCollapsed = !TREE_STATE.hasActiveFilter && houseCodes.length > 4 && houseCodes.every(code => TREE_STATE.collapsedHouses.has(code));
     let cursorX = 28;
+    const HOUSE_TOP_Y = 236;
 
     if (allHousesCollapsed) {
+      /* Clean symmetrical 4 x 3 grid — House 01 is ONE unified card alongside Houses 02-12 */
       const GRID_COLS = 4;
-      const CELL_W = 308;
-      const CELL_H = 128;
-      const CELL_GAP_X = 24;
-      const CELL_ROW_H = 188;
+      const CELL_W = NODE_W;
+      const CELL_H = NODE_H;
+      const CELL_GAP_X = 22;
+      const CELL_ROW_H = 204;
       const START_X = 28;
-      const START_Y = 178;
+      const START_Y = HOUSE_TOP_Y;
 
-      let slotCursor = 0;
-      houseCodes.forEach(code => {
+      houseCodes.forEach((code, idx) => {
         const members = housePeople[code].slice().sort((a, b) => (a.generation - b.generation) || comparePaternalPriority(a, b));
-        const rootMember = members.find(m => founderChildren.has(m.person_id)) || members.find(m => m.generation === 1 && !isSecondaryFounderPerson(m)) || members[0];
-        const secFounder = code === 'HOUSE-01' ? members.find(m => isSecondaryFounderPerson(m)) : null;
-        const spanCols = (secFounder && rootMember && secFounder.person_id !== rootMember.person_id) ? 2 : 1;
-
-        if ((slotCursor % GRID_COLS) + spanCols > GRID_COLS) {
-          slotCursor = Math.ceil(slotCursor / GRID_COLS) * GRID_COLS;
-        }
-        const col = slotCursor % GRID_COLS;
-        const row = Math.floor(slotCursor / GRID_COLS);
+        const col = idx % GRID_COLS;
+        const row = Math.floor(idx / GRID_COLS);
         const cellX = START_X + col * (CELL_W + CELL_GAP_X);
         const cellY = START_Y + row * CELL_ROW_H;
-        const bandW = spanCols * CELL_W + (spanCols - 1) * CELL_GAP_X;
 
         houseBandMeta.push({
           code: code,
           x: cellX,
           y: cellY,
-          width: bandW,
+          width: CELL_W,
           count: members.length,
-          collapsed: true
+          collapsed: true,
+          gridRow: row,
+          gridCol: col
         });
-        if (rootMember) {
-          positions[rootMember.person_id] = {
-            x: cellX,
-            y: cellY + 40,
-            w: CELL_W,
-            h: CELL_H
-          };
+
+        if (code === 'HOUSE-01') {
+          const gen1 = members.filter(m => m.person_id === 'P0920' || m.person_id === 'P0006');
+          const unified = unifyMembersIntoHouseholdCards(gen1.length ? gen1 : [members[0]], byId, { allowHouse01Unify: true });
+          if (unified.cards[0]) {
+            registerCard(unified.cards[0], { x: cellX, y: cellY + 40, w: CELL_W, h: CELL_H });
+          }
+        } else {
+          const rootMember = members.find(m => founderChildren.has(m.person_id)) ||
+            members.find(m => m.generation === 1 && m.is_bloodline_member !== false) ||
+            members[0];
+          if (rootMember) {
+            const unified = unifyMembersIntoHouseholdCards([rootMember], byId, { allowHouse01Unify: false });
+            if (unified.cards[0]) {
+              registerCard(unified.cards[0], { x: cellX, y: cellY + 40, w: CELL_W, h: CELL_H });
+            }
+          }
         }
-        if (secFounder && (!rootMember || secFounder.person_id !== rootMember.person_id)) {
-          positions[secFounder.person_id] = {
-            x: cellX + CELL_W + CELL_GAP_X,
-            y: cellY + 40,
-            w: CELL_W,
-            h: CELL_H
-          };
-        }
-        slotCursor += spanCols;
       });
-      cursorX = START_X + Math.min(GRID_COLS, Math.max(1, slotCursor)) * (CELL_W + CELL_GAP_X);
+      cursorX = START_X + Math.min(GRID_COLS, Math.max(1, houseCodes.length)) * (CELL_W + CELL_GAP_X);
     } else {
       houseCodes.forEach(code => {
         const members = housePeople[code].slice().sort((a, b) => (a.generation - b.generation) || comparePaternalPriority(a, b));
         const isCollapsed = !TREE_STATE.hasActiveFilter && TREE_STATE.collapsedHouses.has(code);
-        const byGen = {};
+        const byGenCards = {};
+
         if (isCollapsed) {
-          const rootMember = members.find(m => founderChildren.has(m.person_id)) || members.find(m => m.generation === 1 && !isSecondaryFounderPerson(m)) || members[0];
-          const secFounder = code === 'HOUSE-01' ? members.find(m => isSecondaryFounderPerson(m)) : null;
-          if (rootMember) {
-            byGen[rootMember.generation] = [rootMember];
-            if (secFounder && secFounder.person_id !== rootMember.person_id) {
-              byGen[rootMember.generation].push(secFounder);
+          if (code === 'HOUSE-01') {
+            const gen1 = members.filter(m => m.person_id === 'P0920' || m.person_id === 'P0006');
+            const unified = unifyMembersIntoHouseholdCards(gen1.length ? gen1 : [members[0]], byId, { allowHouse01Unify: true });
+            byGenCards[1] = unified.cards;
+          } else {
+            const rootMember = members.find(m => founderChildren.has(m.person_id)) ||
+              members.find(m => m.generation === 1 && m.is_bloodline_member !== false) ||
+              members[0];
+            if (rootMember) {
+              const unified = unifyMembersIntoHouseholdCards([rootMember], byId, { allowHouse01Unify: false });
+              byGenCards[rootMember.generation || 1] = unified.cards;
             }
           }
         } else {
+          const rawByGen = {};
           members.forEach(m => {
-            if (!byGen[m.generation]) byGen[m.generation] = [];
-            byGen[m.generation].push(m);
+            const gKey = Number(m.generation != null ? m.generation : 1);
+            if (!rawByGen[gKey]) rawByGen[gKey] = [];
+            rawByGen[gKey].push(m);
           });
-          Object.keys(byGen).forEach(gk => {
-            byGen[gk].sort(comparePaternalPriority);
+          Object.keys(rawByGen).forEach(gk => {
+            const unified = unifyMembersIntoHouseholdCards(rawByGen[gk], byId, { allowHouse01Unify: code === 'HOUSE-01' });
+            byGenCards[Number(gk)] = unified.cards;
           });
         }
+
         const maxCols = Math.max(
           1,
-          ...Object.values(byGen).map(arr => Math.min(MAX_CARDS_PER_HOUSE_ROW, arr.length))
+          ...Object.values(byGenCards).map(arr => Math.min(MAX_CARDS_PER_HOUSE_ROW, arr.length))
         );
         const colWidth = maxCols * (NODE_W + CARD_GAP_X) - CARD_GAP_X;
         const bandStartX = cursorX;
-        const gens = Object.keys(byGen).map(Number).sort((a, b) => a - b);
+        const gens = Object.keys(byGenCards).map(Number).sort((a, b) => a - b);
 
-        let yCursor = 216;
+        let yCursor = HOUSE_TOP_Y + 46;
         gens.forEach(gen => {
-          const rowItems = byGen[gen];
-          for (let start = 0; start < rowItems.length; start += MAX_CARDS_PER_HOUSE_ROW) {
-            const chunk = rowItems.slice(start, start + MAX_CARDS_PER_HOUSE_ROW);
+          const rowCards = byGenCards[gen];
+          for (let start = 0; start < rowCards.length; start += MAX_CARDS_PER_HOUSE_ROW) {
+            const chunk = rowCards.slice(start, start + MAX_CARDS_PER_HOUSE_ROW);
             const rowWidth = chunk.length * (NODE_W + CARD_GAP_X) - CARD_GAP_X;
             const offsetX = bandStartX + Math.max(0, (colWidth - rowWidth) / 2);
-            chunk.forEach((person, idx) => {
-              positions[person.person_id] = {
+            chunk.forEach((card, idx) => {
+              registerCard(card, {
                 x: offsetX + idx * (NODE_W + CARD_GAP_X),
                 y: yCursor,
                 w: NODE_W,
                 h: NODE_H
-              };
+              });
             });
-            yCursor += (start + MAX_CARDS_PER_HOUSE_ROW < rowItems.length) ? SUB_ROW_GAP : ROW_GAP;
+            yCursor += (start + MAX_CARDS_PER_HOUSE_ROW < rowCards.length) ? SUB_ROW_GAP : ROW_GAP;
           }
         });
 
         houseBandMeta.push({
           code: code,
           x: bandStartX,
-          y: 168,
+          y: HOUSE_TOP_Y,
           width: colWidth,
           count: members.length,
           collapsed: isCollapsed
@@ -2761,27 +3228,55 @@ function renderTreeSvg() {
       });
     }
 
-    /* Layout Founders centered above active House columns (William Fletcher LEFT, Mary Viola "Ola" RIGHT) */
-    const totalMainWidth = Math.max(760, cursorX - (allHousesCollapsed ? 24 : COL_GAP));
+    /* ONE SINGLE CENTERED FOUNDING HOUSEHOLD ROOT CARD AT THE TOP */
+    const totalMainWidth = Math.max(820, cursorX - (allHousesCollapsed ? 22 : COL_GAP));
     if (founders.length) {
-      const fGap = 40;
-      const fWidth = founders.length * (FOUNDER_W + fGap) - fGap;
-      const startX = Math.max(28, (totalMainWidth - fWidth) / 2);
-      founders.forEach((p, idx) => {
-        positions[p.person_id] = {
-          x: startX + idx * (FOUNDER_W + fGap),
-          y: 20,
-          w: FOUNDER_W,
-          h: FOUNDER_H
-        };
-      });
+      const unifiedFounders = unifyMembersIntoHouseholdCards(founders, byId, { isFoundersGroup: true });
+      const rootCard = unifiedFounders.cards[0];
+      if (rootCard) {
+        foundingCardId = rootCard.cardId;
+        const rootX = Math.max(28, Math.round((totalMainWidth - FOUNDING_W) / 2));
+        registerCard(rootCard, { x: rootX, y: 18, w: FOUNDING_W, h: FOUNDING_H });
+
+        /* Single vertical trunk dropping from bottom center of Founding Household splitting into the 12 Houses */
+        if (houseBandMeta.length) {
+          const trunkX = Math.round(rootX + FOUNDING_W / 2);
+          const trunkTopY = 18 + FOUNDING_H;
+          const busY = HOUSE_TOP_Y - 22;
+          trunkLines.push({ kind: 'main_trunk', x1: trunkX, y1: trunkTopY, x2: trunkX, y2: busY });
+
+          const topBands = allHousesCollapsed ? houseBandMeta.filter(hb => hb.gridRow === 0) : houseBandMeta;
+          if (topBands.length) {
+            const minBandCx = Math.min(...topBands.map(hb => hb.x + hb.width / 2));
+            const maxBandCx = Math.max(...topBands.map(hb => hb.x + hb.width / 2));
+            trunkLines.push({ kind: 'bus', x1: Math.min(minBandCx, trunkX), y1: busY, x2: Math.max(maxBandCx, trunkX), y2: busY });
+            topBands.forEach(hb => {
+              const cx = Math.round(hb.x + hb.width / 2);
+              trunkLines.push({ kind: 'stem', x1: cx, y1: busY, x2: cx, y2: hb.y });
+            });
+          }
+          if (allHousesCollapsed) {
+            /* Subtle vertical lineage continuation stems between stacked 4x3 House grid rows */
+            const maxRow = Math.max(...houseBandMeta.map(hb => hb.gridRow || 0));
+            for (let r = 0; r < maxRow; r++) {
+              houseBandMeta.filter(hb => hb.gridRow === r).forEach(topHb => {
+                const below = houseBandMeta.find(hb => hb.gridRow === r + 1 && hb.gridCol === topHb.gridCol);
+                if (below) {
+                  const cx = Math.round(topHb.x + topHb.width / 2);
+                  trunkLines.push({ kind: 'grid_drop', x1: cx, y1: topHb.y + 40 + NODE_H, x2: cx, y2: below.y });
+                }
+              });
+            }
+          }
+        }
+      }
     }
 
-    /* Layout Maternal Bloodline Bridge (Roderick & Dillie Gaddy McCormick) below main tree if toggled ON */
-    let refBandY = 360;
+    /* Extended Lineage Single-Trunk Parity (Roderick McCormick P0001 + clickable m. Dillie "Gaddy" inside) */
+    let refBandY = 400;
     if (Object.keys(positions).length) {
       const maxY = Math.max(...Object.values(positions).map(pos => pos.y + pos.h));
-      refBandY = maxY + 78;
+      refBandY = maxY + 86;
     }
     if (refPeople.length) {
       const showAllRef = TREE_STATE.hasActiveFilter || TREE_STATE.referenceExpanded;
@@ -2792,39 +3287,86 @@ function renderTreeSvg() {
 
       const refByGen = {};
       visibleRef.forEach(p => {
-        if (!refByGen[p.generation]) refByGen[p.generation] = [];
-        refByGen[p.generation].push(p);
+        const gKey = Number(p.generation != null ? p.generation : 0);
+        if (!refByGen[gKey]) refByGen[gKey] = [];
+        refByGen[gKey].push(p);
       });
-      const refGens = Object.keys(refByGen).map(Number).sort((a, b) => a - b);
+
+      const refCardsByGen = {};
+      Object.keys(refByGen).forEach(gk => {
+        const gNum = Number(gk);
+        const unified = unifyMembersIntoHouseholdCards(refByGen[gNum], byId, { isReferenceGroup: gNum === 0 });
+        refCardsByGen[gNum] = unified.cards;
+      });
+
+      /* Inject Child I Bridge Card (Mary Viola "Ola" McCormick -> 12 Founding Houses) alongside Children II-IX */
+      const olaObj = (TREE_STATE.catalogById || {})['P0004'];
+      if (refCardsByGen[0] && refCardsByGen[0].length && olaObj) {
+        if (!refCardsByGen[1]) refCardsByGen[1] = [];
+        const childOneCard = {
+          cardId: 'BRIDGE_CHILD_I_P0004',
+          cardKind: 'child_one_bridge',
+          primary: olaObj,
+          inlineSpouses: [],
+          absorbedIds: []
+        };
+        refCardsByGen[1] = [childOneCard].concat(refCardsByGen[1]);
+        extChildOneCardId = childOneCard.cardId;
+      }
+
+      const refGens = Object.keys(refCardsByGen).map(Number).sort((a, b) => a - b);
       const maxRefCols = Math.max(
         2,
-        ...Object.values(refByGen).map(arr => Math.min(MAX_CARDS_PER_REF_ROW, arr.length))
+        ...Object.values(refCardsByGen).map(arr => Math.min(MAX_CARDS_PER_REF_ROW, arr.length))
       );
-      const refInnerW = maxRefCols * (NODE_W + CARD_GAP_X) - CARD_GAP_X;
+      const refInnerW = Math.max(totalMainWidth - 36, maxRefCols * (NODE_W + CARD_GAP_X) - CARD_GAP_X);
       let refY = refBandY + 18;
 
       refGens.forEach(gen => {
-        const items = refByGen[gen];
+        const items = refCardsByGen[gen];
         for (let start = 0; start < items.length; start += MAX_CARDS_PER_REF_ROW) {
           const chunk = items.slice(start, start + MAX_CARDS_PER_REF_ROW);
-          const rowW = chunk.length * (NODE_W + CARD_GAP_X) - CARD_GAP_X;
+          const isExtRootRow = gen === 0 && chunk.length === 1 && chunk[0].cardKind === 'extended_root';
+          const wEach = isExtRootRow ? EXT_ROOT_W : NODE_W;
+          const hEach = isExtRootRow ? EXT_ROOT_H : NODE_H;
+          const rowW = chunk.length * (wEach + CARD_GAP_X) - CARD_GAP_X;
           const startX = 32 + Math.max(0, (refInnerW - rowW) / 2);
-          chunk.forEach((p, idx) => {
-            positions[p.person_id] = {
-              x: startX + idx * (NODE_W + CARD_GAP_X),
+          chunk.forEach((card, idx) => {
+            if (card.cardKind === 'extended_root') extRootCardId = card.cardId;
+            registerCard(card, {
+              x: startX + idx * (wEach + CARD_GAP_X),
               y: refY,
-              w: NODE_W,
-              h: NODE_H
-            };
+              w: wEach,
+              h: hEach
+            });
           });
           refY += (start + MAX_CARDS_PER_REF_ROW < items.length) ? SUB_ROW_GAP : ROW_GAP;
         }
       });
 
-      const refBoxH = Math.max(176, (refY - refBandY) + 38);
+      /* Single vertical trunk line from Roderick McCormick (P0001) to Children I-IX */
+      if (extRootCardId && positions[extRootCardId] && refCardsByGen[1] && refCardsByGen[1].length) {
+        const rp = positions[extRootCardId];
+        const rx = Math.round(rp.x + rp.w / 2);
+        const rBotY = rp.y + rp.h;
+        const firstRowChildren = refCardsByGen[1].slice(0, MAX_CARDS_PER_REF_ROW).map(c => positions[c.cardId]).filter(Boolean);
+        if (firstRowChildren.length) {
+          const busY = firstRowChildren[0].y - 16;
+          trunkLines.push({ kind: 'ext_trunk', x1: rx, y1: rBotY, x2: rx, y2: busY });
+          const minCx = Math.min(...firstRowChildren.map(p => p.x + p.w / 2));
+          const maxCx = Math.max(...firstRowChildren.map(p => p.x + p.w / 2));
+          trunkLines.push({ kind: 'ext_bus', x1: Math.min(minCx, rx), y1: busY, x2: Math.max(maxCx, rx), y2: busY });
+          firstRowChildren.forEach(cp => {
+            const cx = Math.round(cp.x + cp.w / 2);
+            trunkLines.push({ kind: 'ext_stem', x1: cx, y1: busY, x2: cx, y2: cp.y });
+          });
+        }
+      }
+
+      const refBoxH = Math.max(186, (refY - refBandY) + 38);
       const refBox = svgEl('rect', {
         x: 18, y: refBandY - 40,
-        width: Math.max(760, refInnerW + 28),
+        width: Math.max(820, refInnerW + 28),
         height: refBoxH, rx: 14,
         fill: 'rgba(30,41,59,0.58)', stroke: '#D97706', 'stroke-dasharray': '6 5', 'stroke-width': 1.6
       });
@@ -2833,8 +3375,8 @@ function renderTreeSvg() {
       const refHdr = svgEl('g', { style: 'cursor:pointer', 'data-house-svg-toggle': 'REFERENCE', 'data-maternal-bridge-header': 'true' });
       const refLabel = svgEl('text', { x: 32, y: refBandY - 14, fill: '#FDE68A', 'font-size': 13.2, 'font-weight': 800 });
       refLabel.textContent = (showAllRef ? '▾ ' : '▸ ') +
-        'MATERNAL BLOODLINE BRIDGE (VIA MARY VIOLA "OLA" McCORMICK) — RODERICK & DILLIE GADDY (II–IX · ' +
-        visibleRef.length + ' of ' + refPeople.length + ' shown)';
+        'MATERNAL BLOODLINE BRIDGE (VIA MARY VIOLA "OLA" McCORMICK) — RODERICK McCORMICK & CHILDREN I–IX (' +
+        visibleRef.length + ' of ' + refPeople.length + ' records)';
       refHdr.appendChild(refLabel);
       refHdr.addEventListener('click', ev => {
         ev.stopPropagation();
@@ -2846,19 +3388,19 @@ function renderTreeSvg() {
 
   /* Draw House column headers + quick 1-click House Spin-Off pill */
   houseBandMeta.forEach(hb => {
-    const hdrY = hb.y != null ? hb.y : 168;
+    const hdrY = hb.y != null ? hb.y : 236;
     const hdr = svgEl('g', { style: 'cursor:pointer', 'data-house-svg-toggle': hb.code });
     const pill = svgEl('rect', {
       x: hb.x, y: hdrY, width: hb.width, height: 32, rx: 9,
-      fill: hb.collapsed ? '#1E293B' : '#18294A',
+      fill: hb.code === 'HOUSE-01' ? '#132D36' : (hb.collapsed ? '#1E293B' : '#18294A'),
       stroke: hb.code === 'HOUSE-01' ? '#E4BB63' : (hb.collapsed ? '#475569' : '#E4BB63'),
-      'stroke-width': hb.code === 'HOUSE-01' ? 1.6 : 1.3
+      'stroke-width': hb.code === 'HOUSE-01' ? 1.8 : 1.3
     });
     const txt = svgEl('text', {
       x: hb.x + 12, y: hdrY + 21, fill: (hb.code === 'HOUSE-01' || !hb.collapsed) ? '#F6DE8D' : '#CBD5E1',
-      'font-size': 12.4, 'font-weight': 800
+      'font-size': 12.2, 'font-weight': 800
     });
-    const houseSuffix = hb.code === 'HOUSE-01' ? ' · Carmichael Clan Co-Lead' : '';
+    const houseSuffix = hb.code === 'HOUSE-01' ? ' · Carmichael Clan' : '';
     txt.textContent = (hb.collapsed ? '▸ ' : '▾ ') + formatShortHouse(hb.code) + houseSuffix + ' (' + hb.count + ')';
     hdr.appendChild(pill);
     hdr.appendChild(txt);
@@ -2895,143 +3437,390 @@ function renderTreeSvg() {
     }
   });
 
-  /* Draw Relationship Edges under nodes */
+  /* Draw Single-Trunk Spine + Deduplicated Parent->Child Edges under nodes */
   const edgesLayer = svgEl('g', { id: 'treeEdgesLayer' });
+  trunkLines.forEach(tl => {
+    const isMain = tl.kind === 'main_trunk';
+    const isExt = tl.kind.startsWith('ext_');
+    const attrs = {
+      x1: tl.x1, y1: tl.y1, x2: tl.x2, y2: tl.y2,
+      stroke: isExt ? '#D97706' : (isMain || tl.kind === 'bus' ? '#E4BB63' : '#38BDF8'),
+      'stroke-width': isMain ? 3.2 : (tl.kind === 'bus' || tl.kind === 'ext_trunk' ? 2.4 : 1.7),
+      'stroke-opacity': tl.kind === 'grid_drop' ? '0.42' : '0.88',
+      'stroke-linecap': 'round'
+    };
+    if (isMain) attrs['data-single-trunk-line'] = 'true';
+    if (tl.kind === 'ext_trunk') attrs['data-extended-trunk-line'] = 'true';
+    if (tl.kind === 'grid_drop') attrs['stroke-dasharray'] = '4 4';
+    edgesLayer.appendChild(svgEl('line', attrs));
+  });
+
+  const drawnEdgeKeys = new Set();
   relationships.forEach(rel => {
-    const pa = positions[rel.person_a_id];
-    const pb = positions[rel.person_b_id];
+    if (rel.rel_type !== 'parent') return;
+    const fromCardId = ownerCardByPersonId[rel.person_a_id];
+    const toCardId = ownerCardByPersonId[rel.person_b_id];
+    if (!fromCardId || !toCardId || fromCardId === toCardId) return;
+    /* Founding Household -> 12 Houses and Roderick -> Children I-IX are drawn via the crisp single trunk bus above */
+    if (!ds.isSubtree && (fromCardId === foundingCardId || fromCardId === extRootCardId)) return;
+    const key = fromCardId + '->' + toCardId;
+    if (drawnEdgeKeys.has(key)) return;
+    drawnEdgeKeys.add(key);
+
+    const pa = positions[fromCardId];
+    const pb = positions[toCardId];
     if (!pa || !pb) return;
-    if (rel.rel_type === 'spouse') {
-      const x1 = pa.x + pa.w / 2;
-      const y1 = pa.y + pa.h / 2;
-      const x2 = pb.x + pb.w / 2;
-      const y2 = pb.y + pb.h / 2;
-      edgesLayer.appendChild(svgEl('line', {
-        x1: x1, y1: y1, x2: x2, y2: y2,
-        stroke: '#E4BB63', 'stroke-width': 2.6, 'stroke-dasharray': '6 4'
-      }));
-    } else if (rel.rel_type === 'parent') {
-      const isRefBridge = (byId[rel.person_a_id] && byId[rel.person_a_id].is_reference_branch) !== (byId[rel.person_b_id] && byId[rel.person_b_id].is_reference_branch);
-      const x1 = pa.x + pa.w / 2;
-      const y1 = pa.y + pa.h;
-      const x2 = pb.x + pb.w / 2;
-      const y2 = pb.y;
-      const midY = y1 + (y2 - y1) * 0.45;
-      const pathAttrs = {
-        d: 'M ' + x1 + ' ' + y1 + ' C ' + x1 + ' ' + midY + ', ' + x2 + ' ' + midY + ', ' + x2 + ' ' + y2,
-        fill: 'none',
-        stroke: isRefBridge ? '#D97706' : '#38BDF8',
-        'stroke-opacity': isRefBridge ? '0.86' : '0.52',
-        'stroke-width': isRefBridge ? 2.4 : 1.7
-      };
-      if (isRefBridge) {
-        pathAttrs['stroke-dasharray'] = '6 4';
-        pathAttrs['data-maternal-bridge-edge'] = 'true';
-      }
-      edgesLayer.appendChild(svgEl('path', pathAttrs));
+    const isRefBridge = (cardsById[fromCardId] && cardsById[fromCardId].primary.is_reference_branch) !==
+      (cardsById[toCardId] && cardsById[toCardId].primary.is_reference_branch);
+    const x1 = pa.x + pa.w / 2;
+    const y1 = pa.y + pa.h;
+    const x2 = pb.x + pb.w / 2;
+    const y2 = pb.y;
+    const midY = y1 + (y2 - y1) * 0.48;
+    const pathAttrs = {
+      d: 'M ' + x1 + ' ' + y1 + ' C ' + x1 + ' ' + midY + ', ' + x2 + ' ' + midY + ', ' + x2 + ' ' + y2,
+      fill: 'none',
+      stroke: isRefBridge ? '#D97706' : '#38BDF8',
+      'stroke-opacity': isRefBridge ? '0.86' : '0.54',
+      'stroke-width': isRefBridge ? 2.4 : 1.7
+    };
+    if (isRefBridge) {
+      pathAttrs['stroke-dasharray'] = '6 4';
+      pathAttrs['data-maternal-bridge-edge'] = 'true';
     }
+    edgesLayer.appendChild(svgEl('path', pathAttrs));
   });
   g.appendChild(edgesLayer);
 
-  /* Draw Generous, High-Contrast Person Nodes */
+  /* Draw Unified Household Cards */
   const nodesLayer = svgEl('g', { id: 'treeNodesLayer' });
-  Object.keys(positions).forEach(pid => {
-    const p = byId[pid];
-    const pos = positions[pid];
-    const isSelected = TREE_STATE.selectedPersonId === pid;
+  Object.keys(positions).forEach(cid => {
+    const card = cardsById[cid];
+    const pos = positions[cid];
+    if (!card || !pos) return;
+    const p = card.primary;
+    const pid = p.person_id;
+    const isSelected = TREE_STATE.selectedPersonId === pid ||
+      (card.absorbedIds || []).includes(TREE_STATE.selectedPersonId);
+
+    if (card.cardKind === 'founding') {
+      /* ONE SINGLE CENTERED GOLD-BORDERED FOUNDING HOUSEHOLD ROOT CARD */
+      const nodeG = svgEl('g', {
+        'data-person-id': pid,
+        'data-founding-household': 'true',
+        'data-primary-paternal-root': 'true',
+        tabindex: '0',
+        role: 'button',
+        'aria-label': 'Founding Household: William Fletcher McCormick, Founding Patriarch, married to Mary Viola Ola McCormick',
+        style: 'cursor:pointer'
+      });
+      nodeG.appendChild(svgEl('rect', {
+        x: pos.x, y: pos.y, width: pos.w, height: pos.h, rx: 14,
+        fill: isSelected ? '#1E3A5F' : '#1B2B52',
+        stroke: '#E4BB63',
+        'stroke-width': isSelected ? 3.2 : 2.5
+      }));
+      nodeG.appendChild(svgEl('rect', {
+        x: pos.x + 18, y: pos.y + 1, width: pos.w - 36, height: 4, rx: 2, fill: '#E4BB63'
+      }));
+      const hdrTxt = svgEl('text', {
+        x: pos.x + pos.w / 2, y: pos.y + 21, 'text-anchor': 'middle',
+        fill: '#E4BB63', 'font-size': 10.6, 'font-weight': 800, 'letter-spacing': '0.1em',
+        'data-card-header': 'true'
+      });
+      hdrTxt.textContent = 'FOUNDING HOUSEHOLD';
+      nodeG.appendChild(hdrTxt);
+
+      const nameTxt = svgEl('text', {
+        x: pos.x + pos.w / 2, y: pos.y + 44, 'text-anchor': 'middle',
+        fill: '#FFFFFF', 'font-size': 16.5, 'font-weight': 800,
+        'data-node-name': 'true'
+      });
+      nameTxt.textContent = p.full_name;
+      nodeG.appendChild(nameTxt);
+
+      const roleTxt = svgEl('text', {
+        x: pos.x + pos.w / 2, y: pos.y + 64, 'text-anchor': 'middle',
+        fill: '#FDE68A', 'font-size': 12.2, 'font-weight': 700,
+        'data-node-gen-label': 'true'
+      });
+      roleTxt.textContent = 'Founding Patriarch · Primary Paternal Root';
+      nodeG.appendChild(roleTxt);
+
+      appendInlineSvgSpouseRow(nodeG, pos.x + 16, pos.y + 92, pos.w - 32, card.inlineSpouses, 'founding');
+
+      /* Subordinated Maternal Bridge pill/button inside Founding Household card */
+      const mbG = svgEl('g', {
+        'data-maternal-bridge-btn': 'true',
+        role: 'button',
+        tabindex: '0',
+        'aria-label': 'Switch to Maternal Bridge Extended Lineage: Roderick and Dillie Gaddy',
+        style: 'cursor:pointer'
+      });
+      mbG.appendChild(svgEl('rect', {
+        x: pos.x + 48, y: pos.y + 126, width: pos.w - 96, height: 26, rx: 13,
+        fill: 'rgba(217,119,6,0.22)', stroke: '#D97706', 'stroke-width': 1.2
+      }));
+      const mbTxt = svgEl('text', {
+        x: pos.x + pos.w / 2, y: pos.y + 143, 'text-anchor': 'middle',
+        fill: '#FDE68A', 'font-size': 11, 'font-weight': 800
+      });
+      mbTxt.textContent = 'Maternal Bridge: Roderick & Dillie Gaddy ↗';
+      mbG.appendChild(mbTxt);
+      mbG.addEventListener('click', ev => { ev.stopPropagation(); focusMaternalBridgeBranch(); });
+      mbG.addEventListener('keydown', ev => {
+        if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); ev.stopPropagation(); focusMaternalBridgeBranch(); }
+      });
+      nodeG.appendChild(mbG);
+
+      nodeG.addEventListener('click', ev => { ev.stopPropagation(); selectPerson(pid, true); });
+      nodeG.addEventListener('keydown', ev => {
+        if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); selectPerson(pid, true); }
+      });
+      nodesLayer.appendChild(nodeG);
+      return;
+    }
+
+    if (card.cardKind === 'house01') {
+      /* UNIFIED HOUSE 01 CARMICHAEL CLAN SECONDARY FOUNDER CARD (gold-and-emerald accented) */
+      const bertha = card.inlineSpouses[0];
+      const nodeG = svgEl('g', {
+        'data-person-id': pid,
+        'data-house01-unified': 'true',
+        'data-secondary-founder': 'true',
+        'data-bloodline-bridge-id': bertha ? bertha.person_id : 'P0006',
+        tabindex: '0',
+        role: 'button',
+        'aria-label': 'House 01 Carmichael Clan: William F. Willie Carmichael, Secondary Founder, via Bertha Bert McCormick',
+        style: 'cursor:pointer'
+      });
+      nodeG.appendChild(svgEl('rect', {
+        x: pos.x, y: pos.y, width: pos.w, height: pos.h, rx: 12,
+        fill: isSelected ? '#193B47' : '#132D36',
+        stroke: isSelected ? '#38BDF8' : '#E4BB63',
+        'stroke-width': isSelected ? 2.8 : 2.3
+      }));
+      /* Dual Gold + Emerald Top Accent Bar */
+      const halfBarW = Math.floor((pos.w - 28) / 2);
+      nodeG.appendChild(svgEl('rect', { x: pos.x + 14, y: pos.y + 1, width: halfBarW, height: 4, rx: 2, fill: '#E4BB63' }));
+      nodeG.appendChild(svgEl('rect', { x: pos.x + 14 + halfBarW, y: pos.y + 1, width: halfBarW, height: 4, rx: 2, fill: '#34D399' }));
+
+      const hdrTxt = svgEl('text', {
+        x: pos.x + 14, y: pos.y + 20, fill: '#A7F3D0',
+        'font-size': 10.2, 'font-weight': 800, 'letter-spacing': '0.07em',
+        'data-card-header': 'true'
+      });
+      hdrTxt.textContent = 'HOUSE 01 · CARMICHAEL CLAN';
+      nodeG.appendChild(hdrTxt);
+
+      const nameTxt = svgEl('text', {
+        x: pos.x + 14, y: pos.y + 42, fill: '#FFFFFF',
+        'font-size': 15.2, 'font-weight': 800,
+        'data-node-name': 'true'
+      });
+      nameTxt.textContent = p.full_name;
+      nodeG.appendChild(nameTxt);
+
+      const roleTxt = svgEl('text', {
+        x: pos.x + 14, y: pos.y + 62, fill: '#FEF3C7',
+        'font-size': 12, 'font-weight': 700,
+        'data-node-gen-label': 'true'
+      });
+      roleTxt.textContent = 'Secondary Founder · Carmichael Clan';
+      nodeG.appendChild(roleTxt);
+
+      if (bertha) {
+        appendInlineSvgSpouseRow(nodeG, pos.x + 12, pos.y + pos.h - 54, pos.w - 24, [bertha], 'house01');
+      }
+
+      const metaTxt = svgEl('text', {
+        x: pos.x + 14, y: pos.y + pos.h - 12, fill: '#F6DE8D',
+        'font-size': 11.6, 'font-weight': 700
+      });
+      metaTxt.textContent = (p.life_span || '1894–1941') + ' · House 01 · 1st Gen';
+      nodeG.appendChild(metaTxt);
+
+      nodeG.addEventListener('click', ev => { ev.stopPropagation(); selectPerson(pid, true); });
+      nodeG.addEventListener('keydown', ev => {
+        if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); selectPerson(pid, true); }
+      });
+      nodesLayer.appendChild(nodeG);
+      return;
+    }
+
+    if (card.cardKind === 'extended_root') {
+      /* EXTENDED LINEAGE SINGLE PATERNAL ROOT CARD (Roderick McCormick P0001 + clickable m. Dillie "Gaddy") */
+      const nodeG = svgEl('g', {
+        'data-person-id': pid,
+        'data-extended-root': 'true',
+        tabindex: '0',
+        role: 'button',
+        'aria-label': 'Extended Lineage Root: Roderick McCormick, married to Dillie Gaddy McCormick',
+        style: 'cursor:pointer'
+      });
+      nodeG.appendChild(svgEl('rect', {
+        x: pos.x, y: pos.y, width: pos.w, height: pos.h, rx: 12,
+        fill: isSelected ? '#273654' : '#1E2A45',
+        stroke: '#D97706',
+        'stroke-width': isSelected ? 2.8 : 2.2
+      }));
+      nodeG.appendChild(svgEl('rect', {
+        x: pos.x + 14, y: pos.y + 1, width: pos.w - 28, height: 3.5, rx: 2, fill: '#D97706'
+      }));
+      const hdrTxt = svgEl('text', {
+        x: pos.x + 14, y: pos.y + 20, fill: '#FDE68A',
+        'font-size': 10, 'font-weight': 800, 'letter-spacing': '0.07em'
+      });
+      hdrTxt.textContent = 'EXTENDED LINEAGE · PATERNAL ROOT';
+      nodeG.appendChild(hdrTxt);
+
+      const nameTxt = svgEl('text', {
+        x: pos.x + 14, y: pos.y + 42, fill: '#FFFFFF',
+        'font-size': 15.6, 'font-weight': 800, 'data-node-name': 'true'
+      });
+      nameTxt.textContent = p.full_name;
+      nodeG.appendChild(nameTxt);
+
+      const genTxt = svgEl('text', {
+        x: pos.x + 14, y: pos.y + 62, fill: '#FCD34D',
+        'font-size': 12, 'font-weight': 700, 'data-node-gen-label': 'true'
+      });
+      genTxt.textContent = 'Maternal Bloodline Bridge · Extended Patriarch';
+      nodeG.appendChild(genTxt);
+
+      appendInlineSvgSpouseRow(nodeG, pos.x + 12, pos.y + pos.h - 54, pos.w - 24, card.inlineSpouses, 'extended_root');
+
+      const metaTxt = svgEl('text', {
+        x: pos.x + 14, y: pos.y + pos.h - 12, fill: '#CBD5E1',
+        'font-size': 11.4, 'font-weight': 600
+      });
+      metaTxt.textContent = 'Parents of Matriarch · Children I (Ola) & II–IX';
+      nodeG.appendChild(metaTxt);
+
+      nodeG.addEventListener('click', ev => { ev.stopPropagation(); selectPerson(pid, true); });
+      nodeG.addEventListener('keydown', ev => {
+        if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); selectPerson(pid, true); }
+      });
+      nodesLayer.appendChild(nodeG);
+      return;
+    }
+
+    if (card.cardKind === 'child_one_bridge') {
+      /* Child I inside Extended Lineage linking back to the 12 Founding Houses */
+      const nodeG = svgEl('g', {
+        'data-child-one-bridge': 'true',
+        'data-bridge-person-id': 'P0004',
+        tabindex: '0',
+        role: 'button',
+        'aria-label': 'Child I: Mary Viola Ola McCormick linking back to the 12 Founding Houses',
+        style: 'cursor:pointer'
+      });
+      nodeG.appendChild(svgEl('rect', {
+        x: pos.x, y: pos.y, width: pos.w, height: pos.h, rx: 12,
+        fill: '#1D2C50', stroke: '#E4BB63', 'stroke-width': 2, 'stroke-dasharray': '5 3'
+      }));
+      const hdrTxt = svgEl('text', {
+        x: pos.x + 14, y: pos.y + 21, fill: '#E4BB63',
+        'font-size': 10.2, 'font-weight': 800, 'letter-spacing': '0.07em'
+      });
+      hdrTxt.textContent = 'CHILD I · MATERNAL BLOODLINE BRIDGE';
+      nodeG.appendChild(hdrTxt);
+
+      const nameTxt = svgEl('text', {
+        x: pos.x + 14, y: pos.y + 44, fill: '#FFFFFF',
+        'font-size': 15, 'font-weight': 800, 'data-node-name': 'true'
+      });
+      nameTxt.textContent = 'Mary Viola "Ola" McCormick';
+      nodeG.appendChild(nameTxt);
+
+      const subTxt = svgEl('text', {
+        x: pos.x + 14, y: pos.y + 66, fill: '#FDE68A',
+        'font-size': 11.8, 'font-weight': 700
+      });
+      subTxt.textContent = 'm. William Fletcher McCormick';
+      nodeG.appendChild(subTxt);
+
+      const jumpG = svgEl('g', { style: 'cursor:pointer' });
+      jumpG.appendChild(svgEl('rect', {
+        x: pos.x + 12, y: pos.y + 90, width: pos.w - 24, height: 26, rx: 7,
+        fill: 'rgba(228,187,99,0.2)', stroke: '#E4BB63', 'stroke-width': 1.1
+      }));
+      const jumpTxt = svgEl('text', {
+        x: pos.x + pos.w / 2, y: pos.y + 107, 'text-anchor': 'middle',
+        fill: '#FEF3C7', 'font-size': 11.2, 'font-weight': 800
+      });
+      jumpTxt.textContent = '↑ Return to Founding Household & 12 Houses';
+      jumpG.appendChild(jumpTxt);
+      jumpG.addEventListener('click', ev => { ev.stopPropagation(); focusFoundingHousehold(); });
+      nodeG.appendChild(jumpG);
+
+      const metaTxt = svgEl('text', {
+        x: pos.x + 14, y: pos.y + pos.h - 12, fill: '#CBD5E1',
+        'font-size': 11.2, 'font-weight': 600
+      });
+      metaTxt.textContent = 'Click card to inspect Ola · Click pill to jump up';
+      nodeG.appendChild(metaTxt);
+
+      nodeG.addEventListener('click', ev => { ev.stopPropagation(); selectPerson('P0004', true); });
+      nodeG.addEventListener('keydown', ev => {
+        if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); selectPerson('P0004', true); }
+      });
+      nodesLayer.appendChild(nodeG);
+      return;
+    }
+
+    /* STANDARD SINGLE-CARD PATERNAL HOUSEHOLD (Houses 02-12 & All Descendant Generations) */
     const isSubRoot = ds.isSubtree && pid === ds.rootId;
-    const isSecFounder = isSecondaryFounderPerson(p);
-    const isFounder = p.house_id === 'FOUNDERS' || isSubRoot || isSecFounder;
     const isRef = p.is_reference_branch;
     const genLabel = p.generation_label || ('Generation ' + p.generation);
-
-    const nodeAttrs = {
+    const nodeG = svgEl('g', {
       'data-person-id': pid,
       tabindex: '0',
       role: 'button',
       'aria-label': p.full_name + ', ' + formatShortHouse(p.house_id) + ', ' + genLabel,
       style: 'cursor:pointer'
-    };
-    if (isSecFounder) nodeAttrs['data-secondary-founder'] = 'true';
-    if (pid === 'P0005') nodeAttrs['data-primary-paternal-root'] = 'true';
-    if (pid === 'P0004') nodeAttrs['data-maternal-bridge-root'] = 'true';
-    const nodeG = svgEl('g', nodeAttrs);
-
-    const strokeColor = isSelected ? '#38BDF8' : (isSecFounder ? '#E4BB63' : (isFounder ? '#E4BB63' : (isRef ? '#D97706' : '#475569')));
-    const fillColor = isSelected ? '#1E3A5F' : (isSecFounder ? '#17323A' : (isFounder ? '#24345E' : '#1C2541'));
-    const rect = svgEl('rect', {
-      x: pos.x, y: pos.y, width: pos.w, height: pos.h, rx: 12,
-      fill: fillColor, stroke: strokeColor, 'stroke-width': isSelected ? 2.8 : ((isSubRoot || isSecFounder) ? 2.4 : 1.5)
     });
-    nodeG.appendChild(rect);
+    const strokeColor = isSelected ? '#38BDF8' : (isSubRoot ? '#E4BB63' : (isRef ? '#D97706' : '#475569'));
+    const fillColor = isSelected ? '#1E3A5F' : (isSubRoot ? '#24345E' : '#1C2541');
+    nodeG.appendChild(svgEl('rect', {
+      x: pos.x, y: pos.y, width: pos.w, height: pos.h, rx: 12,
+      fill: fillColor, stroke: strokeColor, 'stroke-width': isSelected ? 2.8 : (isSubRoot ? 2.4 : 1.5)
+    }));
 
-    /* Top accent bar for Founding Pair & Secondary Founder */
-    if (p.house_id === 'FOUNDERS' || isSecFounder) {
-      nodeG.appendChild(svgEl('rect', {
-        x: pos.x + 14, y: pos.y + 1, width: pos.w - 28, height: 3.5, rx: 2,
-        fill: isSecFounder ? '#34D399' : '#E4BB63'
-      }));
-    }
-
-    /* Crisp white full name (>= 15px, wrapped cleanly on 2 lines — NEVER truncated mid-word) */
-    const maxNameChars = Math.max(23, Math.floor((pos.w - 28) / 9.1));
+    const maxNameChars = Math.max(24, Math.floor((pos.w - 28) / 9.0));
     const nameLines = wrapSvgLines(p.full_name, maxNameChars, 2);
     const nameText = svgEl('text', {
-      x: pos.x + 14, y: pos.y + 25, fill: '#FFFFFF',
+      x: pos.x + 14, y: pos.y + 24, fill: '#FFFFFF',
       'font-size': 15.2, 'font-weight': 800,
       'data-node-name': 'true'
     });
     nameLines.forEach((line, idx) => {
-      const tspan = svgEl('tspan', {
-        x: pos.x + 14,
-        dy: idx === 0 ? 0 : 18
-      });
-      tspan.textContent = line;
+      const tspan = svgEl('tspan', { x: pos.x + 14, dy: idx === 0 ? 0 : 18 });
+      tspan.textContent = (idx < nameLines.length - 1) ? (line + ' ') : line;
       nameText.appendChild(tspan);
     });
     nodeG.appendChild(nameText);
 
-    const afterNameY = nameLines.length > 1 ? pos.y + 62 : pos.y + 46;
-
-    /* Plain-English Generation Label (>= 12px high contrast) */
-    const genColor = isSecFounder ? '#FEF3C7' : (isFounder ? '#FDE68A' : (isRef ? '#FCD34D' : '#7DD3FC'));
+    const afterNameY = nameLines.length > 1 ? pos.y + 60 : pos.y + 45;
+    const genColor = isSubRoot ? '#FDE68A' : (isRef ? '#FCD34D' : '#7DD3FC');
     const genText = svgEl('text', {
       x: pos.x + 14, y: afterNameY, fill: genColor,
-      'font-size': 12.2, 'font-weight': 700,
+      'font-size': genLabel.length > 40 ? 11.2 : 12.1, 'font-weight': 700,
       'data-node-gen-label': 'true'
     });
     genText.textContent = genLabel;
     nodeG.appendChild(genText);
 
-    /* Dignified Spouse Honorable Mention or Lineage Role Line */
-    let thirdLine = '';
-    if (pid === 'P0005') {
-      thirdLine = 'Primary Paternal Root · m. Mary Viola "Ola" McCormick';
-    } else if (pid === 'P0004') {
-      thirdLine = 'Maternal Bloodline Bridge · m. William F. McCormick';
-    } else if (isSecFounder) {
-      thirdLine = 'Carmichael Clan · m. Bertha "Bert" McCormick';
-    } else if (pid === 'P0006') {
-      thirdLine = 'Bloodline Bridge · m. William F. "Willie" Carmichael';
-    } else {
-      thirdLine = getSpouseHonorableText(p);
-    }
-    if (thirdLine) {
-      const thirdFont = thirdLine.length > 44 ? 9.8 : (thirdLine.length > 36 ? 10.6 : 11.4);
-      const spText = svgEl('text', {
-        x: pos.x + 14, y: afterNameY + 18, fill: '#FDE68A',
-        'font-size': thirdFont, 'font-weight': 700,
-        'data-node-spouse-mention': 'true'
-      });
-      spText.textContent = thirdLine;
-      nodeG.appendChild(spText);
+    /* Independently clickable inline spouse pill(s) cleanly below vertical center of card */
+    if (card.inlineSpouses && card.inlineSpouses.length) {
+      const spY = pos.y + pos.h - 54;
+      appendInlineSvgSpouseRow(nodeG, pos.x + 12, spY, pos.w - 24, card.inlineSpouses, 'standard');
     }
 
-    /* Secondary Metadata: House + Life Span / Privacy Status (>= 12px high contrast) */
     const dateColor = p.life_span ? '#F6DE8D' : '#CBD5E1';
     const metaText = svgEl('text', {
       x: pos.x + 14, y: pos.y + pos.h - 12, fill: dateColor,
-      'font-size': 11.8, 'font-weight': 600
+      'font-size': 11.6, 'font-weight': 600
     });
     const statusTail = p.life_span
       ? p.life_span
@@ -3040,21 +3829,14 @@ function renderTreeSvg() {
     nodeG.appendChild(metaText);
 
     if (p.review_flag) {
-      const dot = svgEl('circle', {
+      nodeG.appendChild(svgEl('circle', {
         cx: pos.x + pos.w - 14, cy: pos.y + pos.h - 16, r: 5, fill: '#D97706'
-      });
-      nodeG.appendChild(dot);
+      }));
     }
 
-    nodeG.addEventListener('click', ev => {
-      ev.stopPropagation();
-      selectPerson(pid, true);
-    });
+    nodeG.addEventListener('click', ev => { ev.stopPropagation(); selectPerson(pid, true); });
     nodeG.addEventListener('keydown', ev => {
-      if (ev.key === 'Enter' || ev.key === ' ') {
-        ev.preventDefault();
-        selectPerson(pid, true);
-      }
+      if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); selectPerson(pid, true); }
     });
     nodesLayer.appendChild(nodeG);
   });
@@ -3356,8 +4138,8 @@ function renderBotanicalSvg() {
     }
   });
 
-  const PLAQUE_W = 266;
-  const ROOT_W = 346;
+  const PLAQUE_W = 282;
+  const ROOT_W = 376;
   const TRUNK_HALF_GAP = 78;
   const COL_GAP = 28;
   const ROW_GAP = 12;
@@ -3372,35 +4154,52 @@ function renderBotanicalSvg() {
 
   function buildTreeUnit(pid, depth, isRootUnit) {
     if (!byId[pid] || visited.has(pid) || depth > MAX_BOTANICAL_DEPTH) return null;
-    visited.add(pid);
-    const person = byId[pid];
-    const pairedSpouses = (spMap[pid] || [])
-      .filter(sid => byId[sid] && !visited.has(sid))
-      .sort((a, b) => comparePaternalPriority(byId[a], byId[b]));
-    pairedSpouses.forEach(sid => {
-      if ((paMap[sid] || []).length === 0 || sid === 'P0004' || sid === 'P0005' || sid === 'P0920') {
-        visited.add(sid);
-      }
-    });
+
+    /* Unify House 01 (P0006 Bertha + P0920 William F. "Willie" Carmichael) into ONE plaque led by P0920 */
+    const isHouse01Pair = (pid === 'P0006' || pid === 'P0920') && byId['P0006'] && byId['P0920'];
+    const leadId = isHouse01Pair ? 'P0920' : pid;
+    const bridgeId = isHouse01Pair ? 'P0006' : null;
+    if (visited.has(leadId)) return null;
+    visited.add(leadId);
+    if (bridgeId) visited.add(bridgeId);
+
+    const person = byId[leadId];
+    const isFoundingUnit = isRootUnit && leadId === 'P0005';
+    let pairedSpouses = [];
+    if (isHouse01Pair) {
+      pairedSpouses = ['P0006'];
+    } else {
+      pairedSpouses = (spMap[leadId] || [])
+        .filter(sid => byId[sid] && !visited.has(sid))
+        .sort((a, b) => comparePaternalPriority(byId[a], byId[b]));
+      pairedSpouses.forEach(sid => {
+        if ((paMap[sid] || []).length === 0 || sid === 'P0004' || sid === 'P0005' || sid === 'P0920') {
+          visited.add(sid);
+        }
+      });
+    }
 
     const isCollapsedHouseHead =
       !ds.isSubtree &&
       !TREE_STATE.hasActiveFilter &&
       person.house_id &&
       person.house_id.startsWith('HOUSE-') &&
-      person.generation_from_founders === 1 &&
+      (person.generation_from_founders === 1 || isHouse01Pair) &&
       TREE_STATE.collapsedHouses.has(person.house_id);
 
     /* Determine child set from current dataset and full catalog */
     const childIdSet = new Set();
-    (chMap[pid] || []).forEach(cid => { if (byId[cid] && !visited.has(cid)) childIdSet.add(cid); });
-    if (isRootUnit && (pid === 'P0005' || pid === 'P0004')) {
-      const otherFounder = pid === 'P0005' ? 'P0004' : 'P0005';
+    (chMap[leadId] || []).forEach(cid => { if (byId[cid] && !visited.has(cid)) childIdSet.add(cid); });
+    if (bridgeId) {
+      (chMap[bridgeId] || []).forEach(cid => { if (byId[cid] && !visited.has(cid)) childIdSet.add(cid); });
+    }
+    if (isRootUnit && (leadId === 'P0005' || leadId === 'P0004')) {
+      const otherFounder = leadId === 'P0005' ? 'P0004' : 'P0005';
       if (byId[otherFounder]) {
         (chMap[otherFounder] || []).forEach(cid => { if (byId[cid] && !visited.has(cid)) childIdSet.add(cid); });
       }
     }
-    const catalogKids = ((TREE_STATE.catalogChildrenById || {})[pid] || []);
+    const catalogKids = ((TREE_STATE.catalogChildrenById || {})[bridgeId || leadId] || []);
     const totalKnownChildren = Math.max(childIdSet.size, catalogKids.length);
 
     /* Cap strictly at MAX_BOTANICAL_DEPTH (5-generation window: depth 0..4) */
@@ -3419,30 +4218,29 @@ function renderBotanicalSvg() {
     }
 
     const w = isRootUnit ? ROOT_W : PLAQUE_W;
-    const maxChars = isRootUnit ? 28 : 24;
+    const maxChars = isRootUnit ? 30 : 25;
     const nameLines = wrapSvgLines(person.full_name, maxChars, 2);
     const spouseObjs = pairedSpouses.map(sid => byId[sid]).filter(Boolean);
     const hasSpouseChip = spouseObjs.length > 0;
-    const hasTwoLineSpouseChip = hasSpouseChip && (
-      isSecondaryFounderPerson(spouseObjs[0]) ||
-      spouseObjs[0].person_id === 'P0004' ||
-      spouseObjs[0].person_id === 'P0005'
-    );
     const hasFooterAction =
       hasDeeperBranch ||
       (isCollapsedHouseHead && (houseTotals[person.house_id] || 1) > 1) ||
-      (!isRootUnit && totalKnownChildren > 0 && !(ds.isSubtree && pid === ds.rootId));
+      (!isRootUnit && totalKnownChildren > 0 && !(ds.isSubtree && (leadId === ds.rootId || bridgeId === ds.rootId)));
 
     /* Compute guaranteed non-colliding plaque height */
     let h = 16 + (nameLines.length * 17) + 18 + 18 + 10;
-    if (hasSpouseChip) h += hasTwoLineSpouseChip ? 40 : 25;
+    if (isFoundingUnit || isHouse01Pair) h += 16; /* Header eyebrow inside plaque */
+    if (hasSpouseChip) h += 28;
+    if (isFoundingUnit && !ds.isSubtree) h += 28; /* Maternal Bridge pill inside Founding Household root plaque */
     if (hasFooterAction) h += 26;
 
     return {
-      pid: pid,
+      pid: leadId,
+      bridgeId: bridgeId,
       person: person,
       spouses: spouseObjs,
-      hasTwoLineSpouseChip: hasTwoLineSpouseChip,
+      isFoundingUnit: isFoundingUnit,
+      isHouse01Unified: isHouse01Pair,
       depth: depth,
       isRootUnit: isRootUnit,
       isCollapsedHouseHead: isCollapsedHouseHead,
@@ -3461,7 +4259,7 @@ function renderBotanicalSvg() {
     };
   }
 
-  /* Select active trunk root cleanly: Paternal Founding Root William Fletcher McCormick (P0005) leads */
+  /* Select active trunk root cleanly: Single Founding Household (William Fletcher McCormick P0005) leads */
   let primaryRoot = null;
   const companionRoots = [];
   if (ds.isSubtree && ds.rootId && byId[ds.rootId]) {
@@ -3531,8 +4329,7 @@ function renderBotanicalSvg() {
     rightBranches.push(primaryRoot.children[0]);
     rightSumH = primaryRoot.children[0].wingH;
   } else {
-    /* Preserve intuitive lineage ordering while balancing wing heights */
-    primaryRoot.children.forEach((child, idx) => {
+    primaryRoot.children.forEach(child => {
       const addLeft = (leftSumH <= rightSumH);
       if (addLeft) {
         if (leftBranches.length > 0) leftSumH += ROW_GAP;
@@ -3599,7 +4396,7 @@ function renderBotanicalSvg() {
     rightY += b.wingH + ROW_GAP;
   });
 
-  /* Anchor Primary Root Plaque proudly at the base of the central trunk */
+  /* Anchor Single Founding Household Plaque at the base of the central trunk */
   primaryRoot.side = 'root';
   primaryRoot.x = Math.round(centerX - primaryRoot.w / 2);
   primaryRoot.y = Math.round(TOP_PAD + wingMaxH + 34);
@@ -3609,8 +4406,8 @@ function renderBotanicalSvg() {
   const maxRenderedDepth = allNodes.reduce((m, n) => Math.max(m, n.depth), 0);
   const gensShown = maxRenderedDepth + 1;
   const windowSummary =
-    'Rooted at ' + primaryRoot.person.full_name +
-    ' · Showing ' + gensShown + ' of 5 Focus Generations (' + allNodes.length + ' plaques)' +
+    (primaryRoot.isFoundingUnit ? 'Founding Household: ' : 'Rooted at ') + primaryRoot.person.full_name +
+    ' · Showing ' + gensShown + ' of 5 Focus Generations (' + allNodes.length + ' household plaques)' +
     (continueBranchCount > 0 ? (' · ' + continueBranchCount + ' outer branches continue deeper →') : '');
 
   const focusPill = $('botanicalFocusWindowPill');
@@ -3651,7 +4448,6 @@ function renderBotanicalSvg() {
     const c = edge.child;
     const pal = botanicalTierPalette(c.person, false, c.depth);
     if (edge.fromRoot) {
-      /* Organic trunk-to-bough curve rising from trunk root into left or right depth-1 plaque */
       const dir = edge.side === 'left' ? -1 : 1;
       const x2 = edge.side === 'left' ? (c.x + c.w) : c.x;
       const y2 = c.y + c.h / 2;
@@ -3675,7 +4471,6 @@ function renderBotanicalSvg() {
         cx: x2, cy: y2, r: 3.8, fill: pal.accent, stroke: '#0B132B', 'stroke-width': 1.2
       }));
     } else {
-      /* Crisp rounded-elbow orthogonal pedigree line between canopy tiers */
       const isLeft = edge.side === 'left';
       const x1 = isLeft ? p.x : (p.x + p.w);
       const y1 = p.y + p.h / 2;
@@ -3716,15 +4511,19 @@ function renderBotanicalSvg() {
   });
   g.appendChild(boughsLayer);
 
-  /* 3. Draw Clean, Uncrowded Rounded Heirloom Name Plaques */
+  /* 3. Draw Clean, Uncrowded Rounded Heirloom Unified Household Plaques */
   const cardsLayer = svgEl('g', { id: 'botanicalNodesLayer' });
   allNodes.forEach(node => {
     const p = node.person;
     const pal = botanicalTierPalette(p, node.isRootUnit, node.depth);
     const isSel = TREE_STATE.selectedPersonId === p.person_id;
-    const genLabel = p.generation_label || ('Generation ' + p.generation);
+    const genLabel = node.isFoundingUnit
+      ? 'Founding Patriarch · Primary Paternal Root'
+      : (node.isHouse01Unified
+        ? 'Secondary Founder · Carmichael Clan'
+        : (p.generation_label || ('Generation ' + p.generation)));
 
-    const cardG = svgEl('g', {
+    const cardAttrs = {
       'data-person-id': p.person_id,
       'data-botanical-node': 'true',
       'data-botanical-depth': String(node.depth),
@@ -3733,119 +4532,185 @@ function renderBotanicalSvg() {
       role: 'button',
       'aria-label': p.full_name + ', ' + formatShortHouse(p.house_id) + ', ' + genLabel,
       style: 'cursor:pointer'
-    });
+    };
+    if (node.isFoundingUnit) {
+      cardAttrs['data-founding-household'] = 'true';
+      cardAttrs['data-primary-paternal-root'] = 'true';
+    }
+    if (node.isHouse01Unified) {
+      cardAttrs['data-house01-unified'] = 'true';
+      cardAttrs['data-secondary-founder'] = 'true';
+      cardAttrs['data-bloodline-bridge-id'] = 'P0006';
+    }
+    const cardG = svgEl('g', cardAttrs);
 
     /* Main heirloom plaque body */
     cardG.appendChild(svgEl('rect', {
       x: node.x, y: node.y, width: node.w, height: node.h, rx: 14,
-      fill: isSel ? '#1E3A5F' : pal.fill,
-      stroke: isSel ? '#38BDF8' : pal.stroke,
-      'stroke-width': isSel ? 2.8 : (node.isRootUnit ? 2.4 : 1.6)
+      fill: isSel ? '#1E3A5F' : (node.isHouse01Unified ? '#132D36' : pal.fill),
+      stroke: isSel ? '#38BDF8' : (node.isHouse01Unified ? '#E4BB63' : pal.stroke),
+      'stroke-width': isSel ? 2.8 : ((node.isRootUnit || node.isHouse01Unified) ? 2.4 : 1.6)
     }));
 
-    /* Top generation-tier botanical accent bar */
-    cardG.appendChild(svgEl('rect', {
-      x: node.x + 14, y: node.y + 1, width: node.w - 28, height: 4, rx: 2,
-      fill: pal.accent
-    }));
+    /* Top generation-tier / gold+emerald botanical accent bar */
+    if (node.isHouse01Unified) {
+      const halfBarW = Math.floor((node.w - 28) / 2);
+      cardG.appendChild(svgEl('rect', { x: node.x + 14, y: node.y + 1, width: halfBarW, height: 4, rx: 2, fill: '#E4BB63' }));
+      cardG.appendChild(svgEl('rect', { x: node.x + 14 + halfBarW, y: node.y + 1, width: halfBarW, height: 4, rx: 2, fill: '#34D399' }));
+    } else {
+      cardG.appendChild(svgEl('rect', {
+        x: node.x + 14, y: node.y + 1, width: node.w - 28, height: 4, rx: 2,
+        fill: pal.accent
+      }));
+    }
+
+    let cursorY = node.y + 22;
+    if (node.isFoundingUnit || node.isHouse01Unified) {
+      const hdrEl = svgEl('text', {
+        x: node.x + 12, y: node.y + 18,
+        fill: node.isHouse01Unified ? '#A7F3D0' : '#E4BB63',
+        'font-size': 9.8, 'font-weight': 800, 'letter-spacing': '0.08em'
+      });
+      hdrEl.textContent = node.isFoundingUnit ? 'FOUNDING HOUSEHOLD' : 'HOUSE 01 · CARMICHAEL CLAN';
+      cardG.appendChild(hdrEl);
+      cursorY = node.y + 36;
+    }
 
     /* Full Name (unclipped, word-wrapped cleanly — zero mid-word truncation) */
     const longestLineLen = node.nameLines.reduce((m, s) => Math.max(m, s.length), 0);
     const nameFontSize = node.isRootUnit ? (longestLineLen > 24 ? 14 : 15.5) : (longestLineLen > 21 ? 12.2 : 13.5);
     const nameEl = svgEl('text', {
-      x: node.x + 12, y: node.y + 24, fill: '#FFFFFF',
+      x: node.x + 12, y: cursorY, fill: '#FFFFFF',
       'font-size': nameFontSize, 'font-weight': 800,
       'data-node-name': 'true'
     });
     node.nameLines.forEach((line, idx) => {
       const ts = svgEl('tspan', { x: node.x + 12, dy: idx === 0 ? 0 : 17 });
-      ts.textContent = line;
+      ts.textContent = (idx < node.nameLines.length - 1) ? (line + ' ') : line;
       nameEl.appendChild(ts);
     });
     cardG.appendChild(nameEl);
 
-    let cursorY = node.y + 24 + (node.nameLines.length - 1) * 17 + 18;
+    cursorY = cursorY + (node.nameLines.length - 1) * 17 + 17;
     const genFontSize = genLabel.length > 38 ? 9.5 : (genLabel.length > 32 ? 10.1 : 10.6);
     const genEl = svgEl('text', {
-      x: node.x + 12, y: cursorY, fill: pal.badge,
+      x: node.x + 12, y: cursorY, fill: node.isHouse01Unified ? '#FEF3C7' : pal.badge,
       'font-size': genFontSize, 'font-weight': 700,
       'data-node-gen-label': 'true'
     });
     genEl.textContent = genLabel;
     cardG.appendChild(genEl);
 
-    cursorY += 16;
+    cursorY += 15;
     const metaEl = svgEl('text', {
       x: node.x + 12, y: cursorY, fill: p.life_span ? '#F6DE8D' : '#CBD5E1',
-      'font-size': 10.6, 'font-weight': 600
+      'font-size': 10.5, 'font-weight': 600
     });
     const statusStr = p.life_span ? p.life_span : (p.is_deceased ? 'Deceased' : 'Living · Private');
     metaEl.textContent = formatShortHouse(p.house_id) + ' · ' + statusStr;
     cardG.appendChild(metaEl);
 
-    /* Paired Spouse honorable mention chip inside plaque (with elevated badge for Secondary Founder & Founding Matriarch) */
+    /* Paired Spouse / Bridge clickable chip(s) inside unified household plaque */
     if (node.spouses.length) {
-      cursorY += 8;
-      const sp = node.spouses[0];
-      const spIsSec = isSecondaryFounderPerson(sp);
-      const spIsMatriarch = sp.person_id === 'P0004';
-      const chipH = node.hasTwoLineSpouseChip ? 36 : 21;
-      const spAttrs = {
-        style: 'cursor:pointer',
-        'data-botanical-spouse-id': sp.person_id
-      };
-      if (spIsSec) spAttrs['data-secondary-founder'] = 'true';
-      const spG = svgEl('g', spAttrs);
-      spG.appendChild(svgEl('rect', {
-        x: node.x + 10, y: cursorY, width: node.w - 20, height: chipH, rx: 6,
-        fill: spIsSec ? 'rgba(5,150,105,0.22)' : 'rgba(228,187,99,0.14)',
-        stroke: spIsSec ? '#E4BB63' : 'rgba(228,187,99,0.68)',
-        'stroke-width': spIsSec ? 1.4 : 1
-      }));
-      const extraSp = node.spouses.length > 1 ? ' (+' + (node.spouses.length - 1) + ')' : '';
-      if (node.hasTwoLineSpouseChip) {
-        const line1 = spIsSec
-          ? '★ Secondary Founder · Carmichael Clan'
-          : (spIsMatriarch ? 'Founding Matriarch · Maternal Bridge' : 'Founding Patriarch · Primary Paternal Root');
-        const line2 = 'm. ' + sp.full_name + (sp.life_span ? ' (' + sp.life_span + ')' : '') + extraSp;
-        const l1El = svgEl('text', {
-          x: node.x + 16, y: cursorY + 13, fill: spIsSec ? '#A7F3D0' : '#FDE68A',
-          'font-size': 9.6, 'font-weight': 800
+      cursorY += 7;
+      if (node.isFoundingUnit) {
+        const ola = node.spouses[0];
+        const spG = svgEl('g', {
+          style: 'cursor:pointer',
+          'data-botanical-spouse-id': ola.person_id,
+          'data-inline-spouse-id': ola.person_id,
+          role: 'button', tabindex: '0'
         });
-        l1El.textContent = line1;
-        spG.appendChild(l1El);
-        const l2Font = line2.length > 36 ? 9.3 : 10.1;
-        const l2El = svgEl('text', {
-          x: node.x + 16, y: cursorY + 28, fill: '#FFFFFF',
-          'font-size': l2Font, 'font-weight': 700
-        });
-        l2El.textContent = line2;
-        spG.appendChild(l2El);
-      } else {
-        const mentionStr = 'm. ' + sp.full_name + extraSp;
-        const spFont = mentionStr.length > 34 ? 9.2 : (mentionStr.length > 28 ? 9.8 : 10.4);
-        const spTxt = svgEl('text', {
-          x: node.x + 16, y: cursorY + 14, fill: '#FDE68A',
-          'font-size': spFont, 'font-weight': 700
-        });
-        spTxt.textContent = mentionStr;
+        spG.appendChild(svgEl('rect', {
+          x: node.x + 10, y: cursorY, width: node.w - 20, height: 22, rx: 6,
+          fill: 'rgba(228,187,99,0.16)', stroke: 'rgba(228,187,99,0.78)', 'stroke-width': 1.1
+        }));
+        const spTxt = svgEl('text', { x: node.x + 16, y: cursorY + 14.5, fill: '#FEF3C7', 'font-size': 10.1, 'font-weight': 700 });
+        spTxt.textContent = 'm. Mary Viola "Ola" McCormick — Founding Matriarch';
         spG.appendChild(spTxt);
+        spG.addEventListener('click', ev => { ev.stopPropagation(); selectPerson(ola.person_id, true); });
+        cardG.appendChild(spG);
+        cursorY += 26;
+      } else if (node.isHouse01Unified) {
+        const bertha = node.spouses[0];
+        const spG = svgEl('g', {
+          style: 'cursor:pointer',
+          'data-botanical-spouse-id': bertha.person_id,
+          'data-inline-spouse-id': bertha.person_id,
+          'data-bloodline-bridge-link': 'true',
+          role: 'button', tabindex: '0'
+        });
+        spG.appendChild(svgEl('rect', {
+          x: node.x + 10, y: cursorY, width: node.w - 20, height: 22, rx: 6,
+          fill: 'rgba(228,187,99,0.16)', stroke: '#E4BB63', 'stroke-width': 1.2
+        }));
+        const spTxt = svgEl('text', { x: node.x + 16, y: cursorY + 14.5, fill: '#FEF3C7', 'font-size': 10, 'font-weight': 700 });
+        spTxt.textContent = 'via Bertha "Bert" McCormick (1895–1943)';
+        spG.appendChild(spTxt);
+        spG.addEventListener('click', ev => { ev.stopPropagation(); selectPerson(bertha.person_id, true); });
+        cardG.appendChild(spG);
+        cursorY += 26;
+      } else {
+        const count = Math.min(2, node.spouses.length);
+        const gap = 4;
+        const totalW = node.w - 20;
+        const chipW = Math.floor((totalW - gap * (count - 1)) / count);
+        node.spouses.slice(0, count).forEach((sp, idx) => {
+          const cx = node.x + 10 + idx * (chipW + gap);
+          const spG = svgEl('g', {
+            style: 'cursor:pointer',
+            'data-botanical-spouse-id': sp.person_id,
+            'data-inline-spouse-id': sp.person_id,
+            role: 'button', tabindex: '0'
+          });
+          spG.appendChild(svgEl('rect', {
+            x: cx, y: cursorY, width: chipW, height: 22, rx: 6,
+            fill: 'rgba(228,187,99,0.14)', stroke: 'rgba(228,187,99,0.68)', 'stroke-width': 1
+          }));
+          const prefix = idx === 0 ? 'm. ' : '· ';
+          const extra = (idx === count - 1 && node.spouses.length > count) ? (' (+' + (node.spouses.length - count) + ')') : '';
+          const raw = prefix + sp.full_name + extra;
+          const maxC = Math.max(12, Math.floor((chipW - 10) / 5.6));
+          const disp = raw.length > maxC ? (raw.slice(0, maxC - 1) + '…') : raw;
+          const spTxt = svgEl('text', { x: cx + 6, y: cursorY + 14.5, fill: '#FDE68A', 'font-size': 9.8, 'font-weight': 700 });
+          spTxt.textContent = disp;
+          spG.appendChild(spTxt);
+          spG.addEventListener('click', ev => { ev.stopPropagation(); selectPerson(sp.person_id, true); });
+          cardG.appendChild(spG);
+        });
+        cursorY += 26;
       }
-      spG.addEventListener('click', ev => {
-        ev.stopPropagation();
-        selectPerson(sp.person_id, true);
+    }
+
+    /* Subordinated Maternal Bridge pill inside Founding Household root plaque */
+    if (node.isFoundingUnit && !ds.isSubtree) {
+      const mbG = svgEl('g', {
+        style: 'cursor:pointer',
+        'data-maternal-bridge-btn': 'true',
+        role: 'button', tabindex: '0'
       });
-      cardG.appendChild(spG);
-      cursorY += chipH;
+      mbG.appendChild(svgEl('rect', {
+        x: node.x + 28, y: cursorY + 2, width: node.w - 56, height: 22, rx: 11,
+        fill: 'rgba(217,119,6,0.22)', stroke: '#D97706', 'stroke-width': 1.1
+      }));
+      const mbTxt = svgEl('text', {
+        x: node.x + node.w / 2, y: cursorY + 16.2, 'text-anchor': 'middle',
+        fill: '#FDE68A', 'font-size': 9.8, 'font-weight': 800
+      });
+      mbTxt.textContent = 'Maternal Bridge: Roderick & Dillie Gaddy ↗';
+      mbG.appendChild(mbTxt);
+      mbG.addEventListener('click', ev => { ev.stopPropagation(); focusMaternalBridgeBranch(); });
+      cardG.appendChild(mbG);
     }
 
     /* Outer-Edge 5th-Gen Continuation Trigger OR Expand / Spin-Off Controls */
     const footerY = node.y + node.h - 26;
+    const spinTargetId = node.bridgeId || p.person_id;
     if (node.hasDeeperBranch) {
       const contG = svgEl('g', {
         style: 'cursor:pointer',
-        'data-continue-branch-id': p.person_id,
-        'data-spinoff-person-id': p.person_id,
+        'data-continue-branch-id': spinTargetId,
+        'data-spinoff-person-id': spinTargetId,
         role: 'button',
         'aria-label': 'Continue Branch from ' + p.full_name + ' for next 5 generations'
       });
@@ -3859,10 +4724,7 @@ function renderBotanicalSvg() {
       });
       contTxt.textContent = 'Continue Branch →';
       contG.appendChild(contTxt);
-      contG.addEventListener('click', ev => {
-        ev.stopPropagation();
-        spinOffBranch(p.person_id, true);
-      });
+      contG.addEventListener('click', ev => { ev.stopPropagation(); spinOffBranch(spinTargetId, true); });
       cardG.appendChild(contG);
     } else {
       if (node.isCollapsedHouseHead && node.collapsedCount > 0) {
@@ -3874,19 +4736,16 @@ function renderBotanicalSvg() {
         const expTxt = svgEl('text', { x: node.x + 17, y: footerY + 13.8, fill: '#BAE6FD', 'font-size': 10.2, 'font-weight': 800 });
         expTxt.textContent = '▸ +' + node.collapsedCount + ' · Expand';
         expG.appendChild(expTxt);
-        expG.addEventListener('click', ev => {
-          ev.stopPropagation();
-          toggleHouseBranch(p.house_id);
-        });
+        expG.addEventListener('click', ev => { ev.stopPropagation(); toggleHouseBranch(p.house_id); });
         cardG.appendChild(expG);
       }
 
-      if (node.hasKids && !node.isRootUnit && !(ds.isSubtree && p.person_id === ds.rootId)) {
+      if (node.hasKids && !node.isRootUnit && !(ds.isSubtree && (p.person_id === ds.rootId || node.bridgeId === ds.rootId))) {
         const spOffW = 74;
         const spOffX = node.x + node.w - spOffW - 10;
         const spOffG = svgEl('g', {
           style: 'cursor:pointer',
-          'data-spinoff-person-id': p.person_id,
+          'data-spinoff-person-id': spinTargetId,
           role: 'button',
           'aria-label': 'Spin off branch from ' + p.full_name
         });
@@ -3897,23 +4756,14 @@ function renderBotanicalSvg() {
         const spOffTxt = svgEl('text', { x: spOffX + 7, y: footerY + 13.8, fill: '#A7F3D0', 'font-size': 10.2, 'font-weight': 800 });
         spOffTxt.textContent = '🌿 Spin Off';
         spOffG.appendChild(spOffTxt);
-        spOffG.addEventListener('click', ev => {
-          ev.stopPropagation();
-          spinOffBranch(p.person_id, true);
-        });
+        spOffG.addEventListener('click', ev => { ev.stopPropagation(); spinOffBranch(spinTargetId, true); });
         cardG.appendChild(spOffG);
       }
     }
 
-    cardG.addEventListener('click', ev => {
-      ev.stopPropagation();
-      selectPerson(p.person_id, true);
-    });
+    cardG.addEventListener('click', ev => { ev.stopPropagation(); selectPerson(p.person_id, true); });
     cardG.addEventListener('keydown', ev => {
-      if (ev.key === 'Enter' || ev.key === ' ') {
-        ev.preventDefault();
-        selectPerson(p.person_id, true);
-      }
+      if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); selectPerson(p.person_id, true); }
     });
     cardsLayer.appendChild(cardG);
   });
@@ -3924,7 +4774,24 @@ function renderBotanicalSvg() {
   applyBotanicalZoomDimensions(false);
 }
 
-/* PR #103: Structured Family Table (Sortable, Filterable, Scales Natively with A | A+ | A++) */
+/* PR #103 + PR #111: Structured Family Table (Sortable, Filterable, Default Priority Sort, Scales Natively with A | A+ | A++) */
+function setTableRecordFilter(mode) {
+  TREE_STATE.tableRecordFilter = (mode === 'bloodline') ? 'bloodline' : 'all';
+  const allBtn = $('tableFilterAllBtn');
+  const bloodBtn = $('tableFilterBloodlineBtn');
+  if (allBtn) {
+    const isAll = TREE_STATE.tableRecordFilter === 'all';
+    allBtn.classList.toggle('active', isAll);
+    allBtn.setAttribute('aria-pressed', isAll ? 'true' : 'false');
+  }
+  if (bloodBtn) {
+    const isBlood = TREE_STATE.tableRecordFilter === 'bloodline';
+    bloodBtn.classList.toggle('active', isBlood);
+    bloodBtn.setAttribute('aria-pressed', isBlood ? 'true' : 'false');
+  }
+  renderStructuredFamilyTable();
+}
+
 function onTableQuickFilterChange() {
   TREE_STATE.tableQuickQuery = ($('tableQuickFilterInput') && $('tableQuickFilterInput').value || '').trim().toLowerCase();
   TREE_STATE.tableGenFilter = ($('tableGenFilterSelect') && $('tableGenFilterSelect').value) || '';
@@ -3955,8 +4822,16 @@ function renderStructuredFamilyTable() {
 
   const q = TREE_STATE.tableQuickQuery || '';
   const genF = TREE_STATE.tableGenFilter || '';
+  const recordFilter = TREE_STATE.tableRecordFilter || 'all';
 
   const filtered = basePeople.filter(p => {
+    if (recordFilter === 'bloodline') {
+      const isBloodOrFounder = (p.is_bloodline_member !== false) ||
+        isSecondaryFounderPerson(p) ||
+        p.house_id === 'FOUNDERS' ||
+        p.person_id === 'P0001' || p.person_id === 'P0002';
+      if (!isBloodOrFounder) return false;
+    }
     if (genF !== '') {
       const gNum = Number(p.generation_from_founders != null ? p.generation_from_founders : p.generation);
       if (genF === '6') {
@@ -3971,12 +4846,13 @@ function renderStructuredFamilyTable() {
     const hay = (
       p.full_name + ' ' + formatShortHouse(p.house_id) + ' ' + p.house_name + ' ' +
       (p.generation_label || '') + ' ' + (p.lineage_role_badge || '') + ' ' +
+      (p.spouse_honorable_mention_text || '') + ' ' +
       pNames + ' ' + sNames + ' ' + (p.life_span || '')
     ).toLowerCase();
     return hay.includes(q);
   });
 
-  const col = TREE_STATE.tableSortCol || 'generation';
+  const col = TREE_STATE.tableSortCol || 'priority';
   const dir = TREE_STATE.tableSortDir === 'desc' ? -1 : 1;
   filtered.sort((a, b) => {
     if (col === 'full_name') return dir * a.full_name.localeCompare(b.full_name);
@@ -3986,12 +4862,23 @@ function renderStructuredFamilyTable() {
       const sb = b.life_span || (b.is_deceased ? 'Deceased' : 'Living');
       return dir * sa.localeCompare(sb);
     }
+    if (col === 'generation') {
+      const ga = Number(a.generation_from_founders != null ? a.generation_from_founders : a.generation);
+      const gb = Number(b.generation_from_founders != null ? b.generation_from_founders : b.generation);
+      if (ga !== gb) return dir * (ga - gb);
+      if (a.house_id !== b.house_id) return a.house_id.localeCompare(b.house_id);
+      const pCmp = comparePaternalPriority(a, b);
+      if (pCmp !== 0) return pCmp;
+      return a.full_name.localeCompare(b.full_name);
+    }
+    /* Default: patrilineal lineage_display_priority order */
+    const pa = Number(a.lineage_display_priority != null ? a.lineage_display_priority : 50);
+    const pb = Number(b.lineage_display_priority != null ? b.lineage_display_priority : 50);
+    if (pa !== pb) return dir * (pa - pb);
     const ga = Number(a.generation_from_founders != null ? a.generation_from_founders : a.generation);
     const gb = Number(b.generation_from_founders != null ? b.generation_from_founders : b.generation);
-    if (ga !== gb) return dir * (ga - gb);
+    if (ga !== gb) return ga - gb;
     if (a.house_id !== b.house_id) return a.house_id.localeCompare(b.house_id);
-    const pCmp = comparePaternalPriority(a, b);
-    if (pCmp !== 0) return pCmp;
     return a.full_name.localeCompare(b.full_name);
   });
 
@@ -4006,7 +4893,8 @@ function renderStructuredFamilyTable() {
   });
 
   if (countBadge) {
-    countBadge.textContent = filtered.length + ' of ' + basePeople.length + ' Relatives Shown';
+    const modeNote = recordFilter === 'bloodline' ? ' · Bloodline & Founders Only' : '';
+    countBadge.textContent = filtered.length + ' of ' + basePeople.length + ' Relatives Shown' + modeNote;
   }
 
   if (!filtered.length) {
@@ -4067,7 +4955,7 @@ function renderStructuredFamilyTable() {
   tbody.innerHTML = rowsHtml.join('');
 }
 
-/* Easy-Read Family Directory (Indented House -> Children -> Grandchildren -> Great-Grandchildren) */
+/* Easy-Read Family Directory (Single-Trunk Unified Founding Household, House 01 Carmichael Clan & Inline Clickable Spouses) */
 function setDirectoryAllExpanded(open) {
   const container = $('familyDirectoryContent');
   if (!container) return;
@@ -4089,6 +4977,7 @@ function renderEasyReadDirectory() {
 
   const byId = {};
   people.forEach(p => { byId[p.person_id] = p; });
+  const catById = TREE_STATE.catalogById || {};
 
   const childrenMap = {};
   const parentsMap = {};
@@ -4109,64 +4998,99 @@ function renderEasyReadDirectory() {
     }
   });
 
-  function renderPersonCardHtml(p, spouseIds) {
-    const isSel = TREE_STATE.selectedPersonId === p.person_id;
+  function renderUnifiedDirCardHtml(p, spouseObjs, options) {
+    const opts = options || {};
+    const isHouse01 = opts.kind === 'house01';
+    const isFounding = opts.kind === 'founding';
+    const isExtRoot = opts.kind === 'extended_root';
+    const spList = (spouseObjs || []).filter(Boolean);
+    const isSel = TREE_STATE.selectedPersonId === p.person_id ||
+      spList.some(sp => sp.person_id === TREE_STATE.selectedPersonId);
+
     const statusHtml = p.life_span
       ? '<span class="dir-life-span">' + escHtml(p.life_span) + '</span>'
       : '<span class="dir-privacy-tag">' + (p.is_deceased ? 'Deceased · Dates not recorded' : 'Living · Privacy Protected') + '</span>';
 
-    const hasKids = ((TREE_STATE.catalogChildrenById || {})[p.person_id] || []).length > 0;
-    const spinBtnHtml = (hasKids && !(ds.isSubtree && p.person_id === ds.rootId))
-      ? '<button type="button" class="spinoff-mini-btn" data-spinoff-person-id="' + escHtml(p.person_id) + '" onclick="event.stopPropagation(); spinOffBranch(\'' + escHtml(p.person_id) + '\', true)">🌿 Spin Off</button>'
+    const spinTargetId = isHouse01 ? 'P0006' : p.person_id;
+    const hasKids = ((TREE_STATE.catalogChildrenById || {})[spinTargetId] || []).length > 0;
+    const spinBtnHtml = (hasKids && !isFounding && !(ds.isSubtree && (p.person_id === ds.rootId || spinTargetId === ds.rootId)))
+      ? '<button type="button" class="spinoff-mini-btn" data-spinoff-person-id="' + escHtml(spinTargetId) + '" onclick="event.stopPropagation(); spinOffBranch(\'' + escHtml(spinTargetId) + '\', true)">🌿 Spin Off</button>'
       : '';
 
-    const rolePillHtml = p.lineage_role_badge
-      ? '<span class="role-lineage-pill">' + escHtml(p.lineage_role_badge) + '</span>'
-      : '';
-    const spMentionText = getSpouseHonorableText(p);
-    const inlineSpouseLine = spMentionText
-      ? '<div class="spouse-honorable-line">' + escHtml(spMentionText) + '</div>'
+    const roleText = isFounding
+      ? 'Founding Patriarch · Primary Paternal Root'
+      : (isHouse01 ? 'Secondary Founder · Carmichael Clan' : (p.lineage_role_badge || ''));
+    const rolePillHtml = roleText
+      ? '<span class="role-lineage-pill">' + escHtml(roleText) + '</span>'
       : '';
 
-    const spouseChips = (spouseIds || [])
-      .map(sid => byId[sid])
-      .filter(Boolean)
-      .sort(comparePaternalPriority)
-      .map(sp => {
-        const isSec = isSecondaryFounderPerson(sp);
-        const cls = 'dir-spouse-chip' + (isSec ? ' secondary-founder' : '');
-        const labelPrefix = isSec
-          ? '★ Secondary Founder · Carmichael Clan — m. '
-          : 'm. ';
+    const inlineLinks = [];
+    if (isFounding && spList.length) {
+      const ola = spList[0];
+      inlineLinks.push(
+        '<button type="button" class="dir-inline-spouse-btn" data-dir-person-id="' + escHtml(ola.person_id) + '" data-inline-spouse-id="' + escHtml(ola.person_id) + '" onclick="event.stopPropagation(); selectPerson(\'' + escHtml(ola.person_id) + '\', true)">' +
+        'm. Mary Viola &quot;Ola&quot; McCormick — Founding Matriarch</button>'
+      );
+      inlineLinks.push(
+        '<button type="button" class="dir-maternal-bridge-btn" data-maternal-bridge-btn="true" onclick="event.stopPropagation(); focusMaternalBridgeBranch()">' +
+        'Maternal Bridge: Roderick &amp; Dillie Gaddy ↗</button>'
+      );
+    } else if (isHouse01 && spList.length) {
+      const bertha = spList[0];
+      const life = bertha.life_span ? ' (' + bertha.life_span + ')' : ' (1895–1943)';
+      inlineLinks.push(
+        '<button type="button" class="dir-inline-spouse-btn" data-dir-person-id="' + escHtml(bertha.person_id) + '" data-inline-spouse-id="' + escHtml(bertha.person_id) + '" data-bloodline-bridge-link="true" onclick="event.stopPropagation(); selectPerson(\'' + escHtml(bertha.person_id) + '\', true)">' +
+        'via Bertha &quot;Bert&quot; McCormick' + escHtml(life) + '</button>'
+      );
+    } else if (isExtRoot && spList.length) {
+      const dillie = spList[0];
+      inlineLinks.push(
+        '<button type="button" class="dir-inline-spouse-btn" data-dir-person-id="' + escHtml(dillie.person_id) + '" data-inline-spouse-id="' + escHtml(dillie.person_id) + '" onclick="event.stopPropagation(); selectPerson(\'' + escHtml(dillie.person_id) + '\', true)">' +
+        'm. Dillie &quot;Gaddy&quot; McCormick</button>'
+      );
+    } else if (spList.length) {
+      spList.forEach((sp, idx) => {
+        const prefix = idx === 0 ? 'm. ' : '· ';
         const lifeTail = sp.life_span ? ' (' + sp.life_span + ')' : '';
-        const genTail = (!isSec && sp.generation_label) ? ' · ' + sp.generation_label : '';
-        return (
-          '<button type="button" class="' + cls + '" data-dir-person-id="' + escHtml(sp.person_id) + '"' +
-          (isSec ? ' data-secondary-founder="true"' : '') +
-          ' onclick="event.stopPropagation(); selectPerson(\'' + escHtml(sp.person_id) + '\', true)">' +
-          escHtml(labelPrefix + sp.full_name + lifeTail + genTail) +
-          '</button>'
+        inlineLinks.push(
+          '<button type="button" class="dir-inline-spouse-btn" data-dir-person-id="' + escHtml(sp.person_id) + '" data-inline-spouse-id="' + escHtml(sp.person_id) + '" onclick="event.stopPropagation(); selectPerson(\'' + escHtml(sp.person_id) + '\', true)">' +
+          escHtml(prefix + sp.full_name + lifeTail) + '</button>'
         );
-      }).join('');
+      });
+    }
+
+    const cardCls = 'dir-person-card' +
+      (isSel ? ' selected' : '') +
+      (isFounding ? ' founding-household-card' : '') +
+      (isHouse01 ? ' house01-unified' : '');
+    const extraAttrs = (isFounding ? ' data-founding-household="true"' : '') +
+      (isHouse01 ? ' data-house01-unified="true" data-secondary-founder="true" data-bloodline-bridge-id="P0006"' : '');
+    const headerTag = isFounding
+      ? '<div style="font-size:0.74rem;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;color:#E4BB63;margin-bottom:2px;">Founding Household</div>'
+      : (isHouse01
+        ? '<div style="font-size:0.74rem;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;color:#A7F3D0;margin-bottom:2px;">House 01 · Carmichael Clan</div>'
+        : '');
 
     return (
       '<div class="dir-person-row">' +
         '<div style="display:flex;align-items:stretch;gap:8px;flex-wrap:wrap;">' +
-          '<button type="button" class="dir-person-card' + (isSel ? ' selected' : '') + '" style="flex:1 1 260px;" data-dir-person-id="' + escHtml(p.person_id) + '" onclick="selectPerson(\'' + escHtml(p.person_id) + '\', true)">' +
+          '<div class="' + cardCls + '" role="button" tabindex="0" style="flex:1 1 280px;" data-dir-person-id="' + escHtml(p.person_id) + '"' + extraAttrs +
+            ' onclick="selectPerson(\'' + escHtml(p.person_id) + '\', true)"' +
+            ' onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();selectPerson(\'' + escHtml(p.person_id) + '\', true);}">' +
             '<div class="dir-person-main">' +
-              '<div class="dir-person-name">' + escHtml(p.full_name) + '</div>' +
-              inlineSpouseLine +
+              headerTag +
+              '<div class="dir-person-name">' + escHtml(p.full_name) + (isHouse01 && p.life_span ? ' (' + escHtml(p.life_span) + ')' : '') + '</div>' +
+              (inlineLinks.length ? '<div class="dir-inline-links">' + inlineLinks.join('') + '</div>' : '') +
               '<div class="dir-person-meta">' +
                 '<span class="' + genBadgeClass(p) + '">' + escHtml(p.generation_label || ('Generation ' + p.generation)) + '</span>' +
                 rolePillHtml +
                 statusHtml +
               '</div>' +
             '</div>' +
-            '<span style="color:var(--accent-sky);font-weight:800;font-size:0.86rem;">Details →</span>' +
-          '</button>' +
+            '<span style="color:var(--accent-sky);font-weight:800;font-size:0.86rem;flex-shrink:0;">Details →</span>' +
+          '</div>' +
           (spinBtnHtml ? '<div style="display:flex;align-items:center;">' + spinBtnHtml + '</div>' : '') +
         '</div>' +
-        (spouseChips ? '<div class="dir-spouse-row">' + spouseChips + '</div>' : '') +
       '</div>'
     );
   }
@@ -4176,23 +5100,75 @@ function renderEasyReadDirectory() {
     let out = '<ul class="' + (depth === 0 ? 'dir-tree-list' : 'dir-tree-children') + '">';
     rootIds.forEach(pid => {
       if (renderedSet.has(pid) || !allowedSet.has(pid)) return;
+      /* House 01 unification: render ONE unified card led by Willie Carmichael (P0920) via Bertha (P0006) */
+      const isHouse01Pair = (pid === 'P0006' || pid === 'P0920') &&
+        (allowedSet.has('P0006') || catById['P0006']) &&
+        (allowedSet.has('P0920') || catById['P0920']);
+      if (isHouse01Pair) {
+        if (renderedSet.has('P0920') || renderedSet.has('P0006')) return;
+        renderedSet.add('P0920');
+        renderedSet.add('P0006');
+        const willie = byId['P0920'] || catById['P0920'];
+        const bertha = byId['P0006'] || catById['P0006'];
+        const childSet = new Set();
+        (childrenMap['P0006'] || []).forEach(cid => { if (allowedSet.has(cid) && !renderedSet.has(cid)) childSet.add(cid); });
+        (childrenMap['P0920'] || []).forEach(cid => { if (allowedSet.has(cid) && !renderedSet.has(cid)) childSet.add(cid); });
+        const sortedChildren = Array.from(childSet).sort((a, b) => (byId[a].generation - byId[b].generation) || comparePaternalPriority(byId[a], byId[b]));
+        out += '<li>' + renderUnifiedDirCardHtml(willie, [bertha], { kind: 'house01' }) + renderSubtreeHtml(sortedChildren, allowedSet, renderedSet, depth + 1) + '</li>';
+        return;
+      }
+
       renderedSet.add(pid);
       const p = byId[pid];
-      const ownSpouses = (spousesMap[pid] || [])
-        .filter(sid => allowedSet.has(sid) && !renderedSet.has(sid))
-        .sort((a, b) => comparePaternalPriority(byId[a], byId[b]));
-      ownSpouses.forEach(sid => {
-        if ((parentsMap[sid] || []).filter(par => allowedSet.has(par)).length === 0) {
-          renderedSet.add(sid);
+      const isExtRoot = pid === 'P0001';
+      const spouseIds = (spousesMap[pid] || []).slice();
+      /* Also pull catalog spouse if spouse wasn't in filtered subset so inline m. link remains helpful */
+      ((TREE_STATE.catalogSpousesById || {})[pid] || []).forEach(sid => {
+        if (!spouseIds.includes(sid)) spouseIds.push(sid);
+      });
+      const ownSpouseObjs = spouseIds
+        .map(sid => byId[sid] || catById[sid])
+        .filter(Boolean)
+        .sort(comparePaternalPriority);
+      spouseIds.forEach(sid => {
+        if (allowedSet.has(sid) && !renderedSet.has(sid)) {
+          const spObj = byId[sid];
+          if (spObj && ((parentsMap[sid] || []).filter(par => allowedSet.has(par)).length === 0)) {
+            if (isExtRoot || spObj.is_bloodline_member === false) {
+              renderedSet.add(sid);
+            }
+          }
         }
       });
+
       const childSet = new Set();
       (childrenMap[pid] || []).forEach(cid => { if (allowedSet.has(cid) && !renderedSet.has(cid)) childSet.add(cid); });
-      ownSpouses.forEach(sid => {
-        (childrenMap[sid] || []).forEach(cid => { if (allowedSet.has(cid) && !renderedSet.has(cid)) childSet.add(cid); });
+      spouseIds.forEach(sid => {
+        if (allowedSet.has(sid)) {
+          (childrenMap[sid] || []).forEach(cid => { if (allowedSet.has(cid) && !renderedSet.has(cid)) childSet.add(cid); });
+        }
       });
       const sortedChildren = Array.from(childSet).sort((a, b) => (byId[a].generation - byId[b].generation) || comparePaternalPriority(byId[a], byId[b]));
-      out += '<li>' + renderPersonCardHtml(p, ownSpouses) + renderSubtreeHtml(sortedChildren, allowedSet, renderedSet, depth + 1) + '</li>';
+
+      let childHtml = '';
+      if (isExtRoot && catById['P0004']) {
+        const ola = catById['P0004'];
+        const childOneLi =
+          '<li><div class="dir-person-row"><div class="dir-person-card" role="button" tabindex="0" data-child-one-bridge="P0004" onclick="focusFoundingHousehold()" style="border-color:rgba(228,187,99,0.72);background:rgba(30,58,95,0.42);">' +
+            '<div class="dir-person-main">' +
+              '<div style="font-size:0.72rem;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;color:#E4BB63;">Child I · Links to 12 Founding Houses</div>' +
+              '<div class="dir-person-name">' + escHtml(ola.full_name) + '</div>' +
+              '<div class="dir-person-meta"><span class="gen-badge founder">Founding Matriarch · Maternal Bloodline Bridge</span><span class="dir-life-span">m. William Fletcher McCormick → 12 Houses ↗</span></div>' +
+            '</div>' +
+            '<span style="color:#FDE68A;font-weight:800;font-size:0.84rem;">12 Houses ↗</span>' +
+          '</div></div></li>';
+        const restChildrenHtml = renderSubtreeHtml(sortedChildren, allowedSet, renderedSet, depth + 1);
+        childHtml = '<ul class="dir-tree-children">' + childOneLi + '</ul>' + restChildrenHtml;
+      } else {
+        childHtml = renderSubtreeHtml(sortedChildren, allowedSet, renderedSet, depth + 1);
+      }
+
+      out += '<li>' + renderUnifiedDirCardHtml(p, ownSpouseObjs, { kind: isExtRoot ? 'extended_root' : 'standard' }) + childHtml + '</li>';
     });
     out += '</ul>';
     return out;
@@ -4209,12 +5185,16 @@ function renderEasyReadDirectory() {
       bodyHtml += renderSubtreeHtml(leftovers.map(m => m.person_id), allowedSet, renderedSet, 0);
     }
     const rp = byId[ds.rootId];
+    const isH01Sub = ds.rootId === 'P0006' || ds.rootId === 'P0920';
+    const subTitle = isH01Sub
+      ? 'House 01 · Carmichael Clan — Secondary Founder: William F. "Willie" Carmichael (via Bertha "Bert" McCormick)'
+      : ('Isolated Sub-Tree — ' + rp.full_name);
     htmlParts.push(
       '<div class="dir-section-card founders-card">' +
         '<div class="dir-house-summary" style="cursor:default;">' +
           '<div class="dir-house-title-wrap">' +
             '<img class="dir-house-crest" src="' + escHtml(rp.crest_asset_path) + '" alt="' + escHtml(rp.house_name) + ' Crest">' +
-            '<div><div class="dir-house-name">Isolated Sub-Tree — ' + escHtml(rp.full_name) + '</div>' +
+            '<div><div class="dir-house-name">' + escHtml(subTitle) + '</div>' +
             '<div class="dir-house-sub">' + escHtml(formatShortHouse(rp.house_id)) + ' · ' + escHtml(rp.generation_label || '') + '</div></div>' +
           '</div>' +
           '<span class="dir-count-pill">' + people.length + ' Relatives</span>' +
@@ -4226,30 +5206,32 @@ function renderEasyReadDirectory() {
     return;
   }
 
-  /* 1. Founders section (William Fletcher McCormick FIRST as Primary Paternal Root, Mary Viola "Ola" McCormick beside him as Founding Matriarch & Maternal Bloodline Bridge) */
+  /* 1. Single Unified Founding Household Top Banner */
   const founders = people
     .filter(p => !p.is_reference_branch && p.house_id === 'FOUNDERS')
     .slice()
     .sort(comparePaternalPriority);
   if (founders.length) {
+    const fletcher = founders.find(f => f.person_id === 'P0005') || catById['P0005'] || founders[0];
+    const ola = founders.find(f => f.person_id === 'P0004') || catById['P0004'] || null;
     htmlParts.push(
-      '<div class="dir-section-card founders-card">' +
+      '<div class="dir-section-card founders-card" data-dir-founding-banner="true">' +
         '<div class="dir-house-summary" style="cursor:default;">' +
           '<div class="dir-house-title-wrap">' +
-            '<img class="dir-house-crest" src="/static/assets/crests/mccormick_crest.jpg" alt="Founders Crest">' +
-            '<div><div class="dir-house-name">Founding Patriarch &amp; Matriarch</div>' +
-            '<div class="dir-house-sub">William Fletcher McCormick (Primary Paternal Root) &amp; Mary Viola "Ola" McCormick (Maternal Bloodline Bridge) · Generation 0 Anchor</div></div>' +
+            '<img class="dir-house-crest" src="/static/assets/crests/mccormick_crest.jpg" alt="Founding Household Crest">' +
+            '<div><div class="dir-house-name">Founding Household</div>' +
+            '<div class="dir-house-sub">Founding Patriarch: William Fletcher McCormick (m. Mary Viola &ldquo;Ola&rdquo; McCormick) · Single-Trunk Generation 0 Anchor</div></div>' +
           '</div>' +
-          '<span class="dir-count-pill">' + founders.length + ' Founders</span>' +
+          '<span class="dir-count-pill">Founding Household · 12 Houses</span>' +
         '</div>' +
         '<div class="dir-body">' +
-          founders.map(f => renderPersonCardHtml(f, [])).join('') +
+          renderUnifiedDirCardHtml(fletcher, (ola && fletcher.person_id !== 'P0004') ? [ola] : [], { kind: 'founding' }) +
         '</div>' +
       '</div>'
     );
   }
 
-  /* 2. Houses 01..12 (Bloodline precedence + Paternal-centered lines + Secondary Founder William F. "Willie" Carmichael co-leading House 01) */
+  /* 2. Houses 01..12 (Paternal-first order; House 01 led by unified William F. "Willie" Carmichael via Bertha "Bert" McCormick) */
   const housesByCode = {};
   (TREE_STATE.houses || []).forEach(h => { housesByCode[h.house_id] = h; });
   for (let i = 1; i <= 12; i++) {
@@ -4265,10 +5247,15 @@ function renderEasyReadDirectory() {
       return inHouseParents.length === 0;
     }).sort((a, b) => (a.generation - b.generation) || comparePaternalPriority(a, b));
 
-    /* Prefer bloodline root first (Bertha P0006 in House 01 pairs with Secondary Founder William F. "Willie" Carmichael P0920) */
-    const bloodlineRoots = roots.filter(r => r.is_bloodline_member !== false && !isSecondaryFounderPerson(r) && !(r.generation_label || '').toLowerCase().includes('married into'));
-    const nonBloodRoots = roots.filter(r => !bloodlineRoots.includes(r));
-    const orderedRootIds = bloodlineRoots.concat(nonBloodRoots).map(r => r.person_id);
+    let orderedRootIds;
+    if (i === 1 && (allowedSet.has('P0920') || allowedSet.has('P0006'))) {
+      const firstId = allowedSet.has('P0920') ? 'P0920' : 'P0006';
+      orderedRootIds = [firstId].concat(roots.map(r => r.person_id).filter(id => id !== 'P0920' && id !== 'P0006'));
+    } else {
+      const bloodlineRoots = roots.filter(r => r.is_bloodline_member !== false && !isSecondaryFounderPerson(r) && !(r.generation_label || '').toLowerCase().includes('married into'));
+      const nonBloodRoots = roots.filter(r => !bloodlineRoots.includes(r));
+      orderedRootIds = bloodlineRoots.concat(nonBloodRoots).map(r => r.person_id);
+    }
 
     let bodyHtml = renderSubtreeHtml(orderedRootIds, allowedSet, renderedSet, 0);
     const leftovers = members.filter(m => !renderedSet.has(m.person_id));
@@ -4282,16 +5269,19 @@ function renderEasyReadDirectory() {
     const houseSpinBtn = headId
       ? '<button type="button" class="spinoff-mini-btn" data-house-spinoff="' + code + '" onclick="event.preventDefault(); event.stopPropagation(); spinOffHouseBranch(\'' + code + '\')">🌿 Spin Off House</button>'
       : '';
+    const houseTitle = i === 1
+      ? 'House 01 · Carmichael Clan — William F. "Willie" Carmichael (via Bertha "Bert" McCormick)'
+      : (formatShortHouse(code) + ' — ' + hMeta.house_name);
     const houseSub = i === 1
-      ? 'Co-Led by Bertha "Bert" McCormick (Bloodline Bridge) &amp; William F. "Willie" Carmichael (Secondary Founder · Carmichael Clan)'
-      : 'Click to expand or collapse descendants';
+      ? 'Secondary Founder: William F. "Willie" Carmichael (1894–1941) · Bloodline Link via Bertha "Bert" McCormick (1895–1943)'
+      : 'Click to expand or collapse paternal-ordered household descendants';
     htmlParts.push(
       '<details class="dir-section-card dir-house-details" data-dir-house="' + code + '"' + (shouldOpen ? ' open' : '') + '>' +
         '<summary class="dir-house-summary">' +
           '<div class="dir-house-title-wrap">' +
             '<img class="dir-house-crest" src="' + escHtml(hMeta.crest_asset_path) + '" alt="' + escHtml(hMeta.house_name) + ' Crest">' +
-            '<div><div class="dir-house-name">' + escHtml(formatShortHouse(code)) + ' — ' + escHtml(hMeta.house_name) + '</div>' +
-            '<div class="dir-house-sub">' + houseSub + '</div></div>' +
+            '<div><div class="dir-house-name">' + escHtml(houseTitle) + '</div>' +
+            '<div class="dir-house-sub">' + escHtml(houseSub) + '</div></div>' +
           '</div>' +
           '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">' +
             houseSpinBtn +
@@ -4303,7 +5293,7 @@ function renderEasyReadDirectory() {
     );
   }
 
-  /* 3. Maternal Bloodline Bridge — Extended Roderick & Dillie Gaddy Lineage (if toggled ON) */
+  /* 3. Maternal Bloodline Bridge — Extended Roderick & Dillie Gaddy Lineage (Single-Trunk Roderick Root + Children I-IX) */
   const refPeople = people.filter(p => p.is_reference_branch)
     .sort((a, b) => (a.generation - b.generation) || comparePaternalPriority(a, b));
   if (refPeople.length) {
@@ -4311,7 +5301,10 @@ function renderEasyReadDirectory() {
     const renderedSet = new Set();
     const roots = refPeople.filter(m => (parentsMap[m.person_id] || []).filter(par => allowedSet.has(par)).length === 0)
       .sort(comparePaternalPriority);
-    let bodyHtml = renderSubtreeHtml(roots.map(r => r.person_id), allowedSet, renderedSet, 0);
+    const orderedRefRoots = allowedSet.has('P0001')
+      ? ['P0001'].concat(roots.map(r => r.person_id).filter(id => id !== 'P0001' && id !== 'P0002'))
+      : roots.map(r => r.person_id);
+    let bodyHtml = renderSubtreeHtml(orderedRefRoots, allowedSet, renderedSet, 0);
     const leftovers = refPeople.filter(m => !renderedSet.has(m.person_id));
     if (leftovers.length) {
       bodyHtml += renderSubtreeHtml(leftovers.map(m => m.person_id), allowedSet, renderedSet, 0);
@@ -4321,8 +5314,8 @@ function renderEasyReadDirectory() {
         '<summary class="dir-house-summary">' +
           '<div class="dir-house-title-wrap">' +
             '<img class="dir-house-crest" src="/static/assets/crests/mccormick_crest.jpg" alt="Roderick and Dillie Gaddy Lineage">' +
-            '<div><div class="dir-house-name">Maternal Bloodline Bridge — Roderick &amp; Dillie Gaddy McCormick (II–IX)</div>' +
-            '<div class="dir-house-sub">Linked via Founding Matriarch Mary Viola "Ola" McCormick (Parents &amp; Siblings II–IX)</div></div>' +
+            '<div><div class="dir-house-name">Maternal Bloodline Bridge — Roderick McCormick (m. Dillie &ldquo;Gaddy&rdquo; McCormick)</div>' +
+            '<div class="dir-house-sub">Single-trunk Extended Lineage branching into Child I (Mary Viola &ldquo;Ola&rdquo; → 12 Houses) and Children II–IX</div></div>' +
           '</div>' +
           '<span class="dir-count-pill">' + refPeople.length + ' Relatives</span>' +
         '</summary>' +
@@ -4541,6 +5534,7 @@ function syncPickerFromSelect(side) {
   if (!selectEl || !inputEl) return;
   const person = (TREE_STATE.catalogPeople || []).find(p => p.person_id === selectEl.value);
   inputEl.value = person ? formatPickerDisplay(person) : '';
+  closePickerDropdown(side);
 }
 
 function openPickerDropdown(side) {
@@ -4577,7 +5571,9 @@ function renderPickerSuggestions(side) {
     if (!query) return true;
     const hay = (
       p.full_name + ' ' + p.surname + ' ' + formatShortHouse(p.house_id) + ' ' +
-      p.house_name + ' ' + (p.generation_label || '')
+      p.house_name + ' ' + (p.generation_label || '') + ' ' +
+      (p.lineage_role_badge || '') + ' ' + (p.spouse_honorable_mention_text || '') + ' ' +
+      formatPickerHouseholdMeta(p)
     ).toLowerCase();
     return hay.includes(query);
   }).slice(0, 45);
@@ -4600,7 +5596,7 @@ function renderPickerSuggestions(side) {
       btn.setAttribute('data-picker-person-id', p.person_id);
       btn.innerHTML =
         '<span class="picker-option-name">' + escHtml(p.full_name) + '</span>' +
-        '<span class="picker-option-meta">' + escHtml(formatShortHouse(p.house_id)) + ' · ' + escHtml(p.generation_label || '') + '</span>';
+        '<span class="picker-option-meta">' + escHtml(formatPickerHouseholdMeta(p)) + '</span>';
       btn.addEventListener('mousedown', ev => {
         ev.preventDefault();
         setCalcPersonValue(side, p.person_id, false);
@@ -4689,9 +5685,12 @@ function renderTrailColumnHtml(title, nodes, endpointId) {
   let itemsHtml = '';
   nodes.forEach((node, idx) => {
     const isEnd = node.person_id === endpointId;
+    const isBridge = Boolean(node.is_maternal_bridge_hop);
+    const cls = 'trail-step-btn' + (isEnd ? ' endpoint' : '') + (isBridge ? ' maternal-bridge' : '');
+    const bridgeAttr = isBridge ? ' data-maternal-bridge-hop="true"' : '';
     itemsHtml +=
       '<li>' +
-        '<button type="button" class="trail-step-btn' + (isEnd ? ' endpoint' : '') + '" onclick="selectPerson(\'' + escHtml(node.person_id) + '\', true)">' +
+        '<button type="button" class="' + cls + '"' + bridgeAttr + ' onclick="selectPerson(\'' + escHtml(node.person_id) + '\', true)">' +
           '<span class="trail-step-name">' + escHtml(node.full_name) + '</span>' +
           '<span class="trail-step-gen">' + escHtml(node.generation_label || formatShortHouse(node.house_id)) + '</span>' +
         '</button>' +
@@ -4791,6 +5790,15 @@ function resetTreeFilters() {
   if ($('tableGenFilterSelect')) $('tableGenFilterSelect').value = '';
   TREE_STATE.tableQuickQuery = '';
   TREE_STATE.tableGenFilter = '';
+  TREE_STATE.tableRecordFilter = 'all';
+  if ($('tableFilterAllBtn')) {
+    $('tableFilterAllBtn').classList.add('active');
+    $('tableFilterAllBtn').setAttribute('aria-pressed', 'true');
+  }
+  if ($('tableFilterBloodlineBtn')) {
+    $('tableFilterBloodlineBtn').classList.remove('active');
+    $('tableFilterBloodlineBtn').setAttribute('aria-pressed', 'false');
+  }
   TREE_STATE.subtreeRootId = null;
   TREE_STATE.subtreeData = null;
   TREE_STATE.collapsedHouses = makeDefaultCollapsedHouses();
@@ -4895,6 +5903,9 @@ async function loadFamilyTreeData() {
       if (ev.button !== 0) return;
       if (ev.target && ev.target.closest && (
         ev.target.closest('[data-person-id]') ||
+        ev.target.closest('[data-inline-spouse-id]') ||
+        ev.target.closest('[data-maternal-bridge-btn]') ||
+        ev.target.closest('[data-child-one-bridge]') ||
         ev.target.closest('[data-house-svg-toggle]') ||
         ev.target.closest('[data-house-spinoff]') ||
         ev.target.closest('[data-spinoff-person-id]') ||

@@ -87,11 +87,11 @@ def test_pr103_subtree_isolation_breadcrumbs_and_living_privacy_guard(
     assert jwc_sub["root_person_id"] == "P0018"
     assert jwc_sub["root_person"]["full_name"] == "John Willie Carmichael"
 
-    # Deterministic breadcrumb trail: Full 12-House Tree -> House 01: Bertha -> John Willie Carmichael
+    # Deterministic breadcrumb trail: Founding Household -> House 01 · Carmichael Clan -> John Willie Carmichael
     crumb_labels = [c["label"] for c in jwc_sub["breadcrumbs"]]
     assert crumb_labels == [
-        "Full 12-House Tree",
-        'House 01: Bertha "Bert" McCormick',
+        "Founding Household",
+        "House 01 · Carmichael Clan",
         "John Willie Carmichael",
     ]
 
@@ -129,8 +129,8 @@ def test_pr103_subtree_isolation_breadcrumbs_and_living_privacy_guard(
         house1 = resp.json()
         assert house1["root_person_id"] == "P0006"
         assert [c["label"] for c in house1["breadcrumbs"]] == [
-            "Full 12-House Tree",
-            'House 01: Bertha "Bert" McCormick',
+            "Founding Household",
+            "House 01 · Carmichael Clan",
         ]
         assert house1["counts"]["bloodline_descendants"] == 114
         assert house1["counts"]["subtree_people"] == 165  # 114 bloodline + 51 spouses incl. P0920 William F. "Willie" Carmichael

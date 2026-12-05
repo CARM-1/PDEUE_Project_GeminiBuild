@@ -149,8 +149,8 @@ def test_pr110_paternal_family_tree_and_secondary_founder_e2e(
         page.wait_for_selector('#familyTreeSvg [data-person-id="P0005"]', timeout=10000)
         page.wait_for_selector('#familyTreeSvg [data-person-id="P0920"]', timeout=10000)
 
-        # 1. Classic Diagram: William Fletcher (P0005) leads left of Mary Viola "Ola" (P0004),
-        #    and William F. "Willie" Carmichael (P0920) is visibly rendered beside Bertha (P0006)
+        # 1. Classic Diagram: Single-Trunk Founding Household (P0005 + clickable Ola)
+        #    and unified House 01 Carmichael Clan card (P0920 via clickable Bertha P0006)
         classic_check = page.evaluate(
             """() => {
               const boxOf = (pid) => {
@@ -169,6 +169,9 @@ def test_pr110_paternal_family_tree_and_secondary_founder_e2e(
                   gen: genEl ? genEl.textContent : '',
                   spouseMention: spEl ? spEl.textContent : '',
                   isSec: g.getAttribute('data-secondary-founder') === 'true',
+                  isFounding: g.getAttribute('data-founding-household') === 'true',
+                  isHouse01: g.getAttribute('data-house01-unified') === 'true',
+                  fullText: g.textContent || '',
                 };
               };
               const doc = document.documentElement;
@@ -179,38 +182,35 @@ def test_pr110_paternal_family_tree_and_secondary_founder_e2e(
                 overflowX: doc.scrollWidth - window.innerWidth,
                 externalCdns,
                 fletcher: boxOf('P0005'),
-                ola: boxOf('P0004'),
-                bertha: boxOf('P0006'),
                 willie: boxOf('P0920'),
                 arvell: boxOf('P0007'),
                 marie: boxOf('P0010'),
+                hasInlineOla: Boolean(document.querySelector('#familyTreeSvg [data-inline-spouse-id="P0004"]')),
+                hasInlineBertha: Boolean(document.querySelector('#familyTreeSvg [data-inline-spouse-id="P0006"]')),
               };
             }"""
         )
 
         assert classic_check["overflowX"] <= 2, f"Overflow on {vp_name}: {classic_check['overflowX']}"
         assert classic_check["externalCdns"] == []
-        assert classic_check["fletcher"] is not None and classic_check["ola"] is not None
-        assert classic_check["fletcher"]["x"] < classic_check["ola"]["x"], (
-            f"William Fletcher must sit left of Mary Viola Ola: {classic_check}"
-        )
+        assert classic_check["fletcher"] is not None and classic_check["fletcher"]["isFounding"] is True
+        assert classic_check["hasInlineOla"] is True
         assert "William Fletcher McCormick" in classic_check["fletcher"]["name"]
-        assert classic_check["fletcher"]["gen"] == "Founding Patriarch"
-        assert "Primary Paternal Root" in classic_check["fletcher"]["spouseMention"]
-        assert "Maternal Bloodline Bridge" in classic_check["ola"]["spouseMention"]
+        assert "Founding Patriarch" in classic_check["fletcher"]["gen"]
+        assert 'm. Mary Viola "Ola" McCormick' in classic_check["fletcher"]["spouseMention"]
+        assert "Maternal Bridge: Roderick & Dillie Gaddy" in classic_check["fletcher"]["fullText"]
 
-        # Secondary Founder William F. "Willie" Carmichael visibly beside Bertha "Bert" McCormick
-        assert classic_check["bertha"] is not None and classic_check["willie"] is not None
+        # Unified House 01 Secondary Founder William F. "Willie" Carmichael card with clickable via Bertha link
+        assert classic_check["willie"] is not None and classic_check["willie"]["isHouse01"] is True
         assert classic_check["willie"]["isSec"] is True
+        assert classic_check["hasInlineBertha"] is True
         assert classic_check["willie"]["name"] == 'William F. "Willie" Carmichael'
         assert classic_check["willie"]["gen"] == "Secondary Founder · Carmichael Clan"
-        assert classic_check["willie"]["y"] == classic_check["bertha"]["y"]
-        assert classic_check["willie"]["x"] >= classic_check["bertha"]["x"] + classic_check["bertha"]["w"]
+        assert 'via Bertha "Bert" McCormick' in classic_check["willie"]["spouseMention"]
 
         # Dignified m. <Spouse> honorable mentions on bloodline heads (male & female)
         assert "m. Tessie Portia McQueen" in classic_check["arvell"]["spouseMention"]
         assert "m. Jolly McNeil" in classic_check["marie"]["spouseMention"]
-        assert 'm. William F. "Willie" Carmichael' in classic_check["bertha"]["spouseMention"]
 
         page.locator("#treeViewport").scroll_into_view_if_needed()
         page.wait_for_timeout(120)
@@ -230,14 +230,14 @@ def test_pr110_paternal_family_tree_and_secondary_founder_e2e(
         page.click("#closePersonDrawerBtn")
         page.wait_for_timeout(150)
 
-        # 2. Botanical Lineage Tree roots at P0005 William Fletcher McCormick with zero overlaps & visible P0920
+        # 2. Botanical Lineage Tree roots at P0005 Founding Household with zero overlaps & unified House 01 P0920 plaque
         page.click("#viewModeBotanicalBtn")
         page.wait_for_selector('#botanicalNodesLayer [data-person-id="P0005"][data-botanical-side="root"]', timeout=8000)
         page.wait_for_timeout(200)
         bot_check = page.evaluate(
             """() => {
               const root = document.querySelector('#botanicalNodesLayer [data-botanical-side="root"]');
-              const willieChip = document.querySelector('#botanicalNodesLayer [data-botanical-spouse-id="P0920"]');
+              const h01Card = document.querySelector('#botanicalNodesLayer [data-house01-unified="true"]');
               const nodes = Array.from(document.querySelectorAll('#botanicalNodesLayer [data-botanical-node="true"]'));
               const boxes = nodes.map(g => {
                 const r = g.querySelector('rect');
@@ -253,8 +253,8 @@ def test_pr110_paternal_family_tree_and_secondary_founder_e2e(
               return {
                 rootId: root ? root.getAttribute('data-person-id') : '',
                 rootText: root ? root.textContent : '',
-                willieVisible: Boolean(willieChip),
-                willieText: willieChip ? willieChip.textContent : '',
+                willieVisible: Boolean(h01Card),
+                willieText: h01Card ? h01Card.textContent : '',
                 overlaps,
               };
             }"""
@@ -275,7 +275,7 @@ def test_pr110_paternal_family_tree_and_secondary_founder_e2e(
                 full_page=False,
             )
 
-        # 3. Easy-Read Directory honors paternal ordering + Secondary Founder + spouse honorable mentions
+        # 3. Easy-Read Directory honors paternal ordering + unified Founding Household + unified House 01 Carmichael card
         page.click("#viewModeDirectoryBtn")
         page.wait_for_selector('#familyDirectoryContent [data-dir-person-id="P0005"]', timeout=8000)
         dir_check = page.evaluate(
