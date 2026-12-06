@@ -290,6 +290,29 @@ class MockLLMClient(BaseLLMClient):
                 structured_data=draft.get("structured_data"),
             )
 
+        # Lane 2 Category Quarantine Guardrail (CFTC Regulation 40.11)
+        if ctx.get("web_grounding") or ctx.get("hunch_corroboration") or str(ctx.get("lane") or "").upper() == "LANE_2_RESEARCH":
+            from app.domain.regulatory_filter import PROHIBITED_CODE, check_research_category_quarantine
+
+            quarantine = check_research_category_quarantine(
+                verdict.sanitized_text,
+                extra_hint=str(ctx.get("vertical") or "") or None,
+            )
+            if quarantine.blocked:
+                return LLMResponse(
+                    content=quarantine.refusal_message or "Blocked under CFTC Regulation 40.11 category quarantine.",
+                    action_cards=[],
+                    provider="regulatory_filter",
+                    model="policy-v1",
+                    unilateral_execution=False,
+                    auth_tier="AUTH-01",
+                    guard_triggered=True,
+                    guard_category=quarantine.code or PROHIBITED_CODE,
+                    guard_reason=quarantine.refusal_message,
+                    live_network_used=False,
+                    answered_locally=True,
+                )
+
         # Lane 2 Grounded Public Web Research / Shadow Hunch Corroboration (deterministic offline mock)
         if ctx.get("web_grounding") or ctx.get("hunch_corroboration"):
             research_text, web_citations = _deterministic_public_research(
@@ -311,6 +334,8 @@ class MockLLMClient(BaseLLMClient):
                 auth_tier="AUTH-01",
                 web_citations=web_citations,
                 grounding_used=True,
+                live_network_used=False,
+                fallback_reason=None,
             )
 
         q = verdict.sanitized_text.lower()

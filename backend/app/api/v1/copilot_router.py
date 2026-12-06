@@ -61,6 +61,7 @@ async def query_copilot(query: CopilotQuery) -> CopilotResponse:
             playbook_steps=list(result.get("playbook_steps") or []),
             manual_citations=list(result.get("manual_citations") or []),
             walkthrough_refs=list(result.get("walkthrough_refs") or []),
+            llm_adapter_status=result.get("llm_adapter_status"),
         )
     return await copilot_engine.generate_response(query)
 

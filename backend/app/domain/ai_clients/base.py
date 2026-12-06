@@ -1,9 +1,14 @@
-"""BaseLLMClient interface and constitutionally bounded LLMResponse model (Milestone F1)."""
+"""BaseLLMClient interface and constitutionally bounded LLMRequest/LLMResponse models (Milestone F1 / PR #118)."""
 from __future__ import annotations
 
 from abc import ABC, abstractmethod
 from dataclasses import dataclass, field
 from typing import Any, Dict, List, Optional
+
+from app.domain.regulatory_filter import (
+    PROHIBITED_CODE,
+    check_research_category_quarantine,
+)
 
 from .guardrails import (
     VALID_AUTH_TIERS,
@@ -12,10 +17,37 @@ from .guardrails import (
     sanitize_output_text,
 )
 
+LANE_1_LOCAL = "LANE_1_LOCAL"
+LANE_2_RESEARCH = "LANE_2_RESEARCH"
+
+
+@dataclass
+class LLMRequest:
+    """Typed request contract for modular ``BaseLLMClient.generate()`` calls."""
+
+    prompt: str
+    system_prompt: str = (
+        "You are a read-only PDEUE educational research assistant. "
+        "Enforce AUTH-01–AUTH-04 (unilateral_execution=False) at all times."
+    )
+    role_scope: str = "MEMBER"
+    lane: str = LANE_2_RESEARCH
+    enable_grounding: bool = False
+    max_output_tokens: Optional[int] = None
+    timeout_seconds: Optional[float] = None
+    context: Dict[str, Any] = field(default_factory=dict)
+    tools: Optional[List[Dict[str, Any]]] = None
+    actor_id: str = "member_user"
+    allowed_scma_id: Optional[str] = None
+    member_name: Optional[str] = None
+    assigned_household_id: Optional[str] = None
+    r12_unredacted: bool = False
+    forbidden_scma_ids: Optional[List[str]] = None
+
 
 @dataclass
 class LLMResponse:
-    content: str
+    content: str = ""
     action_cards: List[Dict[str, Any]] = field(default_factory=list)
     tool_calls: List[Dict[str, Any]] = field(default_factory=list)
     provider: str = "mock"
@@ -39,12 +71,45 @@ class LLMResponse:
     playbook_steps: List[str] = field(default_factory=list)
     manual_citations: List[Dict[str, Any]] = field(default_factory=list)
     walkthrough_refs: List[Dict[str, Any]] = field(default_factory=list)
+    # PR #118 structured telemetry fields (synchronized bi-directionally with legacy fields)
+    text: str = ""
+    provider_used: str = ""
+    model_id: str = ""
+    grounded_sources: List[Dict[str, str]] = field(default_factory=list)
+    live_network_used: bool = False
+    fallback_reason: Optional[str] = None
+    redactions_applied: List[str] = field(default_factory=list)
 
     def __post_init__(self) -> None:
         if self.unilateral_execution is not False:
             raise ValueError(
                 "Constitutional violation (AUTH-01–AUTH-04): unilateral_execution MUST be False."
             )
+
+        # Synchronize content <-> text
+        if not self.content and self.text:
+            self.content = str(self.text)
+        else:
+            self.text = str(self.content)
+
+        # Synchronize provider <-> provider_used
+        if self.provider_used and self.provider == "mock":
+            self.provider = str(self.provider_used)
+        else:
+            self.provider_used = str(self.provider)
+
+        # Synchronize model <-> model_id
+        if self.model_id and self.model == "mock-engine":
+            self.model = str(self.model_id)
+        else:
+            self.model_id = str(self.model)
+
+        # Synchronize web_citations <-> grounded_sources
+        if self.grounded_sources and not self.web_citations:
+            self.web_citations = list(self.grounded_sources)
+        else:
+            self.grounded_sources = list(self.web_citations)
+
         tier = str(self.auth_tier or "AUTH-01").upper().strip()
         self.auth_tier = tier if tier in VALID_AUTH_TIERS else "AUTH-01"
         normalized_cards: List[Dict[str, Any]] = []
@@ -84,6 +149,61 @@ class BaseLLMClient(ABC):
         """Generate a bounded response. Never executes state mutations directly."""
         raise NotImplementedError
 
+    def generate(self, request: LLMRequest) -> LLMResponse:
+        """Execute a typed ``LLMRequest`` with Lane 2 category quarantine and AUTH-01–AUTH-04 lock."""
+        lane_norm = str(request.lane or LANE_2_RESEARCH).upper().strip()
+        ctx = dict(request.context or {})
+        ctx["lane"] = lane_norm
+        ctx["role_scope"] = request.role_scope
+
+        # Google Search grounding is strictly restricted to Lane 2 external research requests.
+        allow_grounding = bool(
+            (request.enable_grounding or ctx.get("web_grounding"))
+            and lane_norm == LANE_2_RESEARCH
+        )
+        ctx["web_grounding"] = allow_grounding
+
+        if request.max_output_tokens is not None:
+            ctx["max_output_tokens"] = max(64, min(int(request.max_output_tokens), int(self.max_output_tokens)))
+        if request.timeout_seconds is not None:
+            ctx["timeout_seconds"] = max(1.0, float(request.timeout_seconds))
+
+        # Enforce Lane 2 Category Quarantine Guardrail locally BEFORE any external LLM call.
+        if lane_norm == LANE_2_RESEARCH or allow_grounding or ctx.get("hunch_corroboration"):
+            quarantine = check_research_category_quarantine(
+                request.prompt,
+                extra_hint=str(ctx.get("vertical") or "") or None,
+            )
+            if quarantine.blocked:
+                return LLMResponse(
+                    content=quarantine.refusal_message or "Blocked under CFTC Regulation 40.11 category quarantine.",
+                    action_cards=[],
+                    provider="regulatory_filter",
+                    model="policy-v1",
+                    unilateral_execution=False,
+                    auth_tier="AUTH-01",
+                    guard_triggered=True,
+                    guard_category=quarantine.code or PROHIBITED_CODE,
+                    guard_reason=quarantine.refusal_message,
+                    fallback_used=False,
+                    live_network_used=False,
+                    answered_locally=True,
+                )
+
+        return self.generate_safe_response(
+            system_prompt=request.system_prompt,
+            user_query=request.prompt,
+            tools=request.tools,
+            context=ctx,
+            actor_role=request.role_scope,
+            actor_id=request.actor_id,
+            allowed_scma_id=request.allowed_scma_id,
+            member_name=request.member_name,
+            assigned_household_id=request.assigned_household_id,
+            r12_unredacted=request.r12_unredacted,
+            forbidden_scma_ids=request.forbidden_scma_ids,
+        )
+
     def research_public_web(
         self,
         user_query: str,
@@ -99,17 +219,18 @@ class BaseLLMClient(ABC):
         actor_id: str = "member_user",
         max_tokens: Optional[int] = None,
     ) -> LLMResponse:
-        """Invoke read-only grounded public market research through this adapter."""
-        research_ctx = dict(context or {})
-        research_ctx["web_grounding"] = True
-        if max_tokens is not None:
-            research_ctx["max_output_tokens"] = max(64, min(int(max_tokens), int(self.max_output_tokens)))
-        return self.generate_safe_response(
-            system_prompt=system_prompt,
-            user_query=user_query,
-            context=research_ctx,
-            actor_role=actor_role,
-            actor_id=actor_id,
+        """Invoke read-only grounded Lane 2 public market research through this adapter."""
+        return self.generate(
+            LLMRequest(
+                prompt=user_query,
+                system_prompt=system_prompt,
+                role_scope=actor_role,
+                lane=LANE_2_RESEARCH,
+                enable_grounding=True,
+                max_output_tokens=max_tokens,
+                context=dict(context or {}),
+                actor_id=actor_id,
+            )
         )
 
     def generate_safe_response(
@@ -152,6 +273,8 @@ class BaseLLMClient(ABC):
                 audit_event_id=verdict.audit_event_id,
                 fallback_used=not self.is_configured,
                 requested_provider=self.provider_name if not self.is_configured else None,
+                live_network_used=False,
+                fallback_reason="missing_api_key" if not self.is_configured else None,
             )
 
         scoped_context = dict(context or {})
@@ -204,4 +327,8 @@ class BaseLLMClient(ABC):
             media_refs=list(raw_response.media_refs),
             playbook_steps=list(raw_response.playbook_steps),
             manual_citations=list(raw_response.manual_citations),
+            walkthrough_refs=list(raw_response.walkthrough_refs),
+            live_network_used=bool(raw_response.live_network_used),
+            fallback_reason=raw_response.fallback_reason,
+            redactions_applied=list(raw_response.redactions_applied),
         )
