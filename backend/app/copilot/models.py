@@ -85,3 +85,4 @@ class CopilotResponse(BaseModel):
     playbook_steps: List[str] = Field(default_factory=list)
     manual_citations: List[Dict[str, Any]] = Field(default_factory=list)
     walkthrough_refs: List[Dict[str, Any]] = Field(default_factory=list)
+    llm_adapter_status: Optional[Dict[str, Any]] = None

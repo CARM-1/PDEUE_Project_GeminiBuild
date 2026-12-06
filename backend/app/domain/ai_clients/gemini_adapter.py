@@ -1,15 +1,40 @@
-"""GeminiLLMClient adapter with fail-closed fallback to MockLLMClient (Milestone F1)."""
+"""GeminiLLMClient adapter with fail-closed fallback to MockLLMClient (Milestone F1 / PR #118)."""
 from __future__ import annotations
 
 import json
 import os
+import socket
 from typing import Any, Dict, List, Optional
 import urllib.error
 import urllib.request
 
-from .base import BaseLLMClient, LLMResponse
-from .guardrails import inspect_user_input, sanitize_action_cards, sanitize_output_text
+from app.domain.regulatory_filter import (
+    PROHIBITED_CODE,
+    check_research_category_quarantine,
+)
+
+from .base import LANE_1_LOCAL, BaseLLMClient, LLMResponse
+from .guardrails import (
+    inspect_user_input,
+    is_valid_api_key,
+    sanitize_action_cards,
+    sanitize_outbound_prompt,
+    sanitize_output_text,
+)
 from .mock_adapter import MockLLMClient
+
+
+def _classify_network_exception(exc: BaseException) -> str:
+    if isinstance(exc, urllib.error.HTTPError):
+        return f"http_{exc.code}"
+    if isinstance(exc, (TimeoutError, socket.timeout)):
+        return "timeout"
+    if isinstance(exc, urllib.error.URLError):
+        reason = getattr(exc, "reason", None)
+        if isinstance(reason, (TimeoutError, socket.timeout)) or "timed out" in str(exc).lower():
+            return "timeout"
+        return "network_error"
+    return f"error_{type(exc).__name__.lower()}"
 
 
 class GeminiLLMClient(BaseLLMClient):
@@ -25,8 +50,17 @@ class GeminiLLMClient(BaseLLMClient):
         timeout_seconds: Optional[float] = None,
         max_output_tokens: Optional[int] = None,
     ):
-        self.api_key = (api_key if api_key is not None else os.getenv("GEMINI_API_KEY", "")).strip()
-        self.model = (model or os.getenv("GEMINI_MODEL", "gemini-2.5-pro")).strip()
+        if api_key is not None:
+            resolved_key = api_key
+        else:
+            resolved_key = os.getenv("PDEUE_LLM_API_KEY", "").strip() or os.getenv("GEMINI_API_KEY", "").strip()
+        self.api_key = str(resolved_key or "").strip()
+        self.model = (
+            model
+            or os.getenv("PDEUE_LLM_MODEL", "").strip()
+            or os.getenv("GEMINI_MODEL", "").strip()
+            or "gemini-2.5-pro"
+        ).strip()
         self.model_name = self.model
         env_timeout = float(os.getenv("AI_REQUEST_TIMEOUT_SECONDS", "15.0"))
         env_tokens = int(os.getenv("AI_MAX_OUTPUT_TOKENS", "1024"))
@@ -39,7 +73,7 @@ class GeminiLLMClient(BaseLLMClient):
 
     @property
     def is_configured(self) -> bool:
-        return bool(self.api_key)
+        return is_valid_api_key(self.api_key)
 
     def _fail_closed_fallback(
         self,
@@ -49,6 +83,8 @@ class GeminiLLMClient(BaseLLMClient):
         tools: Optional[List[Dict[str, Any]]],
         context: Optional[Dict[str, Any]],
         notice: str,
+        fallback_reason: str,
+        redactions_applied: Optional[List[str]] = None,
     ) -> LLMResponse:
         mock_resp = self._fallback.generate_response(
             system_prompt=system_prompt,
@@ -75,6 +111,9 @@ class GeminiLLMClient(BaseLLMClient):
             web_citations=list(mock_resp.web_citations),
             grounding_used=bool(mock_resp.grounding_used),
             structured_data=mock_resp.structured_data,
+            live_network_used=False,
+            fallback_reason=fallback_reason,
+            redactions_applied=list(redactions_applied or []),
         )
 
     @staticmethod
@@ -114,6 +153,7 @@ class GeminiLLMClient(BaseLLMClient):
         assigned_household_id = ctx.get("assigned_household_id")
         r12_unredacted = bool(ctx.get("r12_unredacted", False))
         forbidden_scma_ids = ctx.get("forbidden_scma_ids")
+        lane = str(ctx.get("lane") or "").upper().strip()
 
         # Always guard BEFORE checking credentials or making outbound calls.
         verdict = inspect_user_input(
@@ -140,7 +180,31 @@ class GeminiLLMClient(BaseLLMClient):
                 audit_event_id=verdict.audit_event_id,
                 fallback_used=not self.is_configured,
                 requested_provider=self.provider_name if not self.is_configured else None,
+                live_network_used=False,
+                fallback_reason="missing_api_key" if not self.is_configured else None,
             )
+
+        # Enforce Lane 2 Category Quarantine Guardrail locally BEFORE any network request.
+        if ctx.get("web_grounding") or ctx.get("hunch_corroboration") or lane == "LANE_2_RESEARCH":
+            quarantine = check_research_category_quarantine(
+                verdict.sanitized_text,
+                extra_hint=str(ctx.get("vertical") or "") or None,
+            )
+            if quarantine.blocked:
+                return LLMResponse(
+                    content=quarantine.refusal_message or "Blocked under CFTC Regulation 40.11 category quarantine.",
+                    action_cards=[],
+                    provider="regulatory_filter",
+                    model="policy-v1",
+                    unilateral_execution=False,
+                    auth_tier="AUTH-01",
+                    guard_triggered=True,
+                    guard_category=quarantine.code or PROHIBITED_CODE,
+                    guard_reason=quarantine.refusal_message,
+                    fallback_used=False,
+                    live_network_used=False,
+                    answered_locally=True,
+                )
 
         if not self.is_configured:
             return self._fail_closed_fallback(
@@ -149,20 +213,37 @@ class GeminiLLMClient(BaseLLMClient):
                 tools=tools,
                 context=ctx,
                 notice="Gemini API key not configured (fail-closed fallback to MockLLMClient).",
+                fallback_reason="missing_api_key",
             )
+
+        # Outbound PII & Directive R-12 sanitization before any bytes leave the host.
+        redactions: List[str] = []
+        clean_system, sys_redactions = sanitize_outbound_prompt(system_prompt, role_scope=actor_role)
+        clean_query, q_redactions = sanitize_outbound_prompt(verdict.sanitized_text, role_scope=actor_role)
+        for tag in sys_redactions + q_redactions:
+            if tag not in redactions:
+                redactions.append(tag)
 
         safe_ctx = {k: v for k, v in ctx.items() if k not in {"tutor_draft", "copilot_draft"}}
         prompt_parts = [
-            f"System Policy (AUTH-01–AUTH-04, unilateral_execution=False):\n{system_prompt}",
+            f"System Policy (AUTH-01–AUTH-04, unilateral_execution=False):\n{clean_system}",
         ]
         if safe_ctx:
-            prompt_parts.append(f"Scoped Context:\n{json.dumps(safe_ctx, default=str)}")
-        prompt_parts.append(f"User Query:\n{verdict.sanitized_text}")
+            clean_ctx_json, ctx_redactions = sanitize_outbound_prompt(
+                json.dumps(safe_ctx, default=str),
+                role_scope=actor_role,
+            )
+            for tag in ctx_redactions:
+                if tag not in redactions:
+                    redactions.append(tag)
+            prompt_parts.append(f"Scoped Context:\n{clean_ctx_json}")
+        prompt_parts.append(f"User Query:\n{clean_query}")
 
         token_cap = min(
             int(ctx.get("max_output_tokens") or self.max_output_tokens),
             int(self.max_output_tokens),
         )
+        req_timeout = float(ctx.get("timeout_seconds") or self.timeout_seconds)
         payload: Dict[str, Any] = {
             "contents": [{"role": "user", "parts": [{"text": "\n\n".join(prompt_parts)}]}],
             "generationConfig": {
@@ -170,7 +251,8 @@ class GeminiLLMClient(BaseLLMClient):
                 "maxOutputTokens": max(64, token_cap),
             },
         }
-        web_grounding = bool(ctx.get("web_grounding"))
+        # Google Search grounding strictly restricted to Lane 2 external research requests.
+        web_grounding = bool(ctx.get("web_grounding")) and lane != LANE_1_LOCAL
         if web_grounding:
             payload["tools"] = [{"google_search": {}}]
 
@@ -185,7 +267,7 @@ class GeminiLLMClient(BaseLLMClient):
         )
 
         try:
-            with urllib.request.urlopen(req, timeout=self.timeout_seconds) as resp:
+            with urllib.request.urlopen(req, timeout=req_timeout) as resp:
                 data = json.loads(resp.read().decode("utf-8"))
                 candidates = data.get("candidates") or []
                 parts = (candidates[0].get("content", {}).get("parts", []) if candidates else [])
@@ -216,12 +298,18 @@ class GeminiLLMClient(BaseLLMClient):
                     web_citations=web_citations,
                     grounding_used=web_grounding,
                     structured_data=draft.get("structured_data"),
+                    live_network_used=True,
+                    fallback_reason=None,
+                    redactions_applied=redactions,
                 )
-        except (urllib.error.HTTPError, urllib.error.URLError, Exception) as exc:
+        except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError, socket.timeout, Exception) as exc:
+            reason = _classify_network_exception(exc)
             return self._fail_closed_fallback(
                 system_prompt=system_prompt,
                 user_query=verdict.sanitized_text,
                 tools=tools,
                 context=ctx,
                 notice=f"Gemini adapter unavailable ({type(exc).__name__}); failed closed to MockLLMClient.",
+                fallback_reason=reason,
+                redactions_applied=redactions,
             )

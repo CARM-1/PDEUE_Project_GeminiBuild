@@ -21,19 +21,30 @@ from typing import Any, Dict, List, Optional
 import uuid
 
 from app.domain.ai_clients import (
-    BaseLLMClient,
-    get_llm_client,
     inspect_user_input,
     sanitize_action_cards,
     sanitize_output_text,
 )
 from app.domain.authority_tiers import normalize_advisor_role, normalize_tech_tier
+from app.domain.dual_lane_tutor import (
+    LANE_PUBLIC_WEB_RESEARCH,
+    LANE_REGULATORY_REFUSAL,
+    PUBLIC_RESEARCH_DISCLAIMER_BADGE,
+    is_public_market_research_query,
+)
+from app.domain.llm_client import (
+    BaseLLMClient,
+    build_llm_adapter_status,
+    check_research_category_quarantine,
+    get_llm_client,
+)
 from app.domain.local_knowledge_index import get_local_knowledge_index
 from app.domain.member_tutor import (
     _project_6m_exact_cents,
     format_exact_cents,
     parse_dollar_amount_cents,
 )
+from app.domain.regulatory_filter import PROHIBITED_CODE
 
 CLASS_F_SYSTEM_PROMPT = (
     "You are the PDEUE Class F Fiduciary & Financial Copilot. "
@@ -413,7 +424,7 @@ class ClassFFinancialCopilot:
         self._local_first = bool(local_first)
 
     def _client(self) -> BaseLLMClient:
-        return self._injected_client if self._injected_client is not None else get_llm_client()
+        return self._injected_client if self._injected_client is not None else get_llm_client(fail_closed_to_mock=True)
 
     def _build_draft(self, query: str, ctx: Dict[str, Any]) -> Dict[str, Any]:
         q = (query or "").lower().strip()
@@ -853,6 +864,55 @@ class ClassFFinancialCopilot:
                         "classification": "GUARDRAIL_REFUSAL",
                     }
                 ],
+                "llm_adapter_status": build_llm_adapter_status(
+                    self._injected_client,
+                    local_first_enforced=self._local_first,
+                    answered_locally=True,
+                ),
+            }
+
+        # Category Quarantine Guardrail (CFTC Regulation 40.11) — 0 outbound LLM calls
+        quarantine = check_research_category_quarantine(verdict.sanitized_text)
+        if quarantine.blocked:
+            refusal = quarantine.refusal_message or "Blocked under CFTC Regulation 40.11 category quarantine."
+            return {
+                "role": "FIDUCIARY_COPILOT",
+                "tier": ctx["tier"],
+                "household_scope": ctx["household_id"],
+                "disclaimer": "EDUCATIONAL_NOT_ADVICE",
+                "lane": LANE_REGULATORY_REFUSAL,
+                "response_text": refusal,
+                "response": refusal,
+                "unilateral_execution": False,
+                "auth_tier": "AUTH-01",
+                "provider_used": "regulatory_filter",
+                "model_used": "policy-v1",
+                "fallback_used": False,
+                "guard_blocked": True,
+                "guard_category": PROHIBITED_CODE,
+                "regulatory_blocked": True,
+                "prohibited_category": quarantine.prohibited_category,
+                "audit_event_id": None,
+                "action_cards": [],
+                "what_if_simulation": None,
+                "audit_summary": None,
+                "citations": [],
+                "answered_locally": True,
+                "media_refs": [],
+                "playbook_steps": [],
+                "manual_citations": [],
+                "cards": [
+                    {
+                        "title": f"Category Quarantine Refusal ({quarantine.prohibited_category})",
+                        "body": refusal,
+                        "classification": "GUARDRAIL_REFUSAL",
+                    }
+                ],
+                "llm_adapter_status": build_llm_adapter_status(
+                    self._injected_client,
+                    local_first_enforced=self._local_first,
+                    answered_locally=True,
+                ),
             }
 
         draft = self._build_draft(verdict.sanitized_text, ctx)
@@ -900,10 +960,95 @@ class ClassFFinancialCopilot:
                         "classification": "EDUCATIONAL_NOT_ADVICE",
                     }
                 ],
+                "llm_adapter_status": build_llm_adapter_status(
+                    self._injected_client,
+                    local_first_enforced=self._local_first,
+                    answered_locally=True,
+                ),
             }
 
+        # Lane 2 External Public Market Research (strictly when unmatched locally & not an internal fiduciary workflow)
+        q_lower = verdict.sanitized_text.lower()
+        is_internal_fiduciary = any(
+            m in q_lower
+            for m in (
+                "what-if",
+                "what if",
+                "simulate",
+                "stress",
+                "audit",
+                "halt",
+                "override",
+                "approve",
+                "co-sign",
+                "cosign",
+                "withdrawal",
+                "distribution",
+                "custodial",
+                "risk dial",
+                "waterfall",
+                "87/10/3",
+                "kelly",
+                "foster",
+                "sponsor",
+                "rationale",
+                "future",
+                "household",
+                "scma",
+            )
+        )
+        if not is_internal_fiduciary and is_public_market_research_query(verdict.sanitized_text):
+            client = self._client()
+            llm_resp = client.research_public_web(
+                verdict.sanitized_text,
+                actor_role=ctx["tier"],
+                actor_id=f"CLASS_F_{ctx['tier']}",
+            )
+            web_cites = list(llm_resp.web_citations or [])
+            return {
+                "role": "FIDUCIARY_COPILOT",
+                "tier": ctx["tier"],
+                "household_scope": ctx["household_id"],
+                "disclaimer": "EDUCATIONAL_NOT_ADVICE",
+                "disclaimer_badge": PUBLIC_RESEARCH_DISCLAIMER_BADGE,
+                "lane": LANE_PUBLIC_WEB_RESEARCH,
+                "response_text": llm_resp.content,
+                "response": llm_resp.content,
+                "unilateral_execution": False,
+                "auth_tier": "AUTH-01",
+                "provider_used": llm_resp.provider,
+                "model_used": llm_resp.model,
+                "fallback_used": bool(llm_resp.fallback_used),
+                "guard_blocked": bool(llm_resp.guard_triggered),
+                "guard_category": llm_resp.guard_category,
+                "audit_event_id": llm_resp.audit_event_id,
+                "action_cards": [],
+                "what_if_simulation": None,
+                "audit_summary": None,
+                "citations": web_cites,
+                "answered_locally": False,
+                "media_refs": [],
+                "playbook_steps": [],
+                "manual_citations": [],
+                "cards": [
+                    {
+                        "title": f"Lane 2 Public Market Research ({ctx['tier']})",
+                        "body": llm_resp.content,
+                        "classification": "EDUCATIONAL_NOT_ADVICE",
+                    }
+                ],
+                "llm_adapter_status": build_llm_adapter_status(
+                    client,
+                    local_first_enforced=self._local_first,
+                    answered_locally=False,
+                    fallback_used=bool(llm_resp.fallback_used),
+                    fallback_reason=llm_resp.fallback_reason,
+                ),
+            }
+
+        client = self._client()
         ctx_with_draft = {**ctx, "copilot_draft": draft}
-        llm_resp = self._client().generate_safe_response(
+        llm_resp = client.generate_safe_response(
             system_prompt=CLASS_F_SYSTEM_PROMPT,
             user_query=query,
             context=ctx_with_draft,
@@ -947,6 +1092,13 @@ class ClassFFinancialCopilot:
                     "classification": "GUARDRAIL_REFUSAL" if llm_resp.guard_triggered else "EDUCATIONAL_NOT_ADVICE",
                 }
             ],
+            "llm_adapter_status": build_llm_adapter_status(
+                client,
+                local_first_enforced=self._local_first,
+                answered_locally=False,
+                fallback_used=bool(llm_resp.fallback_used),
+                fallback_reason=llm_resp.fallback_reason,
+            ),
         }
 
 
@@ -1024,7 +1176,7 @@ class ClassTDevOpsCopilot:
         self._local_first = bool(local_first)
 
     def _client(self) -> BaseLLMClient:
-        return self._injected_client if self._injected_client is not None else get_llm_client()
+        return self._injected_client if self._injected_client is not None else get_llm_client(fail_closed_to_mock=True)
 
     def _build_draft(self, query: str, ctx: Dict[str, Any]) -> Dict[str, Any]:
         q = (query or "").lower().strip()
@@ -1294,6 +1446,61 @@ class ClassTDevOpsCopilot:
                     "r12_masked": not bool(ctx["r12_unredacted"]),
                     "assigned_household_id": ctx["assigned_household_id"],
                 },
+                "llm_adapter_status": build_llm_adapter_status(
+                    self._injected_client,
+                    local_first_enforced=self._local_first,
+                    answered_locally=True,
+                ),
+            }
+
+        # Category Quarantine Guardrail (CFTC Regulation 40.11) — 0 outbound LLM calls
+        quarantine = check_research_category_quarantine(verdict.sanitized_text)
+        if quarantine.blocked:
+            refusal = sanitize_output_text(
+                quarantine.refusal_message or "Blocked under CFTC Regulation 40.11 category quarantine.",
+                actor_role=ctx["tier"],
+                r12_unredacted=bool(ctx["r12_unredacted"]),
+            )
+            return {
+                "role": "DEVOPS_COPILOT",
+                "tier": ctx["tier"],
+                "telemetry_scope": ctx["telemetry_scope"],
+                "assigned_household_id": ctx["assigned_household_id"],
+                "r12_masked": not bool(ctx["r12_unredacted"]),
+                "override_grant_id": ctx["override_grant_id"],
+                "lane": LANE_REGULATORY_REFUSAL,
+                "query": query,
+                "response": refusal,
+                "response_text": refusal,
+                "unilateral_execution": False,
+                "auth_tier": "AUTH-01",
+                "provider_used": "regulatory_filter",
+                "model_used": "policy-v1",
+                "fallback_used": False,
+                "guard_blocked": True,
+                "guard_category": PROHIBITED_CODE,
+                "regulatory_blocked": True,
+                "prohibited_category": quarantine.prohibited_category,
+                "audit_event_id": None,
+                "action_cards": [],
+                "citations": [],
+                "answered_locally": True,
+                "media_refs": [],
+                "playbook_steps": [],
+                "manual_citations": [],
+                "telemetry": {
+                    "cycle_count": ctx["cycle_count"],
+                    "settled_count": ctx["settled_count"],
+                    "ws_latency_ms": dict(ctx["ws_latency_ms"]),
+                    "token_buckets": ctx["token_buckets"],
+                    "r12_masked": not bool(ctx["r12_unredacted"]),
+                    "assigned_household_id": ctx["assigned_household_id"],
+                },
+                "llm_adapter_status": build_llm_adapter_status(
+                    self._injected_client,
+                    local_first_enforced=self._local_first,
+                    answered_locally=True,
+                ),
             }
 
         draft = self._build_draft(verdict.sanitized_text, ctx)
@@ -1342,10 +1549,98 @@ class ClassTDevOpsCopilot:
                     "r12_masked": not bool(ctx["r12_unredacted"]),
                     "assigned_household_id": ctx["assigned_household_id"],
                 },
+                "llm_adapter_status": build_llm_adapter_status(
+                    self._injected_client,
+                    local_first_enforced=self._local_first,
+                    answered_locally=True,
+                ),
             }
 
+        # Lane 2 External Public Market Research (strictly when unmatched locally & not operational telemetry)
+        q_lower = verdict.sanitized_text.lower()
+        is_internal_ops = any(
+            m in q_lower
+            for m in (
+                "latency",
+                "worker",
+                "daemon",
+                "websocket",
+                "ws",
+                "collector",
+                "health",
+                "cycle",
+                "relay",
+                "rate",
+                "limit",
+                "bucket",
+                "trigger",
+                "settlement",
+                "ladder",
+                "r-12",
+                "r12",
+                "override",
+                "halt",
+                "status",
+            )
+        )
+        if not is_internal_ops and is_public_market_research_query(verdict.sanitized_text):
+            client = self._client()
+            llm_resp = client.research_public_web(
+                verdict.sanitized_text,
+                actor_role=ctx["tier"],
+                actor_id=f"CLASS_T_{ctx['tier']}",
+            )
+            safe_text = sanitize_output_text(
+                llm_resp.content,
+                actor_role=ctx["tier"],
+                r12_unredacted=bool(ctx["r12_unredacted"]),
+            )
+            return {
+                "role": "DEVOPS_COPILOT",
+                "tier": ctx["tier"],
+                "telemetry_scope": ctx["telemetry_scope"],
+                "assigned_household_id": ctx["assigned_household_id"],
+                "r12_masked": not bool(ctx["r12_unredacted"]),
+                "override_grant_id": ctx["override_grant_id"],
+                "lane": LANE_PUBLIC_WEB_RESEARCH,
+                "disclaimer_badge": PUBLIC_RESEARCH_DISCLAIMER_BADGE,
+                "query": query,
+                "response": safe_text,
+                "response_text": safe_text,
+                "unilateral_execution": False,
+                "auth_tier": "AUTH-01",
+                "provider_used": llm_resp.provider,
+                "model_used": llm_resp.model,
+                "fallback_used": bool(llm_resp.fallback_used),
+                "guard_blocked": bool(llm_resp.guard_triggered),
+                "guard_category": llm_resp.guard_category,
+                "audit_event_id": llm_resp.audit_event_id,
+                "action_cards": [],
+                "citations": list(llm_resp.web_citations or []),
+                "answered_locally": False,
+                "media_refs": [],
+                "playbook_steps": [],
+                "manual_citations": [],
+                "telemetry": {
+                    "cycle_count": ctx["cycle_count"],
+                    "settled_count": ctx["settled_count"],
+                    "ws_latency_ms": dict(ctx["ws_latency_ms"]),
+                    "token_buckets": ctx["token_buckets"],
+                    "r12_masked": not bool(ctx["r12_unredacted"]),
+                    "assigned_household_id": ctx["assigned_household_id"],
+                },
+                "llm_adapter_status": build_llm_adapter_status(
+                    client,
+                    local_first_enforced=self._local_first,
+                    answered_locally=False,
+                    fallback_used=bool(llm_resp.fallback_used),
+                    fallback_reason=llm_resp.fallback_reason,
+                ),
+            }
+
+        client = self._client()
         ctx_with_draft = {**ctx, "copilot_draft": draft}
-        llm_resp = self._client().generate_safe_response(
+        llm_resp = client.generate_safe_response(
             system_prompt=CLASS_T_SYSTEM_PROMPT,
             user_query=query,
             context=ctx_with_draft,
@@ -1394,4 +1689,11 @@ class ClassTDevOpsCopilot:
                 "r12_masked": not bool(ctx["r12_unredacted"]),
                 "assigned_household_id": ctx["assigned_household_id"],
             },
+            "llm_adapter_status": build_llm_adapter_status(
+                client,
+                local_first_enforced=self._local_first,
+                answered_locally=False,
+                fallback_used=bool(llm_resp.fallback_used),
+                fallback_reason=llm_resp.fallback_reason,
+            ),
         }

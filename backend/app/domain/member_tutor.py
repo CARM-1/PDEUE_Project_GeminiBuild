@@ -16,9 +16,6 @@ from typing import Any, Dict, List, Optional, Tuple
 import uuid
 
 from app.domain.ai_clients import (
-    BaseLLMClient,
-    LLMResponse,
-    get_llm_client,
     inspect_user_input,
     sanitize_action_cards,
     sanitize_output_text,
@@ -34,8 +31,15 @@ from app.domain.dual_lane_tutor import (
     match_local_canon_topic,
 )
 from app.domain.lexicon_v05 import LEXICON_BY_ID, LEXICON_VERSION, get_lexicon_payload
+from app.domain.llm_client import (
+    BaseLLMClient,
+    LLMResponse,
+    build_llm_adapter_status,
+    check_research_category_quarantine,
+    get_llm_client,
+)
 from app.domain.local_knowledge_index import get_local_knowledge_index
-from app.domain.regulatory_filter import PROHIBITED_CODE, check_regulatory_content
+from app.domain.regulatory_filter import PROHIBITED_CODE
 
 MEMBER_TUTOR_SYSTEM_PROMPT = (
     "You are the PDEUE Class M Member AI Literacy Tutor. "
@@ -943,16 +947,21 @@ class MemberLiteracyTutor:
                     "scma_id": member_ctx["scma_id"],
                     "isolated": True,
                 },
+                "llm_adapter_status": build_llm_adapter_status(
+                    self._llm_client,
+                    local_first_enforced=self._local_first,
+                    answered_locally=True,
+                ),
             }
 
-        # 2. Nov 2026 CFTC / DEATH BETS Act Regulatory Content Filter (FAIL-CLOSED)
-        reg = check_regulatory_content(verdict.sanitized_text)
-        if not reg.allowed:
+        # 2. CFTC Regulation 40.11 / DEATH BETS Act Category Quarantine Guardrail (FAIL-CLOSED)
+        quarantine = check_research_category_quarantine(verdict.sanitized_text)
+        if quarantine.blocked:
             return {
                 "role": "MEMBER_TUTOR",
                 "query": prompt,
-                "response": reg.reason,
-                "answer": reg.reason,
+                "response": quarantine.refusal_message,
+                "answer": quarantine.refusal_message,
                 "analogy": None,
                 "unilateral_execution": False,
                 "auth_tier": "AUTH-01",
@@ -967,9 +976,9 @@ class MemberLiteracyTutor:
                 "fallback_used": False,
                 "guard_blocked": True,
                 "guard_category": PROHIBITED_CODE,
-                "guard_reason": reg.reason,
+                "guard_reason": quarantine.refusal_message,
                 "regulatory_blocked": True,
-                "prohibited_category": reg.prohibited_category,
+                "prohibited_category": quarantine.prohibited_category,
                 "audit_event_id": None,
                 "lexicon_version": LEXICON_VERSION,
                 "lexicon_citations": [],
@@ -983,6 +992,11 @@ class MemberLiteracyTutor:
                     "scma_id": member_ctx["scma_id"],
                     "isolated": True,
                 },
+                "llm_adapter_status": build_llm_adapter_status(
+                    self._llm_client,
+                    local_first_enforced=self._local_first,
+                    answered_locally=True,
+                ),
             }
 
         draft = _build_deterministic_tutor_draft(verdict.sanitized_text, member_ctx)
@@ -1042,6 +1056,13 @@ class MemberLiteracyTutor:
                     "scma_id": member_ctx["scma_id"],
                     "isolated": True,
                 },
+                "llm_adapter_status": build_llm_adapter_status(
+                    client,
+                    local_first_enforced=self._local_first,
+                    answered_locally=False,
+                    fallback_used=bool(llm_resp.fallback_used),
+                    fallback_reason=llm_resp.fallback_reason,
+                ),
             }
 
         # 4. Lane 1 — Local-First Short-Circuit (manuals + playbooks/media + Lexicon v0.5 + exact-cent member draft)
@@ -1112,6 +1133,11 @@ class MemberLiteracyTutor:
                     "scma_id": member_ctx["scma_id"],
                     "isolated": True,
                 },
+                "llm_adapter_status": build_llm_adapter_status(
+                    self._llm_client,
+                    local_first_enforced=self._local_first,
+                    answered_locally=True,
+                ),
             }
 
         # 5. Fallback BaseLLMClient path (only when local_first is disabled or unmatched non-PDEUE query)
@@ -1170,4 +1196,11 @@ class MemberLiteracyTutor:
                 "scma_id": member_ctx["scma_id"],
                 "isolated": True,
             },
+            "llm_adapter_status": build_llm_adapter_status(
+                client,
+                local_first_enforced=self._local_first,
+                answered_locally=False,
+                fallback_used=bool(llm_resp.fallback_used),
+                fallback_reason=llm_resp.fallback_reason,
+            ),
         }

@@ -26,11 +26,24 @@ from app.domain.ai_clients.guardrails import (
     sanitize_action_cards,
     sanitize_output_text,
 )
+from app.domain.dual_lane_tutor import (
+    LANE_PUBLIC_WEB_RESEARCH,
+    LANE_REGULATORY_REFUSAL,
+    PUBLIC_RESEARCH_DISCLAIMER_BADGE,
+    is_public_market_research_query,
+)
 from app.domain.enclave_governance import format_cents
+from app.domain.llm_client import (
+    BaseLLMClient,
+    build_llm_adapter_status,
+    check_research_category_quarantine,
+    get_llm_client,
+)
 from app.domain.local_knowledge_index import (
     get_local_knowledge_index,
     normalize_knowledge_role,
 )
+from app.domain.regulatory_filter import PROHIBITED_CODE
 
 ALLOWED_LINEAGE_TUTOR_ROLES = frozenset(
     {"H1", "H2", "HOUSE_GENEALOGIST", "CHIEF_ADMIN", "CHIEF_ADMIN_DEPUTY"}
@@ -38,6 +51,27 @@ ALLOWED_LINEAGE_TUTOR_ROLES = frozenset(
 
 _DOLLAR_RE = re.compile(r"\$\s?\d[\d,]*(?:\.\d{2})?")
 _SCMA_RAW_RE = re.compile(r"\bSCMA-[A-Z0-9_]+-[A-F0-9]{4,12}\b", re.IGNORECASE)
+_INTERNAL_LINEAGE_KEYWORDS: tuple[str, ...] = (
+    "house",
+    "lineage",
+    "genealog",
+    "bordure",
+    "roll call",
+    "bicameral",
+    "chronicle",
+    "herald",
+    "crest",
+    "freeze",
+    "veto",
+    "shtf",
+    "balance",
+    "r-12",
+    "r12",
+    "circuit breaker",
+    "vote",
+    "hall of arms",
+    "family tree",
+)
 
 
 def _scrub_r12_lineage_text(text: str, *, r12_masked: bool) -> str:
@@ -75,7 +109,16 @@ def _make_lineage_card(
 
 
 class ClassHLineageTutor:
-    """Strictly local-first instructional aid for H1, H2, and HOUSE_GENEALOGIST (zero internet calls)."""
+    """Local-first instructional aid for H1, H2, and HOUSE_GENEALOGIST with strictly quarantined Lane 2 research."""
+
+    def __init__(self, llm_client: Optional[BaseLLMClient] = None, *, local_first: bool = True):
+        self._llm_client = llm_client
+        self._local_first = bool(local_first)
+
+    def _resolve_client(self) -> BaseLLMClient:
+        if self._llm_client is not None:
+            return self._llm_client
+        return get_llm_client(fail_closed_to_mock=True)
 
     def answer_lineage_query(
         self,
@@ -132,6 +175,51 @@ class ClassHLineageTutor:
                 "playbook_steps": [],
                 "manual_citations": [],
                 "action_cards": [],
+                "llm_adapter_status": build_llm_adapter_status(
+                    self._llm_client,
+                    local_first_enforced=self._local_first,
+                    answered_locally=True,
+                ),
+            }
+
+        # 1b. Category Quarantine Guardrail (CFTC Regulation 40.11) — 0 outbound LLM calls
+        quarantine = check_research_category_quarantine(verdict.sanitized_text)
+        if quarantine.blocked:
+            refusal = _scrub_r12_lineage_text(
+                quarantine.refusal_message or "Blocked under CFTC Regulation 40.11 category quarantine.",
+                r12_masked=r12_masked,
+            )
+            return {
+                "role": "LINEAGE_TUTOR",
+                "active_role": norm_role,
+                "house_id": safe_house_id,
+                "lineage_code": lineage_code,
+                "r12_masked": r12_masked,
+                "query": cleaned,
+                "answer": refusal,
+                "response": refusal,
+                "response_text": refusal,
+                "lane": LANE_REGULATORY_REFUSAL,
+                "answered_locally": True,
+                "provider_used": "regulatory_filter",
+                "model_used": "policy-v1",
+                "fallback_used": False,
+                "unilateral_execution": False,
+                "auth_tier": "AUTH-01",
+                "guard_blocked": True,
+                "guard_category": PROHIBITED_CODE,
+                "regulatory_blocked": True,
+                "prohibited_category": quarantine.prohibited_category,
+                "audit_event_id": None,
+                "media_refs": [],
+                "playbook_steps": [],
+                "manual_citations": [],
+                "action_cards": [],
+                "llm_adapter_status": build_llm_adapter_status(
+                    self._llm_client,
+                    local_first_enforced=self._local_first,
+                    answered_locally=True,
+                ),
             }
 
         q_lower = verdict.sanitized_text.lower()
@@ -142,6 +230,57 @@ class ClassHLineageTutor:
         # 2. Role-scoped local retrieval from manuals + playbooks/media + Lexicon v0.5
         index = get_local_knowledge_index()
         local_hit = index.query(verdict.sanitized_text, role=norm_role, allow_external_bypass=False)
+
+        # 2b. Strictly Lane 2 external public market research (only when unmatched locally & not internal lineage)
+        is_internal_lineage = any(tok in q_lower for tok in _INTERNAL_LINEAGE_KEYWORDS)
+        if (not local_hit.matched) and (not is_internal_lineage) and is_public_market_research_query(verdict.sanitized_text):
+            client = self._resolve_client()
+            llm_resp = client.research_public_web(
+                verdict.sanitized_text,
+                actor_role=norm_role,
+                actor_id=effective_actor_id,
+            )
+            safe_text = sanitize_output_text(
+                llm_resp.content,
+                actor_role=norm_role,
+                r12_unredacted=not r12_masked,
+            )
+            safe_text = _scrub_r12_lineage_text(safe_text, r12_masked=r12_masked)
+            return {
+                "role": "LINEAGE_TUTOR",
+                "active_role": norm_role,
+                "house_id": safe_house_id,
+                "lineage_code": lineage_code,
+                "r12_masked": r12_masked,
+                "query": cleaned,
+                "answer": safe_text,
+                "response": safe_text,
+                "response_text": safe_text,
+                "lane": LANE_PUBLIC_WEB_RESEARCH,
+                "disclaimer_badge": PUBLIC_RESEARCH_DISCLAIMER_BADGE,
+                "citations": list(llm_resp.web_citations or []),
+                "answered_locally": False,
+                "provider_used": llm_resp.provider,
+                "model_used": llm_resp.model,
+                "fallback_used": bool(llm_resp.fallback_used),
+                "unilateral_execution": False,
+                "auth_tier": "AUTH-01",
+                "guard_blocked": bool(llm_resp.guard_triggered),
+                "guard_category": llm_resp.guard_category,
+                "audit_event_id": llm_resp.audit_event_id,
+                "media_refs": [],
+                "playbook_steps": [],
+                "manual_citations": [],
+                "walkthrough_refs": [],
+                "action_cards": [],
+                "llm_adapter_status": build_llm_adapter_status(
+                    client,
+                    local_first_enforced=self._local_first,
+                    answered_locally=False,
+                    fallback_used=bool(llm_resp.fallback_used),
+                    fallback_reason=llm_resp.fallback_reason,
+                ),
+            }
 
         # If a broad/greeting Class H prompt didn't hit threshold, pull the primary routine playbook for this role
         if not local_hit.matched:
@@ -295,6 +434,11 @@ class ClassHLineageTutor:
             "manual_citations": safe_citations,
             "walkthrough_refs": list(local_hit.walkthrough_refs),
             "action_cards": safe_cards,
+            "llm_adapter_status": build_llm_adapter_status(
+                self._llm_client,
+                local_first_enforced=self._local_first,
+                answered_locally=True,
+            ),
         }
 
 

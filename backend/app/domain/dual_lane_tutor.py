@@ -31,12 +31,17 @@ import re
 from typing import Any, Dict, List, Optional, Tuple
 
 from app.domain.lexicon_v05 import LEXICON_BY_ID, LEXICON_VERSION
-from app.domain.llm_client import BaseLLMClient, LLMResponse, get_llm_client
+from app.domain.llm_client import (
+    BaseLLMClient,
+    LLMResponse,
+    build_llm_adapter_status,
+    check_research_category_quarantine,
+    get_llm_client,
+)
 from app.domain.local_knowledge_index import get_local_knowledge_index
 from app.domain.regulatory_filter import (
     PROHIBITED_CODE,
     REGULATORY_CITATION,
-    check_regulatory_content,
 )
 
 LANE_LOCAL_CANON = "LOCAL_CANON"
@@ -502,13 +507,13 @@ class DualLaneTutor:
         """
         cleaned_query = (query or "").strip()
 
-        # 1. Nov 2026 CFTC / DEATH BETS Act Regulatory Content Filter (FAIL-CLOSED)
-        reg = check_regulatory_content(cleaned_query)
-        if not reg.allowed:
+        # 1. CFTC Regulation 40.11 / DEATH BETS Act Category Quarantine Guardrail (FAIL-CLOSED)
+        quarantine = check_research_category_quarantine(cleaned_query)
+        if quarantine.blocked:
             return {
                 "member_id": member_id,
                 "query": cleaned_query,
-                "answer": reg.reason,
+                "answer": quarantine.refusal_message,
                 "concept": PROHIBITED_CODE,
                 "mode": "EDUCATIONAL_ONLY",
                 "lane": LANE_REGULATORY_REFUSAL,
@@ -522,7 +527,7 @@ class DualLaneTutor:
                 "guard_blocked": True,
                 "guard_category": PROHIBITED_CODE,
                 "regulatory_blocked": True,
-                "prohibited_category": reg.prohibited_category,
+                "prohibited_category": quarantine.prohibited_category,
                 "provider_used": "regulatory_filter",
                 "model_used": "policy-v1",
                 "fallback_used": False,
@@ -530,6 +535,11 @@ class DualLaneTutor:
                 "media_refs": [],
                 "playbook_steps": [],
                 "manual_citations": [],
+                "llm_adapter_status": build_llm_adapter_status(
+                    self._llm_client,
+                    local_first_enforced=self._local_first,
+                    answered_locally=True,
+                ),
             }
 
         # 2. Lane 1 — Local-First PDEUE Canon + Role-Scoped Playbooks/Manuals (ZERO outbound LLM calls)
@@ -544,6 +554,11 @@ class DualLaneTutor:
             playbook_steps = list(local_hit.playbook_steps) if local_hit and local_hit.matched else []
             manual_citations = list(local_hit.manual_citations) if local_hit and local_hit.matched else []
             walkthrough_refs = list(local_hit.walkthrough_refs) if local_hit and local_hit.matched else []
+            adapter_status = build_llm_adapter_status(
+                self._llm_client,
+                local_first_enforced=self._local_first,
+                answered_locally=True,
+            )
             if canon is not None:
                 lex_cites = list(canon["lexicon_citations"])
                 if local_hit and local_hit.lexicon_ids:
@@ -579,6 +594,7 @@ class DualLaneTutor:
                     "playbook_steps": playbook_steps,
                     "manual_citations": manual_citations,
                     "walkthrough_refs": walkthrough_refs,
+                    "llm_adapter_status": adapter_status,
                 }
 
             assert local_hit is not None
@@ -616,6 +632,7 @@ class DualLaneTutor:
                 "playbook_steps": playbook_steps,
                 "manual_citations": manual_citations,
                 "walkthrough_refs": walkthrough_refs,
+                "llm_adapter_status": adapter_status,
             }
 
         # 3. Lane 2 — Grounded Public Market Research via BaseLLMClient (strictly external/unmatched queries)
@@ -624,6 +641,13 @@ class DualLaneTutor:
             cleaned_query,
             actor_role="MEMBER",
             actor_id=member_id or "community_member",
+        )
+        adapter_status = build_llm_adapter_status(
+            client,
+            local_first_enforced=self._local_first,
+            answered_locally=bool(llm_resp.answered_locally),
+            fallback_used=bool(llm_resp.fallback_used),
+            fallback_reason=llm_resp.fallback_reason,
         )
         if llm_resp.guard_triggered:
             return {
@@ -642,15 +666,16 @@ class DualLaneTutor:
                 "unilateral_execution": False,
                 "guard_blocked": True,
                 "guard_category": llm_resp.guard_category,
-                "regulatory_blocked": False,
+                "regulatory_blocked": llm_resp.guard_category == PROHIBITED_CODE,
                 "prohibited_category": None,
                 "provider_used": llm_resp.provider,
                 "model_used": llm_resp.model,
                 "fallback_used": bool(llm_resp.fallback_used),
-                "answered_locally": False,
+                "answered_locally": bool(llm_resp.answered_locally),
                 "media_refs": [],
                 "playbook_steps": [],
                 "manual_citations": [],
+                "llm_adapter_status": adapter_status,
             }
 
         web_citations = list(llm_resp.web_citations or [])
@@ -687,6 +712,7 @@ class DualLaneTutor:
             "media_refs": [],
             "playbook_steps": [],
             "manual_citations": [],
+            "llm_adapter_status": adapter_status,
         }
 
     def answer_public_market_research(
@@ -698,6 +724,36 @@ class DualLaneTutor:
     ) -> Dict[str, Any]:
         """Execute Lane 2 Grounded Public Market Research for the Member Desktop Tutor."""
         cleaned_query = (query or "").strip()
+        quarantine = check_research_category_quarantine(cleaned_query)
+        if quarantine.blocked:
+            return {
+                "content": quarantine.refusal_message,
+                "citations": [],
+                "provider_used": "regulatory_filter",
+                "model_used": "policy-v1",
+                "fallback_used": False,
+                "requested_provider": None,
+                "guard_blocked": True,
+                "guard_category": PROHIBITED_CODE,
+                "guard_reason": quarantine.refusal_message,
+                "regulatory_blocked": True,
+                "prohibited_category": quarantine.prohibited_category,
+                "audit_event_id": None,
+                "disclaimer_badge": REGULATORY_CITATION,
+                "lane": LANE_REGULATORY_REFUSAL,
+                "lane_badge": REGULATORY_REFUSAL_BADGE,
+                "unilateral_execution": False,
+                "answered_locally": True,
+                "media_refs": [],
+                "playbook_steps": [],
+                "manual_citations": [],
+                "llm_adapter_status": build_llm_adapter_status(
+                    self._llm_client,
+                    local_first_enforced=self._local_first,
+                    answered_locally=True,
+                ),
+            }
+
         client = self._resolve_client()
         llm_resp: LLMResponse = client.research_public_web(
             cleaned_query,
@@ -732,6 +788,13 @@ class DualLaneTutor:
             "media_refs": [],
             "playbook_steps": [],
             "manual_citations": [],
+            "llm_adapter_status": build_llm_adapter_status(
+                client,
+                local_first_enforced=self._local_first,
+                answered_locally=False,
+                fallback_used=bool(llm_resp.fallback_used),
+                fallback_reason=llm_resp.fallback_reason,
+            ),
         }
 
 

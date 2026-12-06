@@ -97,9 +97,16 @@ _PROHIBITED_RULES: Tuple[Tuple[str, str, Tuple[re.Pattern[str], ...]], ...] = (
     ),
     (
         "CASINO_WAGER",
-        "Casino-style gambling and games of chance are permanently prohibited under Nov 2026 CFTC scope and PDEUE policy.",
+        "Casino-style gambling, gaming wagers, and games of chance are permanently prohibited under CFTC Regulation 40.11 and PDEUE policy.",
         (
-            re.compile(r"\b(?:casino|blackjack|roulette|slot\s+machine|slots|poker|craps|baccarat|lottery|powerball|mega\s+millions|scratch-?off|dice\s+roll|gambling|gamble|betting\s+odds)\b", re.IGNORECASE),
+            re.compile(r"\b(?:casino|blackjack|roulette|slot\s+machine|slots|poker|craps|baccarat|lottery|powerball|mega\s+millions|scratch-?off|dice\s+roll|gambling|gamble|betting\s+odds|gaming|esports?|e-?sports?|bookmaker|spread\s+betting|wager(?:ing|s)?)\b", re.IGNORECASE),
+        ),
+    ),
+    (
+        "UNLAWFUL_ACTIVITY",
+        "Event contracts involving unlawful activity, fraud, market manipulation, or illegal acts are permanently prohibited under CFTC Regulation 40.11(a)(1) and PDEUE policy.",
+        (
+            re.compile(r"\b(?:unlawful\s+activity|illegal\s+(?:act|activity|drug|drugs|trade|scheme|insider)|insider\s+trading|market\s+manipulation|money\s+laundering|bribery|tax\s+evasion|ransomware|cyberattack|cyber\s+attack|election\s+tampering|sanctions\s+evasion|smuggling|narcotics|ponzi\s+scheme|securities\s+fraud|wire\s+fraud)\b", re.IGNORECASE),
         ),
     ),
 )
@@ -143,6 +150,8 @@ _VERTICAL_MATCHERS: Tuple[Tuple[str, Tuple[re.Pattern[str], ...]], ...] = (
     ),
 )
 
+CFTC_REG_40_11_CITATION = "CFTC Regulation 40.11 & PDEUE Policy"
+
 
 @dataclass(frozen=True)
 class RegulatoryFilterResult:
@@ -151,6 +160,28 @@ class RegulatoryFilterResult:
     prohibited_category: Optional[str] = None
     reason: Optional[str] = None
     matched_term: Optional[str] = None
+
+
+@dataclass(frozen=True)
+class ResearchCategoryQuarantineResult:
+    """Deterministic Lane 2 category quarantine decision (CFTC Regulation 40.11)."""
+
+    allowed: bool
+    code: Optional[str] = None
+    category: Optional[str] = None
+    prohibited_category: Optional[str] = None
+    regulation_ref: str = CFTC_REG_40_11_CITATION
+    matched_term: Optional[str] = None
+    refusal_message: Optional[str] = None
+    permitted_verticals: Tuple[str, ...] = tuple(ALLOWED_EVENT_VERTICALS.keys())
+
+    @property
+    def quarantined(self) -> bool:
+        return not self.allowed
+
+    @property
+    def blocked(self) -> bool:
+        return not self.allowed
 
 
 def check_regulatory_content(text: str, *, extra_hint: Optional[str] = None) -> RegulatoryFilterResult:
@@ -168,13 +199,46 @@ def check_regulatory_content(text: str, *, extra_hint: Optional[str] = None) -> 
                     code=PROHIBITED_CODE,
                     prohibited_category=category,
                     reason=(
-                        f"{reason} Blocked under {REGULATORY_CITATION}. "
+                        f"{reason} Blocked under {REGULATORY_CITATION} ({CFTC_REG_40_11_CITATION}). "
                         "PDEUE permits only objectively verifiable, 100% fully collateralized "
-                        "economic, weather, energy, treasury, FX, and equity-index contracts."
+                        "economic, weather, macro, energy, treasury, FX, and equity-index contracts."
                     ),
                     matched_term=m.group(0),
                 )
     return RegulatoryFilterResult(allowed=True)
+
+
+def check_research_category_quarantine(
+    text: str,
+    *,
+    extra_hint: Optional[str] = None,
+) -> ResearchCategoryQuarantineResult:
+    """Fail-closed Lane 2 category quarantine guardrail aligned with CFTC Regulation 40.11.
+
+    Blocks sports, war, terrorism, assassination/death, gaming/casino, and unlawful-activity
+    event-contract queries locally with zero outbound LLM calls, steering users toward
+    permitted economic, weather, and macro verticals.
+    """
+    reg = check_regulatory_content(text, extra_hint=extra_hint)
+    if reg.allowed:
+        return ResearchCategoryQuarantineResult(allowed=True)
+
+    refusal = (
+        f"Category Quarantine Guardrail ({CFTC_REG_40_11_CITATION}): "
+        f"{reg.reason} "
+        "Please redirect your research or Shadow Paper Hunch toward permitted economic, weather, "
+        "and macro verticals—such as NOAA weather oracles, BLS CPI inflation releases, EIA energy "
+        "inventories, U.S. Treasury yields, broad equity indices, or G10 FX benchmarks."
+    )
+    return ResearchCategoryQuarantineResult(
+        allowed=False,
+        code=reg.code or PROHIBITED_CODE,
+        category=reg.prohibited_category,
+        prohibited_category=reg.prohibited_category,
+        regulation_ref=CFTC_REG_40_11_CITATION,
+        matched_term=reg.matched_term,
+        refusal_message=refusal,
+    )
 
 
 def map_eligible_vertical(text: str, *, vertical_hint: Optional[str] = None) -> Optional[Dict[str, str]]:

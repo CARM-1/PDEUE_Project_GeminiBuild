@@ -22,19 +22,30 @@ from typing import Any, Dict, List, Optional
 import uuid
 
 from app.domain.ai_clients import (
-    BaseLLMClient,
-    get_llm_client,
     inspect_user_input,
     sanitize_action_cards,
     sanitize_output_text,
 )
 from app.domain.authority_tiers import get_directive_r04_controller
+from app.domain.dual_lane_tutor import (
+    LANE_PUBLIC_WEB_RESEARCH,
+    LANE_REGULATORY_REFUSAL,
+    PUBLIC_RESEARCH_DISCLAIMER_BADGE,
+    is_public_market_research_query,
+)
 from app.domain.enclave_governance import (
     IMMUTABLE_CORE_INVARIANTS,
     MODE_EXECUTIVE_COMMAND,
     get_enclave_governance_service,
 )
+from app.domain.llm_client import (
+    BaseLLMClient,
+    build_llm_adapter_status,
+    check_research_category_quarantine,
+    get_llm_client,
+)
 from app.domain.local_knowledge_index import get_local_knowledge_index
+from app.domain.regulatory_filter import PROHIBITED_CODE
 
 CHANCELLOR_SYSTEM_PROMPT = (
     "You are the PDEUE Chief Administrator AI Chancellor Coach on `/dashboard`. "
@@ -615,7 +626,7 @@ class ChiefAdminChancellorCoach:
         self._local_first = bool(local_first)
 
     def _client(self) -> BaseLLMClient:
-        return self._injected_client if self._injected_client is not None else get_llm_client()
+        return self._injected_client if self._injected_client is not None else get_llm_client(fail_closed_to_mock=True)
 
     def advise(
         self,
@@ -669,6 +680,62 @@ class ChiefAdminChancellorCoach:
                     "guard_blocked": True,
                     "model_prob": 0.27,
                 },
+                "llm_adapter_status": build_llm_adapter_status(
+                    self._injected_client,
+                    local_first_enforced=self._local_first,
+                    answered_locally=True,
+                ),
+            }
+
+        # Category Quarantine Guardrail (CFTC Regulation 40.11) — 0 outbound LLM calls
+        quarantine = check_research_category_quarantine(verdict.sanitized_text)
+        if quarantine.blocked:
+            refusal = quarantine.refusal_message or "Blocked under CFTC Regulation 40.11 category quarantine."
+            return {
+                "answer_text": refusal,
+                "response_text": refusal,
+                "lane": LANE_REGULATORY_REFUSAL,
+                "citations": ["cftc-reg-40-11"],
+                "action_cards": [],
+                "risk_telemetry": {
+                    "current_risk_pct": ctx["current_risk_pct"],
+                    "dry_powder_cents": ctx["dry_powder_cents"],
+                    "downward_only_locked": ctx["downward_only_locked"],
+                },
+                "provider_used": "regulatory_filter",
+                "model_used": "policy-v1",
+                "fallback_used": False,
+                "unilateral_execution": False,
+                "auth_tier": "AUTH-01",
+                "guard_blocked": True,
+                "guard_category": PROHIBITED_CODE,
+                "regulatory_blocked": True,
+                "prohibited_category": quarantine.prohibited_category,
+                "audit_event_id": None,
+                "policy_decision_matrix": None,
+                "governance_posture": {
+                    "governance_mode": ctx["governance_mode"],
+                    "governance_stage": ctx["governance_stage"],
+                    "directive_r04_status": ctx["directive_r04_status"],
+                    "gate_g1_status": ctx["gate_g1_status"],
+                    "venue_mode": ctx["venue_mode"],
+                },
+                "answered_locally": True,
+                "media_refs": [],
+                "playbook_steps": [],
+                "manual_citations": [],
+                "lineage_context": {
+                    "governance_mode": ctx["governance_mode"],
+                    "directive_r04_status": ctx["directive_r04_status"],
+                    "auth_tier": "AUTH-01",
+                    "guard_blocked": True,
+                    "model_prob": 0.27,
+                },
+                "llm_adapter_status": build_llm_adapter_status(
+                    self._injected_client,
+                    local_first_enforced=self._local_first,
+                    answered_locally=True,
+                ),
             }
 
         draft_pack = build_constrained_policy_decision_matrix(verdict.sanitized_text, ctx)
@@ -726,8 +793,77 @@ class ChiefAdminChancellorCoach:
                     "guard_blocked": False,
                     "model_prob": 0.27,
                 },
+                "llm_adapter_status": build_llm_adapter_status(
+                    self._injected_client,
+                    local_first_enforced=self._local_first,
+                    answered_locally=True,
+                ),
             }
 
+        # Lane 2 External Public Market Research (strictly when unmatched locally & not internal executive governance)
+        matrix_topic = str((draft_pack.get("policy_decision_matrix") or {}).get("topic") or "")
+        if matrix_topic == "EXECUTIVE_RISK_POLICY_POSTURE" and is_public_market_research_query(verdict.sanitized_text):
+            client = self._client()
+            llm_resp = client.research_public_web(
+                verdict.sanitized_text,
+                actor_role="CHIEF_ADMINISTRATOR",
+                actor_id=actor_id,
+            )
+            web_cite_strings = [
+                f"{c.get('title', 'Public Source')} ({c.get('url', '')})".strip()
+                for c in (llm_resp.web_citations or [])
+            ] or ["public-market-research"]
+            posture = (draft_pack.get("policy_decision_matrix") or {}).get("governance_posture") or {
+                "governance_mode": ctx["governance_mode"],
+                "governance_stage": ctx["governance_stage"],
+                "directive_r04_status": ctx["directive_r04_status"],
+                "gate_g1_status": ctx["gate_g1_status"],
+                "venue_mode": ctx["venue_mode"],
+            }
+            return {
+                "answer_text": llm_resp.content,
+                "response_text": llm_resp.content,
+                "lane": LANE_PUBLIC_WEB_RESEARCH,
+                "disclaimer_badge": PUBLIC_RESEARCH_DISCLAIMER_BADGE,
+                "citations": web_cite_strings,
+                "web_citations": list(llm_resp.web_citations or []),
+                "action_cards": [],
+                "risk_telemetry": {
+                    "current_risk_pct": ctx["current_risk_pct"],
+                    "dry_powder_cents": ctx["dry_powder_cents"],
+                    "downward_only_locked": ctx["downward_only_locked"],
+                },
+                "provider_used": llm_resp.provider,
+                "model_used": llm_resp.model,
+                "fallback_used": bool(llm_resp.fallback_used),
+                "unilateral_execution": False,
+                "auth_tier": "AUTH-01",
+                "guard_blocked": bool(llm_resp.guard_triggered),
+                "guard_category": llm_resp.guard_category,
+                "audit_event_id": llm_resp.audit_event_id,
+                "policy_decision_matrix": draft_pack.get("policy_decision_matrix"),
+                "governance_posture": posture,
+                "answered_locally": False,
+                "media_refs": [],
+                "playbook_steps": [],
+                "manual_citations": [],
+                "lineage_context": {
+                    "governance_mode": ctx["governance_mode"],
+                    "directive_r04_status": ctx["directive_r04_status"],
+                    "auth_tier": "AUTH-01",
+                    "guard_blocked": bool(llm_resp.guard_triggered),
+                    "model_prob": 0.27,
+                },
+                "llm_adapter_status": build_llm_adapter_status(
+                    client,
+                    local_first_enforced=self._local_first,
+                    answered_locally=False,
+                    fallback_used=bool(llm_resp.fallback_used),
+                    fallback_reason=llm_resp.fallback_reason,
+                ),
+            }
+
+        client = self._client()
         copilot_draft = {
             "content": draft_pack["content"],
             "auth_tier": draft_pack["auth_tier"],
@@ -738,7 +874,7 @@ class ChiefAdminChancellorCoach:
                 "governance_posture": draft_pack["policy_decision_matrix"]["governance_posture"],
             },
         }
-        llm_resp = self._client().generate_safe_response(
+        llm_resp = client.generate_safe_response(
             system_prompt=CHANCELLOR_SYSTEM_PROMPT,
             user_query=query,
             context={**ctx, "copilot_draft": copilot_draft},
@@ -783,4 +919,11 @@ class ChiefAdminChancellorCoach:
                 "guard_blocked": llm_resp.guard_triggered,
                 "model_prob": 0.27,
             },
+            "llm_adapter_status": build_llm_adapter_status(
+                client,
+                local_first_enforced=self._local_first,
+                answered_locally=False,
+                fallback_used=bool(llm_resp.fallback_used),
+                fallback_reason=llm_resp.fallback_reason,
+            ),
         }

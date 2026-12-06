@@ -32,11 +32,15 @@ from app.domain.authority_tiers import (
     is_class_t_role,
     normalize_role_token,
 )
-from app.domain.llm_client import BaseLLMClient, get_llm_client
+from app.domain.llm_client import (
+    BaseLLMClient,
+    build_llm_adapter_status,
+    check_research_category_quarantine,
+    get_llm_client,
+)
 from app.domain.regulatory_filter import (
     ALLOWED_EVENT_VERTICALS,
     PROHIBITED_CODE,
-    check_regulatory_content,
     list_allowed_vertical_codes,
     map_eligible_vertical,
 )
@@ -296,16 +300,16 @@ class ShadowHunchService:
                 code="INVALID_HYPOTHESIS",
             )
 
-        # Regulatory Scope Gate (Nov 2026 CFTC & DEATH BETS Act) — FAIL CLOSED HTTP 400
-        reg = check_regulatory_content(cleaned, extra_hint=vertical_hint)
-        if not reg.allowed:
+        # Category Quarantine Gate (CFTC Regulation 40.11 & DEATH BETS Act) — FAIL CLOSED HTTP 400
+        quarantine = check_research_category_quarantine(cleaned, extra_hint=vertical_hint)
+        if quarantine.blocked:
             raise ShadowHunchError(
-                reg.reason or "Prohibited event category blocked fail-closed.",
+                quarantine.refusal_message or "Prohibited event category blocked fail-closed.",
                 status_code=400,
                 code=PROHIBITED_CODE,
                 extra={
-                    "prohibited_category": reg.prohibited_category,
-                    "matched_term": reg.matched_term,
+                    "prohibited_category": quarantine.prohibited_category,
+                    "matched_term": quarantine.matched_term,
                     "allowed_verticals": list_allowed_vertical_codes(),
                 },
             )
@@ -322,7 +326,7 @@ class ShadowHunchService:
                 extra={"allowed_verticals": list_allowed_vertical_codes()},
             )
 
-        # Step 1: External Corroboration via BaseLLMClient (read-only grounded research)
+        # Step 1: External Corroboration via BaseLLMClient (read-only grounded Lane 2 research)
         llm = self._resolve_llm()
         llm_resp = llm.generate_safe_response(
             system_prompt=(
@@ -332,6 +336,7 @@ class ShadowHunchService:
             ),
             user_query=cleaned,
             context={
+                "lane": "LANE_2_RESEARCH",
                 "web_grounding": True,
                 "hunch_corroboration": True,
                 "vertical": vertical["code"],
@@ -444,7 +449,15 @@ class ShadowHunchService:
             )
             conn.commit()
 
-        return self.get_dossier(dossier_id)
+        dossier = self.get_dossier(dossier_id)
+        dossier["llm_adapter_status"] = build_llm_adapter_status(
+            llm,
+            local_first_enforced=True,
+            answered_locally=False,
+            fallback_used=bool(llm_resp.fallback_used),
+            fallback_reason=llm_resp.fallback_reason,
+        )
+        return dossier
 
     # ------------------------------------------------------------------
     # 2. Permanent Shadow Paper Execution (Members & Admins — Zero Real Risk)

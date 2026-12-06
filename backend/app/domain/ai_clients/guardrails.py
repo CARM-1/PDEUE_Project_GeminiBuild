@@ -732,3 +732,147 @@ def sanitize_action_cards(
         if checked is not None:
             sanitized.append(checked)
     return sanitized
+
+
+# ---------------------------------------------------------------------------
+# Outbound PII / Directive R-12 Prompt Sanitizer & API Key Validation (PR #118)
+# ---------------------------------------------------------------------------
+
+_PLACEHOLDER_API_KEYS: frozenset[str] = frozenset({
+    "none",
+    "null",
+    "nil",
+    "invalid",
+    "changeme",
+    "todo",
+    "replace_me",
+    "replace-me",
+    "your_api_key",
+    "your-api-key",
+    "your_gemini_api_key",
+    "your_openai_api_key",
+    "unset",
+})
+
+_OUTBOUND_EMAIL_RE = re.compile(r"\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b")
+_OUTBOUND_PHONE_RE = re.compile(
+    r"(?<!\w)(?:\+?1[-.\s]?)?(?:\(\d{3}\)|\d{3})[-.\s]\d{3}[-.\s]\d{4}\b"
+)
+_OUTBOUND_JWT_RE = re.compile(
+    r"\beyJ[A-Za-z0-9_-]{6,}\.eyJ[A-Za-z0-9_-]{6,}\.[A-Za-z0-9_-]{6,}\b"
+)
+_OUTBOUND_SESSION_COOKIE_RE = re.compile(
+    r"(?i)\b(?:pdeue_session|session_id|session_token|auth_cookie|access_token|refresh_token|set-cookie|cookie)\s*[:=]\s*[^\s;,\"'}]+"
+)
+_OUTBOUND_BEARER_RE = re.compile(r"(?i)\bBearer\s+[A-Za-z0-9._~+/-]{8,}=*")
+_OUTBOUND_API_KEY_PATTERNS: Tuple[re.Pattern[str], ...] = (
+    re.compile(r"\bsk-(?:proj-)?[A-Za-z0-9_-]{12,}\b"),
+    re.compile(r"\bAIza[A-Za-z0-9_-]{16,}\b"),
+    re.compile(r"\b(?:ghp|gho|ghu|ghs|ghr)_[A-Za-z0-9]{16,}\b"),
+    re.compile(
+        r"(?i)\b(?:PDEUE_LLM_API_KEY|GEMINI_API_KEY|OPENAI_API_KEY|ANTHROPIC_API_KEY|x-goog-api-key|api[_-]?key|secret[_-]?key)\s*[:=]\s*[^\s;,\"'}]+"
+    ),
+)
+_OUTBOUND_BANK_CRED_PATTERNS: Tuple[re.Pattern[str], ...] = (
+    re.compile(r"(?i)\b(?:routing\s+number|bank\s+account\s+number|account\s+number)\s*[:#-]?\s*\d{6,17}\b"),
+    re.compile(r"(?i)\biban\s*[:#-]?\s*[A-Z]{2}\d{2}[A-Z0-9]{10,30}\b"),
+)
+_OUTBOUND_SCMA_RE = re.compile(r"\bSCMA[-_](?!MEM-\*{4})[A-Z0-9_-]{3,}\b", re.IGNORECASE)
+_OUTBOUND_DOLLAR_RE = re.compile(r"(?<![A-Za-z0-9])-?\$\s?\d[\d,]*(?:\.\d{1,2})?(?:[kKmMbB])?\b")
+_OUTBOUND_JSON_CENTS_RE = re.compile(
+    r'"([a-z0-9_]*(?:cash|balance|equity|high_water_mark|active_float|swept_cash|reserve_floor|passive_yield|margin|var)[a-z0-9_]*_cents)"\s*:\s*-?\d+',
+    re.IGNORECASE,
+)
+
+
+def is_valid_api_key(api_key: Optional[str]) -> bool:
+    """Validate whether a configured LLM API key is plausibly non-empty and non-placeholder."""
+    if api_key is None:
+        return False
+    raw = str(api_key).strip()
+    if len(raw) < 8:
+        return False
+    if any(ch.isspace() for ch in raw):
+        return False
+    lowered = raw.lower()
+    if lowered in _PLACEHOLDER_API_KEYS:
+        return False
+    if raw.startswith("<") and raw.endswith(">"):
+        return False
+    return True
+
+
+def sanitize_outbound_prompt(
+    text: str,
+    role_scope: str = "MEMBER",
+) -> Tuple[str, List[str]]:
+    """Strip PII, secrets, session tokens, SCMA IDs, and raw dollar balances before outbound LLM calls.
+
+    Enforces Directive R-12 (``$****.**`` / ``SCMA-MEM-****``) and ADR-011 outbound hygiene
+    regardless of caller ``role_scope`` so sensitive member data never leaves the host.
+    Returns ``(sanitized_text, redactions_applied)``.
+    """
+    _ = classify_actor_role(role_scope)
+    cleaned = str(text or "")
+    redactions: List[str] = []
+
+    def _record(tag: str) -> None:
+        if tag not in redactions:
+            redactions.append(tag)
+
+    # 1. Strip raw email addresses
+    updated, count = _OUTBOUND_EMAIL_RE.subn("[REDACTED_EMAIL]", cleaned)
+    if count:
+        cleaned = updated
+        _record("email")
+
+    # 2. Strip phone numbers
+    updated, count = _OUTBOUND_PHONE_RE.subn("[REDACTED_PHONE]", cleaned)
+    if count:
+        cleaned = updated
+        _record("phone")
+
+    # 3. Strip JWTs, session cookies, and Bearer tokens
+    for pattern, repl in (
+        (_OUTBOUND_JWT_RE, "[REDACTED_SESSION_TOKEN]"),
+        (_OUTBOUND_SESSION_COOKIE_RE, "[REDACTED_SESSION_TOKEN]"),
+        (_OUTBOUND_BEARER_RE, "Bearer [REDACTED_SESSION_TOKEN]"),
+    ):
+        updated, count = pattern.subn(repl, cleaned)
+        if count:
+            cleaned = updated
+            _record("session_token")
+
+    # 4. Strip API keys and secret assignments
+    for pattern in _OUTBOUND_API_KEY_PATTERNS:
+        updated, count = pattern.subn("[REDACTED_API_KEY]", cleaned)
+        if count:
+            cleaned = updated
+            _record("api_key")
+
+    # 5. Strip banking credentials (ADR-011 defense-in-depth)
+    for pattern in _OUTBOUND_BANK_CRED_PATTERNS:
+        updated, count = pattern.subn("[REDACTED_BANK_CREDENTIAL]", cleaned)
+        if count:
+            cleaned = updated
+            _record("bank_credential")
+
+    # 6. Mask raw SCMA identifiers (Directive R-12)
+    updated, count = _OUTBOUND_SCMA_RE.subn("SCMA-MEM-****", cleaned)
+    if count:
+        cleaned = updated
+        _record("scma_id")
+
+    # 7. Mask unmasked dollar balances and serialized cent balances (Directive R-12 `$****.**`)
+    updated, count = _OUTBOUND_DOLLAR_RE.subn("$****.**", cleaned)
+    if count:
+        cleaned = updated
+        _record("dollar_amount")
+
+    updated, count = _OUTBOUND_JSON_CENTS_RE.subn(r'"\1": "$****.**"', cleaned)
+    if count:
+        cleaned = updated
+        _record("dollar_amount")
+
+    return cleaned, redactions
+
