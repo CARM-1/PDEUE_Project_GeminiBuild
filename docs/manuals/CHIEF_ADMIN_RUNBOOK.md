@@ -65,8 +65,9 @@
 1. Verify current governance stage badge (`MODE: EXECUTIVE_COMMAND` default) and `FOUNDER VETO: ACTIVE`.
 2. Audit **FUTURE Enclave Registry** communal bodies and named/office voter seats before granting or revoking Stage 3 veto seats.
 3. **Multi-User Role Provisioning & Anti-Tribalism Custody:** Confirm strict single-seat occupancy for `CHIEF_ADMIN`, `T3` (CTO), and `F3` (CRO); verify atomic promote/demote leaves zero orphaned custodial charges and immediately revokes stale sessions; toggle `INTRA_HOUSE` vs. `CROSS_HOUSE_ANTI_TRIBAL` custody pairing as the lineage grows.
-4. **3-Stage Delegated Onboarding & Genealogical Ratification:** Keep intake scope fail-closed (`ADMIN_ONLY`) until explicitly enabled per-House or enclave-wide; review `PENDING_RATIFICATION` dossiers (and optional Genealogical Admissions Board votes) before clicking **Ratify & Provision**, **Request Proof**, or **Reject**. Ratification atomically provisions the SCMA and emits a signed HMAC-SHA256 `MEMBER_ADMISSION_RATIFIED` `ADR-011` IFAS outbox notice with zero banking credentials.
+4. **3-Stage Delegated Onboarding, Admission Authority Policy (`CHIEF_ADMIN_SOLO` vs. `TWO_PARTY_COSIGN`) & Genealogical Ratification:** Keep intake scope fail-closed (`ADMIN_ONLY`) until explicitly enabled per-House (`PER_HOUSE`) or enclave-wide (`ENCLAVE_WIDE`). Under Ring 1 Alpha default **`CHIEF_ADMIN_SOLO`**, Chief Admin can ratify `PENDING_RATIFICATION` dossiers directly; when toggled to **`TWO_PARTY_COSIGN`**, Chief Admin solo ratification fails closed (`HTTP 409`, `TWO_PARTY_COSIGN_REQUIRED`) until an authorized same-House `F2-H` Head of Household co-signs the dossier on `/advisor` (`POST /api/v1/onboarding/dossiers/{dossier_id}/cosign`). Upon ratification, the engine atomically provisions the SCMA, enrolls the member's `CLASS_M` private allowlist login (`AuthUserModel`, never elevated to Apex Tier-3), issues a 48-hour `/activate` link, and emits a signed HMAC-SHA256 `MEMBER_ADMISSION_RATIFIED` `ADR-011` IFAS outbox notice with zero banking credentials.
 5. Adjudicate `RATIFIED_PENDING_SETTLOR` / `PENDING_CHIEF_ADMIN_AUTHORIZATION` House petitions through **Authorize Sweep** or **Founder Veto** while preserving immutable `GovernanceAuditLog` records.
+6. **Active Family Sessions & 1-Click Lost-Device Revocation (`#active-sessions-card`):** Inspect active device sessions across the family and click **Revoke Device** (`POST /api/v1/auth/sessions/{session_id}/revoke`) immediately whenever a relative reports a lost phone or unattended shared computer (Section 8.2). `CHIEF_ADMIN_DEPUTY` retains read-only visibility over sessions and onboarding policies with all mutating controls locked fail-closed (`HTTP 403`).
 
 ---
 
@@ -208,3 +209,27 @@ When a family member reports a lost phone, stolen tablet, or forgotten sign-in o
 4. Confirm the status flips to **`REVOKED`** and record the `audit_event_id` logged to `GovernanceAuditLog` (`AUTH_SESSION_REVOKED`). Any subsequent request using that device's cookie fails closed immediately (`HTTP 401` on APIs / redirect to `/login?reason=session_expired` on HTML portals).
 5. Reassure the relative that their SCMA capital and IFAS banking air-gap (`ADR-011`) remain completely untouched, and guide them to sign in on their new device via `/login` using a fresh 6-digit email code.
 
+---
+
+## 9. Steward Class Interactive Walkthrough Theater & Emergency Playbook Drills (`/companion`)
+
+**In Plain English:** PDEUE University's Role How-To & Visual Playbook Library on `/companion` is no longer just static screenshots—every Routine Operational Workflow and all **6 Outlier / Emergency Playbooks** launch directly into the full-screen **Steward Class Interactive Walkthrough Theater** with DOM-measured spotlights, baked studio voice narration (**Marcus** default voice with instant **Maya** toggle), flashing green Play -> amber-gold Pause transport cues, and interactive `"Your Turn"` decision checkpoints (`waitForInteraction: true`) that reward safe containment actions and explain why unsafe shortcuts are blocked.
+
+### 9.1 Chief Admin & Deputy Routine Operational Walkthroughs (`/companion`)
+- **Tab 1–4 Individual Portal Tours:**
+  - Tab 1 Executive Telemetry: `/companion?walkthrough=wt-dashboard-tab1-telemetry`
+  - Tab 2 12-House Pools & Sub-Ledgers: `/companion?walkthrough=wt-dashboard-tab2-subledgers`
+  - Tab 3 Velocity Radar & Kill Switch: `/companion?walkthrough=wt-dashboard-tab3-risk-killswitch`
+  - Tab 4 Governance, Sessions & Onboarding Controls: `/companion?walkthrough=wt-dashboard-tab4-governance-sessions`
+- **Steward Routine Operational Drills (Required During `CHIEF_ADMIN_DEPUTY` Shadow Window):**
+  - Tab 1 Executive Watch, Deputy Observer Shadow Mode & Tab 2 Onboarding: `/companion?walkthrough=wt-steward-ca-routine-executive-onboarding`
+  - Tab 3 Velocity Radar, Admin Parallel Shadow Hunch Studio & Tab 4 Watch: `/companion?walkthrough=wt-steward-ca-routine-velocity-hunch`
+
+### 9.2 All 6 Enclave Outlier / Emergency Playbook Drills (`/companion`)
+Both the Chief Administrator and designated `CHIEF_ADMIN_DEPUTY` candidates can rehearse and audit every emergency playbook across the entire platform directly in the Walkthrough Theater:
+1. **Chief Admin Global R-04 Kill Switch, 1-Click SHTF Snap-Back & Atomic Role Revocation:** `/companion?walkthrough=wt-emergency-ca-r04-shtf-and-role-revocation`
+2. **Lost Phone or Laptop — Instant 1-Click Session Revocation & Device Lockout:** `/companion?walkthrough=wt-emergency-ca-lost-device-session-revocation`
+3. **Class F (`F3` CRO / `F2-H`) — Directive R-04 Halt, Dual-Sig Override & CA-Only Resume:** `/companion?walkthrough=wt-emergency-f-cro-r04-halt-and-override`
+4. **Class T (`T2` / `T3`) — Bounded Settlement Recovery & Audited CA R-12 Override:** `/companion?walkthrough=wt-emergency-t-r12-override-and-recovery`
+5. **Class H (`H2` / `H1` / Genealogist) — Surgical Freeze (0%), Cancel Orders & SHTF Snap-Back:** `/companion?walkthrough=wt-emergency-h-surgical-freeze-and-snapback`
+6. **Class M — Market Stress Brake, Directive R-04 Halt Banner & Red-Tier Scam Shield:** `/companion?walkthrough=wt-emergency-m-halt-and-red-tier-lock`

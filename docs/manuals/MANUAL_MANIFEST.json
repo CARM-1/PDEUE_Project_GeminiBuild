@@ -1,0 +1,127 @@
+{
+  "manifest_version": "1.0.0",
+  "reconciled_through_pr": "PR #117",
+  "base_branch": "ring1-alpha",
+  "hash_algorithm": "SHA-256",
+  "canonical_manual_count": 5,
+  "bundle_sha256": "ac2582b201d64c86faae3d1bc6f74bd36d7f4376869366037d4d8cfefd8f661d",
+  "hygiene_gates": {
+    "zero_calm_wording": true,
+    "zero_raw_living_pii": true,
+    "zero_stale_lccf": true,
+    "zero_stale_dual_trunk": true,
+    "valid_walkthrough_cross_refs": true
+  },
+  "manuals": [
+    {
+      "filename": "USER_QUICKSTART.md",
+      "relative_path": "docs/manuals/USER_QUICKSTART.md",
+      "role_class": "CLASS_M",
+      "college": "College of Foundations",
+      "title": "PDEUE Member User and Family Observer Quickstart",
+      "sha256": "02f0a40e39ed03e64cb200b83ce6d1f6c709b252c33e007e34e5f2901ce51328",
+      "bytes": 40548,
+      "lines": 245,
+      "words": 5654,
+      "headings": 27,
+      "h2_h3_headings": 26,
+      "walkthrough_ids": [
+        "wt-activate-invite",
+        "wt-community-hearth",
+        "wt-companion-university",
+        "wt-emergency-m-halt-and-red-tier-lock",
+        "wt-heritage-hall",
+        "wt-heritage-tree-studio",
+        "wt-home-hub",
+        "wt-login-signin",
+        "wt-member-shadow-hunch",
+        "wt-member-vault"
+      ]
+    },
+    {
+      "filename": "CHIEF_ADMIN_RUNBOOK.md",
+      "relative_path": "docs/manuals/CHIEF_ADMIN_RUNBOOK.md",
+      "role_class": "CHIEF_ADMIN",
+      "college": "Apex School of Sovereign Governance",
+      "title": "Chief Administrator Operational Runbook (Sovereign Chancellor Flight Manual & Succession Handbook)",
+      "sha256": "cb01e9074f19ea650aa7b3cafd547d005efc4613f4efc2f1638b87b6b7caa722",
+      "bytes": 34316,
+      "lines": 235,
+      "words": 4196,
+      "headings": 27,
+      "h2_h3_headings": 26,
+      "walkthrough_ids": [
+        "wt-dashboard-tab1-telemetry",
+        "wt-dashboard-tab2-subledgers",
+        "wt-dashboard-tab3-risk-killswitch",
+        "wt-dashboard-tab4-governance-sessions",
+        "wt-emergency-ca-lost-device-session-revocation",
+        "wt-emergency-ca-r04-shtf-and-role-revocation",
+        "wt-emergency-f-cro-r04-halt-and-override",
+        "wt-emergency-h-surgical-freeze-and-snapback",
+        "wt-emergency-m-halt-and-red-tier-lock",
+        "wt-emergency-t-r12-override-and-recovery",
+        "wt-steward-ca-routine-executive-onboarding",
+        "wt-steward-ca-routine-velocity-hunch"
+      ]
+    },
+    {
+      "filename": "CLASS_F_FINANCIAL_MANUAL.md",
+      "relative_path": "docs/manuals/CLASS_F_FINANCIAL_MANUAL.md",
+      "role_class": "CLASS_F",
+      "college": "School of Fiduciary Stewardship",
+      "title": "Class F Financial and Lineal Fiduciary Manual",
+      "sha256": "04cd67e66fba22095a1d3c04d96596697ca0304a3f6d1e0841f3cd074504df28",
+      "bytes": 23664,
+      "lines": 143,
+      "words": 3006,
+      "headings": 12,
+      "h2_h3_headings": 11,
+      "walkthrough_ids": [
+        "wt-advisor-class-f",
+        "wt-emergency-f-cro-r04-halt-and-override",
+        "wt-steward-f-routine-fiduciary-watch"
+      ]
+    },
+    {
+      "filename": "CLASS_T_TECHNICAL_MANUAL.md",
+      "relative_path": "docs/manuals/CLASS_T_TECHNICAL_MANUAL.md",
+      "role_class": "CLASS_T",
+      "college": "Institute of Systems Engineering",
+      "title": "Class T Technical Infrastructure Manual",
+      "sha256": "a69a9bb2ecd522fedece69e219851a3aeff636624af20cfc6607dd81eb23706d",
+      "bytes": 20417,
+      "lines": 130,
+      "words": 2546,
+      "headings": 10,
+      "h2_h3_headings": 9,
+      "walkthrough_ids": [
+        "wt-emergency-t-r12-override-and-recovery",
+        "wt-steward-t-routine-telemetry-r12-watch",
+        "wt-tech-class-t"
+      ]
+    },
+    {
+      "filename": "CLASS_H_LINEAGE_AND_HERITAGE_MANUAL.md",
+      "relative_path": "docs/manuals/CLASS_H_LINEAGE_AND_HERITAGE_MANUAL.md",
+      "role_class": "CLASS_H",
+      "college": "School of Sovereign Lineage & Heritage",
+      "title": "Class H Lineage Governance and House Genealogist Manual",
+      "sha256": "a14297efffca9a5a74b10bfa80adc20c9d918b67f28e37a0214aca14965b48eb",
+      "bytes": 32176,
+      "lines": 227,
+      "words": 4009,
+      "headings": 29,
+      "h2_h3_headings": 28,
+      "walkthrough_ids": [
+        "wt-emergency-h-surgical-freeze-and-snapback",
+        "wt-heritage-hall",
+        "wt-heritage-tree-studio",
+        "wt-lineage-house",
+        "wt-steward-genealogist-tree-curation",
+        "wt-steward-h-routine-heritage-curation",
+        "wt-steward-h-routine-lineage-desk-watch"
+      ]
+    }
+  ]
+}

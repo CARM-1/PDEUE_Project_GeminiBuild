@@ -26,6 +26,7 @@
 
 *(Technical & Governance Spec — `Directive R-12` & `CAOverrideManager`):*
 - **Server-Side Immutable Redaction:** Redaction occurs before serialization across `/api/v1/portal/tech/telemetry`, `/api/v1/portal/custodial/lookup` (`TECHNICAL_NODE_RELAY_R12_MASKED`), structured logs, Prometheus labels, and exports. Never log raw member balances, quantities, or before/after deltas that permit derivative reconstruction.
+- **Apex Tier-3 Passphrase + 6-Digit MFA Requirement (`T3` CTO / System Admin):** Because `T3` is a single-seat Apex Tier-3 technical authority, passwordless `/api/v1/auth/request-code` sign-in is blocked fail-closed (`HTTP 403`, `APEX_MFA_REQUIRED`). `T3` authenticates strictly via `/login` → **Apex & Tier-3 Command Sign-In** (`POST /api/v1/auth/apex-login`) with salted PBKDF2-HMAC-SHA256 Passphrase + 6-digit MFA code (or FIDO2/WebAuthn hardware key), enforcing an **8-hour absolute session window** and **30-minute idle timeout**. Routine Class T tiers (`T1`, `T2`, `T2-Household`) sign in via passwordless 6-digit email codes / Magic Links under the same 8-hour / 30-minute officer session window and cannot escalate into `T3` (`Directive R-06`).
 - **Time-Bounded Audited `T3` CA Override Procedure:**
   1. Open an incident record defining diagnostic purpose, target scope, operator, and TTL (hard-capped ≤ 900 seconds).
   2. Obtain an out-of-band short-lived override token from the Chief Administrator—never paste override tokens into chat, tickets, logs, shell history, or source code, and never reuse dev example tokens in production.
@@ -71,15 +72,19 @@
 
 **In Plain English:** Instead of dumping family photos, member accounts, admin controls, and bank bookkeeping into one messy website, PDEUE separates them into **four clean HTTPS domains** fronted by a lightweight `caddy:2-alpine` reverse proxy—plus a fifth physically isolated domain for bank accounting (`narratixai.net`). On top of that, every single HTML page in PDEUE is **100% self-contained with zero external CDNs** so no third-party tracker or remote script can ever break or snoop on a family portal.
 
-*(Technical & Governance Spec — PR #85 `deploy/caddy/Caddyfile`, `docker-compose.domains.yml`, Play #16B):*
+*(Technical & Governance Spec — PR #85 / PR #109 `deploy/caddy/Caddyfile`, `docker-compose.domains.yml`, Play #16B):*
 - **4-Domain Caddy Air-Gap + Isolated IFAS Boundary:**
-  1. **`narratixai.org`** (with `www.narratixai.org` 301 canonical redirect): Social Plane — `/home`, `/community`, `/community/heritage` (plus Jitsi Meet compatibility). Explicitly blocks `/dashboard`, `/admin/tech`, `/advisor`, `/member`, and financial APIs (`HTTP 403`).
+  1. **`narratixai.org`** (with `www.narratixai.org` 301 canonical redirect): Social Plane — `/home`, `/community`, `/community/heritage`, `/community/heritage/tree`, and `/api/v1/community/heritage/tree*` (plus Jitsi Meet compatibility). Explicitly blocks `/dashboard`, `/admin/tech`, `/advisor`, `/member`, and financial APIs (`/api/v1/dashboard*`, `/api/v1/member*`, `/api/v1/advisor*`, `/api/v1/admin*`) with `HTTP 403`.
   2. **`narratixai.info`**: Learning Plane — `/companion` (PDEUE University) and canonical manual reader. Explicitly blocks admin/trading mutation surfaces (`HTTP 403`).
   3. **`vault.narratixai.io`**: Member & Custodial Vault Plane — `/member`, `/advisor`, `/lineage/house/{id}`. Explicitly blocks `/dashboard` and `/admin/tech` (`HTTP 403`).
   4. **`admin.narratixai.io`**: Operations & Sovereign Command Plane — `/dashboard` and `/admin/tech`.
-  5. **`narratixai.net`** (Isolated IFAS Boundary): Zero-proxy static air-gap landing (`deploy/caddy/ifas_airgap/index.html`) enforcing the `ADR-011` wall between PDEUE trading telemetry and the standalone IFAS banking system (`accounting.narratix.io`).
+  5. **`narratixai.net`** (Isolated IFAS Boundary): Zero-proxy static air-gap landing (`deploy/caddy/ifas_airgap/index.html` with static `/crests/*.jpg`) enforcing the `ADR-011` wall between PDEUE trading telemetry and the standalone IFAS banking system (`accounting.narratix.io`).
 - **ADR-011 Signed Outbox Contract:** Only HMAC-SHA256 signed, monotonically sequenced, schema-valid, idempotent JSON-LD envelopes (such as `IF-038` float sweeps and `MEMBER_ADMISSION_RATIFIED` notices) cross to IFAS (`/api/v1/accounting/events`, `/api/v1/accounting/reconciliation-ack`). Zero bank routing numbers, account numbers, SWIFT codes, or banking API credentials may ever exist in PDEUE.
-- **Zero-CDN Offline Containment (`Play #16B`):** Zero external `<script>` or `<link>` CDN tags anywhere in `backend/` HTML templates. All styling, Concentric Asset Rings SVGs, Canvas walk-forward charts, tooltips (`<abbr data-tooltip>`), and audio controls are self-contained/vendored and verified in CI by `backend/tests/test_play16_security_hygiene.py`.
+- **Zero-CDN Containment (`Play #16B`), 12-Portal Byte-Parity & `portal_discovery --check` Hygiene:**
+  - Zero external `<script src="http...">` or `<link href="http...">` CDN tags anywhere in `backend/` HTML templates. All styling, permanent `.jpg` heraldic crests, Concentric Asset Rings SVGs, tidy-tree / botanical tree views, Canvas walk-forward charts, tooltips (`<abbr data-tooltip>`), and audio controls are self-contained/vendored and verified in CI by `backend/tests/test_play16_security_hygiene.py`.
+  - All 12 dual-served HTML templates MUST remain byte-for-byte identical between `backend/app/api/v1/*.html` and `backend/app/static/*.html`.
+  - Run `cd backend && python3 -m app.portal_discovery --check` before every PR to guarantee `0` undocumented UI controls and `0` uncovered Lexicon acronyms across `docs/PORTAL_COMPONENT_INVENTORY.md`.
+- **Layer A Gemini PR Auditor CI Workflow (`.github/workflows/gemini-pr-auditor.yml`):** Automated read-only invariant gate targeting `ring1-alpha` pull requests (`tools.exclude: ["write_file", "replace"]`, least-privilege `contents: read` permissions). Outcome classification runs via pure-stdlib `.github/scripts/classify_pr_auditor_result.py`—failing closed (`exit 1`) on auth/config errors or substantive invariant violations (`VERDICT: ESCALATE` / `FAIL` / `RETRY`), while handling transient upstream HTTP 429 / daily quota exhaustion gracefully with a warning summary.
 
 ---
 
@@ -111,3 +116,15 @@
   - *Settlement divergence / Outbox signature failure:* Stop retries, quarantine affected event/signing path, preserve last clean checkpoint, and escalate to financial authority.
   - *`Directive R-12` leak:* Revoke access immediately, preserve sanitized evidence, rotate affected material, and invoke security incident response.
   - *Shift Handoff:* Report tier, release, worker health, cycle counts, `pdeue-l2-collector` heartbeat, WAL size, RSS trend, outbox backlog, `Directive R-04` state, active/revoked `T3` override grants, and next owner—with zero masked values or tokens.
+
+### 7.1 `T2` / `T3` Emergency Interactive Walkthrough Drill (`CA Override` & Recovery)
+Rehearse the full 5-beat Class T Outlier / Emergency drill—detecting stalled settlement convergence, running bounded `SettlementReconciler` recovery without touching `Directive R-04`, executing a time-bounded audited `T3` CA R-12 Override with safe-vs-unsafe `"Your Turn"` decision checkpoints (`waitForInteraction: true`), and verifying immediate **Revoke & Remask** restoration—inside PDEUE University's Walkthrough Theater:
+- **Class T (`T2` / `T3`) Emergency Drill:** `/companion?walkthrough=wt-emergency-t-r12-override-and-recovery`
+
+---
+
+## 8. Steward Class Interactive Walkthrough Theater — Routine Telemetry (`/companion`)
+
+**In Plain English:** Every Class T tier (`T1` Monitor, `T2` Engineer, `T2-Household`, and `T3` CTO) can rehearse routine operational telemetry workflows in PDEUE University's **Steward Class Interactive Walkthrough Theater** with DOM-measured spotlights, baked studio voice narration (**Marcus** default voice with instant **Maya** toggle), flashing green Play -> amber-gold Pause transport cues, and interactive `"Your Turn"` checkpoints:
+- **Class T `/admin/tech` Portal Tour:** `/companion?walkthrough=wt-tech-class-t`
+- **Class T Routine — Tiered Telemetry Watch, R-12 Masking & Tech Copilot:** `/companion?walkthrough=wt-steward-t-routine-telemetry-r12-watch`
